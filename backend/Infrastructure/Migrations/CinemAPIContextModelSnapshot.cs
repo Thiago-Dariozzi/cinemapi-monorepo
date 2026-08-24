@@ -94,6 +94,10 @@ namespace Infrastructure.Migrations
                     b.Property<Guid>("MovieId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<decimal>("Price")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
                     b.Property<Guid>("ScreenId")
                         .HasColumnType("uniqueidentifier");
 
