@@ -62,4 +62,4 @@ Pedido de Thiago (2026-11-30): cada vez que se termina una tarea y se abre el PR
 
 ## Notas
 
-- PR: (a completar)
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/1
