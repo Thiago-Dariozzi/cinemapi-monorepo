@@ -59,4 +59,4 @@ Correr la DoD automáticamente en cada PR a `dev` y a `main` ([[0004-ramas-main-
 ## Notas
 
 - Minutos de Actions: el repo privado usa el cupo gratis de la cuenta. Windows cuenta doble, así que una corrida del back gasta unos 6 minutos. Por eso los `paths`: un PR que solo toca `brain/` no corre nada.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/5
