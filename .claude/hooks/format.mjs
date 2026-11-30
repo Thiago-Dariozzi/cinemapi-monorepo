@@ -51,7 +51,6 @@ const formatCSharp = (file) => {
 const lintJavaScript = (file) => {
   const root = findUp(path.dirname(file), (dir) => (existsSync(path.join(dir, "package.json")) ? dir : null));
   if (!root || !existsSync(path.join(root, "node_modules", ".bin"))) return 0;
-  if (path.relative(root, file).split(path.sep).includes("CinemapiPhone")) return 0;
 
   const hasPrettier = existsSync(path.join(root, "node_modules", "prettier"));
   if (hasPrettier) run("npx", ["--no-install", "prettier", "--write", file], root);

@@ -1,0 +1,16 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.idea/
+
+# Dependencias (cada proyecto tiene además su propio .gitignore)
+node_modules/
+
+# Obsidian: se versiona solo la configuración mínima de brain/.obsidian
+brain/.obsidian/workspace*.json
+brain/.obsidian/cache
+brain/.obsidian/plugins/
+brain/.trash/
+
+# Claude Code: configuración personal
+.claude/settings.local.json
