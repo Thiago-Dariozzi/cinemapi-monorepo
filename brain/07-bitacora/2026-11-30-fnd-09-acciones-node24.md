@@ -20,4 +20,4 @@ actualizado: 2026-11-30
 
 ## Pendientes
 
-- Confirmar con las anotaciones del CI del PR que el aviso desapareció, y recién ahí cerrar [[FND-09]].
+- El CI del PR #7 salió en verde y sin anotaciones (352/352 en el back, 29 en el front). [[FND-09]] queda `en revision` hasta el merge; después pasa a `hecha`.
