@@ -1663,3 +1663,7 @@ body {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+.entity-form {
+  max-width: 600px;
+}

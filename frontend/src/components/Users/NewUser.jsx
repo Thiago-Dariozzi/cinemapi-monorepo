@@ -1,4 +1,4 @@
-import EntityForm from '../common/EntityForm';
+import EntityForm from '../ui/entityForm/EntityForm';
 import { createUserFields } from './userFields';
 
 const initialForm = { name: "", email: "", password: "" };

@@ -36,9 +36,11 @@ describe('Login', () => {
 
         await user.type(screen.getByLabelText('Email'), 'no-es-un-email');
         await user.type(screen.getByLabelText('Contraseña'), 'algo');
+        await user.click(screen.getByRole('button', { name: 'Ingresar' }));
 
-        expect(screen.getByRole('button', { name: 'Ingresar' })).toBeDisabled();
         expect(fetchSpy).not.toHaveBeenCalled();
+        expect(screen.getByText('El email no tiene un formato válido')).toBeInTheDocument();
+        expect(screen.getByLabelText('Email')).toHaveFocus();
     });
 
     it('muestra un error claro si el servidor no responde', async () => {

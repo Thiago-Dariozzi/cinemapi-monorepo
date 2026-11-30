@@ -1,4 +1,4 @@
-import EntityForm from '../common/EntityForm';
+import EntityForm from '../ui/entityForm/EntityForm';
 import { feeFields } from './feeFields';
 
 const initialForm = { name: "", percentage: "", fixedAmount: "0", isCurrent: false };
