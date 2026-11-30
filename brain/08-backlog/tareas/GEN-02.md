@@ -76,4 +76,4 @@ Mirar en el código:
 - `compact` en un grupo pasa a `<Col xs={4}>` (antes, 120 px fijos).
 - El error del envío y "Para guardar falta completar..." usan `text-danger` en lugar de `msg-inline-error`. Los toasts en los formularios son de [[GEN-05]].
 - Quedan sin uso en `index.css`: `form-panel__title`, `form-body`, `form-row`, `form-row__grow`, `form-row__fixed`, `form-field`, `form-field--lg`, `form-checkbox-row`, `form-checkbox`, `form-error-text` y `form-select--error`. Las borra [[CIE-03]].
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/9
