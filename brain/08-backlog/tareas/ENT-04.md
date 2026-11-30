@@ -38,6 +38,10 @@ Igual que [[ENT-01]], para Usuarios. `UserSearch` pasa a `Form` de react-bootstr
 
 - [[ENT-01]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

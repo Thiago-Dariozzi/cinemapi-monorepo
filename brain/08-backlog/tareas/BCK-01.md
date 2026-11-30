@@ -35,6 +35,10 @@ Si aparecen apuntes del profesor de backend, auditar el back contra ellos y gene
 
 - [[FND-03]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - Bloqueada por P-02.

@@ -37,6 +37,10 @@ La cátedra usa un `ThemeContext` con `"light"` / `"dark"` y un componente `Togg
 
 - [[AUT-01]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - Bloqueada por P-05.

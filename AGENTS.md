@@ -26,7 +26,8 @@ Instrucciones para cualquier agente (Claude Code u otro) y para cualquier person
 10. **Bitácora:** una sesión con cambios relevantes deja una nota en `brain/07-bitacora/` con `_plantillas/sesion.md`.
 11. **Idioma:** documentación y UI en español rioplatense; código, identificadores y nombres de archivo de código en inglés. En el front, sin comentarios en español (`0012-...`).
 12. **Links:** `[[X]]` es `X.md` dentro de `brain/`; los nombres de nota son únicos. Fuera de Obsidian: `find brain -name "X.md"`.
-13. **Secretos:** nunca en el repo ni en el vault (user-secrets en el back, `.env.local` en el front).
+13. **Guía de revisión antes de mergear** (`0022-guia-de-revision-en-cada-pr`): al terminar una tarea, el PR a `dev` lleva la sección "Cómo revisar (paso a paso)" de `.github/pull_request_template.md`, completa y en español simple. Esa guía también se copia en la nota de la tarea, y **se le muestra a la persona en el chat antes de mergear**. Procedimiento: `brain/como-revisar.md`.
+14. **Secretos:** nunca en el repo ni en el vault (user-secrets en el back, `.env.local` en el front).
 
 ## Mapa del repo
 
@@ -49,7 +50,7 @@ brain/               vault de Obsidian: producto, dominio, decisiones, arquitect
 | `backend/` | `dotnet build CinemAPI.slnx` · `dotnet test CinemAPI.slnx` · `dotnet format CinemAPI.slnx --verify-no-changes` |
 | `mobile/` | `npx expo start` y probar en Expo Go |
 
-Detalle en `brain/como-trabajar.md`.
+Detalle en `brain/como-trabajar.md`. Cómo revisar un PR antes de mergearlo: `brain/como-revisar.md`.
 
 ## Skills y agentes (`.claude/`)
 

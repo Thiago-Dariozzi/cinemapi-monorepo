@@ -39,6 +39,10 @@ Hoy el regex de email está duplicado y las reglas de contraseña están repetid
 
 - [[FND-03]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

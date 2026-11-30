@@ -46,6 +46,10 @@ Reemplazar el store externo por el Context que enseña la cátedra ([[0014-front
 
 - [[BAS-01]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

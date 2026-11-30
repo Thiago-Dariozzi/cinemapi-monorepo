@@ -16,7 +16,7 @@ Este vault de Obsidian es la **fuente de verdad** del proyecto ([[0002-brain-com
 2. [[glosario]]: qué significa cada término y cómo se llama en el código.
 3. [[indice-decisiones]]: lo decidido no se reabre sin pedido explícito.
 4. [[preguntas-abiertas]]: lo que **no** se puede inventar.
-5. [[como-trabajar]]: cómo tomar, hacer y cerrar una tarea, y cómo se usan las ramas.
+5. [[como-trabajar]]: cómo tomar, hacer y cerrar una tarea, y cómo se usan las ramas. Para revisar un PR antes de mergearlo: [[como-revisar]].
 6. Según la tarea:
    - su nota en `08-backlog/tareas/`;
    - las reglas de la cátedra: [[catedra-frontend]] para front y mobile, y [[react-oficial]] para lo que la cátedra no cubre;

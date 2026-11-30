@@ -41,6 +41,10 @@ actualizado: 2026-11-30
 - [[GEN-04]]
 - [[BAS-02]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

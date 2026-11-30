@@ -37,6 +37,10 @@ Después de pasar a react-bootstrap, quedan en `index.css` (1665 líneas) solo l
 - [[ENT-06]]
 - [[PAG-07]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

@@ -38,6 +38,10 @@ Hoy `*` redirige sin avisar. La cátedra pide un componente propio con un h2 y u
 
 - [[BAS-01]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

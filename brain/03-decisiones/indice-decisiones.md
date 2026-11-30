@@ -8,7 +8,7 @@ actualizado: 2026-11-30
 
 - Los ADR con `estado: aceptada` **son vinculantes**. Si una tarea choca con uno, se avisa nombrando el ADR antes de seguir.
 - Un ADR no se edita para cambiarlo: se crea uno nuevo que lo reemplaza ([[como-trabajar]]).
-- Siguiente número libre: **0022**.
+- Siguiente número libre: **0023**.
 - Las fechas anteriores a 2026-11-30 corresponden a decisiones que ya estaban vigentes en la entrega y se registraron como ADR al armar el vault.
 
 | ADR | Decisión | Área | Estado | Fecha |
@@ -34,3 +34,4 @@ actualizado: 2026-11-30
 | [[0019-front-services-async-await\|0019]] | Front: funciones de api con async/await y throw | stack | aceptada | 2026-11-30 |
 | [[0020-contrasena-segura-en-back-y-front\|0020]] | Contraseña segura validada en back y front | producto | aceptada | 2026-11-30 |
 | [[0021-mobile-react-navigation\|0021]] | Mobile: React Navigation, sin Expo Router ni TypeScript | stack | aceptada | 2026-11-30 |
+| [[0022-guia-de-revision-en-cada-pr\|0022]] | Guía de revisión paso a paso en cada PR | proceso | aceptada | 2026-11-30 |

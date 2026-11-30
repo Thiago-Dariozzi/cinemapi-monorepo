@@ -36,6 +36,10 @@ Correr la DoD automáticamente en cada PR a `dev` y a `main` ([[0004-ramas-main-
 
 - [[FND-03]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - Bloqueada en parte por P-04 (LocalDB solo en Windows).
