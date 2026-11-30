@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { computeErrors, invalidFieldLabels } from './fieldValidation';
-import FieldInput from './FieldInput';
-import FieldBody from './FieldBody';
+import { computeErrors, invalidFieldLabels } from '../ui/fieldInput/fieldInput.helpers';
+import FieldInput from '../ui/fieldInput/FieldInput';
 
 const buildPayload = (fields, form) => {
     const payload = {};
@@ -82,7 +81,7 @@ const EntityForm = ({ title, submitLabel = "Guardar", submittingLabel = submitLa
                         <div key={`${row.group}-${index}`} className="form-row">
                             {row.fields.map((field) => (
                                 <div key={field.key} className={field.compact ? "form-row__fixed" : "form-row__grow"}>
-                                    <FieldBody {...fieldProps(field)} />
+                                    <FieldInput {...fieldProps(field)} />
                                 </div>
                             ))}
                         </div>
@@ -90,7 +89,7 @@ const EntityForm = ({ title, submitLabel = "Guardar", submittingLabel = submitLa
                         <FieldInput key={row.fields[0].key} {...fieldProps(row.fields[0])} />
                     ) : (
                         <div key={row.fields[0].key} className={row.fields[0].size === "lg" ? "form-field--lg" : "form-field"}>
-                            <FieldBody {...fieldProps(row.fields[0])} />
+                            <FieldInput {...fieldProps(row.fields[0])} />
                         </div>
                     )
                 ))}

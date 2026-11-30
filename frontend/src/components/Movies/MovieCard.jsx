@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import MovieFunctionsPanel from '../Showtimes/MovieFunctionsPanel';
 import MoviePoster from '../Billboard/MoviePoster';
-import FieldBody from '../common/FieldBody';
-import { computeErrors, invalidFieldLabels } from '../common/fieldValidation';
+import FieldInput from '../ui/fieldInput/FieldInput';
+import { computeErrors, invalidFieldLabels } from '../ui/fieldInput/fieldInput.helpers';
 import { movieFormFields } from './movieFields';
 
 const toDateInputValue = (value) => (value ? value.slice(0, 10) : "");
@@ -95,7 +95,7 @@ const MovieCard = ({
 
                     {movieFormFields.map((field) => (
                         <div key={field.key}>
-                            <FieldBody
+                            <FieldInput
                                 field={field}
                                 value={form[field.key]}
                                 touched={touched[field.key]}
