@@ -29,8 +29,11 @@ actualizado: 2026-11-30
 3. **Marcar la tarea**: `estado: en curso` y la fecha de hoy en `actualizado`. Crear la rama desde `dev`.
 4. **Implementar** siguiendo la cátedra y los ADR. Regla *boy scout*: en cada archivo que se toca se corrige también el estilo (4 espacios, comillas dobles, `;`, sin comentarios en español en el front).
 5. **Verificar**: la Definition of Done de abajo y cada criterio de aceptación. Si uno no se cumple, se anota en "Notas" y la tarea no se marca como hecha.
-6. **Abrir el PR a `dev` con la guía de revisión.** La plantilla (`.github/pull_request_template.md`) tiene la sección "Cómo revisar (paso a paso)", y es **obligatoria** ([[0022-guia-de-revision-en-cada-pr]]): rama y comandos, qué preparar, la tabla de prueba a mano (Paso · Dónde · Qué hacer · Qué tendría que pasar), qué mirar en el código, qué no cambió y riesgos. La misma guía se copia en "Notas" de la tarea. Si la tarea la hizo la IA, la IA escribe la guía y **se la muestra a la persona antes de que se mergee**.
-7. **Revisar y mergear:** la otra persona sigue [[como-revisar]] con esa guía. Sin guía o sin revisión, no se mergea.
+6. **Abrir el PR a `dev`** con la plantilla (`.github/pull_request_template.md`) completa ([[0023-revision-liviana-con-verificacion-automatica]]):
+   - **"Ya verificado"**: lo que corriste (DoD, prueba en el navegador o contra la API), con el resultado y lo que **no** pudiste verificar.
+   - **"Revisión rápida"**: de 1 a 4 pasos para probar y de 1 a 3 archivos para mirar.
+   - Las dos secciones se copian en "Cómo revisar" de la tarea. Si la tarea la hizo la IA, la IA **muestra la revisión rápida en el chat** antes del merge.
+7. **Revisar y mergear:** la otra persona hace la revisión rápida de [[como-revisar]] (unos 5 minutos). Con el CI en rojo o sin revisión, no se mergea.
 8. **Cerrar**, en el mismo PR que el código:
    - tildar los criterios cumplidos;
    - poner `estado: en revision` al abrir el PR y `estado: hecha` cuando se mergea, con la fecha;
@@ -63,7 +66,7 @@ grep -L "estado: hecha" brain/08-backlog/tareas/*.md
 
 ## Revisión antes de mergear
 
-El procedimiento para revisar (bajar la rama, correr los comandos, seguir la guía, mirar el código y aprobar) está en [[como-revisar]].
+Quien revisa no repite lo mecánico: mira que el CI esté en verde, prueba los pasos de "Revisión rápida" y mira los archivos marcados. Detalle en [[como-revisar]].
 
 ## Commits
 

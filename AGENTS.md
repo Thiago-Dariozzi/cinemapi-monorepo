@@ -26,7 +26,7 @@ Instrucciones para cualquier agente (Claude Code u otro) y para cualquier person
 10. **Bitácora:** una sesión con cambios relevantes deja una nota en `brain/07-bitacora/` con `_plantillas/sesion.md`.
 11. **Idioma:** documentación y UI en español rioplatense; código, identificadores y nombres de archivo de código en inglés. En el front, sin comentarios en español (`0012-...`).
 12. **Links:** `[[X]]` es `X.md` dentro de `brain/`; los nombres de nota son únicos. Fuera de Obsidian: `find brain -name "X.md"`.
-13. **Guía de revisión antes de mergear** (`0022-guia-de-revision-en-cada-pr`): al terminar una tarea, el PR a `dev` lleva la sección "Cómo revisar (paso a paso)" de `.github/pull_request_template.md`, completa y en español simple. Esa guía también se copia en la nota de la tarea, y **se le muestra a la persona en el chat antes de mergear**. Procedimiento: `brain/como-revisar.md`.
+13. **Revisión liviana antes de mergear** (`0023-revision-liviana-con-verificacion-automatica`): quien abre el PR corre todo lo mecánico (DoD y prueba en el navegador o contra la API) y lo informa en "Ya verificado", diciendo también qué no pudo verificar. Además completa la "Revisión rápida" de `.github/pull_request_template.md`: de 1 a 4 pasos para probar y de 1 a 3 archivos para mirar. Las dos secciones se copian en la nota de la tarea, y la revisión rápida **se le muestra a la persona en el chat antes de mergear**. Procedimiento: `brain/como-revisar.md`.
 14. **Secretos:** nunca en el repo ni en el vault (user-secrets en el back, `.env.local` en el front).
 
 ## Mapa del repo

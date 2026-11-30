@@ -29,7 +29,7 @@ actualizado: 2026-11-30
 
 ## Pendientes (para la próxima sesión)
 
-- **PR abiertos**: #3 (BAS-02), FND-08 y FND-04. Después de cada merge, la tarea pasa a `estado: hecha` en la rama siguiente. Si se cambia de sesión, la nueva tiene que volver a seguir los PR.
+- **PR**: #3 (BAS-02) y #4 (FND-08) mergeados; #5 (FND-04) abierto, con el CI en verde. Después del merge, FND-04 pasa a `estado: hecha` en la rama siguiente. Si se cambia de sesión, la nueva tiene que volver a seguir el PR.
 - **GitHub (lo hace Thiago):** cambiar la rama por defecto a `main` (Settings → General) y borrar las ramas `fnd-01-monorepo` y `fnd-07-guia-de-revision`. Recomendado: proteger `main` para que solo acepte PR. Hasta que `main` sea la rama por defecto, GitHub no muestra la plantilla de PR sola.
 - **Tests del back**: resuelto con el CI ([[FND-04]]); ya no hace falta Remote Control para eso. Lo único que la IA en la nube no puede hacer es probar la app contra el back real: eso queda en la revisión rápida.
 - **Juan**: tiene una exposición con los repos viejos, que no se tocan hasta después. Después, invitarlo al monorepo como colaborador ([[FND-05]], P-09).

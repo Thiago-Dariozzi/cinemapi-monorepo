@@ -20,6 +20,7 @@ El estado de cada tarea vive en su propia nota (no se repite acá).
 | [[FND-05]] | Cerrar los repos viejos e invitar a Juan |
 | [[FND-06]] | Validar el vault con un agente sin contexto |
 | [[FND-07]] | Guía de revisión paso a paso en cada PR |
+| [[FND-08]] | Revisión liviana: lo mecánico lo verifican quien abre el PR y el CI |
 
 ```dataview
 TABLE titulo, estado, depende_de

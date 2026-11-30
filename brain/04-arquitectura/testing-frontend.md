@@ -14,7 +14,7 @@ actualizado: 2026-11-30
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (27 tests)
+## Qué cubren hoy (29 tests)
 
 | Archivo | Qué verifica |
 |---|---|
@@ -22,6 +22,7 @@ actualizado: 2026-11-30
 | `auth/ProtectedRoute.test.jsx` | Redirección por rol y sesión vencida |
 | `components/Purchases/SeatMap.test.jsx` | Selección de butacas, máximo 10 y butacas que se venden mientras se elige |
 | `components/Purchases/PurchaseSummary.test.jsx` | Cálculo del subtotal, el cargo y el total (redondeo igual que el back) |
+| `components/ui/notifications.test.jsx` | `successToast` y `errorToast` muestran el mensaje (con un `ToastContainer` renderizado en el test) |
 | `components/Movies/MovieCard.test.jsx` | Validaciones de `movieFormFields` (fecha de estreno, URL, precio sugerido) y edición en la card |
 
 ## Al migrar (tareas AUT, GEN, ENT y PAG)

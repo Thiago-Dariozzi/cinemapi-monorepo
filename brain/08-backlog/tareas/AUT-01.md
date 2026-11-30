@@ -48,7 +48,7 @@ Reemplazar el store externo por el Context que enseña la cátedra ([[0014-front
 
 ## Cómo revisar
 
-(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+(Se completa al abrir el PR: "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
 
 ## Notas
 
