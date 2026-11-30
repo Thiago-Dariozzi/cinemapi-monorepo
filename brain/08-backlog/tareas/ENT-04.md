@@ -1,0 +1,43 @@
+---
+id: ENT-04
+titulo: "Usuarios (clientes y administradores) según la cátedra"
+epica: ENT
+tipo: refactor
+estado: pendiente
+depende_de: [ENT-01]
+orden: 26
+archivos: ["frontend/src/components/Users/*"]
+actualizado: 2026-11-30
+---
+
+# ENT-04 — Usuarios (clientes y administradores) según la cátedra
+
+Épica: [[ENT]]
+
+## Descripción
+
+Igual que [[ENT-01]], para Usuarios. `UserSearch` pasa a `Form` de react-bootstrap.
+
+## Criterios de aceptación
+
+- [ ] Mismos criterios que ENT-01.
+- [ ] Baja y reactivación con `ConfirmModal` y toast.
+- [ ] La búsqueda sigue funcionando por nombre o email.
+- [ ] DoD de `frontend/` en verde (`npm run lint`, `npm run build`, `npm run test`) y la ruta probada a mano ([[como-trabajar]]).
+
+## Archivos
+
+- `frontend/src/components/Users/*`
+
+## Reglas
+
+- [[ENT-01]]
+- [[reglas-de-usuarios-y-roles]]
+
+## Depende de
+
+- [[ENT-01]]
+
+## Notas
+
+- PR:

@@ -1,0 +1,43 @@
+---
+id: MOB-02
+titulo: "Pantallas y pestañas con React Navigation"
+epica: MOB
+tipo: feature
+estado: pendiente
+depende_de: [MOB-01]
+orden: 42
+archivos: ["mobile/"]
+actualizado: 2026-11-30
+---
+
+# MOB-02 — Pantallas y pestañas con React Navigation
+
+Épica: [[MOB]]
+
+## Descripción
+
+Pasar a `screens/` + bottom tabs, como en la versión mobile de Book Champions ([[0021-mobile-react-navigation]]).
+
+## Criterios de aceptación
+
+- [ ] P-06 resuelta (qué pantallas).
+- [ ] `@react-navigation/native` + `@react-navigation/bottom-tabs` con `npx expo install`; `createBottomTabNavigator` fuera del componente; íconos con Ionicons.
+- [ ] Listas con `FlatList`; tarjetas con `react-native-paper`.
+- [ ] Probado en Expo Go.
+
+## Archivos
+
+- `mobile/`
+
+## Reglas
+
+- [[catedra-frontend]] §10
+- [[0021-mobile-react-navigation]]
+
+## Depende de
+
+- [[MOB-01]]
+
+## Notas
+
+- PR:

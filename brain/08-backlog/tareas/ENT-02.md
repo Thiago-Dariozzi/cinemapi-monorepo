@@ -1,0 +1,41 @@
+---
+id: ENT-02
+titulo: "Salas según la cátedra"
+epica: ENT
+tipo: refactor
+estado: pendiente
+depende_de: [ENT-01]
+orden: 24
+archivos: ["frontend/src/components/Screens/*"]
+actualizado: 2026-11-30
+---
+
+# ENT-02 — Salas según la cátedra
+
+Épica: [[ENT]]
+
+## Descripción
+
+Igual que [[ENT-01]], para Salas.
+
+## Criterios de aceptación
+
+- [ ] Mismos criterios que ENT-01.
+- [ ] Toast de éxito también al eliminar (hoy no hay).
+- [ ] DoD de `frontend/` en verde (`npm run lint`, `npm run build`, `npm run test`) y la ruta probada a mano ([[como-trabajar]]).
+
+## Archivos
+
+- `frontend/src/components/Screens/*`
+
+## Reglas
+
+- [[ENT-01]]
+
+## Depende de
+
+- [[ENT-01]]
+
+## Notas
+
+- PR:

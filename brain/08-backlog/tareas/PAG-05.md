@@ -1,0 +1,43 @@
+---
+id: PAG-05
+titulo: "Ventas según la cátedra"
+epica: PAG
+tipo: refactor
+estado: pendiente
+depende_de: [GEN-01, PAG-04]
+orden: 33
+archivos: ["frontend/src/pages/SalesPage.jsx", "frontend/src/components/Purchases/SalesFilters.jsx"]
+actualizado: 2026-11-30
+---
+
+# PAG-05 — Ventas según la cátedra
+
+Épica: [[PAG]]
+
+## Descripción
+
+`SalesFilters` arma un formulario a mano y `SalesPage` usa `<main>` anidado.
+
+## Criterios de aceptación
+
+- [ ] Filtros con `Form` / `Row` / `Col` de react-bootstrap.
+- [ ] `<section>` en lugar de `<main>`.
+- [ ] DoD de `frontend/` en verde (`npm run lint`, `npm run build`, `npm run test`) y la ruta probada a mano ([[como-trabajar]]).
+
+## Archivos
+
+- `frontend/src/pages/SalesPage.jsx`
+- `frontend/src/components/Purchases/SalesFilters.jsx`
+
+## Reglas
+
+- [[catedra-frontend]] §4
+
+## Depende de
+
+- [[GEN-01]]
+- [[PAG-04]]
+
+## Notas
+
+- PR:

@@ -1,0 +1,29 @@
+---
+tipo: arquitectura
+descripcion: Tecnologías y versiones de backend, frontend y mobile, y qué no se agrega sin preguntar.
+actualizado: 2026-11-30
+---
+
+# Stack
+
+| Parte | Tecnología | Versión (al 2026-11-30) | Dónde se ve |
+|---|---|---|---|
+| Backend | .NET / C# | `net10.0` | `backend/Directory.Build.props` |
+| | ASP.NET Core (controllers, OpenAPI nativo, JwtBearer) | 10.0.13 | `backend/WebApi/WebApi.csproj` |
+| | EF Core + SQL Server LocalDB | 10.0.13 | `backend/Infrastructure/Infrastructure.csproj` |
+| | Bogus (datos de prueba, solo en Development) | 35.6.5 | `backend/Infrastructure` |
+| | xUnit + `Microsoft.AspNetCore.Mvc.Testing` | 2.9.3 / 10.0.13 | `backend/CinemAPI.Tests` |
+| Frontend | React + Vite | 19.2 / 8.1 | `frontend/package.json` |
+| | react-bootstrap + Bootstrap | 2.10 / 5.3 | |
+| | react-router-dom → pasa a `react-router` ([[BAS-01]]) | 7.x | |
+| | date-fns, react-datepicker | 4.4 / 9.1 | |
+| | Vitest + Testing Library + jsdom | 5.0 | |
+| | **A sumar** (lo pide la cátedra): `react-toastify`, `jwt-decode`, `react-bootstrap-icons` | — | [[BAS-02]], [[AUT-01]], [[PAG-07]] |
+| Mobile | Expo + React Native | SDK 57 / 0.86 | `mobile/package.json` |
+| | **A sumar** (lo pide la cátedra): `@react-navigation/native`, `@react-navigation/bottom-tabs`, `react-native-paper` | — | [[MOB-02]] |
+
+## Qué no se agrega sin preguntar
+
+- **Back:** nada de MediatR, CQRS, AutoMapper, FluentValidation ni otras librerías "de arquitectura" ([[0005-backend-services-repositories-controllers]]). Ningún paquete NuGet sin decir por qué.
+- **Front:** nada de TypeScript, Redux, TanStack Query, Tailwind ni axios (la cátedra usa `fetch`). Solo se suma lo que está en [[catedra-frontend]] §2 y en los ADR.
+- **Mobile:** nada de Expo Router ni TypeScript ([[0021-mobile-react-navigation]]). Los paquetes se instalan con `npx expo install`.
