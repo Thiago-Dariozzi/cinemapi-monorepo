@@ -1,6 +1,6 @@
-# CinemAPIFront
+# CinemAPI — frontend
 
-Front web del sistema de gestión de cines: cartelera pública, compra de entradas con mapa de butacas, área del cliente y panel del staff. React 19 + Vite, JavaScript, react-bootstrap. Consume la API del repo `CinemAPI` (la guía para la defensa está en `CinemAPI/docs/defensa.md`).
+Front web del sistema de gestión de cines: cartelera pública, compra de entradas con mapa de butacas, área del cliente y panel del staff. React 19 + Vite, JavaScript, react-bootstrap. Consume la API de `../backend/`. Reglas y contexto: [`../brain/04-arquitectura/frontend.md`](../brain/04-arquitectura/frontend.md) y los apuntes de la cátedra en [`../brain/05-catedra/catedra-frontend.md`](../brain/05-catedra/catedra-frontend.md).
 
 ## Requisitos y arranque
 
@@ -56,7 +56,7 @@ src/
   utils/        Fechas, dinero y butacas (sin estado)
 ```
 
-Decisiones principales (detalle en `CLAUDE.md`):
+Decisiones principales en la versión entregada (las vigentes están en [`../brain/03-decisiones/`](../brain/03-decisiones/indice-decisiones.md); la migración según la cátedra está en el backlog):
 
 - **Genéricos para los ABM.** Géneros, salas, cargos, clientes y administradores son una configuración de campos sobre `EntityForm` + `EntityCard` + `EntityGrid` + `useEntityCrud`, no componentes copiados.
 - **La API está aislada.** Los componentes nunca llaman a `fetch`; la forma del JSON se adapta solo en `src/api/`.
@@ -83,4 +83,4 @@ Qué cubren los tests:
 | `src/components/Purchases/SeatMap.test.jsx` | Butacas ocupadas deshabilitadas, marcar y desmarcar, máximo 10 (bloquea el resto y deja desmarcar), una butaca que se vende mientras se elige deja de contar |
 | `src/components/Purchases/PurchaseSummary.test.jsx` | Cálculo de subtotal + cargo (porcentaje, monto fijo por compra, redondeo como el back, sin cargo) y lo que muestra el resumen |
 
-`CinemapiPhone/` es una app móvil Expo separada, con sus propias reglas: el lint de este proyecto la ignora.
+La app móvil está en [`../mobile/`](../mobile/).

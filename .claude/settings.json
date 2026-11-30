@@ -1,0 +1,75 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run test:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npx vitest:*)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet test:*)",
+      "Bash(dotnet format:*)",
+      "Bash(dotnet restore:*)",
+      "Bash(dotnet ef migrations add:*)",
+      "Bash(dotnet ef migrations list:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(grep:*)",
+      "PowerShell(npm run lint:*)",
+      "PowerShell(npm run build:*)",
+      "PowerShell(npm run test:*)",
+      "PowerShell(dotnet build:*)",
+      "PowerShell(dotnet test:*)",
+      "PowerShell(dotnet format:*)",
+      "PowerShell(dotnet restore:*)",
+      "PowerShell(dotnet ef migrations add:*)",
+      "PowerShell(dotnet ef migrations list:*)",
+      "PowerShell(git status:*)",
+      "PowerShell(git diff:*)",
+      "PowerShell(git log:*)",
+      "PowerShell(git show:*)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(npm install:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(npx expo install:*)",
+      "Bash(dotnet ef database update:*)",
+      "Bash(dotnet ef migrations remove:*)",
+      "Bash(dotnet add package:*)",
+      "PowerShell(git push:*)",
+      "PowerShell(npm install:*)",
+      "PowerShell(npm uninstall:*)",
+      "PowerShell(npx expo install:*)",
+      "PowerShell(dotnet ef database update:*)",
+      "PowerShell(dotnet ef migrations remove:*)",
+      "PowerShell(dotnet add package:*)"
+    ],
+    "deny": [
+      "Read(./**/.env.local)",
+      "Read(./**/.env.*.local)",
+      "Read(./**/appsettings.*.local.json)",
+      "Read(./**/secrets.json)",
+      "Edit(./brain/_fuentes/**)",
+      "Write(./brain/_fuentes/**)",
+      "Edit(./brain/05-catedra/catedra-frontend.md)",
+      "Write(./brain/05-catedra/catedra-frontend.md)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format.mjs\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

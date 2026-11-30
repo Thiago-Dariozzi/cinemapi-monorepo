@@ -5,26 +5,9 @@ description: Cómo testear el front de CinemAPI con Vitest y React Testing Libra
 
 # Tests del frontend
 
-## Setup (solo si todavía no existe — pedir confirmación antes de instalar)
+## Setup (ya instalado)
 
-```bash
-npm install -D vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom
-```
-
-```js
-// vite.config.js
-export default defineConfig({
-  plugins: [react()],
-  test: { environment: "jsdom", setupFiles: "./src/test/setup.js", globals: true },
-});
-```
-
-```js
-// src/test/setup.js
-import "@testing-library/jest-dom/vitest";
-```
-
-`package.json` → `"test": "vitest"`. En ESLint, agregar `globals.vitest` (o importar `describe/it/expect` de `vitest`) para los archivos `*.test.{js,jsx}`.
+Vitest + Testing Library + jsdom están en `frontend/package.json`. La configuración vive en `frontend/vite.config.js` → `test` (`environment: "jsdom"`, `setupFiles: "./src/test/setup.js"`, `include: ["src/**/*.test.{js,jsx}"]`), **sin globales**: `describe`, `it`, `expect` y `vi` se importan de `vitest`. `src/test/setup.js` carga `@testing-library/jest-dom/vitest` y limpia el DOM y `localStorage` después de cada test. Contexto completo: `brain/04-arquitectura/testing-frontend.md`.
 
 ## Qué testear primero
 

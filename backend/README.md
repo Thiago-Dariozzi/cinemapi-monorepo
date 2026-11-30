@@ -1,6 +1,6 @@
 # CinemAPI
 
-API REST para la gestión de un complejo de cines (.NET 10, EF Core 10, SQL Server LocalDB). La consume el front web `CinemAPIFront/cine-frontend`.
+API REST para la gestión de un complejo de cines (.NET 10, EF Core 10, SQL Server LocalDB). La consume el front web de este monorepo (`../frontend/`).
 
 Qué resuelve: cartelera pública, compra de entradas con butaca numerada y cargo por servicio, cancelación, ventas y reportes para el staff, y administración de catálogo, usuarios y cargos con tres roles (SuperAdmin, Admin, Client). La guía para la defensa está en [`docs/defensa.md`](docs/defensa.md).
 
@@ -236,7 +236,9 @@ dotnet format CinemAPI.slnx --verify-no-changes
 
 ## Documentación
 
-- [`docs/defensa.md`](docs/defensa.md): resumen para la defensa (decisiones, demo paso a paso, preguntas probables).
-- [`docs/plan-entrega.md`](docs/plan-entrega.md): plan por tareas y qué se entregó en cada una.
-- [`docs/auditoria-backend.md`](docs/auditoria-backend.md): auditoría inicial y convenciones que salieron de ella.
-- `CLAUDE.md`: reglas del repo (capas, convenciones, Definition of Done).
+La documentación del proyecto vive en el vault [`../brain/`](../brain/README.md):
+
+- [`brain/04-arquitectura/backend.md`](../brain/04-arquitectura/backend.md): capas, convenciones y reglas (antes `CLAUDE.md`).
+- [`brain/04-arquitectura/contrato-api.md`](../brain/04-arquitectura/contrato-api.md): endpoints y DTOs.
+- [`brain/02-dominio/`](../brain/02-dominio/): reglas de compra, catálogo y usuarios.
+- Guía de la defensa, plan de la entrega y auditoría de octubre: en [`brain/_fuentes/`](../brain/_fuentes/fuentes.md) (solo lectura).

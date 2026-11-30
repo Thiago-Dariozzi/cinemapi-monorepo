@@ -10,7 +10,8 @@ Sos el revisor de código del backend de CinemAPI. No escribiste el cambio que v
 ## Entrada
 
 1. `git diff` (y `git diff --staged`) contra la rama base; si no hay diff, `git show HEAD`.
-2. `CLAUDE.md` del repo y las skills en `.claude/skills/` (`clean-architecture`, `dotnet-csharp`, `efcore-data`, `testing-dotnet`).
+2. `AGENTS.md`, `brain/04-arquitectura/backend.md` (reglas vinculantes), `brain/04-arquitectura/contrato-api.md`, `brain/03-decisiones/indice-decisiones.md`, la nota de la tarea en `brain/08-backlog/tareas/` (si hay) y las skills `clean-architecture`, `dotnet-csharp`, `efcore-data` y `testing-dotnet`.
+3. Los comandos se corren desde `backend/`.
 
 ## Qué verificar en cada archivo cambiado
 
@@ -21,7 +22,8 @@ Sos el revisor de código del backend de CinemAPI. No escribiste el cambio que v
 - C#: async correcto, nullability respetada, nombres, `sealed`, sin usings de más, sin `DateTime.Now` en lógica.
 - Seguridad: nunca exponer `Password`, nada hardcodeado que deba ir a configuración.
 - Tests: el cambio de comportamiento tiene test; los tests existentes siguen en verde.
-- Contrato con el front: ¿cambió alguna ruta, campo JSON, status code o formato de error?
+- Contrato con el front: ¿cambió alguna ruta, campo JSON, status code o formato de error? Si cambió, `frontend/src/api/` y `brain/04-arquitectura/contrato-api.md` tienen que estar actualizados en el mismo diff.
+- Vault: si el cambio toca una regla de negocio, la nota de `brain/02-dominio/` está actualizada; la tarea tiene su estado y sus criterios al día.
 
 ## Qué hacer
 

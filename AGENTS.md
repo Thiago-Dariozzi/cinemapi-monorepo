@@ -1,0 +1,63 @@
+# AGENTS.md — CinemAPI
+
+Instrucciones para cualquier agente (Claude Code u otro) y para cualquier persona que se sume al proyecto. `CLAUDE.md` solo apunta a este archivo.
+
+**CinemAPI** es un sistema de gestión para un complejo de cines: una API en .NET (`backend/`), una web en React (`frontend/`) y una app Expo (`mobile/`). Es el proyecto de la materia Proyecto de Laboratorio (TUP, Universidad Austral, 2026).
+
+## Arranque (en este orden, en cada sesión nueva)
+
+1. Leer `brain/README.md` y seguir su orden de lectura: visión → glosario → índice de decisiones → preguntas abiertas → cómo trabajar.
+2. Si hay una tarea, leer su nota en `brain/08-backlog/tareas/<ID>.md` y lo que cita: las reglas de la cátedra en `brain/05-catedra/`, los ADR y la nota de arquitectura.
+3. Recién después, leer el código.
+
+`brain/` es la **fuente de verdad**. Si el código, un README o un documento de `brain/_fuentes/` contradicen una nota, vale la nota. Si la nota está desactualizada respecto del código (por ejemplo, el contrato de la API), se corrige la nota en el mismo PR y se avisa.
+
+## Reglas
+
+1. **Los ADR aceptados son vinculantes** (`brain/03-decisiones/`). Si lo que se pide choca con uno, avisar nombrando el ADR antes de seguir.
+2. **Decisión nueva = ADR nuevo**, con `brain/_plantillas/adr.md`, sumado a `indice-decisiones.md`. Un ADR no se edita para cambiarlo: se crea otro que lo reemplaza.
+3. **Prioridad de fuentes:** pedido explícito de alguien del equipo > ADR aceptado > apuntes de la cátedra (`05-catedra/catedra-frontend.md` para front y mobile) > documentación oficial (`05-catedra/react-oficial.md`, learn.microsoft.com, docs.expo.dev) > **preguntar**.
+4. **Nada inventado.** Lo marcado `[A DEFINIR]` (`brain/06-preguntas-abiertas/preguntas-abiertas.md`) no se completa con un valor supuesto. Tampoco se suponen campos ni rutas de la API: se verifican en `backend/` y en `brain/04-arquitectura/contrato-api.md`.
+5. **Stack cerrado.** No se agregan librerías ni paquetes que no estén en la cátedra o en un ADR sin preguntar (`brain/04-arquitectura/stack.md`). En el front: nada de TypeScript, class components, Redux, Tailwind ni axios. En el mobile: nada de Expo Router ni TypeScript.
+6. **Ramas** (`0004-ramas-main-y-dev`): nunca hacer commit directo en `main`. Las tareas salen de `dev` en su rama y vuelven a `dev` por PR; `dev` pasa a `main` cada tanto por PR `release: ...`.
+7. **Estado de las tareas:** vive solo en el frontmatter de la nota de la tarea y se cierra en el mismo PR que el código (`brain/como-trabajar.md`).
+8. **Cambios de reglas junto al código:** un cambio de regla de negocio, de contrato o de stack va en el mismo PR que el código que lo implementa, con el vault actualizado.
+9. **Commits sin coautoría de LLMs:** ningún commit ni PR lleva `Co-Authored-By` de un modelo ni líneas del tipo "Generated with" (`0003-commits-sin-coautoria-de-llms`). Conventional Commits en español con el ID de la tarea: `feat(BAS-02): ...`.
+10. **Bitácora:** una sesión con cambios relevantes deja una nota en `brain/07-bitacora/` con `_plantillas/sesion.md`.
+11. **Idioma:** documentación y UI en español rioplatense; código, identificadores y nombres de archivo de código en inglés. En el front, sin comentarios en español (`0012-...`).
+12. **Links:** `[[X]]` es `X.md` dentro de `brain/`; los nombres de nota son únicos. Fuera de Obsidian: `find brain -name "X.md"`.
+13. **Secretos:** nunca en el repo ni en el vault (user-secrets en el back, `.env.local` en el front).
+
+## Mapa del repo
+
+```
+AGENTS.md            este archivo
+CLAUDE.md            @AGENTS.md
+README.md            para personas: cómo levantar todo
+.claude/             settings, hook de formato, skills y agentes revisores (compartidos por las tres carpetas)
+backend/             API .NET 10 (Clean Architecture) → brain/04-arquitectura/backend.md
+frontend/            web React 19 + Vite → brain/04-arquitectura/frontend.md
+mobile/              app Expo → brain/04-arquitectura/mobile.md
+brain/               vault de Obsidian: producto, dominio, decisiones, arquitectura, cátedra, backlog
+```
+
+## Definition of Done por carpeta
+
+| Carpeta | Comandos |
+|---|---|
+| `frontend/` | `npm run lint` · `npm run build` · `npm run test` + probar a mano con `npm run dev` |
+| `backend/` | `dotnet build CinemAPI.slnx` · `dotnet test CinemAPI.slnx` · `dotnet format CinemAPI.slnx --verify-no-changes` |
+| `mobile/` | `npx expo start` y probar en Expo Go |
+
+Detalle en `brain/como-trabajar.md`.
+
+## Skills y agentes (`.claude/`)
+
+| Para | Usar |
+|---|---|
+| Escribir o modificar `.js` / `.jsx` del front | skill `react-catedra` |
+| Tests del front | skill `testing-react` |
+| ABM nuevo en el front | `/nueva-pantalla-crud` |
+| C#, capas, EF Core y tests del back | skills `dotnet-csharp`, `clean-architecture`, `efcore-data`, `testing-dotnet`; entidad nueva: `/nueva-entidad` |
+| Revisar un cambio mediano o grande | agentes `revisor-frontend` / `revisor-backend` |
+| Auditoría completa | `/auditar-frontend`, `/auditar-backend` |

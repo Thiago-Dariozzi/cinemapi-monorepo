@@ -7,13 +7,13 @@ argument-hint: "[ruta | controllers | services | repositories | domain | tests]"
 
 # /auditar-backend
 
-Alcance: `$ARGUMENTS` (si está vacío, todo el repo).
+Alcance: `$ARGUMENTS` (si está vacío, todo `backend/`). Los comandos se corren desde `backend/`.
 
 ## 1. Línea de base (no tocar código todavía)
 
-1. `git status` limpio; si no, avisar y parar. Crear rama `refactor/buenas-practicas` si estás en `main` (agregarle `-<fecha>` solo si esa rama ya existe).
+1. `git status` limpio; si no, avisar y parar. Trabajar en una rama que sale de `dev` (`bck-auditoria-<fecha>`), nunca en `main` (`brain/como-trabajar.md`).
 2. Correr y guardar el resultado de: `dotnet build CinemAPI.slnx`, `dotnet test CinemAPI.slnx` (si existe), `dotnet format CinemAPI.slnx --verify-no-changes`. Contar warnings.
-3. Leer `CLAUDE.md`, `docs/hallazgos-iniciales.md` (si existe) y las skills `clean-architecture`, `dotnet-csharp`, `efcore-data`, `testing-dotnet`.
+3. Leer `AGENTS.md`, `brain/04-arquitectura/backend.md`, `brain/04-arquitectura/contrato-api.md`, `brain/03-decisiones/indice-decisiones.md`, `brain/05-catedra/catedra-backend.md`, la auditoría anterior (`brain/_fuentes/backend-auditoria.md`, solo lectura) y las skills `clean-architecture`, `dotnet-csharp`, `efcore-data`, `testing-dotnet`.
 
 ## 2. Revisión
 
@@ -32,7 +32,7 @@ Usar `Grep` para cada patrón en todo el alcance, no solo los archivos que ya se
 
 ## 3. Reporte
 
-Escribir/actualizar `docs/auditoria-backend.md`:
+Escribir el reporte en `brain/00-inbox/auditoria-backend-<fecha>.md` y convertir cada hallazgo que se vaya a corregir en una tarea `BCK-0x` de `brain/08-backlog/tareas/` (plantilla `brain/_plantillas/tarea.md`):
 
 | # | Severidad | Archivo:línea | Regla | Problema | Corrección propuesta | ¿Cambia contrato/esquema? |
 |---|---|---|---|---|---|---|
@@ -56,12 +56,12 @@ Por cada lote:
 1. Aplicar los cambios del lote, nada más.
 2. `dotnet build` + `dotnet test` + `dotnet format --verify-no-changes` en verde. Si algo se rompe, arreglarlo dentro del lote.
 3. Si el lote cambió el modelo de EF: generar migración y verificar que solo contenga lo esperado (una migración vacía es la señal correcta en refactors de configuración).
-4. Commit `refactor(<área>): <qué>` (o `test:` / `chore:`).
+4. Commit `refactor(<ID-tarea>): <qué>` (o `test:` / `chore:`), sin coautoría de LLMs (ADR-0003).
 5. Marcar los ítems como ✅ en el reporte.
 
 Reglas durante la corrección:
 - No cambiar comportamiento observable. Si un hallazgo lo requiere (contrato, esquema de DB, mensajes que el front interpreta), dejarlo como "Requiere decisión" y preguntar.
-- Si el front está accesible, actualizar `src/api/*.js` en el mismo lote que cambia el contrato; si no, listar los cambios necesarios.
+- Si el lote cambia el contrato, actualizar en el mismo lote `frontend/src/api/*.js` y `brain/04-arquitectura/contrato-api.md`.
 - No agregar paquetes NuGet sin preguntar.
 
 ## 5. Cierre
