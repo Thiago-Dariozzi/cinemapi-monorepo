@@ -24,7 +24,7 @@ Cómo se toma, se hace y se cierra una tarea: [[como-trabajar]]. Estados: `pendi
 
 ## Orden sugerido
 
-1. **FND**: lo que queda (CI y validar el vault).
+1. **FND**: lo que queda (validar el vault, [[FND-06]]; cerrar los repos viejos, [[FND-05]]).
 2. **BAS-01** → BAS-02, BAS-03, BAS-04 y BAS-05 (se pueden repartir entre los dos).
 3. **AUT-01** → AUT-02 y AUT-04; **GEN-01** → GEN-02, GEN-03 y GEN-04; **GEN-05**.
 4. **AUT-03** (necesita GEN-02); **ENT-01** (la referencia) → ENT-02 a ENT-05 en paralelo → **ENT-06**.

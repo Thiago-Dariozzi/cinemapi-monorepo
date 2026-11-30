@@ -3,7 +3,7 @@ id: FND-08
 titulo: "Revisión liviana: lo mecánico lo verifican quien abre el PR y el CI"
 epica: FND
 tipo: docs
-estado: en revision
+estado: hecha
 depende_de: [FND-07]
 orden: 44
 archivos: [".github/pull_request_template.md", "brain/como-revisar.md", "brain/como-trabajar.md", "AGENTS.md", ".claude/agents/", ".claude/skills/"]

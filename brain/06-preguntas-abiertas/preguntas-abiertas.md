@@ -13,7 +13,7 @@ Mientras una pregunta esté abierta, **no se inventa un valor**: se deja configu
 | P-01 | ¿La contraseña exige un número? La cátedra dice: "más de 7 caracteres, con al menos una mayúscula y una minúscula (algunos apuntes también piden un número)" | [[0020-contrasena-segura-en-back-y-front]], [[AUT-05]] | Se implementa ≥ 8 + mayúscula + minúscula. El número queda detrás de una constante y se decide antes de cerrar AUT-05 |
 | P-02 | ¿Hay apuntes del profesor de backend? ¿La cátedra acepta .NET en lugar de Spring Boot? | [[catedra-backend]], [[BCK-01]] | Se mantiene .NET (ya entregado) |
 | P-03 | ¿En qué idioma van los comentarios del **back**? En el front, el profe pidió sacar los comentarios en español | [[backend]] | No se borran en masa los comentarios del back |
-| P-04 | CI del back: los tests de integración necesitan SQL Server LocalDB (Windows). ¿Se corren en un runner Windows o solo los unitarios? | [[FND-04]] | Los tests de integración se corren en la máquina de cada uno |
+| ~~P-04~~ | ~~CI del back con LocalDB~~ **Resuelta el 2026-11-30**: corren todos los tests en `windows-latest`, y el workflow crea la instancia `MSSQLLocalDB` ([[FND-04]]) | — | — |
 | P-05 | ¿El profe pide `ThemeContext` + `ToggleTheme` (modo claro / oscuro)? | [[AUT-06]] | Tarea opcional, no se hace hasta confirmarlo |
 | P-06 | ¿Qué pantallas mínimas tiene que tener la app móvil? La cátedra usa pestañas (Listado / Mis libros / Perfil en Book Champions) | [[MOB-02]] | Propuesta: Cartelera, Mis entradas y Perfil |
 | P-07 | Deploy: ¿dónde y cuándo? El programa lo menciona en la unidad 5 | — | No hay deploy |

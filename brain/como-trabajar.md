@@ -49,6 +49,8 @@ actualizado: 2026-11-30
 | `backend/` | `dotnet build CinemAPI.slnx` · `dotnet test CinemAPI.slnx` · `dotnet format CinemAPI.slnx --verify-no-changes` | Si cambió el modelo de EF, una migración con nombre descriptivo. Los tests de integración usan LocalDB (Windows) |
 | `mobile/` | `npx expo start` y probar en Expo Go | Ver [[mobile]] |
 
+El CI ([[FND-04]]) repite esta DoD en cada PR a `dev` / `main`: workflow **Frontend** si cambió `frontend/` y **Backend** si cambió `backend/`. Con una ✗ roja no se mergea.
+
 Una tarea que toca el back y el front a la vez (por ejemplo, un cambio de contrato) se cierra con la DoD de las dos carpetas y actualizando [[contrato-api]].
 
 ## Estados de una tarea

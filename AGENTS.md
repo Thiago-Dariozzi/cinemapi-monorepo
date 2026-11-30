@@ -50,7 +50,7 @@ brain/               vault de Obsidian: producto, dominio, decisiones, arquitect
 | `backend/` | `dotnet build CinemAPI.slnx` · `dotnet test CinemAPI.slnx` · `dotnet format CinemAPI.slnx --verify-no-changes` |
 | `mobile/` | `npx expo start` y probar en Expo Go |
 
-Detalle en `brain/como-trabajar.md`. Cómo revisar un PR antes de mergearlo: `brain/como-revisar.md`.
+El CI (`.github/workflows/`) repite esta DoD en cada PR a `dev` / `main`. Detalle en `brain/como-trabajar.md`. Cómo revisar un PR antes de mergearlo: `brain/como-revisar.md`.
 
 ## Skills y agentes (`.claude/`)
 
