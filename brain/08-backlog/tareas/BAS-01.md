@@ -3,7 +3,7 @@ id: BAS-01
 titulo: "StrictMode, BrowserRouter en main.jsx y react-router"
 epica: BAS
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [FND-03]
 orden: 7
 archivos: ["frontend/index.html", "frontend/src/main.jsx", "frontend/src/App.jsx", "frontend/package.json", "frontend/src/**/*.jsx (imports)"]
