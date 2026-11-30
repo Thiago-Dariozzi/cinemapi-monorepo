@@ -3,7 +3,7 @@ id: BAS-02
 titulo: "Toasts con react-toastify y notifications.js"
 epica: BAS
 tipo: feature
-estado: en revision
+estado: hecha
 depende_de: [BAS-01]
 orden: 8
 archivos: ["frontend/src/main.jsx", "frontend/src/components/ui/notifications.js"]

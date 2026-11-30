@@ -106,4 +106,4 @@ const handleAddGenre = async (newGenre) => {
 
 ## Antes de terminar
 
-`npm run lint`, `npm run build` y `npm run test` en verde desde `frontend/`, la ruta probada a mano y la tarea del backlog actualizada (`brain/como-trabajar.md`). Después, la guía "Cómo revisar (paso a paso)" para el PR y la tarea, según `brain/como-revisar.md`, **mostrada a la persona en el chat antes de mergear** (ADR-0022).
+`npm run lint`, `npm run build` y `npm run test` en verde desde `frontend/`, la ruta probada a mano y la tarea del backlog actualizada (`brain/como-trabajar.md`). Después, "Ya verificado" y "Revisión rápida" para el PR y la tarea, según `brain/como-revisar.md`. La revisión rápida (1 a 4 pasos, 1 a 3 archivos) **se le muestra a la persona en el chat antes de mergear** (ADR-0023).
