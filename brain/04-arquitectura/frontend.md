@@ -73,7 +73,7 @@ src/
 | `auth/session.js` + `useSyncExternalStore` (`hooks/useSession.js`) | `AuthContext` en `components/services/auth/` con `handleUserLogin` / `handleUserLogout` y `jwt-decode` | [[AUT-01]] |
 | `ProtectedRoute` envuelve `children` | `Protected` devuelve `<Outlet />` dentro de un `<Route>` sin path | [[AUT-02]] |
 | Mensajes con `.msg-success` / `.msg-error` sueltos | Toasts con `successToast` / `errorToast` de `components/ui/notifications.js` (ya existen desde BAS-02) | [[GEN-05]] y cada pantalla |
-| `window.confirm` (4 lugares) | `ConfirmModal` | [[BAS-03]] |
+| `window.confirm` (4 lugares) | `ConfirmModal` de `components/ui/confirmModal/` (ya existe desde BAS-03) | [[GEN-03]], [[ENT-05]], [[ENT-06]] y [[PAG-04]] |
 | `*` redirige sin avisar | `PageNotFound` | [[BAS-04]] |
 | Inputs, botones y cards a mano + 1665 líneas de `index.css` | Componentes de react-bootstrap | GEN, ENT, PAG |
 | `React.lazy` + `RouteErrorBoundary` (clase) | Imports normales | [[PAG-07]] |

@@ -3,7 +3,7 @@ id: FND-04
 titulo: "CI con GitHub Actions"
 epica: FND
 tipo: chore
-estado: en revision
+estado: hecha
 depende_de: [FND-03]
 orden: 4
 archivos: [".github/workflows/frontend.yml", ".github/workflows/backend.yml"]
