@@ -51,7 +51,8 @@ Reescribir `EntityForm` con `Card` + `Form onSubmit` + `Button type="submit"`, m
 
 - `npm run lint`, `npm run build` y `npm run test` en verde (56 tests, 11 nuevos: 7 de `EntityForm` y 4 de sus helpers).
 - En el navegador, comparando contra `dev`: `/login` y `/registro` reales (sin back), y el alta de película en una página temporal (no commiteada). El formulario queda en una `Card` oscura con el título dorado; al enviar con errores no se envía, se marcan todos los campos y el foco va al primero inválido ("Género" con el título completo). Sin errores en consola.
-- **No verificado:** las altas reales contra el back, porque la sesión en la nube no tiene .NET.
+- **Contra el back real** (API en la nube con SQL Server 2025 y los datos del seed, con Playwright): los 4 pasos de la revisión rápida dan lo esperado. Los únicos errores de consola son las imágenes de `picsum.photos`, que la red de la nube bloquea.
+- **No verificado:** el Perfil (usa el mismo `EntityForm` con `resetOnSuccess={false}`, cubierto por un test).
 
 **Revisión rápida**
 
