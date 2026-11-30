@@ -70,4 +70,4 @@ Mirar en el código:
 - `fieldValidation.js` pasa a `fieldInput.helpers.js` ([[0017-front-un-componente-por-carpeta-camelcase]]).
 - **Tema oscuro:** la app tiene fondo oscuro propio y los campos de Bootstrap vienen blancos. Se resolvió con `data-bs-theme="dark"` en cada campo (modo de color de Bootstrap 5.3), sin CSS nuevo. Ponerlo en toda la app (`<html data-bs-theme="dark">`) es una decisión global que va con [[AUT-06]] / P-05.
 - Quedan en `index.css` clases que ya no usa ningún campo genérico (`form-select--error`, `form-error-text`, `form-checkbox-row`, `form-checkbox`), y otras que todavía usan pantallas sin migrar (`form-input`, `form-select`, `form-label`, `form-input--error` en `MovieFunctionsPanel`). Las borra [[CIE-03]]. Mientras tanto, el `Form.Select` toma el estilo de `.form-select` de `index.css`, que tiene la flecha dorada.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/8
