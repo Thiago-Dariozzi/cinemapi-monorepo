@@ -41,7 +41,7 @@ Reescribir `EntityForm` con `Card` + `Form onSubmit` + `Button type="submit"`, m
 
 ## Cómo revisar
 
-(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+(Se completa al abrir el PR: "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
 
 ## Notas
 

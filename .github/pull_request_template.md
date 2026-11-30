@@ -9,39 +9,31 @@
 
 <!-- 2 o 3 líneas, en español simple. -->
 
-## Cómo revisar (paso a paso)
+## Ya verificado (por quien abrió el PR)
 
-<!-- Obligatorio (ADR-0022). Procedimiento general en brain/como-revisar.md. -->
+<!-- Lo que corrió quien hizo la tarea (o la IA), con el resultado. La persona que revisa no lo repite. -->
 
-**1. Bajar la rama y correr los comandos**
+- [ ] CI en verde (front: lint, build y tests · back: build, tests y format).
+- [ ] Prueba en el navegador o contra la API: qué se probó y el resultado (con captura si sirve).
+- [ ] Lo que **no** se pudo verificar y por qué (por ejemplo: "no se probó contra el back real").
 
-```bash
-git fetch origin
-git switch <rama>
-cd frontend          # o backend
-npm run lint && npm run build && npm run test
-```
+## Revisión rápida (para quien revisa, unos 5 minutos)
 
-**2. Antes de probar** <!-- npm install, migración, usuario con cierto rol, datos… o "nada" -->
+<!-- Obligatorio (ADR-0023). Máximo 4 pasos de prueba y 3 archivos. Procedimiento: brain/como-revisar.md -->
 
-**3. Prueba a mano**
+**Probar** (front con `npm run dev` y/o back con `dotnet run`, según la tarea; si no hace falta levantar nada, decirlo):
 
 | Paso | Dónde | Qué hacer | Qué tendría que pasar |
 |---|---|---|---|
 | 1 | | | |
 
-**4. Qué mirar en el código**
+**Mirar en el código** (*Files changed*):
 
 - `ruta/archivo`: qué buscar.
 
-**5. Qué no cambió** <!-- lo que no hace falta revisar -->
-
-**6. Riesgos** <!-- qué otra pantalla podría haberse roto y cómo comprobarlo -->
-
 ## Checklist de quien abre el PR
 
-- [ ] DoD de la carpeta en verde (`brain/como-trabajar.md`).
 - [ ] Criterios de aceptación tildados y `estado: en revision` en la nota de la tarea.
-- [ ] Esta guía copiada en "Notas" de la tarea.
+- [ ] "Ya verificado" y "Revisión rápida" copiados en "Cómo revisar" de la tarea.
 - [ ] Si cambió una regla o una decisión: el vault está actualizado (nota de dominio, ADR, `contrato-api`).
 - [ ] Sin `Co-Authored-By` de un modelo ni "Generated with" (ADR-0003).

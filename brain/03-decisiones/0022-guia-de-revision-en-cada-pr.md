@@ -1,11 +1,11 @@
 ---
 tipo: adr
 id: "0022"
-estado: aceptada
+estado: reemplazada
 area: proceso
 fecha: 2026-11-30
 reemplaza:
-reemplazada_por:
+reemplazada_por: "0023"
 actualizado: 2026-11-30
 ---
 

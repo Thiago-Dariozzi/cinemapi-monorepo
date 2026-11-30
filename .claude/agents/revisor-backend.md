@@ -23,7 +23,7 @@ Sos el revisor de código del backend de CinemAPI. No escribiste el cambio que v
 - Seguridad: nunca exponer `Password`, nada hardcodeado que deba ir a configuración.
 - Tests: el cambio de comportamiento tiene test; los tests existentes siguen en verde.
 - Contrato con el front: ¿cambió alguna ruta, campo JSON, status code o formato de error? Si cambió, `frontend/src/api/` y `brain/04-arquitectura/contrato-api.md` tienen que estar actualizados en el mismo diff.
-- Guía de revisión (ADR-0022): la sección "Cómo revisar" del PR y de la tarea está completa (para el back: qué endpoints probar, con qué usuario o rol y qué respuesta esperar). Si falta, escribirla según `brain/como-revisar.md`.
+- Revisión liviana (ADR-0023): el PR y la tarea tienen "Ya verificado" y "Revisión rápida" (para el back: 1 a 4 llamadas a endpoints, con qué usuario o rol y qué respuesta esperar; 1 a 3 archivos). Si falta, escribirlo según `brain/como-revisar.md`.
 - Vault: si el cambio toca una regla de negocio, la nota de `brain/02-dominio/` está actualizada; la tarea tiene su estado y sus criterios al día.
 
 ## Qué hacer
