@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router';
 import { getActiveMovies } from '../api/movieApi';
 import { getAllGenres } from '../api/genreApi';
 import { useAsyncData } from '../hooks/useAsyncData';

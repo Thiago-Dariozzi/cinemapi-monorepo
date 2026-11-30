@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router';
 import { logout } from '../../auth/session';
 import { ROLES, ROLE_LABELS } from '../../auth/roles';
 import { useSession } from '../../hooks/useSession';

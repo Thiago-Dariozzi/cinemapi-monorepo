@@ -3,7 +3,7 @@ id: FND-07
 titulo: "Guía de revisión paso a paso en cada PR"
 epica: FND
 tipo: docs
-estado: en revision
+estado: hecha
 depende_de: [FND-03]
 orden: 43
 archivos: [".github/pull_request_template.md", "brain/como-revisar.md", "brain/como-trabajar.md", "AGENTS.md", "brain/_plantillas/tarea.md"]
@@ -25,7 +25,7 @@ Pedido de Thiago (2026-11-30): cada vez que se termina una tarea y se abre el PR
 - [x] Regla en `AGENTS.md` y en [[como-trabajar]]: la IA muestra la guía en el chat antes del merge.
 - [x] Sección "Cómo revisar" en la plantilla de tarea y en las tareas pendientes.
 - [x] ADR-0022 + [[indice-decisiones]].
-- [ ] Revisado por Thiago siguiendo la guía de este mismo PR.
+- [x] Revisado por Thiago siguiendo la guía de este mismo PR (mergeado el 2026-11-30).
 
 ## Archivos
 
