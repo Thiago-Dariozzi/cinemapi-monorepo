@@ -57,4 +57,4 @@ Pedido de Thiago (2026-11-30): la guía de FND-07 lo obligaba a bajar la rama, c
 
 ## Notas
 
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/4
