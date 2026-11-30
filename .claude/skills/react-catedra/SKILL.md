@@ -106,4 +106,4 @@ const handleAddGenre = async (newGenre) => {
 
 ## Antes de terminar
 
-`npm run lint`, `npm run build` y `npm run test` en verde desde `frontend/`, la ruta probada a mano y la tarea del backlog actualizada (`brain/como-trabajar.md`).
+`npm run lint`, `npm run build` y `npm run test` en verde desde `frontend/`, la ruta probada a mano y la tarea del backlog actualizada (`brain/como-trabajar.md`). Después, la guía "Cómo revisar (paso a paso)" para el PR y la tarea, según `brain/como-revisar.md`, **mostrada a la persona en el chat antes de mergear** (ADR-0022).

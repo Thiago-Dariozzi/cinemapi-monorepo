@@ -36,6 +36,10 @@ Después de la exposición de Juan: traer al monorepo lo que haya cambiado en `C
 
 - [[FND-03]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - Bloqueada hasta después de la exposición de Juan (P-09).

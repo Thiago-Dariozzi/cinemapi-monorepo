@@ -38,6 +38,10 @@ Criterio de VeladaPass: un agente nuevo, leyendo solo `AGENTS.md` y el vault (si
 
 - [[FND-03]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

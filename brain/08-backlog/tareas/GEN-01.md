@@ -40,6 +40,10 @@ Los campos genéricos pasan a `Form.Group controlId` + `Form.Label` + `Form.Cont
 
 - [[BAS-01]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

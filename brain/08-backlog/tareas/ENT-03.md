@@ -37,6 +37,10 @@ Igual que [[ENT-01]], para Cargos. Se mantiene la recarga de la lista después d
 
 - [[ENT-01]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

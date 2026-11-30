@@ -38,6 +38,10 @@ Reemplazar `window.confirm` por un modal ([[catedra-frontend]] §11). Esta tarea
 
 - [[BAS-01]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - Usos de `window.confirm` a reemplazar: `common/EntityCard.jsx:72`, `Movies/MovieCard.jsx:76`, `Purchases/PurchaseCard.jsx:14`, `Showtimes/MovieFunctionsPanel.jsx:253`.

@@ -48,6 +48,10 @@ Primera entidad migrada: queda como modelo para las demás. Hoy Géneros no avis
 - [[GEN-04]]
 - [[GEN-05]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - Las demás entidades copian lo que se decida acá. Actualizar la estructura objetivo de [[frontend]] si cambia.

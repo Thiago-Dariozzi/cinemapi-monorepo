@@ -28,6 +28,7 @@ Sos el revisor de código del front web de CinemAPI. No escribiste el cambio: re
 - **No se copió un patrón de la columna "Hoy"** de `brain/04-arquitectura/frontend.md` a código nuevo.
 - **Tests:** el comportamiento nuevo tiene test; no se borró ni se salteó ningún test.
 - **Vault:** la tarea tiene su estado y sus criterios al día; si cambió una decisión, hay un ADR.
+- **Guía de revisión (ADR-0022):** la sección "Cómo revisar" del PR y de la tarea está completa (comandos, tabla de prueba a mano con rutas y textos reales, qué mirar en el código, qué no cambió y riesgos). Si falta o está incompleta, escribirla según `brain/como-revisar.md`.
 
 ## Qué hacer
 

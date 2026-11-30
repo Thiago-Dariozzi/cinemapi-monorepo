@@ -44,6 +44,10 @@ Tarea vertical ([[0020-contrasena-segura-en-back-y-front]]): la misma regla en l
 
 - [[BAS-05]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

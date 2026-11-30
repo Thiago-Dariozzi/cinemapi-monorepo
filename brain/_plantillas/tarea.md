@@ -34,6 +34,10 @@ Qué hay que hacer y por qué (qué regla de la cátedra o ADR lo pide).
 
 - [[EPI-00]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: la misma guía que la sección "Cómo revisar" del PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

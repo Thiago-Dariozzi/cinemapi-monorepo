@@ -29,9 +29,11 @@ actualizado: 2026-11-30
 3. **Marcar la tarea**: `estado: en curso` y la fecha de hoy en `actualizado`. Crear la rama desde `dev`.
 4. **Implementar** siguiendo la cátedra y los ADR. Regla *boy scout*: en cada archivo que se toca se corrige también el estilo (4 espacios, comillas dobles, `;`, sin comentarios en español en el front).
 5. **Verificar**: la Definition of Done de abajo y cada criterio de aceptación. Si uno no se cumple, se anota en "Notas" y la tarea no se marca como hecha.
-6. **Cerrar**, en el mismo PR que el código:
+6. **Abrir el PR a `dev` con la guía de revisión.** La plantilla (`.github/pull_request_template.md`) tiene la sección "Cómo revisar (paso a paso)", y es **obligatoria** ([[0022-guia-de-revision-en-cada-pr]]): rama y comandos, qué preparar, la tabla de prueba a mano (Paso · Dónde · Qué hacer · Qué tendría que pasar), qué mirar en el código, qué no cambió y riesgos. La misma guía se copia en "Notas" de la tarea. Si la tarea la hizo la IA, la IA escribe la guía y **se la muestra a la persona antes de que se mergee**.
+7. **Revisar y mergear:** la otra persona sigue [[como-revisar]] con esa guía. Sin guía o sin revisión, no se mergea.
+8. **Cerrar**, en el mismo PR que el código:
    - tildar los criterios cumplidos;
-   - poner `estado: hecha` (o `en revision`) con la fecha;
+   - poner `estado: en revision` al abrir el PR y `estado: hecha` cuando se mergea, con la fecha;
    - agregar el link al PR en "Notas";
    - si cambió una decisión, crear un ADR nuevo y actualizar [[indice-decisiones]];
    - si la sesión dejó algo relevante, escribir una nota en `07-bitacora/`.
@@ -56,6 +58,10 @@ Para ver los estados fuera de Obsidian:
 grep -l "estado: en curso" brain/08-backlog/tareas/*.md
 grep -L "estado: hecha" brain/08-backlog/tareas/*.md
 ```
+
+## Revisión antes de mergear
+
+El procedimiento para revisar (bajar la rama, correr los comandos, seguir la guía, mirar el código y aprobar) está en [[como-revisar]].
 
 ## Commits
 
