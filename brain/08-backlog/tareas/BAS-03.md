@@ -64,4 +64,4 @@ Mirar en el código:
 - Usos de `window.confirm` a reemplazar: `common/EntityCard.jsx:72`, `Movies/MovieCard.jsx:76`, `Purchases/PurchaseCard.jsx:14`, `Showtimes/MovieFunctionsPanel.jsx:253`.
 - `title` tiene por defecto "¿Desea eliminarlo?" ([[0015-front-notificaciones-toastify-y-confirm-modal]]); `message` es opcional (si no viene, no hay `Modal.Body`).
 - Mientras `isProcessing` es `true`, el modal no se cierra con Escape, el fondo ni la cruz, para que no se pierda el resultado del pedido.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/6
