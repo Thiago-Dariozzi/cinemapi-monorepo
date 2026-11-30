@@ -93,4 +93,4 @@ npm run lint && npm run build && npm run test
 - Se instaló `react-router@^7.18.7`, no la última (8.x): pasar a v8 es un cambio mayor y necesita su propio ADR.
 - Los 14 archivos donde solo cambió la línea del import conservan su estilo (comillas simples, etc.). Se normalizan en la tarea que los migre (AUT/ENT/PAG), para no mezclar en este PR un cambio de estilo de archivos enteros.
 - Prueba automatizada (Playwright contra `npm run dev` con la API simulada): redirect de `/`, filtros de cartelera, ficha, link a login, ruta protegida y ruta inexistente; sin errores ni warnings en consola.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/2
