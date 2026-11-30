@@ -3,7 +3,7 @@ id: BAS-03
 titulo: "ConfirmModal con el Modal de react-bootstrap"
 epica: BAS
 tipo: feature
-estado: en revision
+estado: hecha
 depende_de: [BAS-01]
 orden: 9
 archivos: ["frontend/src/components/ui/confirmModal/ConfirmModal.jsx", "frontend/src/components/ui/confirmModal/ConfirmModal.test.jsx"]

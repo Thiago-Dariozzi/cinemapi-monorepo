@@ -3,7 +3,7 @@ id: FND-09
 titulo: "Actualizar las acciones del CI a Node 24"
 epica: FND
 tipo: chore
-estado: en revision
+estado: hecha
 depende_de: [FND-04]
 orden: 45
 archivos: [".github/workflows/frontend.yml", ".github/workflows/backend.yml"]

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { computeErrors } from './fieldValidation';
-import FieldBody from './FieldBody';
+import { computeErrors } from '../ui/fieldInput/fieldInput.helpers';
+import FieldInput from '../ui/fieldInput/FieldInput';
 const EntityCard = ({
     id,
     values,
@@ -90,7 +90,7 @@ const EntityCard = ({
 
                 {fields.map((field) => (
                     <div key={field.key}>
-                        <FieldBody {...fieldProps(field)} />
+                        <FieldInput {...fieldProps(field)} />
                     </div>
                 ))}
 
