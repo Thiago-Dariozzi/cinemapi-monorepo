@@ -22,7 +22,7 @@ Todas las rutas de esta nota son relativas a `frontend/`. La regla base es [[cat
 | Build | Vite (`npm run dev` en `localhost:5173`) | §2 |
 | UI | `react-bootstrap` + Bootstrap 5 y clases utilitarias; CSS propio solo si no hay alternativa | §2, §4, [[0016-front-ui-con-react-bootstrap]] |
 | Íconos | `react-bootstrap-icons` (no emojis como íconos) | §2, [[0016-front-ui-con-react-bootstrap]] |
-| Ruteo | `react-router` (`BrowserRouter` en `main.jsx`, rutas en `App.jsx`) | §2, §7 |
+| Ruteo | `react-router` v7 (`BrowserRouter` en `main.jsx`, rutas en `App.jsx`) | §2, §7 |
 | Notificaciones | `react-toastify` con `ToastContainer` en la raíz y helpers en `notifications.js` | §2, §6, [[0015-front-notificaciones-toastify-y-confirm-modal]] |
 | Auth | JWT en `localStorage` + `jwt-decode` para la expiración + `AuthContext` | §2, §8, §9, [[0014-front-auth-con-context-y-jwt-decode]] |
 | HTTP | `fetch` nativo, **solo** en `src/api/` | §2, [[0010-front-capa-api-separada]] |
@@ -72,7 +72,6 @@ src/
 |---|---|---|
 | `auth/session.js` + `useSyncExternalStore` (`hooks/useSession.js`) | `AuthContext` en `components/services/auth/` con `handleUserLogin` / `handleUserLogout` y `jwt-decode` | [[AUT-01]] |
 | `ProtectedRoute` envuelve `children` | `Protected` devuelve `<Outlet />` dentro de un `<Route>` sin path | [[AUT-02]] |
-| `BrowserRouter` en `App.jsx`, sin `StrictMode`, imports de `react-router-dom` | `main.jsx` con `StrictMode` y `BrowserRouter`; imports de `react-router` | [[BAS-01]] |
 | Mensajes con `.msg-success` / `.msg-error` sueltos | Toasts | [[BAS-02]], [[GEN-05]] |
 | `window.confirm` (4 lugares) | `ConfirmModal` | [[BAS-03]] |
 | `*` redirige sin avisar | `PageNotFound` | [[BAS-04]] |

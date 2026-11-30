@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { getMovieById, getMovieSchedule } from '../api/movieApi';
 import { getAllGenres } from '../api/genreApi';
 import { ROLES, isStaff } from '../auth/roles';

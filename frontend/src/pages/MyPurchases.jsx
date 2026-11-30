@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 import { cancelMyPurchase, getMyPurchases } from '../api/purchaseApi';
 import { usePurchaseList } from '../hooks/usePurchaseList';
 import PurchaseList from '../components/Purchases/PurchaseList';

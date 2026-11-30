@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Container, Nav, Navbar } from 'react-bootstrap';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router';
 import LazyOutlet from './LazyOutlet';
 import { logout } from '../../auth/session';
 import { ROLES, isStaff } from '../../auth/roles';
