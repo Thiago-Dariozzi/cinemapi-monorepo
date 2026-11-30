@@ -6,6 +6,7 @@ actualizado: 2026-11-30
 
 # Testing del frontend
 
+- CI: `.github/workflows/frontend.yml` corre lint, build y tests en cada PR que toca `frontend/` ([[FND-04]]).
 - Configuración en `frontend/vite.config.js` → `test` (jsdom, `setupFiles: ./src/test/setup.js`), con el patrón `src/**/*.test.{js,jsx}`.
 - **No hay globales:** `describe`, `it`, `expect` y `vi` se importan de `vitest`.
 - Los tests van al lado del código (`Login.test.jsx` junto a `Login.jsx`). Cuando un componente pase a su carpeta camelCase, el test se muda con él.

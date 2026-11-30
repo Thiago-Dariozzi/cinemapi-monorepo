@@ -12,11 +12,14 @@ actualizado: 2026-11-30
 - Se cargó el vault `brain/` con el modelo de VeladaPass ([[FND-02]]) y se unificó el contexto para la IA ([[FND-03]]).
 - `main` quedó con la estructura base y se creó `dev` para el trabajo diario ([[0004-ramas-main-y-dev]]).
 - [[FND-07]]: guía de revisión paso a paso obligatoria en cada PR (plantilla `.github/pull_request_template.md` + [[como-revisar]]). PR #1, mergeado a `dev`.
-- [[BAS-01]]: `StrictMode` y `BrowserRouter` en `main.jsx`, `App.jsx` solo con rutas, `react-router` v7 en lugar de `react-router-dom`, `index.html` en español. PR #2, abierto a `dev` y esperando revisión. Verificado con lint, build, los 27 tests y una prueba en el navegador con la API simulada; falta probarlo contra el back real.
+- [[BAS-01]]: `StrictMode` y `BrowserRouter` en `main.jsx`, `App.jsx` solo con rutas, `react-router` v7 en lugar de `react-router-dom`, `index.html` en español. PR #2, mergeado a `dev`.
+- BAS-02: `react-toastify` 11, `ToastContainer` en la raíz y `components/ui/notifications.js`. PR #3, abierto a `dev`.
+- FND-08: revisión liviana (ADR-0023, reemplaza a la 0022). Quien abre el PR y el CI verifican lo mecánico; quien revisa hace una revisión rápida de unos 5 minutos. Pedido de Thiago, que no quería repetir todo a mano.
+- [[FND-04]]: CI con GitHub Actions. Frontend en ubuntu; Backend en windows-latest con LocalDB. Primera corrida: Frontend ✓ (29 tests) y Backend ✓ (352/352 tests, incluida la integración). Con eso se cierra la verificación del back pendiente de [[FND-01]] y se resuelve P-04.
 
 ## Decisiones
 
-- ADR 0001–0004 (proceso), 0005–0012 (lo que ya estaba vigente, registrado como ADR), 0013–0021 (corrección según la cátedra) y 0022 (guía de revisión en cada PR). Ver [[indice-decisiones]].
+- ADR 0001–0004 (proceso), 0005–0012 (lo que ya estaba vigente, registrado como ADR), 0013–0021 (corrección según la cátedra), 0022 (guía de revisión en cada PR, reemplazada) y 0023 (revisión liviana, en el PR de FND-08). Ver [[indice-decisiones]].
 - Se instaló `react-router` **7.18.7** y no la 8.x: un cambio de versión mayor necesita su propio ADR ([[stack]]).
 - En BAS-01, los 14 archivos donde solo cambió la línea del import conservan su estilo (comillas simples); se normalizan en la tarea que los migre.
 
@@ -26,12 +29,9 @@ actualizado: 2026-11-30
 
 ## Pendientes (para la próxima sesión)
 
-- **PR #2 ([[BAS-01]])**: Thiago lo revisa con su guía contra el back real; después del merge, BAS-01 pasa a `estado: hecha`. Si se cambia de sesión, la nueva tiene que volver a seguir el PR.
+- **PR abiertos**: #3 (BAS-02), FND-08 y FND-04. Después de cada merge, la tarea pasa a `estado: hecha` en la rama siguiente. Si se cambia de sesión, la nueva tiene que volver a seguir los PR.
 - **GitHub (lo hace Thiago):** cambiar la rama por defecto a `main` (Settings → General) y borrar las ramas `fnd-01-monorepo` y `fnd-07-guia-de-revision`. Recomendado: proteger `main` para que solo acepte PR. Hasta que `main` sea la rama por defecto, GitHub no muestra la plantilla de PR sola.
-- **Back sin verificar en el monorepo:** correr `dotnet build CinemAPI.slnx` y `dotnet test CinemAPI.slnx` desde `backend/` en una PC con .NET 10 y LocalDB ([[FND-01]]).
-- **Acceso de la IA a los tests del back**, a decidir:
-  - (A) Remote Control: `claude remote-control` en la carpeta del monorepo en la PC de Thiago. Permite todos los tests, incluida la integración con LocalDB.
-  - (B) Permitir `builds.dotnet.microsoft.com` en el entorno de la nube para instalar .NET. Solo alcanza para el build y los tests unitarios.
+- **Tests del back**: resuelto con el CI ([[FND-04]]); ya no hace falta Remote Control para eso. Lo único que la IA en la nube no puede hacer es probar la app contra el back real: eso queda en la revisión rápida.
 - **Juan**: tiene una exposición con los repos viejos, que no se tocan hasta después. Después, invitarlo al monorepo como colaborador ([[FND-05]], P-09).
 - **Preguntas abiertas** que frenan tareas: P-01 (¿la contraseña exige un número?) → [[AUT-05]]; P-05 (¿ThemeContext?) → [[AUT-06]]; P-06 (pantallas del mobile) → [[MOB-02]]. Resto en [[preguntas-abiertas]].
-- **Próximo en el backlog:** [[BAS-02]] (toasts), [[BAS-03]] (ConfirmModal), [[BAS-04]] (PageNotFound) y [[BAS-05]] (validations), que dependen de BAS-01. También quedan [[FND-04]] (CI) y [[FND-06]] (validar el vault).
+- **Próximo en el backlog:** [[BAS-03]] (ConfirmModal), [[BAS-04]] (PageNotFound) y [[BAS-05]] (validations). También queda [[FND-06]] (validar el vault).
