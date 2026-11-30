@@ -81,4 +81,4 @@ npm run lint && npm run build && npm run test
 - `theme="dark"` porque la app usa fondo oscuro.
 - La v11 inyecta sus estilos sola: no hace falta importar `react-toastify/dist/ReactToastify.css` (verificado en el navegador: el contenedor queda fijo arriba a la derecha y con fondo oscuro).
 - Prueba en el navegador (Playwright contra `npm run dev`): se ven los toasts de éxito y de error, y se cierran solos a los 4 s con la página enfocada. Consola sin errores.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/3
