@@ -1,7 +1,7 @@
 ---
 tipo: guia
 descripcion: Cómo tomar, hacer y cerrar una tarea del backlog, y cómo se usan las ramas main y dev.
-actualizado: 2026-11-30
+actualizado: 2026-12-01
 ---
 
 # Cómo trabajar
@@ -21,7 +21,7 @@ actualizado: 2026-11-30
 ## Pasos para una tarea
 
 1. **Elegir la tarea** en `08-backlog/tareas/`: que tenga `estado: pendiente` y que todo lo de `depende_de` esté en `estado: hecha`. Si algo no lo está, avisar.
-2. **Leer el contexto**, en este orden:
+2. **Leer el contexto**, en este orden. Con Claude Code, la skill `/tarea <ID>` carga todo esto de una vez y devuelve la lista de notas leídas ([[0024-contexto-de-sesion-con-hook-y-skill-tarea]]):
    1. La nota completa de la tarea: descripción y criterios de aceptación.
    2. Las reglas que cita, como [[catedra-frontend]] §n o un ADR.
    3. La nota de arquitectura que corresponda ([[frontend]], [[backend]], [[mobile]]) y el [[contrato-api]] si toca datos del back.
@@ -30,9 +30,10 @@ actualizado: 2026-11-30
 4. **Implementar** siguiendo la cátedra y los ADR. Regla *boy scout*: en cada archivo que se toca se corrige también el estilo (4 espacios, comillas dobles, `;`, sin comentarios en español en el front).
 5. **Verificar**: la Definition of Done de abajo y cada criterio de aceptación. Si uno no se cumple, se anota en "Notas" y la tarea no se marca como hecha.
 6. **Abrir el PR a `dev`** con la plantilla (`.github/pull_request_template.md`) completa ([[0023-revision-liviana-con-verificacion-automatica]]):
+   - **"Notas leídas"**: las notas de `brain/` que leíste para la tarea (la lista que devuelve `/tarea`, más lo que hayas leído aparte).
    - **"Ya verificado"**: lo que corriste (DoD, prueba en el navegador o contra la API), con el resultado y lo que **no** pudiste verificar.
    - **"Revisión rápida"**: de 1 a 4 pasos para probar y de 1 a 3 archivos para mirar.
-   - Las dos secciones se copian en "Cómo revisar" de la tarea. Si la tarea la hizo la IA, la IA **muestra la revisión rápida en el chat** antes del merge.
+   - Las tres secciones se copian en "Cómo revisar" de la tarea. Si la tarea la hizo la IA, la IA **muestra la revisión rápida en el chat** antes del merge.
 7. **Revisar y mergear:** la otra persona hace la revisión rápida de [[como-revisar]] (unos 5 minutos). Con el CI en rojo o sin revisión, no se mergea.
 8. **Cerrar**, en el mismo PR que el código:
    - tildar los criterios cumplidos;

@@ -1,7 +1,7 @@
 ---
 tipo: guia
 descripcion: Cómo se revisa un PR antes de mergearlo (revisión rápida) y qué verifica antes quien lo abre.
-actualizado: 2026-11-30
+actualizado: 2026-12-01
 ---
 
 # Cómo revisar un PR
@@ -17,7 +17,7 @@ La revisión se reparte así ([[0023-revision-liviana-con-verificacion-automatic
 ## Revisión rápida (quien revisa)
 
 1. **Abrir el PR** y mirar que los checks estén en verde (✓). Si hay una ✗, no se mergea: se avisa a quien lo abrió.
-2. **Leer "Qué cambia" y "Ya verificado".** Si dice que algo no se pudo verificar (por ejemplo, contra el back real), eso es lo que más conviene probar.
+2. **Leer "Qué cambia", "Notas leídas" y "Ya verificado".** Si falta una nota que la tarea cita (un ADR, la cátedra), preguntar por qué. Si dice que algo no se pudo verificar (por ejemplo, contra el back real), eso es lo que más conviene probar.
 3. **Probar los pasos de "Probar"** (máximo 4). Solo hace falta tener el monorepo clonado:
    ```bash
    git fetch origin
@@ -32,6 +32,7 @@ La revisión se reparte así ([[0023-revision-liviana-con-verificacion-automatic
 
 ## Qué tiene que traer el PR (quien lo abre)
 
+- **Notas leídas:** las notas de `brain/` que se leyeron para la tarea. La skill `/tarea <ID>` arma la lista ([[0024-contexto-de-sesion-con-hook-y-skill-tarea]]).
 - **Ya verificado:**
   - el resultado del CI;
   - qué se probó a mano o con Playwright, y el resultado;
