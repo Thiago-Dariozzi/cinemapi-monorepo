@@ -46,6 +46,8 @@ export const editUserFields = [nameField, emailField];
 
 export const userConfirmDeleteMessage = "¿Dar de baja a este usuario? No va a poder entrar hasta que lo reactives.";
 
+export const userConfirmRestoreMessage = "Va a poder volver a ingresar con su email y contraseña.";
+
 export const renderUserView = ({ name, email, isActive }) => (
     <>
         <h2 className="entity-card__title">👤 {name}</h2>

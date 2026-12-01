@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPayload, firstInvalidField, groupFields, rowClassName } from "./EntityForm.helpers";
+import { buildPayload, groupFields, rowClassName } from "./EntityForm.helpers";
 
 describe("EntityForm.helpers", () => {
     it("buildPayload aplica coerce y saca los omitIfEmpty vacíos", () => {
@@ -31,12 +31,5 @@ describe("EntityForm.helpers", () => {
         expect(rowClassName({ fields: [{ type: "text" }] })).toBe("mb-3");
         expect(rowClassName({ fields: [{ type: "text", size: "lg" }] })).toBe("mb-4");
         expect(rowClassName({ fields: [{ type: "checkbox" }] })).toBeUndefined();
-    });
-
-    it("firstInvalidField devuelve el primer campo con error, en el orden del formulario", () => {
-        const fields = [{ key: "name" }, { key: "rows" }, { key: "seats" }];
-
-        expect(firstInvalidField(fields, { name: null, rows: "Error", seats: "Error" })).toBe(fields[1]);
-        expect(firstInvalidField(fields, { name: null, rows: null, seats: null })).toBeUndefined();
     });
 });

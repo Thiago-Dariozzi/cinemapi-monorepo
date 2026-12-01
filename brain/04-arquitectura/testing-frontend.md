@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Cómo se testea frontend/ (Vitest + Testing Library + jsdom).
-actualizado: 2026-11-30
+actualizado: 2026-12-01
 ---
 
 # Testing del frontend
@@ -14,7 +14,7 @@ actualizado: 2026-11-30
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (29 tests)
+## Qué cubren hoy (65 tests)
 
 | Archivo | Qué verifica |
 |---|---|
@@ -24,6 +24,10 @@ actualizado: 2026-11-30
 | `components/Purchases/PurchaseSummary.test.jsx` | Cálculo del subtotal, el cargo y el total (redondeo igual que el back) |
 | `components/ui/notifications.test.jsx` | `successToast` y `errorToast` muestran el mensaje (con un `ToastContainer` renderizado en el test) |
 | `components/Movies/MovieCard.test.jsx` | Validaciones de `movieFormFields` (fecha de estreno, URL, precio sugerido) y edición en la card |
+| `components/ui/confirmModal/ConfirmModal.test.jsx` | Textos por defecto y propios, confirmar, cancelar, Escape y bloqueo mientras procesa |
+| `components/ui/fieldInput/FieldInput.test.jsx` y `FieldInput.helpers.test.js` | Label asociado, error solo si el campo se tocó, select, checkbox; `computeErrors`, `invalidFieldLabels`, `firstInvalidField` |
+| `components/ui/entityForm/EntityForm.test.jsx` y `EntityForm.helpers.test.js` | Foco en el primer campo inválido, payload con `coerce` y `omitIfEmpty`, `resetOnSuccess`, error del back; filas de campos |
+| `components/ui/entityCard/EntityCard.test.jsx` | Editar, guardar, foco en el error, cancelar, y borrar y reactivar con `ConfirmModal` |
 
 ## Al migrar (tareas AUT, GEN, ENT y PAG)
 

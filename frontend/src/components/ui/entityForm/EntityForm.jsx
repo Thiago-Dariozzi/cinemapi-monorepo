@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import { Button, Card, Col, Form, Row, Spinner } from "react-bootstrap";
 import FieldInput from "../fieldInput/FieldInput";
-import { computeErrors, invalidFieldLabels } from "../fieldInput/FieldInput.helpers";
-import { buildPayload, firstInvalidField, groupFields, rowClassName } from "./EntityForm.helpers";
+import { computeErrors, firstInvalidField, invalidFieldLabels } from "../fieldInput/FieldInput.helpers";
+import { buildPayload, groupFields, rowClassName } from "./EntityForm.helpers";
 
 const EntityForm = ({
     title,

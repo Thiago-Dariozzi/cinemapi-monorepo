@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeErrors, invalidFieldLabels } from "./FieldInput.helpers";
+import { computeErrors, firstInvalidField, invalidFieldLabels } from "./FieldInput.helpers";
 
 const fields = [
     { key: "name", label: "Nombre", validate: (value) => (value.trim() === "" ? "El nombre es obligatorio" : null) },
@@ -18,5 +18,12 @@ describe("FieldInput.helpers", () => {
         const errors = { name: "El nombre es obligatorio", capacity: null, notes: null };
 
         expect(invalidFieldLabels(fields, errors)).toEqual(["Nombre"]);
+    });
+
+    it("firstInvalidField devuelve el primer campo con error, en el orden del formulario", () => {
+        const fields = [{ key: "name" }, { key: "rows" }, { key: "seats" }];
+
+        expect(firstInvalidField(fields, { name: null, rows: "Error", seats: "Error" })).toBe(fields[1]);
+        expect(firstInvalidField(fields, { name: null, rows: null, seats: null })).toBeUndefined();
     });
 });
