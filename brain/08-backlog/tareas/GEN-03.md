@@ -73,4 +73,4 @@ Mirar en el código:
 - El botón "Guardar" de la card ya no se deshabilita por errores, igual que en [[GEN-02]]: marca todo y enfoca el primer campo inválido.
 - **Hallazgo:** al apretar "Guardar" o "Cancelar" con un campo que queda inválido al perder el foco, el mensaje de error aparece, empuja los botones 25 px y el clic se pierde. En la card se evita con `onMouseDown` + `preventDefault` en esos dos botones. En `EntityForm` no se aplicó: ahí, después de un alta exitosa, el foco quedaría en el campo vacío y el siguiente clic mostraría "obligatorio" y correría la grilla. El caso del formulario queda anotado para una tarea `fix`.
 - `"Eliminar"` y `"Reactivar"` usan `variant="outline-*"` + `border border-*`: el `.btn { border: none }` de `index.css` les sacaba el borde. Se va con [[CIE-03]].
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/11
