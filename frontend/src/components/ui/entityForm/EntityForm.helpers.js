@@ -25,5 +25,3 @@ export const rowClassName = (row) => {
     }
     return row.fields[0].size === "lg" ? "mb-4" : "mb-3";
 };
-
-export const firstInvalidField = (fields, errors) => fields.find((field) => errors[field.key] != null);

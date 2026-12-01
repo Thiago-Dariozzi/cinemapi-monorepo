@@ -3,7 +3,7 @@ id: FND-10
 titulo: "Contexto de sesión garantizado: hook SessionStart y skill /tarea"
 epica: FND
 tipo: chore
-estado: en revision
+estado: hecha
 depende_de: [FND-03]
 orden: 46
 archivos: [".claude/hooks/session-start.mjs", ".claude/settings.json", ".claude/skills/tarea/SKILL.md", ".claude/skills/tarea/contexto.mjs", ".github/pull_request_template.md", "brain/como-revisar.md", "brain/como-trabajar.md", "AGENTS.md"]

@@ -3,3 +3,5 @@ export const computeErrors = (fields, form) => Object.fromEntries(
 );
 
 export const invalidFieldLabels = (fields, errors) => fields.filter((field) => errors[field.key] != null).map((field) => field.label);
+
+export const firstInvalidField = (fields, errors) => fields.find((field) => errors[field.key] != null);

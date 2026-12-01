@@ -1,4 +1,4 @@
-import EntityCard from '../common/EntityCard';
+import EntityCard from '../ui/entityCard/EntityCard';
 import { genreFields, genreConfirmDeleteMessage, renderGenreView } from './genreFields';
 
 const GenreCard = ({ id, name, movieCount, onEdit, onDelete }) => (
