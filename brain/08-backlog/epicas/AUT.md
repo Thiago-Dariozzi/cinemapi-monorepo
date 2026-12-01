@@ -18,7 +18,7 @@ El estado de cada tarea vive en su propia nota (no se repite acá).
 | [[AUT-03]] | AuthContainer + Login y Register |
 | [[AUT-04]] | Consumidores del contexto (layouts, perfil, ficha) |
 | [[AUT-05]] | Contraseña segura en back y front |
-| [[AUT-06]] | ThemeContext + ToggleTheme (opcional) |
+| ~~AUT-06~~ | ~~ThemeContext + ToggleTheme (opcional)~~ descartada ([[0027-front-tema-oscuro-fijo-con-bootstrap]]) |
 
 ```dataview
 TABLE titulo, estado, depende_de

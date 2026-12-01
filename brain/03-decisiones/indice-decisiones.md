@@ -8,7 +8,7 @@ actualizado: 2026-12-01
 
 - Los ADR con `estado: aceptada` **son vinculantes**. Si una tarea choca con uno, se avisa nombrando el ADR antes de seguir.
 - Un ADR no se edita para cambiarlo: se crea uno nuevo que lo reemplaza ([[como-trabajar]]).
-- Siguiente número libre: **0025**.
+- Siguiente número libre: **0029**.
 - Las fechas anteriores a 2026-11-30 corresponden a decisiones que ya estaban vigentes en la entrega y se registraron como ADR al armar el vault.
 
 | ADR | Decisión | Área | Estado | Fecha |
@@ -37,3 +37,7 @@ actualizado: 2026-12-01
 | [[0022-guia-de-revision-en-cada-pr\|0022]] | Guía de revisión paso a paso en cada PR | proceso | reemplazada por 0023 | 2026-11-30 |
 | [[0023-revision-liviana-con-verificacion-automatica\|0023]] | Revisión liviana: lo mecánico lo verifican quien abre el PR y el CI | proceso | aceptada | 2026-11-30 |
 | [[0024-contexto-de-sesion-con-hook-y-skill-tarea\|0024]] | Contexto de sesión garantizado: hook SessionStart y skill /tarea | proceso | aceptada | 2026-12-01 |
+| [[0025-back-que-se-toma-de-la-catedra\|0025]] | Back: qué se toma de la cátedra de backend y qué no | stack | aceptada | 2026-12-01 |
+| [[0026-back-comentarios-puntuales-en-ingles\|0026]] | Back: comentarios solo puntuales y en inglés | proceso | aceptada | 2026-12-01 |
+| [[0027-front-tema-oscuro-fijo-con-bootstrap\|0027]] | Front: tema oscuro fijo con Bootstrap, sin ThemeContext | stack | aceptada | 2026-12-01 |
+| [[0028-deploy-en-azure\|0028]] | Deploy en Azure, como la cátedra | infra | aceptada | 2026-12-01 |

@@ -3,7 +3,7 @@ id: BCK-07
 titulo: "Inyección por constructor con campos private readonly"
 epica: BCK
 tipo: refactor
-estado: bloqueada
+estado: pendiente
 depende_de: [BCK-01]
 orden: 52
 archivos: ["backend/Application/Services/", "backend/Infrastructure/Repositories/", "backend/WebApi/Controllers/"]
@@ -20,7 +20,8 @@ La cátedra inyecta por constructor en campos `private readonly` con guion bajo 
 
 ## Criterios de aceptación
 
-- [ ] P-12 respondida. Si se adopta: la regla va a `backend.md` y a la skill `dotnet-csharp`.
+- [x] P-12 respondida: se adopta la cátedra ([[0025-back-que-se-toma-de-la-catedra]]).
+- [ ] La regla va a [[backend]] y a la skill `dotnet-csharp`.
 - [ ] Servicios, repositorios y controllers con constructor explícito y campos `private readonly _x`. Sin cambios de comportamiento.
 - [ ] DoD de `backend/` en verde (`dotnet build CinemAPI.slnx`, `dotnet test CinemAPI.slnx`, `dotnet format CinemAPI.slnx --verify-no-changes`) ([[como-trabajar]]).
 
@@ -32,6 +33,7 @@ La cátedra inyecta por constructor en campos `private readonly` con guion bajo 
 
 ## Reglas
 
+- [[0025-back-que-se-toma-de-la-catedra]]
 - [[catedra-backend]] §4
 - [[dotnet-oficial]] (constructores primarios)
 
@@ -45,5 +47,5 @@ La cátedra inyecta por constructor en campos `private readonly` con guion bajo 
 
 ## Notas
 
-- Bloqueada por P-12 ([[preguntas-abiertas]]). La recomendación está ahí.
+- Decidido en [[0025-back-que-se-toma-de-la-catedra]] (P-12).
 - PR:

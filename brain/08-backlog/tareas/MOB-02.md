@@ -7,7 +7,7 @@ estado: pendiente
 depende_de: [MOB-01]
 orden: 42
 archivos: ["mobile/"]
-actualizado: 2026-11-30
+actualizado: 2026-12-01
 ---
 
 # MOB-02 — Pantallas y pestañas con React Navigation
@@ -20,7 +20,7 @@ Pasar a `screens/` + bottom tabs, como en la versión mobile de Book Champions (
 
 ## Criterios de aceptación
 
-- [ ] P-06 resuelta (qué pantallas).
+- [x] P-06 resuelta: **Cartelera, Mis entradas y Perfil**, en pestañas como el ejemplo de la cátedra.
 - [ ] `@react-navigation/native` + `@react-navigation/bottom-tabs` con `npx expo install`; `createBottomTabNavigator` fuera del componente; íconos con Ionicons.
 - [ ] Listas con `FlatList`; tarjetas con `react-native-paper`.
 - [ ] Probado en Expo Go.

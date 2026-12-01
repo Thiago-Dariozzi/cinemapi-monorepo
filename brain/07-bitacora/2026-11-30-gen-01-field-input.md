@@ -13,7 +13,7 @@ actualizado: 2026-11-30
 
 ## Decisiones
 
-- Ninguna nueva. El tema oscuro de los campos se resuelve con `data-bs-theme="dark"` en cada campo; ponerlo en toda la app queda para [[AUT-06]] (P-05).
+- Ninguna nueva. El tema oscuro de los campos se resuelve con `data-bs-theme="dark"` en cada campo; ponerlo en toda la app queda para AUT-06 (descartada, ADR-0027) (P-05).
 
 ## Notas afectadas
 

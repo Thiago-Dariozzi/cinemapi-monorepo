@@ -32,7 +32,7 @@ Todas las rutas de esta nota son relativas a `frontend/`. La regla base es [[cat
 
 ```
 src/
-├── main.jsx                 StrictMode + providers (Auth, Theme si se hace) + BrowserRouter + ToastContainer
+├── main.jsx                 StrictMode + AuthContextProvider + BrowserRouter + ToastContainer
 ├── App.jsx                  solo rutas
 ├── index.css                lo mínimo que react-bootstrap no resuelve
 ├── api/                     una función por endpoint, por entidad (<entidad>Api.js) + httpClient.js
@@ -48,7 +48,7 @@ src/
     ├── layout/              appLayout/, publicLayout/, sidebar/
     └── services/
         ├── auth/            auth.context.jsx + AuthContextProvider.jsx
-        └── theme/           theme.context.jsx + ThemeContextProvider.jsx (opcional, [[AUT-06]])
+        └── (sin theme/: tema oscuro fijo, [[0027-front-tema-oscuro-fijo-con-bootstrap]])
 ```
 
 - **Cada componente va en su carpeta camelCase y el archivo en PascalCase**: `components/ui/confirmModal/ConfirmModal.jsx` ([[0017-front-un-componente-por-carpeta-camelcase]]).
@@ -75,6 +75,7 @@ src/
 | Mensajes con `.msg-success` / `.msg-error` sueltos | Toasts con `successToast` / `errorToast` de `components/ui/notifications.js` (ya existen desde BAS-02) | [[GEN-05]] y cada pantalla |
 | `window.confirm` (3 lugares: `MovieCard`, `PurchaseCard`, `MovieFunctionsPanel`) | `ConfirmModal` de `components/ui/confirmModal/` (ya lo usa `EntityCard` desde GEN-03) | [[ENT-05]], [[ENT-06]] y [[PAG-04]] |
 | `*` redirige sin avisar | `PageNotFound` | [[BAS-04]] |
+| `data-bs-theme="dark"` en cada componente | Una sola vez en `<html>` ([[0027-front-tema-oscuro-fijo-con-bootstrap]]) | [[GEN-06]] |
 | Inputs, botones y cards a mano + 1665 líneas de `index.css` | Componentes de react-bootstrap | GEN, ENT, PAG |
 | `React.lazy` + `RouteErrorBoundary` (clase) | Imports normales | [[PAG-07]] |
 | Carpetas PascalCase por entidad, varios componentes por archivo | Un componente por carpeta camelCase | ENT, PAG |

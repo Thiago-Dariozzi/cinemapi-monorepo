@@ -7,7 +7,7 @@ estado: pendiente
 depende_de: [BAS-05]
 orden: 16
 archivos: ["backend/Application/DTOs/Auth/RegisterRequest.cs", "backend/Application/DTOs/Auth/ChangePasswordRequest.cs", "backend/Application/DTOs/Users/CreateUserRequest.cs", "backend/CinemAPI.Tests/", "frontend/src/helpers/validations.js"]
-actualizado: 2026-11-30
+actualizado: 2026-12-01
 ---
 
 # AUT-05 — Contraseña segura en back y front
@@ -20,7 +20,7 @@ Tarea vertical ([[0020-contrasena-segura-en-back-y-front]]): la misma regla en l
 
 ## Criterios de aceptación
 
-- [ ] P-01 resuelta (¿exige número?).
+- [x] P-01 resuelta: no exige número; 8 a 100 caracteres con mayúscula y minúscula.
 - [ ] Back: `RegularExpression` con un mensaje en español en los tres requests, más tests de contrato o de API.
 - [ ] Front: `validatePassword` con la misma regla y un texto de ayuda en el campo.
 - [ ] [[contrato-api]] y [[reglas-de-usuarios-y-roles]] actualizadas.

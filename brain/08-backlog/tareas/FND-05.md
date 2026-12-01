@@ -3,11 +3,11 @@ id: FND-05
 titulo: "Cerrar los repos viejos e invitar a Juan"
 epica: FND
 tipo: chore
-estado: bloqueada
+estado: pendiente
 depende_de: [FND-03]
 orden: 5
 archivos: []
-actualizado: 2026-11-30
+actualizado: 2026-12-01
 ---
 
 # FND-05 — Cerrar los repos viejos e invitar a Juan
@@ -43,4 +43,5 @@ Después de la exposición de Juan: traer al monorepo lo que haya cambiado en `C
 ## Notas
 
 - Bloqueada hasta después de la exposición de Juan (P-09).
+- La exposición de Juan es el 2026-12-01 a las 20 h (P-09): la tarea se toma después.
 - PR:

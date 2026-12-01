@@ -23,6 +23,7 @@ El estado de cada tarea vive en su propia nota (no se repite acá).
 | [[FND-08]] | Revisión liviana: lo mecánico lo verifican quien abre el PR y el CI |
 | [[FND-09]] | Actualizar las acciones del CI a Node 24 |
 | [[FND-10]] | Contexto de sesión garantizado: hook SessionStart y skill /tarea |
+| [[FND-11]] | Registrar las respuestas a las preguntas abiertas del 2026-12-01 |
 
 ```dataview
 TABLE titulo, estado, depende_de

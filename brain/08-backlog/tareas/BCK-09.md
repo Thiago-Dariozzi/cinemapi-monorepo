@@ -3,7 +3,7 @@ id: BCK-09
 titulo: "Autenticación con la estructura de la cátedra"
 epica: BCK
 tipo: refactor
-estado: bloqueada
+estado: pendiente
 depende_de: [BCK-01]
 orden: 54
 archivos: ["backend/WebApi/Security/", "backend/Application/Services/AuthService.cs", "backend/Infrastructure/"]
@@ -20,8 +20,10 @@ La cátedra pone el servicio de autenticación en Infrastructure (`Authenticatio
 
 ## Criterios de aceptación
 
-- [ ] P-14 respondida: qué partes se adoptan.
-- [ ] Si cambia la ruta o la duración: es un cambio de contrato, va con `frontend/src/api/` y [[contrato-api]] en el mismo PR.
+- [x] P-14 respondida: se adopta a medias ([[0025-back-que-se-toma-de-la-catedra]]).
+- [ ] La generación del token (`JwtTokenGenerator` y sus opciones) pasa de `WebApi/Security` a Infrastructure, detrás de la interfaz de Application (`ITokenGenerator`), como pide la cátedra §3 y §8.
+- [ ] No cambian la ruta `api/auth/login`, la sección `Jwt` de la configuración ni el vencimiento de 8 h (contrato con el front y user-secrets).
+- [ ] `LayerDependencyTests` y `DependencyInjectionTests` siguen en verde; [[backend]] actualizado.
 - [ ] DoD de `backend/` en verde (`dotnet build CinemAPI.slnx`, `dotnet test CinemAPI.slnx`, `dotnet format CinemAPI.slnx --verify-no-changes`) ([[como-trabajar]]).
 
 ## Archivos
@@ -32,6 +34,7 @@ La cátedra pone el servicio de autenticación en Infrastructure (`Authenticatio
 
 ## Reglas
 
+- [[0025-back-que-se-toma-de-la-catedra]]
 - [[catedra-backend]] §3, §8
 - [[0006-autenticacion-jwt-propio-y-roles]]
 - [[contrato-api]]
@@ -46,5 +49,5 @@ La cátedra pone el servicio de autenticación en Infrastructure (`Authenticatio
 
 ## Notas
 
-- Bloqueada por P-14 ([[preguntas-abiertas]]). La recomendación está ahí.
+- Decidido en [[0025-back-que-se-toma-de-la-catedra]] (P-14).
 - PR:
