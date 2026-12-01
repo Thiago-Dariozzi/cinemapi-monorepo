@@ -40,8 +40,19 @@ Thiago respondió P-01, P-03, P-05 a P-17. Las respuestas pasan al vault: ADR do
 
 ## Cómo revisar
 
-(Se completa al abrir el PR: "Notas leídas", "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
+**Notas leídas:** las del hook (orden de lectura, [[indice-decisiones]], [[preguntas-abiertas]]), [[0020-contrasena-segura-en-back-y-front]], las tareas afectadas, las épicas, [[backend]], [[frontend]], [[mobile]] y [[como-trabajar]].
+
+**Ya verificado:** sin links rotos; hook en 4.984 caracteres; deprecación de `Microsoft.Extensions.Http.Polly` vista en NuGet; commit con autor Thiago (noreply). **No verificado:** no hay código.
+
+**Revisión rápida**
+
+| Paso | Dónde | Qué hacer | Qué tendría que pasar |
+|---|---|---|---|
+| 1 | [[0025-back-que-se-toma-de-la-catedra]] | Leer la tabla | Cada respuesta de P-10 a P-16 como la dio Thiago |
+| 2 | [[preguntas-abiertas]] | Mirar P-17 y P-18 | Son las únicas nuevas abiertas |
+
+Mirar: [[como-trabajar]] (autor de los commits) y [[BCK-09]] (alcance).
 
 ## Notas
 
-- PR: (se agrega al abrirlo)
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/13
