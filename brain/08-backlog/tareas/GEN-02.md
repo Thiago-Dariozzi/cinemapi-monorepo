@@ -3,11 +3,11 @@ id: GEN-02
 titulo: "EntityForm con Form y Button"
 epica: GEN
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [GEN-01]
 orden: 19
 archivos: ["frontend/src/components/ui/entityForm/EntityForm.jsx", "frontend/src/components/ui/entityForm/EntityForm.helpers.js", "frontend/src/components/ui/fieldInput/FieldInput.jsx", "frontend/src/auth/Login.test.jsx", "frontend/src/index.css"]
-actualizado: 2026-11-30
+actualizado: 2026-12-01
 ---
 
 # GEN-02 — EntityForm con Form y Button
