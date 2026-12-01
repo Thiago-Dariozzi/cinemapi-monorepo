@@ -76,10 +76,28 @@ Auditar el back contra los apuntes de la cátedra de backend ([[catedra-backend]
 
 ## Cómo revisar
 
-(Se completa al abrir el PR: "Notas leídas", "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
+**Notas leídas**
+
+- Con `/tarea BCK-01`: la nota de la tarea, [[vision-y-alcance]], [[glosario]], [[como-trabajar]], [[catedra-backend]] (versión anterior), [[como-revisar]], [[backend]], [[testing-backend]] y [[stack]]. Aparte: [[0005-backend-services-repositories-controllers]], [[0006-autenticacion-jwt-propio-y-roles]], [[0008-errores-como-problemdetails]], [[0013-la-catedra-gana-sobre-decisiones-previas]] y [[BCK]].
+
+**Ya verificado**
+
+- El cuerpo de `catedra-backend.md` es idéntico al archivo subido.
+- Cada afirmación de los hallazgos sale del código; las 19 páginas oficiales se abrieron y cada regla sale de una frase leída.
+- Sin links rotos nuevos; el hook queda bajo el tope y `/tarea BCK-02` carga las notas nuevas.
+- **No verificado:** no hay código; el PR no corre CI.
+
+**Revisión rápida**
+
+| Paso | Dónde | Qué hacer | Qué tendría que pasar |
+|---|---|---|---|
+| 1 | Esta nota, "Hallazgos" | Leerla | Lo que cumple, las tres tareas listas y la tabla de choques |
+| 2 | [[preguntas-abiertas]] | Leer P-10 a P-17 | Cada una con su recomendación; decidir las que se puedan |
+
+Mirar: [[dotnet-oficial]] (cada regla con su link) y [[BCK-02]] a [[BCK-04]].
 
 ## Notas
 
 - Las fuentes oficiales se leyeron en learn.microsoft.com el 2026-12-01 (se permitió ese host en el entorno de Claude en la nube).
 - La salida del hook quedó en 8.322 caracteres (tope 9.000): si las preguntas abiertas siguen creciendo, hay que achicar otra sección.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/12
