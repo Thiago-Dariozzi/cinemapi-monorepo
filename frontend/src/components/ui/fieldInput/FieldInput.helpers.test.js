@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeErrors, invalidFieldLabels } from "./fieldInput.helpers";
+import { computeErrors, invalidFieldLabels } from "./FieldInput.helpers";
 
 const fields = [
     { key: "name", label: "Nombre", validate: (value) => (value.trim() === "" ? "El nombre es obligatorio" : null) },
@@ -7,7 +7,7 @@ const fields = [
     { key: "notes", label: "Notas" }
 ];
 
-describe("fieldInput.helpers", () => {
+describe("FieldInput.helpers", () => {
     it("computeErrors valida cada campo con su validate y el formulario completo", () => {
         const errors = computeErrors(fields, { name: "", capacity: "200", max: 100, notes: "" });
 

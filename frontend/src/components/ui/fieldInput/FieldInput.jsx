@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { Form } from "react-bootstrap";
 
-const FieldInput = ({ field, value, touched, error, onChange, onBlur, optionsSources = {}, compact = false }) => {
+const FieldInput = ({ ref, field, value, touched, error, onChange, onBlur, optionsSources = {}, compact = false }) => {
     const id = useId();
     const isInvalid = Boolean(touched && error);
     const size = compact ? "sm" : undefined;
@@ -24,6 +24,7 @@ const FieldInput = ({ field, value, touched, error, onChange, onBlur, optionsSou
     if (field.type === "checkbox") {
         return (
             <Form.Check
+                ref={ref}
                 type="checkbox"
                 id={id}
                 className="mb-3"
@@ -39,6 +40,7 @@ const FieldInput = ({ field, value, touched, error, onChange, onBlur, optionsSou
             <Form.Label>{field.label}</Form.Label>
             {field.type === "select" ? (
                 <Form.Select
+                    ref={ref}
                     size={size}
                     value={value}
                     isInvalid={isInvalid}
@@ -53,6 +55,7 @@ const FieldInput = ({ field, value, touched, error, onChange, onBlur, optionsSou
                 </Form.Select>
             ) : (
                 <Form.Control
+                    ref={ref}
                     type={field.type}
                     size={size}
                     min={field.min}

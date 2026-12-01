@@ -2,7 +2,7 @@ import { useState } from 'react';
 import MovieFunctionsPanel from '../Showtimes/MovieFunctionsPanel';
 import MoviePoster from '../Billboard/MoviePoster';
 import FieldInput from '../ui/fieldInput/FieldInput';
-import { computeErrors, invalidFieldLabels } from '../ui/fieldInput/fieldInput.helpers';
+import { computeErrors, invalidFieldLabels } from '../ui/fieldInput/FieldInput.helpers';
 import { movieFormFields } from './movieFields';
 
 const toDateInputValue = (value) => (value ? value.slice(0, 10) : "");
