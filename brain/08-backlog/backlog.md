@@ -6,7 +6,7 @@ actualizado: 2026-11-30
 
 # Backlog
 
-46 tareas en 9 épicas. Salen de la revisión del front contra la cátedra (`_fuentes/plan-v1-correccion-catedra.md`) y del plan del monorepo (`_fuentes/plan-v2-monorepo-brain.md`). **FND bloquea al resto.**
+58 tareas en 9 épicas. Salen de la revisión del front contra la cátedra (`_fuentes/plan-v1-correccion-catedra.md`) y del plan del monorepo (`_fuentes/plan-v2-monorepo-brain.md`). **FND bloquea al resto.**
 
 Cómo se toma, se hace y se cierra una tarea: [[como-trabajar]]. Estados: `pendiente` → `en curso` → `en revision` → `hecha`, más `bloqueada`.
 
@@ -19,7 +19,7 @@ Cómo se toma, se hace y se cierra una tarea: [[como-trabajar]]. Estados: `pendi
 | [[ENT]] | Entidades del staff | 6 |
 | [[PAG]] | Páginas y layouts | 7 |
 | [[CIE]] | Cierre del front | 4 |
-| [[BCK]] | Backend vs cátedra | 1 |
+| [[BCK]] | Backend vs cátedra | 13 |
 | [[MOB]] | Mobile | 2 |
 
 ## Orden sugerido

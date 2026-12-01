@@ -20,7 +20,7 @@ const ALWAYS = ["vision-y-alcance", "glosario", "como-trabajar"];
 
 const BY_AREA = [
     { prefix: "frontend/", notes: ["frontend", "testing-frontend", "stack", "catedra-frontend", "react-oficial"] },
-    { prefix: "backend/", notes: ["backend", "testing-backend", "stack", "catedra-backend"] },
+    { prefix: "backend/", notes: ["backend", "testing-backend", "stack", "catedra-backend", "dotnet-oficial"] },
     { prefix: "mobile/", notes: ["mobile", "stack", "catedra-frontend"] },
     { prefix: "frontend/src/api", notes: ["contrato-api"] },
     { prefix: "backend/WebApi", notes: ["contrato-api"] },
