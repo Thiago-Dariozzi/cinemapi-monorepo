@@ -39,7 +39,7 @@ actualizado: 2026-11-30
 
 ## Cómo revisar
 
-(Se completa al abrir el PR: "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
+(Se completa al abrir el PR: "Notas leídas", "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
 
 ## Notas
 

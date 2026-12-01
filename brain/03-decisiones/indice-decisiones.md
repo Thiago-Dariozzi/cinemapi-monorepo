@@ -1,14 +1,14 @@
 ---
 tipo: indice
 descripcion: Tabla de todos los ADR con su estado. Lo aceptado es vinculante y no se reabre sin pedido explícito.
-actualizado: 2026-11-30
+actualizado: 2026-12-01
 ---
 
 # Índice de decisiones
 
 - Los ADR con `estado: aceptada` **son vinculantes**. Si una tarea choca con uno, se avisa nombrando el ADR antes de seguir.
 - Un ADR no se edita para cambiarlo: se crea uno nuevo que lo reemplaza ([[como-trabajar]]).
-- Siguiente número libre: **0024**.
+- Siguiente número libre: **0025**.
 - Las fechas anteriores a 2026-11-30 corresponden a decisiones que ya estaban vigentes en la entrega y se registraron como ADR al armar el vault.
 
 | ADR | Decisión | Área | Estado | Fecha |
@@ -36,3 +36,4 @@ actualizado: 2026-11-30
 | [[0021-mobile-react-navigation\|0021]] | Mobile: React Navigation, sin Expo Router ni TypeScript | stack | aceptada | 2026-11-30 |
 | [[0022-guia-de-revision-en-cada-pr\|0022]] | Guía de revisión paso a paso en cada PR | proceso | reemplazada por 0023 | 2026-11-30 |
 | [[0023-revision-liviana-con-verificacion-automatica\|0023]] | Revisión liviana: lo mecánico lo verifican quien abre el PR y el CI | proceso | aceptada | 2026-11-30 |
+| [[0024-contexto-de-sesion-con-hook-y-skill-tarea\|0024]] | Contexto de sesión garantizado: hook SessionStart y skill /tarea | proceso | aceptada | 2026-12-01 |

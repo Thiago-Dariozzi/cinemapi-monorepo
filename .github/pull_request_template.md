@@ -9,6 +9,12 @@
 
 <!-- 2 o 3 líneas, en español simple. -->
 
+## Notas leídas
+
+<!-- Las notas de brain/ que se leyeron para hacer la tarea. La skill /tarea <ID> arma la lista (ADR-0024). -->
+
+- 
+
 ## Ya verificado (por quien abrió el PR)
 
 <!-- Lo que corrió quien hizo la tarea (o la IA), con el resultado. La persona que revisa no lo repite. -->
@@ -33,6 +39,7 @@
 
 ## Checklist de quien abre el PR
 
+- [ ] "Notas leídas" completo (la lista de /tarea más lo que se haya leído aparte).
 - [ ] Criterios de aceptación tildados y `estado: en revision` en la nota de la tarea.
 - [ ] "Ya verificado" y "Revisión rápida" copiados en "Cómo revisar" de la tarea.
 - [ ] Si cambió una regla o una decisión: el vault está actualizado (nota de dominio, ADR, `contrato-api`).

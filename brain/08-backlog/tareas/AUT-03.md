@@ -44,7 +44,7 @@ Login y Register comparten el layout a través de `AuthContainer` con `children`
 
 ## Cómo revisar
 
-(Se completa al abrir el PR: "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
+(Se completa al abrir el PR: "Notas leídas", "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
 
 ## Notas
 

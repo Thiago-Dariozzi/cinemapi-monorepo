@@ -41,7 +41,7 @@ El login de hoy usa un endpoint que ya no existe (`/api/user/email/{email}`) y *
 
 ## Cómo revisar
 
-(Se completa al abrir el PR: "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
+(Se completa al abrir el PR: "Notas leídas", "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
 
 ## Notas
 

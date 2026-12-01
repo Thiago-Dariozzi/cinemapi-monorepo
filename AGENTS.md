@@ -6,8 +6,9 @@ Instrucciones para cualquier agente (Claude Code u otro) y para cualquier person
 
 ## Arranque (en este orden, en cada sesión nueva)
 
-1. Leer `brain/README.md` y seguir su orden de lectura: visión → glosario → índice de decisiones → preguntas abiertas → cómo trabajar.
-2. Si hay una tarea, leer su nota en `brain/08-backlog/tareas/<ID>.md` y lo que cita: las reglas de la cátedra en `brain/05-catedra/`, los ADR y la nota de arquitectura.
+1. El hook `SessionStart` (`.claude/hooks/session-start.mjs`) ya carga en el contexto lo esencial del vault: el orden de lectura y la prioridad de fuentes de `brain/README.md`, la lista de decisiones, las preguntas abiertas y las tareas activas (`0024-contexto-de-sesion-con-hook-y-skill-tarea`). Si ese bloque no aparece en el contexto, leer `brain/README.md` y seguir su orden de lectura a mano.
+2. Si hay una tarea, usar la skill `/tarea <ID>`: escribe en un archivo su nota, visión, glosario, cómo trabajar y todo lo que la tarea cita (cátedra, ADR, arquitectura), y avisa si una dependencia no está hecha. Ese archivo se lee entero. La lista "Notas leídas" que devuelve va en el PR.
+   Sin tarea (una pregunta, una revisión), leer visión, glosario y cómo trabajar si hacen falta.
 3. Recién después, leer el código.
 
 `brain/` es la **fuente de verdad**. Si el código, un README o un documento de `brain/_fuentes/` contradicen una nota, vale la nota. Si la nota está desactualizada respecto del código (por ejemplo, el contrato de la API), se corrige la nota en el mismo PR y se avisa.
@@ -56,6 +57,7 @@ El CI (`.github/workflows/`) repite esta DoD en cada PR a `dev` / `main`. Detall
 
 | Para | Usar |
 |---|---|
+| Tomar o retomar una tarea con todo su contexto | `/tarea <ID>` |
 | Escribir o modificar `.js` / `.jsx` del front | skill `react-catedra` |
 | Tests del front | skill `testing-react` |
 | ABM nuevo en el front | `/nueva-pantalla-crud` |
