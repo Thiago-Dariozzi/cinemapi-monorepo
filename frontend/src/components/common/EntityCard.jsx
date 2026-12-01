@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { computeErrors } from '../ui/fieldInput/fieldInput.helpers';
+import { computeErrors } from '../ui/fieldInput/FieldInput.helpers';
 import FieldInput from '../ui/fieldInput/FieldInput';
 const EntityCard = ({
     id,

@@ -1,4 +1,4 @@
-import EntityForm from '../common/EntityForm';
+import EntityForm from '../ui/entityForm/EntityForm';
 import { movieFormFields } from './movieFields';
 import { initialForm } from './NewMovieData';
 import { useEntityList } from '../../hooks/useEntityList';

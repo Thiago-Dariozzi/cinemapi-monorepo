@@ -1,4 +1,4 @@
-import EntityForm from '../common/EntityForm';
+import EntityForm from '../ui/entityForm/EntityForm';
 import { screenFields } from './screenFields';
 
 const initialForm = { name: "", rows: 10, seatsPerRow: 12 };

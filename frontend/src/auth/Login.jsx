@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router';
-import EntityForm from '../components/common/EntityForm';
+import EntityForm from '../components/ui/entityForm/EntityForm';
 import { useSession } from '../hooks/useSession';
 import { loginFields } from './authFields';
 import { pathAfterLogin } from './roles';
