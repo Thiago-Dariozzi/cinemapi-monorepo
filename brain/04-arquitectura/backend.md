@@ -8,6 +8,7 @@ actualizado: 2026-11-30
 
 > Origen: `backend/CLAUDE.md` de la entrega (copia en `_fuentes/backend-claude-md-original.md`). Los pasos de trabajo y la Definition of Done están en [[como-trabajar]], y el contrato con el front en [[contrato-api]].
 > Todas las rutas de esta nota son relativas a `backend/`.
+> Los apuntes de la cátedra de backend están en [[catedra-backend]] y lo que no cubren, en [[dotnet-oficial]]. Dónde el back se aparta de la cátedra y qué falta decidir: [[BCK-01]].
 
 ## Stack real del repo
 

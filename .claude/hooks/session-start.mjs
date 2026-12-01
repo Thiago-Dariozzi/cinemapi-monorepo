@@ -63,7 +63,11 @@ const decisions = () => {
 const openQuestions = () => {
   const text = read("brain/06-preguntas-abiertas/preguntas-abiertas.md");
   if (!text) return missing("brain/06-preguntas-abiertas/preguntas-abiertas.md");
-  return stripFrontmatter(text).replace(/^# .*\n+/, "## Preguntas abiertas (no se inventa: se pregunta)\n\n");
+  const open = stripFrontmatter(text)
+    .split("\n")
+    .filter((line) => !line.startsWith("| ~~"))
+    .join("\n");
+  return `${open.replace(/^# .*\n+/, "## Preguntas abiertas (no se inventa: se pregunta; las resueltas están en la nota)\n\n")}`;
 };
 
 const activeTasks = () => {

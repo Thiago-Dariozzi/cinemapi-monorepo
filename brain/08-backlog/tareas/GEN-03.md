@@ -3,7 +3,7 @@ id: GEN-03
 titulo: "EntityCard con Card, Badge y ConfirmModal"
 epica: GEN
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [GEN-01, BAS-03]
 orden: 20
 archivos: ["frontend/src/components/ui/entityCard/EntityCard.jsx", "frontend/src/components/ui/entityCard/EntityCard.test.jsx", "frontend/src/components/ui/fieldInput/FieldInput.helpers.js", "frontend/src/components/Users/UserCard.jsx", "frontend/src/components/Users/userFields.jsx"]
