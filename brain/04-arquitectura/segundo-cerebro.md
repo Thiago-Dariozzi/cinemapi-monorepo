@@ -12,8 +12,8 @@ El modelo es el de VeladaPass (ver `_fuentes/veladapass-como-se-da-contexto.md`)
 
 ```
 Claude Code carga solo:   CLAUDE.md (@AGENTS.md) ──► AGENTS.md
-Hook SessionStart:        brain/README.md + pasos 1–5 (visión, glosario, decisiones, preguntas, cómo trabajar) + tareas activas
-Skill /tarea <ID>:        paso 6: tarea + dependencias + lo que cita (05-catedra, ADR) + arquitectura según sus archivos
+Hook SessionStart:        orden de lectura y prioridad (README) + decisiones + preguntas abiertas + tareas activas (< 9.000 caracteres)
+Skill /tarea <ID>:        visión + glosario + cómo trabajar + tarea + dependencias + lo que cita (05-catedra, ADR) + arquitectura según sus archivos
 backend/CLAUDE.md, frontend/CLAUDE.md, mobile/AGENTS.md ──► apuntan a AGENTS.md y a su nota de arquitectura
 ```
 

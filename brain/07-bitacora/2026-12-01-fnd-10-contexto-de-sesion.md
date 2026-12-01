@@ -9,6 +9,7 @@ actualizado: 2026-12-01
 
 - Thiago preguntó qué garantiza que Claude Code lea el contexto. Respuesta: solo `CLAUDE.md` → `AGENTS.md` se carga siempre; el resto dependía de seguir la instrucción, y en la sesión anterior no se leyeron completos visión, glosario ni preguntas abiertas.
 - [[FND-10]]: hook `SessionStart` que carga esas notas en cada sesión, skill `/tarea <ID>` con un script que arma el contexto de la tarea, y sección "Notas leídas" en el PR.
+- Al reanudarse la sesión sobre la rama, el hook corrió pero Claude Code solo metió en el contexto una vista previa de 2 KB de los 21 KB que imprimía. Se achicó a menos de 9.000 caracteres y visión, glosario y cómo trabajar pasaron a `/tarea`, que los escribe en un archivo que se lee entero.
 - Se armó la guía para Juan (documento de Claude Docs fuera del repo) y Claude quedó siguiendo el PR #9 para arreglar fallos de CI o comentarios.
 
 ## Decisiones

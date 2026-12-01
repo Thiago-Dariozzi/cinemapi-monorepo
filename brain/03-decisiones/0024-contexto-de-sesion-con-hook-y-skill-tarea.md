@@ -17,8 +17,8 @@ Claude Code carga solo `CLAUDE.md` (y con él `AGENTS.md`) al arrancar una sesi�
 
 ## Decisión
 
-- Un hook `SessionStart` (`.claude/hooks/session-start.mjs`, registrado en `.claude/settings.json`) imprime al arrancar cada sesión (y al retomarla o compactarla) el contenido de [[README]], [[vision-y-alcance]], [[glosario]], [[indice-decisiones]], [[preguntas-abiertas]] y [[como-trabajar]], más las tareas en curso, en revisión o bloqueadas. Lo impreso entra solo en el contexto. Está escrito en Node para que corra igual en Windows, macOS y Linux, y nunca frena la sesión: si algo falla, avisa y sale con código 0.
-- Una skill `/tarea <ID>` (`.claude/skills/tarea/`) corre `contexto.mjs`, que imprime la nota de la tarea, el estado de sus dependencias, cada nota de `brain/` que enlaza y las notas de arquitectura y cátedra según los archivos que toca. Termina con la lista "Notas leídas".
+- Un hook `SessionStart` (`.claude/hooks/session-start.mjs`, registrado en `.claude/settings.json`) imprime al arrancar cada sesión (y al retomarla o compactarla) lo esencial del vault: el orden de lectura y la prioridad de fuentes de [[README]], la lista de decisiones de [[indice-decisiones]], [[preguntas-abiertas]] y las tareas en curso, en revisión o bloqueadas. Lo impreso entra solo en el contexto. La salida se mantiene por debajo de 9.000 caracteres: Claude Code mete en el contexto la salida de un hook solo si es corta; con 21 KB dejó una vista previa de 2 KB y guardó el resto en un archivo. Está escrito en Node para que corra igual en Windows, macOS y Linux, y nunca frena la sesión: si algo falla, avisa y sale con código 0.
+- Una skill `/tarea <ID>` (`.claude/skills/tarea/`) corre `contexto.mjs`, que escribe en un archivo temporal la nota de la tarea, [[vision-y-alcance]], [[glosario]], [[como-trabajar]], cada nota de `brain/` que la tarea enlaza y las notas de arquitectura y cátedra según los archivos que toca; el agente lo lee entero. Por la terminal imprime solo el estado de las dependencias, la lista "Notas leídas" y la ruta del archivo, para que nada se corte.
 - El PR suma la sección "Notas leídas" (plantilla, [[como-revisar]], [[como-trabajar]] y plantilla de tarea).
 
 ## Alternativas descartadas
@@ -29,6 +29,7 @@ Claude Code carga solo `CLAUDE.md` (y con él `AGENTS.md`) al arrancar una sesi�
 
 ## Consecuencias
 
-- Cada sesión arranca con unos 20 KB del vault ya cargados. Si se agrega una nota que todos tienen que leer siempre, se suma a la lista `NOTES` del hook.
+- Cada sesión arranca con unos 6.000 caracteres del vault ya cargados. Si el hook crece, tiene que seguir por debajo de `MAX_CHARS` (9.000); lo largo va a `/tarea`.
+- Visión, glosario y cómo trabajar quedan garantizados al tomar una tarea, no en cada sesión. Una pregunta suelta sin tarea depende de la instrucción de `AGENTS.md`.
 - Las tareas citan sus reglas con `[[links]]` en la nota: lo que no está enlazado, `/tarea` no lo carga.
 - Tarea [[FND-10]].

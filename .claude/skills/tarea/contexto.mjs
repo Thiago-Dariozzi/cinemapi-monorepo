@@ -1,8 +1,11 @@
 // Arma el contexto de una tarea del backlog para la skill /tarea (ADR-0024).
 // Uso: node .claude/skills/tarea/contexto.mjs <ID>   (por ejemplo GEN-03)
-// Imprime la nota de la tarea, el estado de sus dependencias, cada nota de brain/ que enlaza
-// y las notas de arquitectura y cátedra que corresponden a los archivos que toca.
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+// Escribe en un archivo temporal la nota de la tarea, el estado de sus dependencias, visión,
+// glosario y cómo trabajar, cada nota de brain/ que enlaza y las notas de arquitectura y cátedra
+// que corresponden a los archivos que toca. Por stdout imprime solo la ruta del archivo, las
+// dependencias y la lista de notas leídas, para que la salida no se corte.
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -12,7 +15,8 @@ const TASK_ID = /^[A-Z]{3}-\d{2}$/;
 const EPIC_ID = /^[A-Z]{3}$/;
 const SKIPPED_DIRS = new Set(["_fuentes", "_plantillas", ".obsidian"]);
 
-const LOADED_BY_HOOK = new Set(["README", "vision-y-alcance", "glosario", "indice-decisiones", "preguntas-abiertas", "como-trabajar"]);
+const LOADED_BY_HOOK = new Set(["README", "indice-decisiones", "preguntas-abiertas"]);
+const ALWAYS = ["vision-y-alcance", "glosario", "como-trabajar"];
 
 const BY_AREA = [
     { prefix: "frontend/", notes: ["frontend", "testing-frontend", "stack", "catedra-frontend", "react-oficial"] },
@@ -52,8 +56,12 @@ const linksIn = (text) => [...text.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\
 
 const relative = (file) => path.relative(root, file).split(path.sep).join("/");
 
+const chunks = [];
+const write = (text) => {
+    chunks.push(text);
+};
 const printNote = (file) => {
-    process.stdout.write(`\n<nota ruta="${relative(file)}">\n${readFileSync(file, "utf8").trim()}\n</nota>\n`);
+    write(`\n<nota ruta="${relative(file)}">\n${readFileSync(file, "utf8").trim()}\n</nota>\n`);
 };
 
 const main = () => {
@@ -72,7 +80,7 @@ const main = () => {
 
     const task = readFileSync(taskFile, "utf8");
     const loaded = [relative(taskFile)];
-    process.stdout.write(`# Contexto de ${id}\n`);
+    write(`# Contexto de ${id}\n`);
     printNote(taskFile);
 
     const dependencies = listValue(task, "depende_de");
@@ -97,7 +105,7 @@ const main = () => {
     const byArea = BY_AREA.filter((area) => files.some((file) => file.startsWith(area.prefix))).flatMap((area) => area.notes);
     const related = [];
     const missing = [];
-    const wanted = [...new Set([...linksIn(task), ...byArea])];
+    const wanted = [...new Set([...ALWAYS, ...linksIn(task), ...byArea])];
 
     wanted.forEach((name) => {
         if (name === id || EPIC_ID.test(name) || LOADED_BY_HOOK.has(name)) {
@@ -132,7 +140,11 @@ const main = () => {
 
     process.stdout.write("\n## Notas leídas (para el PR)\n\n");
     process.stdout.write(`${loaded.map((file) => `- \`${file}\``).join("\n")}\n`);
-    process.stdout.write("- Cargadas por el hook SessionStart: `brain/README.md`, `vision-y-alcance`, `glosario`, `indice-decisiones`, `preguntas-abiertas`, `como-trabajar`.\n");
+    process.stdout.write("- Cargadas por el hook SessionStart: `brain/README.md` (orden de lectura y prioridad), `indice-decisiones` y `preguntas-abiertas`.\n");
+
+    const out = path.join(tmpdir(), `cinemapi-tarea-${id}.md`);
+    writeFileSync(out, chunks.join(""), "utf8");
+    process.stdout.write(`\n## Contexto completo\n\nLeé ENTERO este archivo antes de seguir (${chunks.join("").length} caracteres): ${out}\n`);
 };
 
 main();

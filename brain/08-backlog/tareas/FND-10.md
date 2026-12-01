@@ -20,9 +20,9 @@ Hoy lo único que Claude Code carga solo al arrancar es `CLAUDE.md` → `AGENTS.
 
 ## Criterios de aceptación
 
-- [x] Hook `SessionStart` en `.claude/hooks/session-start.mjs` (Node, para que corra igual en Windows, macOS y Linux), registrado en `.claude/settings.json`. Carga sin frontmatter: `brain/README.md`, [[vision-y-alcance]], [[glosario]], [[indice-decisiones]], [[preguntas-abiertas]] y [[como-trabajar]], más las tareas `en curso` y `en revision`.
+- [x] Hook `SessionStart` en `.claude/hooks/session-start.mjs` (Node, para que corra igual en Windows, macOS y Linux), registrado en `.claude/settings.json`. Carga el orden de lectura y la prioridad de `brain/README.md`, la lista de decisiones, [[preguntas-abiertas]] y las tareas activas, en menos de 9.000 caracteres para que Claude Code lo meta entero en el contexto.
 - [x] El hook nunca frena la sesión: si falta un archivo o algo falla, avisa y sale con código 0.
-- [x] Skill `/tarea <ID>` en `.claude/skills/tarea/`: lee la nota completa, verifica `depende_de`, sigue los `[[links]]` de la nota (reglas, ADR, arquitectura) y termina listando las notas leídas.
+- [x] Skill `/tarea <ID>` en `.claude/skills/tarea/`: escribe en un archivo la nota completa, [[vision-y-alcance]], [[glosario]], [[como-trabajar]] y los `[[links]]` de la nota (reglas, ADR, arquitectura); verifica `depende_de` y termina listando las notas leídas.
 - [x] Sección "Notas leídas" en `.github/pull_request_template.md` y en [[como-revisar]].
 - [x] ADR nuevo y [[indice-decisiones]] actualizado; `AGENTS.md` menciona el hook y `/tarea`.
 
@@ -54,22 +54,23 @@ Hoy lo único que Claude Code carga solo al arrancar es `CLAUDE.md` → `AGENTS.
 
 **Ya verificado**
 
-- `session-start.mjs`: corre y sale con código 0; imprime unos 20 KB con las 6 notas sin frontmatter y las tareas activas. Sin `CLAUDE_PROJECT_DIR` encuentra el repo igual; con una ruta que no existe avisa y no frena.
-- `contexto.mjs`: probado con GEN-03, AUT-01, BCK-01, MOB-01 y FND-10. Carga la tarea, lo que enlaza y la arquitectura de su área; con GEN-03 marca **ATENCIÓN** porque GEN-01 todavía no está `hecha` en `dev`. Con un ID inválido explica el uso y sale con código 1.
+- `session-start.mjs`: corre y sale con código 0; imprime 5.861 caracteres (orden de lectura, prioridad, 24 decisiones, preguntas abiertas y tareas activas). Sin `CLAUDE_PROJECT_DIR` encuentra el repo igual; con una ruta que no existe avisa y no frena.
+- **Hallazgo:** la primera versión imprimía 21 KB. Al reanudarse esta sesión sobre la rama, el hook corrió de verdad y Claude Code metió solo una vista previa de 2 KB (el resto quedó en un archivo). Por eso se achicó la salida y lo largo pasó a `/tarea`.
+- `contexto.mjs`: probado con GEN-03, AUT-01, BCK-01, MOB-01 y FND-10. Por la terminal imprime menos de 1 KB; el archivo de GEN-03 tiene 11 notas (unos 51.000 caracteres, 822 líneas). Con GEN-03 marca **ATENCIÓN** porque GEN-01 todavía no está `hecha` en `dev`. Con un ID inválido explica el uso y sale con código 1.
 - Claude Code reconoció la skill `tarea` en la misma sesión en que se creó.
-- **No verificado:** una sesión nueva arrancando con el hook. El hook se lee de `.claude/settings.json` al iniciar la sesión, así que se ve en la próxima sesión abierta sobre esta rama o sobre `dev` después del merge.
+- **No verificado:** una sesión nueva con la versión corta del hook (la larga sí se vio correr al reanudar esta sesión).
 
 **Revisión rápida**
 
 | Paso | Dónde | Qué hacer | Qué tendría que pasar |
 |---|---|---|---|
 | 1 | Una sesión nueva de Claude Code en el repo, en esta rama | Preguntar "¿qué dice la pregunta P-01 y qué tarea frena?" sin pedirle que lea nada | Responde con P-01 y AUT-05 sin abrir archivos (si Claude Code pide confiar en los hooks del proyecto, aceptar) |
-| 2 | La misma sesión | Escribir `/tarea GEN-03` | Muestra la nota, avisa si GEN-01 no está `hecha` y termina con "Notas leídas" |
+| 2 | La misma sesión | Escribir `/tarea GEN-03` | Avisa si GEN-01 no está `hecha`, muestra "Notas leídas" y lee el archivo de contexto entero |
 | 3 | Este PR | Mirar la sección "Notas leídas" | Está, y la plantilla de PR la pide |
 
 Mirar en el código:
 
-- `.claude/hooks/session-start.mjs`: la lista `NOTES` y que siempre salga con código 0.
+- `.claude/hooks/session-start.mjs`: qué secciones imprime, `MAX_CHARS` y que siempre salga con código 0.
 - `.claude/skills/tarea/contexto.mjs`: cómo arma la lista de notas (links de la tarea + `BY_AREA`).
 
 ## Notas
