@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { getMovieById, getMovieSchedule } from '../api/movieApi';
 import { getAllGenres } from '../api/genreApi';
@@ -44,7 +44,7 @@ const MovieDetailPage = () => {
     const [params, setParams] = useSearchParams();
     const navigate = useNavigate();
     const session = useSession();
-    const [today] = useState(() => new Date());
+    const today = new Date();
     const selectedDate = params.get('dia');
     const selectDate = (date) => setParams({ dia: date }, { replace: true });
 

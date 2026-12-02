@@ -3,7 +3,7 @@ id: FND-05
 titulo: "Cerrar los repos viejos e invitar a Juan"
 epica: FND
 tipo: chore
-estado: pendiente
+estado: bloqueada
 depende_de: [FND-03]
 orden: 5
 archivos: []
@@ -16,11 +16,11 @@ actualizado: 2026-12-01
 
 ## Descripción
 
-Después de la exposición de Juan: traer al monorepo lo que haya cambiado en `CinemAPI` / `CinemAPIFront`, archivar esos repos (sin borrarlos), con un README que apunte al monorepo, e invitar a Juan como colaborador.
+Decidido por Thiago (2026-12-02): desde ahora el único repo que vale es el monorepo y los repos viejos no se vuelven a usar ni se traen al monorepo. Juan prepara su recuperatorio (en unos 15 días) con su propio repo y su computadora. Después de eso: archivar `CinemAPI` y `CinemAPIFront` (sin borrarlos), con un README que apunte al monorepo, e invitar a Juan cuando vaya a trabajar en el monorepo.
 
 ## Criterios de aceptación
 
-- [ ] Los commits nuevos de los repos viejos están en el monorepo (filter-repo + merge, o cherry-pick a la carpeta correspondiente).
+- [x] ~~Traer al monorepo los commits nuevos de los repos viejos~~: no se hace (decisión del 2026-12-02).
 - [ ] `CinemAPI` y `CinemAPIFront` archivados, con un aviso en el README.
 - [ ] Juan invitado al monorepo y con el vault leído.
 
@@ -43,5 +43,5 @@ Después de la exposición de Juan: traer al monorepo lo que haya cambiado en `C
 ## Notas
 
 - Bloqueada hasta después de la exposición de Juan (P-09).
-- La exposición de Juan es el 2026-12-01 a las 20 h (P-09): la tarea se toma después.
+- Bloqueada hasta el recuperatorio de Juan (unos 15 días desde el 2026-12-01): hasta entonces usa los repos viejos.
 - PR:

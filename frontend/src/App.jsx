@@ -7,7 +7,6 @@ import { ROLES, STAFF_ROLES, homePathFor } from "./auth/roles";
 import { useSession } from "./hooks/useSession";
 import AppLayout from "./components/Layout/AppLayout";
 import PublicLayout from "./components/Layout/PublicLayout";
-import LegacyMovieRedirect from "./components/routes/LegacyMovieRedirect";
 import BillboardPage from "./pages/BillboardPage";
 import MovieDetailPage from "./pages/MovieDetailPage";
 
@@ -59,7 +58,6 @@ const App = () => {
             <Route path="/panel" element={<ProtectedRoute roles={[ROLES.client]}><PublicLayout /></ProtectedRoute>}>
                 <Route index element={<Navigate to="/cartelera" replace />} />
                 <Route path="cartelera" element={<Navigate to="/cartelera" replace />} />
-                <Route path="peliculas/:movieId" element={<LegacyMovieRedirect />} />
                 <Route path="funciones/:showtimeId/comprar" element={<PurchasePage />} />
                 <Route path="mis-entradas" element={<MyPurchases />} />
                 <Route path="perfil" element={<Profile />} />

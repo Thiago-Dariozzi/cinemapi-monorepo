@@ -3,7 +3,7 @@ id: FND-11
 titulo: "Registrar las respuestas a las preguntas abiertas del 2026-12-01"
 epica: FND
 tipo: docs
-estado: en revision
+estado: hecha
 depende_de: [BCK-01]
 orden: 62
 archivos: ["brain/"]

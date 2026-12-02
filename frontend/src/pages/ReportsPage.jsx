@@ -35,7 +35,7 @@ const OccupancySection = ({ occupancy }) => {
 };
 
 const ReportsPage = () => {
-    const [today] = useState(() => new Date());
+    const today = new Date();
     const presets = rangePresets(today);
     const [range, setRange] = useState(() => {
         const preset = presets.find((p) => p.label === DEFAULT_PRESET_LABEL);
