@@ -3,7 +3,7 @@ id: BCK-01
 titulo: "Auditar el back contra la cátedra de backend"
 epica: BCK
 tipo: docs
-estado: en revision
+estado: hecha
 depende_de: [FND-03]
 orden: 40
 archivos: ["brain/05-catedra/catedra-backend.md", "brain/05-catedra/dotnet-oficial.md", "brain/06-preguntas-abiertas/preguntas-abiertas.md", "brain/08-backlog/"]
@@ -21,7 +21,7 @@ Auditar el back contra los apuntes de la cátedra de backend ([[catedra-backend]
 ## Criterios de aceptación
 
 - [x] P-02 resuelta (apuntes en `05-catedra/catedra-backend.md`).
-- [x] Hallazgos convertidos en tareas: [[BCK-02]] a [[BCK-04]] listas para tomar; [[BCK-05]] a [[BCK-13]] bloqueadas por su pregunta abierta.
+- [x] Hallazgos convertidos en tareas: [[BCK-02]] a [[BCK-04]] listas para tomar; BCK-05 a [[BCK-13]] bloqueadas por su pregunta abierta. Las respuestas (2026-12-01) están en [[0025-back-que-se-toma-de-la-catedra]]: se descartaron BCK-05, BCK-06, BCK-08, BCK-10 y BCK-11.
 - [x] Fuentes oficiales para lo que la cátedra no cubre en [[dotnet-oficial]], cada una con su link.
 
 ## Hallazgos (auditoría del 2026-12-01)
@@ -45,15 +45,15 @@ Auditar el back contra los apuntes de la cátedra de backend ([[catedra-backend]
 
 **Choques con un ADR o una convención** → pregunta abierta + tarea bloqueada:
 
-| Tema | Pregunta | Tarea |
+| Tema | Pregunta | Tarea (decisión del 2026-12-01) |
 |---|---|---|
-| BCrypt vs `PasswordHasher` | P-10 | [[BCK-05]] |
-| Servicios sin interfaz | P-11 | [[BCK-06]] |
+| BCrypt vs `PasswordHasher` | P-10 | ~~BCK-05~~ descartada ([[0025-back-que-se-toma-de-la-catedra]]) |
+| Servicios sin interfaz | P-11 | ~~BCK-06~~ descartada ([[0025-back-que-se-toma-de-la-catedra]]) |
 | Campos `_x` vs constructores primarios | P-12 | [[BCK-07]] |
-| `IBaseRepository` con `Get<TId>`/`Update`/`Delete` | P-13 | [[BCK-08]] |
+| `IBaseRepository` con `Get<TId>`/`Update`/`Delete` | P-13 | ~~BCK-08~~ descartada ([[0025-back-que-se-toma-de-la-catedra]]) |
 | Estructura de la autenticación | P-14 | [[BCK-09]] |
-| FluentAssertions, Moq y EF InMemory | P-15 | [[BCK-10]] |
-| `Application/Models` vs `Application/DTOs` | P-16 | [[BCK-11]] |
+| FluentAssertions, Moq y EF InMemory | P-15 | ~~BCK-10~~ descartada ([[0025-back-que-se-toma-de-la-catedra]]) |
+| `Application/Models` vs `Application/DTOs` | P-16 | ~~BCK-11~~ descartada ([[0025-back-que-se-toma-de-la-catedra]]) |
 | API externa con `IHttpClientFactory` y Polly | P-17 | [[BCK-12]] |
 | Deploy en Azure | P-07 | [[BCK-13]] |
 

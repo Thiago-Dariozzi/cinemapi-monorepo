@@ -73,6 +73,9 @@ Quien revisa no repite lo mecánico: mira que el CI esté en verde, prueba los p
 
 - [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/) en español, con el ID de la tarea en el alcance: `feat(BAS-02): toasts con react-toastify`.
 - **Sin coautoría de LLMs**: ni `Co-Authored-By` de un modelo ni líneas del tipo "Generated with" ([[0003-commits-sin-coautoria-de-llms]]).
+- **Autor**: la persona que trabaja, Thiago o Juan, también cuando el commit lo hace Claude (P-08, decidido el 2026-12-01). En una sesión de Claude en la nube, al empezar se le dice quién trabaja y Claude configura git con ese nombre y el email *noreply* de GitHub, así no queda un email personal en el repo:
+  - Thiago: `Thiago Dariozzi` · `179756719+Thiago-Dariozzi@users.noreply.github.com`
+  - Juan: su nombre · `184786433+JuanVilla7@users.noreply.github.com`
 
 ## Cómo se cambia una decisión
 

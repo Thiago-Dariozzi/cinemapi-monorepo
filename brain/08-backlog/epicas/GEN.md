@@ -18,6 +18,7 @@ El estado de cada tarea vive en su propia nota (no se repite acá).
 | [[GEN-03]] | EntityCard con Card, Badge y ConfirmModal |
 | [[GEN-04]] | EntityGrid con Row/Col y estados de carga, vacío y error |
 | [[GEN-05]] | Hooks de datos con toasts (sin fallos silenciosos) |
+| [[GEN-06]] | Tema oscuro de Bootstrap en toda la app |
 
 ```dataview
 TABLE titulo, estado, depende_de

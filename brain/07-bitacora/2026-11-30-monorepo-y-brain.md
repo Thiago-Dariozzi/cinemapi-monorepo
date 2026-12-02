@@ -33,5 +33,5 @@ actualizado: 2026-11-30
 - **GitHub (lo hace Thiago):** cambiar la rama por defecto a `main` (Settings → General) y borrar las ramas `fnd-01-monorepo` y `fnd-07-guia-de-revision`. Recomendado: proteger `main` para que solo acepte PR. Hasta que `main` sea la rama por defecto, GitHub no muestra la plantilla de PR sola.
 - **Tests del back**: resuelto con el CI ([[FND-04]]); ya no hace falta Remote Control para eso. Lo único que la IA en la nube no puede hacer es probar la app contra el back real: eso queda en la revisión rápida.
 - **Juan**: tiene una exposición con los repos viejos, que no se tocan hasta después. Después, invitarlo al monorepo como colaborador ([[FND-05]], P-09).
-- **Preguntas abiertas** que frenan tareas: P-01 (¿la contraseña exige un número?) → [[AUT-05]]; P-05 (¿ThemeContext?) → [[AUT-06]]; P-06 (pantallas del mobile) → [[MOB-02]]. Resto en [[preguntas-abiertas]].
+- **Preguntas abiertas** que frenan tareas: P-01 (¿la contraseña exige un número?) → [[AUT-05]]; P-05 (¿ThemeContext?) → AUT-06 (descartada, ADR-0027); P-06 (pantallas del mobile) → [[MOB-02]]. Resto en [[preguntas-abiertas]].
 - **Próximo en el backlog:** [[BAS-03]] (ConfirmModal), [[BAS-04]] (PageNotFound) y [[BAS-05]] (validations). También queda [[FND-06]] (validar el vault).

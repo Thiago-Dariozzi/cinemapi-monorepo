@@ -30,7 +30,7 @@ actualizado: 2026-11-30
 
 ## Decisiones tomadas (no cambiar sin pedido explícito)
 
-Registradas como ADR: [[0005-backend-services-repositories-controllers]], [[0006-autenticacion-jwt-propio-y-roles]], [[0007-baja-logica-con-isactive]], [[0008-errores-como-problemdetails]].
+Registradas como ADR: [[0005-backend-services-repositories-controllers]], [[0006-autenticacion-jwt-propio-y-roles]], [[0007-baja-logica-con-isactive]], [[0008-errores-como-problemdetails]], [[0025-back-que-se-toma-de-la-catedra]], [[0026-back-comentarios-puntuales-en-ingles]] y [[0028-deploy-en-azure]].
 
 
 - Se mantiene el estilo **Services + Repositories + Controllers**. No introducir MediatR, CQRS, AutoMapper, FluentValidation ni otras librerías "de arquitectura": se usan las herramientas que trae .NET (DataAnnotations, `IExceptionHandler`, `ProblemDetails`, mapeo manual).
@@ -38,7 +38,8 @@ Registradas como ADR: [[0005-backend-services-repositories-controllers]], [[0006
 - Los Ids son `Guid` generados en el servicio, nunca confiados del cliente.
 - Soft delete con `IsActive` en todas las entidades.
 - Identificadores (clases, métodos, variables, rutas) en **inglés**. Mensajes al usuario en **español**.
-- Comentarios: solo para explicar el **porqué** (no el qué). Idioma de los comentarios del back: [A DEFINIR] ([[preguntas-abiertas]]); hasta definirlo, no borrar comentarios existentes en masa.
+- Comentarios: solo los puntuales que explican un **porqué** que el código no muestra, y en **inglés** ([[0026-back-comentarios-puntuales-en-ingles]], [[BCK-14]]).
+- Qué se toma de la cátedra de backend y qué no: [[0025-back-que-se-toma-de-la-catedra]]. Inyección por constructor con campos `private readonly _x` ([[BCK-07]]); la generación del token pasa a Infrastructure ([[BCK-09]]).
 
 ## Convenciones decididas en la auditoría (`_fuentes/backend-auditoria.md`)
 

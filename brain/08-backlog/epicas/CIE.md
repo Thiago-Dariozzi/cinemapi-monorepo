@@ -17,6 +17,7 @@ El estado de cada tarea vive en su propia nota (no se repite acá).
 | [[CIE-02]] | utils y helpers revisados |
 | [[CIE-03]] | index.css: borrar lo que ya no se usa |
 | [[CIE-04]] | README, tests y auditoría final contra la cátedra |
+| [[CIE-05]] | Deploy del front en Azure Static Web App |
 
 ```dataview
 TABLE titulo, estado, depende_de
