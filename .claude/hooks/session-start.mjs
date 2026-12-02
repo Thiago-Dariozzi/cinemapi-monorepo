@@ -70,6 +70,12 @@ const openQuestions = () => {
   return `${open.replace(/^# .*\n+/, "## Preguntas abiertas (no se inventa: se pregunta; las resueltas están en la nota)\n\n")}`;
 };
 
+const professorsFeedback = () => {
+  const text = read("brain/05-catedra/devolucion-profesores-2026-12-01.md");
+  if (!text) return missing("brain/05-catedra/devolucion-profesores-2026-12-01.md");
+  return stripFrontmatter(text).replace(/^# .*\n+/, "## Devolución de los profesores (criterio para todo el código)\n\n");
+};
+
 const activeTasks = () => {
   const dir = path.join(root, TASKS_DIR);
   if (!existsSync(dir)) return missing(TASKS_DIR);
@@ -94,6 +100,7 @@ const main = () => {
     "Para trabajar en una tarea, usá primero la skill /tarea <ID>: carga la tarea, lo que cita, visión, glosario y cómo trabajar.",
     readingOrder(),
     decisions(),
+    professorsFeedback(),
     openQuestions(),
     activeTasks(),
   ].join("\n\n");

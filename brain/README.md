@@ -39,7 +39,7 @@ Este vault de Obsidian es la **fuente de verdad** del proyecto ([[0002-brain-com
 | `02-dominio/` | [[entidades-y-estados]], [[reglas-de-compra]], [[reglas-de-catalogo]], [[reglas-de-usuarios-y-roles]] |
 | `03-decisiones/` | ADR numerados + [[indice-decisiones]] |
 | `04-arquitectura/` | [[stack]], [[backend]], [[frontend]], [[mobile]], [[contrato-api]], [[testing-backend]], [[testing-frontend]], [[segundo-cerebro]] |
-| `05-catedra/` | [[catedra-frontend]] (literal), [[react-oficial]], [[catedra-backend]] (literal), [[dotnet-oficial]] |
+| `05-catedra/` | [[catedra-frontend]] (literal), [[react-oficial]], [[catedra-backend]] (literal), [[dotnet-oficial]], [[consigna-entrega-final]], [[devolucion-profesores-2026-12-01]] |
 | `06-preguntas-abiertas/` | [[preguntas-abiertas]]: todo lo `[A DEFINIR]` |
 | `07-bitacora/` | Una nota por sesión con cambios relevantes |
 | `08-backlog/` | [[backlog]], épicas y tareas (el estado vive en el frontmatter de cada tarea) |
