@@ -2,7 +2,6 @@ using Application.DTOs.Screens;
 using Application.Services;
 using CinemAPI.Tests.Fakes;
 using Domain.Entities;
-using Domain.Exceptions;
 
 namespace CinemAPI.Tests.Application.Services;
 
@@ -40,11 +39,11 @@ public sealed class ScreenServiceTests
     [Theory]
     [InlineData(9, 12)] // se va la fila J
     [InlineData(10, 11)] // se va la butaca 12
-    public async Task Update_ShrinkingOverASoldSeatOfAFutureShowtime_ThrowsConflict(int rows, int seatsPerRow)
+    public async Task Update_ShrinkingOverASoldSeatOfAFutureShowtime_FailsConflict(int rows, int seatsPerRow)
     {
         SeedSoldSeat(Now.AddDays(1), row: 10, number: 12);
 
-        await Assert.ThrowsAsync<ScreenConflictException>(() => _sut.UpdateAsync(_screen.Id, new UpdateScreenRequest("Sala 1", rows, seatsPerRow), Ct));
+        ResultAssert.Fails(await _sut.UpdateAsync(_screen.Id, new UpdateScreenRequest("Sala 1", rows, seatsPerRow), Ct), 409);
         Assert.Equal((10, 12), (_screen.Rows, _screen.SeatsPerRow));
     }
 
@@ -53,31 +52,31 @@ public sealed class ScreenServiceTests
     {
         SeedSoldSeat(Now.AddDays(-1), row: 10, number: 12);
 
-        await _sut.UpdateAsync(_screen.Id, new UpdateScreenRequest("Sala 1", 5, 5), Ct);
+        ResultAssert.Succeeds(await _sut.UpdateAsync(_screen.Id, new UpdateScreenRequest("Sala 1", 5, 5), Ct));
 
         Assert.Equal((5, 5), (_screen.Rows, _screen.SeatsPerRow));
     }
 
     [Fact]
-    public async Task Delete_WithSoldSeatsForAFutureShowtime_ThrowsConflict()
+    public async Task Delete_WithSoldSeatsForAFutureShowtime_FailsConflict()
     {
         SeedSoldSeat(Now.AddDays(1), row: 1, number: 1);
 
-        await Assert.ThrowsAsync<ScreenConflictException>(() => _sut.DeleteAsync(_screen.Id, Ct));
+        ResultAssert.Fails(await _sut.DeleteAsync(_screen.Id, Ct), 409);
         Assert.True(_screen.IsActive);
     }
 
     [Fact]
-    public async Task Delete_WithAFutureShowtimeWithoutSales_ThrowsConflict()
+    public async Task Delete_WithAFutureShowtimeWithoutSales_FailsConflict()
     {
         var showtime = SeedShowtime(Now.AddHours(1));
 
-        var ex = await Assert.ThrowsAsync<ScreenConflictException>(() => _sut.DeleteAsync(_screen.Id, Ct));
-        Assert.Contains("funciones próximas", ex.Message, StringComparison.Ordinal);
+        var error = ResultAssert.Fails(await _sut.DeleteAsync(_screen.Id, Ct), 409);
+        Assert.Contains("funciones próximas", error, StringComparison.Ordinal);
         Assert.True(_screen.IsActive);
 
         showtime.IsActive = false;
-        await _sut.DeleteAsync(_screen.Id, Ct);
+        ResultAssert.Succeeds(await _sut.DeleteAsync(_screen.Id, Ct));
         Assert.False(_screen.IsActive);
     }
 
@@ -86,7 +85,7 @@ public sealed class ScreenServiceTests
     {
         SeedSoldSeat(Now.AddMinutes(-1), row: 1, number: 1);
 
-        await _sut.DeleteAsync(_screen.Id, Ct);
+        ResultAssert.Succeeds(await _sut.DeleteAsync(_screen.Id, Ct));
 
         Assert.False(_screen.IsActive);
     }

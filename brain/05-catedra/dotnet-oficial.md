@@ -1,7 +1,7 @@
 ---
 tipo: catedra
 descripcion: Reglas de la documentación oficial de .NET (learn.microsoft.com) para lo que la cátedra de backend no cubre o deja abierto. Cada regla con su link.
-actualizado: 2026-12-01
+actualizado: 2026-12-02
 ---
 
 # .NET oficial (lo que la cátedra de backend no cubre)
@@ -12,7 +12,7 @@ Prioridad: [[catedra-backend]] **gana** sobre esta nota, salvo lo que diga un AD
 
 | Tema | Regla | Fuente |
 |---|---|---|
-| Errores de la API | Las respuestas de error usan ProblemDetails: `AddProblemDetails()` registra el servicio por defecto y los `IExceptionHandler` registrados se ejecutan desde `UseExceptionHandler`. Es lo que hace `GlobalExceptionHandler` ([[0008-errores-como-problemdetails]]) | https://learn.microsoft.com/en-us/aspnet/core/web-api/handle-errors · https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling |
+| Errores de la API | Las respuestas de error usan ProblemDetails: `AddProblemDetails()` registra el servicio por defecto, `UseExceptionHandler` responde el 500 inesperado y `UseStatusCodePages` las respuestas sin cuerpo. Desde el controller, `Problem(detail, statusCode)` arma un ProblemDetails con el mensaje ([[0029-errores-con-resultados-y-problem]]) | https://learn.microsoft.com/en-us/aspnet/core/web-api/handle-errors · https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling |
 | Async | No bloquear con `Task.Wait` ni `Task<TResult>.Result`. "Usar `async void` es SIEMPRE una mala práctica en ASP.NET Core" | https://learn.microsoft.com/en-us/aspnet/core/fundamentals/best-practices |
 | Inyección de dependencias | `AddScoped` registra el servicio con el ciclo de vida de una request (cátedra §4: repositorios y servicios con `AddScoped`) | https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection |
 | Configuración | El patrón Options usa clases para dar acceso tipado a grupos de configuración (`IOptions<T>`), como pide la cátedra §8 para las opciones del JWT | https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/options |

@@ -9,10 +9,10 @@ description: Reglas de Clean Architecture de CinemAPI (Domain, Application/Servi
 
 | Capa | Contiene | NO contiene |
 |---|---|---|
-| **Domain** | Entidades (`Movie`, `Showtime`, ...), interfaces de repositorio (`IShowtimeRepository`), excepciones de dominio, reglas e invariantes de la entidad | EF Core, atributos `[Table]`/`[JsonProperty]`, DTOs, servicios, logging |
-| **Application** | Servicios (`ShowtimeService`), interfaces de servicio (`IShowtimeService`), DTOs de request/response, mapeos entidad↔DTO, `DependencyInjection.cs` con `AddApplication()` | `CinemAPIContext`, `HttpContext`, `IActionResult`, SQL |
+| **Domain** | Entidades (`Movie`, `Showtime`, ...), interfaces de repositorio (`IShowtimeRepository`), reglas e invariantes de la entidad | EF Core, atributos `[Table]`/`[JsonProperty]`, DTOs, servicios, logging |
+| **Application** | Servicios (`ShowtimeService`), `ServiceResult`, interfaces de servicio (`IShowtimeService`), DTOs de request/response, mapeos entidad↔DTO, `DependencyInjection.cs` con `AddApplication()` | `CinemAPIContext`, `HttpContext`, `IActionResult`, SQL |
 | **Infrastructure** | `CinemAPIContext`, configuraciones `IEntityTypeConfiguration<T>`, repositorios, migraciones, `DbSeeder`, `DependencyInjection.cs` con `AddInfrastructure(IConfiguration)` | Reglas de negocio (validar solapamientos, duplicados, etc.) |
-| **WebApi** | Controllers, `GlobalExceptionHandler`, configuración de CORS/OpenAPI, `Program.cs` | Lógica de negocio, acceso directo a repositorios o al contexto |
+| **WebApi** | Controllers, configuración de ProblemDetails, CORS y OpenAPI, `Program.cs` | Lógica de negocio, acceso directo a repositorios o al contexto |
 
 ## Estructura objetivo
 
@@ -20,13 +20,12 @@ description: Reglas de Clean Architecture de CinemAPI (Domain, Application/Servi
 Domain/
   Entities/            Movie.cs, Showtime.cs, ...
   Interfaces/          IBaseRepository.cs, IShowtimeRepository.cs, ...
-  Exceptions/          DomainException.cs (base), ShowtimeConflictException.cs, NotFoundException.cs, ...
 Application/
   DTOs/
     Showtimes/         CreateShowtimeRequest.cs, UpdateShowtimeRequest.cs, ShowtimeResponse.cs
   Interfaces/          IShowtimeService.cs, ...
   Mappings/            ShowtimeMappings.cs   (métodos de extensión ToResponse / ToEntity)
-  Services/            ShowtimeService.cs, ...
+  Services/            ShowtimeService.cs, ServiceResult.cs, ServiceResultOfT.cs, ...
   DependencyInjection.cs
 Infrastructure/
   Configurations/      ShowtimeConfiguration.cs, ...
@@ -37,7 +36,6 @@ Infrastructure/
   DependencyInjection.cs
 WebApi/
   Controllers/
-  ErrorHandling/GlobalExceptionHandler.cs
   Program.cs
 ```
 
@@ -74,17 +72,17 @@ public static class ShowtimeMappings
 public interface IShowtimeService
 {
     Task<IReadOnlyList<ShowtimeResponse>> GetAllAsync(CancellationToken ct);
-    Task<ShowtimeResponse> GetByIdAsync(Guid id, CancellationToken ct);       // tira NotFoundException
-    Task<ShowtimeResponse> CreateAsync(CreateShowtimeRequest request, CancellationToken ct);
-    Task UpdateAsync(Guid id, UpdateShowtimeRequest request, CancellationToken ct);
-    Task DeleteAsync(Guid id, CancellationToken ct);
+    Task<ServiceResult<ShowtimeResponse>> GetByIdAsync(Guid id, CancellationToken ct);   // 404 si no existe
+    Task<ServiceResult<ShowtimeResponse>> CreateAsync(CreateShowtimeRequest request, CancellationToken ct);
+    Task<ServiceResult> UpdateAsync(Guid id, UpdateShowtimeRequest request, CancellationToken ct);
+    Task<ServiceResult> DeleteAsync(Guid id, CancellationToken ct);
 }
 ```
 
 - El servicio recibe DTOs y devuelve DTOs; las entidades no salen de Application.
 - Reglas de negocio (solapamiento de funciones, género duplicado, género con películas) viven en el servicio o en la entidad, nunca en el controller ni en el repositorio.
 - Update: traer la entidad (trackeada), aplicar cambios, guardar. Nada de reemplazar la entidad entera con lo que manda el cliente.
-- "No existe" → `NotFoundException`; regla de negocio violada → excepción de dominio específica (heredan de `DomainException`).
+- "No existe" → `ServiceResult.NotFound`; regla de negocio violada → `ServiceResult.Conflict` / `BadRequest` / `Forbidden` con el mensaje para el usuario.
 
 ## Controllers delgados
 
@@ -98,49 +96,39 @@ public sealed class ShowtimeController(IShowtimeService showtimeService) : Contr
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<ShowtimeResponse>> Create(CreateShowtimeRequest request, CancellationToken ct)
     {
-        var created = await showtimeService.CreateAsync(request, ct);
-        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+        var result = await showtimeService.CreateAsync(request, ct);
+        return result.Value is { } created
+            ? CreatedAtAction(nameof(GetById), new { id = created.Id }, created)
+            : Problem(detail: result.Error, statusCode: result.Status);
     }
 }
 ```
 
-- Sin `try/catch`, sin `if` de negocio, sin chequeo previo de existencia (lo hace el servicio).
+- Sin `try/catch`, sin `if` de negocio, sin chequeo previo de existencia (lo hace el servicio): solo `Ok` / `CreatedAtAction` / `NoContent` o `Problem(...)` según el resultado.
 - Inyectar la **interfaz** del servicio, no la clase concreta.
 - Tipar el retorno (`ActionResult<T>`) y documentar códigos con `ProducesResponseType`.
 
-## Manejo global de errores
+## Errores (ADR-0029)
+
+El servicio devuelve un `ServiceResult` (o `ServiceResult<T>` con el valor) y el controller responde con lo que trae ASP.NET Core. No hay excepciones propias ni `IExceptionHandler` propio.
 
 ```csharp
-// WebApi/ErrorHandling/GlobalExceptionHandler.cs
-internal sealed class GlobalExceptionHandler(IProblemDetailsService problemDetails, ILogger<GlobalExceptionHandler> logger)
-    : IExceptionHandler
+// Application/Services/ShowtimeService.cs
+var showtime = await showtimeRepository.GetByIdAsync(id, ct);
+if (showtime is null)
 {
-    public async ValueTask<bool> TryHandleAsync(HttpContext http, Exception ex, CancellationToken ct)
-    {
-        var (status, title) = ex switch
-        {
-            NotFoundException => (StatusCodes.Status404NotFound, "Recurso no encontrado"),
-            ShowtimeConflictException or GenreConflictException => (StatusCodes.Status409Conflict, "Conflicto"),
-            DomainException => (StatusCodes.Status400BadRequest, "Regla de negocio no cumplida"),
-            _ => (StatusCodes.Status500InternalServerError, "Error inesperado")
-        };
-        if (status == StatusCodes.Status500InternalServerError)
-        {
-            logger.LogError(ex, "Unhandled exception");
-        }
-
-        http.Response.StatusCode = status;
-        return await problemDetails.TryWriteAsync(new()
-        {
-            HttpContext = http,
-            ProblemDetails = { Status = status, Title = title, Detail = status == 500 ? null : ex.Message }
-        });
-    }
+    return ServiceResult.NotFound("la función", id);   // 404
 }
-// Program.cs: builder.Services.AddProblemDetails(); builder.Services.AddExceptionHandler<GlobalExceptionHandler>(); app.UseExceptionHandler();
+// ServiceResult.Conflict("...") → 409, BadRequest / InvalidReference → 400, Forbidden → 403, Unauthorized → 401
+return showtime.ToResponse();                          // éxito: conversión implícita a ServiceResult<T>
 ```
 
-Ojo: el front hoy lee el error con `response.text()`. Pasar a ProblemDetails es un cambio de contrato → actualizar el front para leer `detail` del JSON.
+```csharp
+// Program.cs: AddProblemDetails() + UseExceptionHandler() + UseStatusCodePages() para el 500 inesperado,
+// el 401/403 de [Authorize] y las rutas inexistentes. Todo sale como ProblemDetails con el mensaje en "detail".
+```
+
+Un índice único que rechaza el guardado no es una excepción para el servicio: `IUnitOfWork.TrySaveChangesAsync` devuelve `false` y el servicio responde 409.
 
 ## Composition root
 
@@ -157,8 +145,8 @@ Cada proyecto registra lo suyo en su `DependencyInjection.cs`. `Program.cs` no c
 | Violación | Señal | Corrección |
 |---|---|---|
 | Entidad expuesta en la API | `[FromBody] Showtime`, `return Ok(showtime)` | Request/Response DTOs + mapeo en Application |
-| try/catch de negocio en controller | `catch (GenreConflictException ex) { return Conflict(...) }` | `GlobalExceptionHandler` + ProblemDetails |
-| Controller valida existencia | `GetById` + `NotFound()` antes de `Update`/`Delete` | El servicio tira `NotFoundException` |
+| Excepciones propias para errores de negocio | `throw new GenreConflictException(...)` + handler global | `ServiceResult.Conflict(...)` y `Problem(...)` en el controller |
+| Controller valida existencia | `GetById` + `NotFound()` antes de `Update`/`Delete` | El servicio devuelve `ServiceResult.NotFound` |
 | Controller depende de clase concreta | `ShowtimeService _showtimeService` | `IShowtimeService` registrado en `AddApplication()` |
 | DI y configuración en `Program.cs` | `AddScoped<IUserRepository, UserRepository>()` en Program | `AddInfrastructure(configuration)` |
 | Configuración EF en el contexto | `OnModelCreating` gigante | `IEntityTypeConfiguration<T>` + `ApplyConfigurationsFromAssembly` |

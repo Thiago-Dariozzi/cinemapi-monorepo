@@ -64,9 +64,10 @@ El patrón correcto para Update:
 
 ```csharp
 // Servicio
-var showtime = await _showtimes.GetByIdAsync(id, ct) ?? throw new NotFoundException("Función", id);
+var showtime = await _showtimes.GetByIdAsync(id, ct);
+if (showtime is null) return ServiceResult.NotFound("la función", id);
 showtime.Reschedule(request.StartTime!.Value, request.Price);   // o asignar propiedades si aún no hay métodos
-await ValidateNoOverlapAsync(showtime, ct);
+if (await ValidateNoOverlapAsync(showtime, ct) is { IsSuccess: false } overlap) return overlap;
 await _unitOfWork.SaveChangesAsync(ct);
 ```
 

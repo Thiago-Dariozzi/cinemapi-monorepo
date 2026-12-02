@@ -1,9 +1,9 @@
 using Application.DTOs.Purchases;
 using Application.Interfaces;
 using Application.Services;
+using CinemAPI.Tests.Application.Services;
 using CinemAPI.Tests.Fakes;
 using Domain.Entities;
-using Domain.Exceptions;
 using Domain.Models;
 using Infrastructure.Repositories;
 
@@ -16,10 +16,10 @@ public sealed class PurchaseIntegrationTests(SqlServerDatabaseFixture database)
     private static readonly CancellationToken Ct = CancellationToken.None;
     private static readonly DateTime Tomorrow = DateTime.Now.Date.AddDays(1).AddHours(20);
 
-    // Otra compra de la misma butaca se guarda entre la validación del servicio y su SaveChanges: el
-    // índice único la frena y el cliente recibe el 409 de butaca tomada, no un 500.
+    // Another purchase of the same seat is saved between the service's check and its save: the unique index
+    // stops it and the client gets the seat-taken 409, not a 500.
     [Fact]
-    public async Task PurchaseService_Create_WhenAConcurrentPurchaseWinsTheRace_ThrowsSeatConflict()
+    public async Task PurchaseService_Create_WhenAConcurrentPurchaseWinsTheRace_FailsWithSeatConflict()
     {
         var (showtime, buyer, rival) = await SeedShowtimeAndClientsAsync();
         var winner = NewPurchase(showtime, rival, (4, 7));
@@ -31,10 +31,10 @@ public sealed class PurchaseIntegrationTests(SqlServerDatabaseFixture database)
             new ScreenRepository(context), new TicketRepository(context), new FeeRepository(context),
             new FakeCurrentUser().As(buyer), TimeProvider.System, raceBeforeSave);
 
-        var ex = await Assert.ThrowsAsync<SeatConflictException>(
-            () => sut.CreateAsync(new CreatePurchaseRequest(showtime.Id, [new SeatRequest(4, 7)]), Ct));
+        var error = ResultAssert.Fails(
+            await sut.CreateAsync(new CreatePurchaseRequest(showtime.Id, [new SeatRequest(4, 7)]), Ct), 409);
 
-        Assert.IsType<UniqueConstraintConflictException>(ex.InnerException);
+        Assert.Equal("Alguna de las butacas elegidas se acaba de vender. Actualizá el mapa y elegí otras.", error);
         await using var verify = database.CreateContext();
         Assert.Equal([new Seat(4, 7)], await new TicketRepository(verify).GetTakenSeatsAsync(showtime.Id, Ct));
     }
@@ -152,7 +152,13 @@ public sealed class PurchaseIntegrationTests(SqlServerDatabaseFixture database)
             return await inner.SaveChangesAsync(cancellationToken);
         }
 
-        public Task ExecuteInTransactionAsync(Func<CancellationToken, Task> work, CancellationToken cancellationToken) =>
+        public async Task<bool> TrySaveChangesAsync(CancellationToken cancellationToken)
+        {
+            await concurrentRequest();
+            return await inner.TrySaveChangesAsync(cancellationToken);
+        }
+
+        public Task<bool> ExecuteInTransactionAsync(Func<CancellationToken, Task<bool>> work, CancellationToken cancellationToken) =>
             inner.ExecuteInTransactionAsync(work, cancellationToken);
     }
 }

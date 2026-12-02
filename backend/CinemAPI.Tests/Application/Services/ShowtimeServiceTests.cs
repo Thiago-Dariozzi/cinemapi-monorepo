@@ -2,7 +2,6 @@ using Application.DTOs.Showtimes;
 using Application.Services;
 using CinemAPI.Tests.Fakes;
 using Domain.Entities;
-using Domain.Exceptions;
 
 namespace CinemAPI.Tests.Application.Services;
 
@@ -51,22 +50,22 @@ public sealed class ShowtimeServiceTests
 
         if (shouldConflict)
         {
-            await Assert.ThrowsAsync<ShowtimeConflictException>(act);
+            ResultAssert.Fails(await act(), 409);
         }
         else
         {
-            await act();
+            ResultAssert.Succeeds(await act());
         }
     }
 
     [Theory]
     [InlineData(0)]  // 22:00: la película terminó, pero la sala está en limpieza
     [InlineData(14)] // 22:14: último minuto del buffer
-    public async Task Create_WhenStartsDuringCleaningBuffer_ThrowsShowtimeConflictException(int minutesAfterTen)
+    public async Task Create_WhenStartsDuringCleaningBuffer_ReturnsConflict(int minutesAfterTen)
     {
         var request = NewRequest(Day.AddHours(22).AddMinutes(minutesAfterTen));
 
-        await Assert.ThrowsAsync<ShowtimeConflictException>(() => _sut.CreateAsync(request, Ct));
+        ResultAssert.Fails(await _sut.CreateAsync(request, Ct), 409);
     }
 
     [Fact]
@@ -76,7 +75,7 @@ public sealed class ShowtimeServiceTests
         _screens.Seed(otherScreen);
         var request = NewRequest(Day.AddHours(20)) with { ScreenId = otherScreen.Id };
 
-        var created = await _sut.CreateAsync(request, Ct);
+        var created = ResultAssert.Succeeds(await _sut.CreateAsync(request, Ct));
 
         Assert.Contains(_showtimes.Stored, s => s.Id == created.Id);
     }
@@ -84,7 +83,7 @@ public sealed class ShowtimeServiceTests
     [Fact]
     public async Task Create_WhenSameTimeOnAnotherDay_DoesNotConflict()
     {
-        var created = await _sut.CreateAsync(NewRequest(Day.AddDays(1).AddHours(20)), Ct);
+        var created = ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(Day.AddDays(1).AddHours(20)), Ct));
 
         Assert.Contains(_showtimes.Stored, s => s.Id == created.Id);
     }
@@ -94,7 +93,7 @@ public sealed class ShowtimeServiceTests
     {
         _existing.IsActive = false;
 
-        var created = await _sut.CreateAsync(NewRequest(Day.AddHours(20)), Ct);
+        var created = ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(Day.AddHours(20)), Ct));
 
         Assert.Contains(_showtimes.Stored, s => s.Id == created.Id);
     }
@@ -102,7 +101,7 @@ public sealed class ShowtimeServiceTests
     [Fact]
     public async Task Create_GeneratesIdActivatesAndSavesOnce()
     {
-        var created = await _sut.CreateAsync(NewRequest(Day.AddHours(10)), Ct);
+        var created = ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(Day.AddHours(10)), Ct));
 
         Assert.NotEqual(Guid.Empty, created.Id);
         Assert.True(created.IsActive);
@@ -111,19 +110,19 @@ public sealed class ShowtimeServiceTests
 
     // Antes se informaba como conflicto (409); es un error del pedido (#11 de la auditoría).
     [Fact]
-    public async Task Create_WhenMovieDoesNotExist_ThrowsInvalidReferenceException()
+    public async Task Create_WhenMovieDoesNotExist_ReturnsBadRequest()
     {
         var request = NewRequest(Day.AddHours(10)) with { MovieId = Guid.NewGuid() };
 
-        await Assert.ThrowsAsync<InvalidReferenceException>(() => _sut.CreateAsync(request, Ct));
+        ResultAssert.Fails(await _sut.CreateAsync(request, Ct), 400);
     }
 
     [Fact]
-    public async Task Create_WhenScreenDoesNotExist_ThrowsInvalidReferenceException()
+    public async Task Create_WhenScreenDoesNotExist_ReturnsBadRequest()
     {
         var request = NewRequest(Day.AddHours(10)) with { ScreenId = Guid.NewGuid() };
 
-        await Assert.ThrowsAsync<InvalidReferenceException>(() => _sut.CreateAsync(request, Ct));
+        ResultAssert.Fails(await _sut.CreateAsync(request, Ct), 400);
         Assert.Equal(0, _unitOfWork.SaveCount);
     }
 
@@ -140,20 +139,20 @@ public sealed class ShowtimeServiceTests
 
         if (shouldConflict)
         {
-            await Assert.ThrowsAsync<ShowtimeConflictException>(act);
+            ResultAssert.Fails(await act(), 409);
         }
         else
         {
-            await act();
+            ResultAssert.Succeeds(await act());
         }
     }
 
     [Fact]
-    public async Task Create_WhenNewShowtimeCrossesMidnightIntoNextDayShowtime_ThrowsShowtimeConflictException()
+    public async Task Create_WhenNewShowtimeCrossesMidnightIntoNextDayShowtime_ReturnsConflict()
     {
         SeedShowtime(Day.AddDays(1).AddMinutes(30)); // 00:30 del día siguiente
 
-        await Assert.ThrowsAsync<ShowtimeConflictException>(() => _sut.CreateAsync(NewRequest(Day.AddHours(23)), Ct));
+        ResultAssert.Fails(await _sut.CreateAsync(NewRequest(Day.AddHours(23)), Ct), 409);
     }
 
     // Bug #5: antes una película dada de baja contaba como 0 minutos y la sala quedaba "libre".
@@ -165,25 +164,24 @@ public sealed class ShowtimeServiceTests
         var showtime = new Showtime { Id = Guid.NewGuid(), MovieId = deletedMovie.Id, ScreenId = _screenId, StartTime = Day.AddHours(10) };
         _showtimes.Seed(showtime);
 
-        var ex = await Assert.ThrowsAsync<ShowtimeConflictException>(() => _sut.CreateAsync(NewRequest(Day.AddHours(11)), Ct));
-        Assert.Contains("'Borrada'", ex.Message, StringComparison.Ordinal);
+        var error = ResultAssert.Fails(await _sut.CreateAsync(NewRequest(Day.AddHours(11)), Ct), 409);
+        Assert.Contains("'Borrada'", error, StringComparison.Ordinal);
     }
 
     [Fact]
     public async Task Update_WhenMovingOverItsOwnSlot_DoesNotConflictWithItself()
     {
-        await _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(20).AddMinutes(30))), Ct);
+        ResultAssert.Succeeds(await _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(20).AddMinutes(30))), Ct));
 
         Assert.Equal(Day.AddHours(20).AddMinutes(30), _existing.StartTime);
     }
 
     [Fact]
-    public async Task Update_WhenOverlapsAnotherShowtime_ThrowsAndLeavesItUnchanged()
+    public async Task Update_WhenOverlapsAnotherShowtime_FailsAndLeavesItUnchanged()
     {
         var other = SeedShowtime(Day.AddHours(10));
 
-        await Assert.ThrowsAsync<ShowtimeConflictException>(
-            () => _sut.UpdateAsync(other.Id, ToUpdate(NewRequest(Day.AddHours(21))), Ct));
+        ResultAssert.Fails(await _sut.UpdateAsync(other.Id, ToUpdate(NewRequest(Day.AddHours(21))), Ct), 409);
         Assert.Equal(Day.AddHours(10), other.StartTime);
         Assert.Equal(0, _unitOfWork.SaveCount);
     }
@@ -194,65 +192,62 @@ public sealed class ShowtimeServiceTests
     {
         _movie.IsActive = false;
 
-        await _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(9))), Ct);
+        ResultAssert.Succeeds(await _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(9))), Ct));
 
         Assert.Equal(Day.AddHours(9), _existing.StartTime);
     }
 
     [Fact]
-    public async Task Update_ToADeletedMovie_ThrowsInvalidReferenceException()
+    public async Task Update_ToADeletedMovie_ReturnsBadRequest()
     {
         var deleted = new Movie { Id = Guid.NewGuid(), Title = "Borrada", DurationMinutes = 90, IsActive = false };
         _movies.Seed(deleted);
 
-        await Assert.ThrowsAsync<InvalidReferenceException>(
-            () => _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(9)) with { MovieId = deleted.Id }), Ct));
+        ResultAssert.Fails(await _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(9)) with { MovieId = deleted.Id }), Ct), 400);
     }
 
     [Fact]
-    public async Task Update_WhenShowtimeDoesNotExist_ThrowsNotFoundException()
+    public async Task Update_WhenShowtimeDoesNotExist_ReturnsNotFound()
     {
-        await Assert.ThrowsAsync<NotFoundException>(
-            () => _sut.UpdateAsync(Guid.NewGuid(), ToUpdate(NewRequest(Day.AddHours(10))), Ct));
+        ResultAssert.Fails(await _sut.UpdateAsync(Guid.NewGuid(), ToUpdate(NewRequest(Day.AddHours(10))), Ct), 404);
     }
 
     [Fact]
     public async Task Delete_SetsInactiveWithoutRemovingTheRow()
     {
-        await _sut.DeleteAsync(_existing.Id, Ct);
+        ResultAssert.Succeeds(await _sut.DeleteAsync(_existing.Id, Ct));
 
         Assert.False(Assert.Single(_showtimes.Stored).IsActive);
     }
 
     [Fact]
-    public async Task Delete_WhenAlreadyDeleted_ThrowsNotFoundException()
+    public async Task Delete_WhenAlreadyDeleted_ReturnsNotFound()
     {
         _existing.IsActive = false;
 
-        await Assert.ThrowsAsync<NotFoundException>(() => _sut.DeleteAsync(_existing.Id, Ct));
+        ResultAssert.Fails(await _sut.DeleteAsync(_existing.Id, Ct), 404);
     }
 
     [Fact]
-    public async Task Delete_WithSoldTickets_ThrowsConflict_ButCancelledOnesDoNotCount()
+    public async Task Delete_WithSoldTickets_FailsConflict_ButCancelledOnesDoNotCount()
     {
         var purchase = SeedPurchase(_existing, (1, 1));
 
-        await Assert.ThrowsAsync<ShowtimeConflictException>(() => _sut.DeleteAsync(_existing.Id, Ct));
+        ResultAssert.Fails(await _sut.DeleteAsync(_existing.Id, Ct), 409);
 
         purchase.Tickets.ForEach(t => t.IsCancelled = true);
-        await _sut.DeleteAsync(_existing.Id, Ct);
+        ResultAssert.Succeeds(await _sut.DeleteAsync(_existing.Id, Ct));
         Assert.False(_existing.IsActive);
     }
 
     [Fact]
-    public async Task Update_ToAnotherScreen_WithSoldTickets_ThrowsConflict()
+    public async Task Update_ToAnotherScreen_WithSoldTickets_FailsConflict()
     {
         var otherScreen = new Screen { Id = Guid.NewGuid(), Name = "Sala 2", Rows = 5, SeatsPerRow = 10 };
         _screens.Seed(otherScreen);
         SeedPurchase(_existing, (1, 1));
 
-        await Assert.ThrowsAsync<ShowtimeConflictException>(
-            () => _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(20)) with { ScreenId = otherScreen.Id }), Ct));
+        ResultAssert.Fails(await _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(20)) with { ScreenId = otherScreen.Id }), Ct), 409);
         Assert.Equal(_screenId, _existing.ScreenId);
     }
 
@@ -263,8 +258,7 @@ public sealed class ShowtimeServiceTests
         _movies.Seed(otherMovie);
         SeedPurchase(_existing, (1, 1));
 
-        await Assert.ThrowsAsync<ShowtimeConflictException>(
-            () => _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(20)) with { MovieId = otherMovie.Id }), Ct));
+        ResultAssert.Fails(await _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(20)) with { MovieId = otherMovie.Id }), Ct), 409);
         Assert.Equal(_movie.Id, _existing.MovieId);
     }
 
@@ -273,13 +267,12 @@ public sealed class ShowtimeServiceTests
     {
         var purchase = SeedPurchase(_existing, (1, 1));
 
-        var ex = await Assert.ThrowsAsync<ShowtimeConflictException>(
-            () => _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(16))), Ct));
-        Assert.Contains("horario", ex.Message, StringComparison.Ordinal);
+        var error = ResultAssert.Fails(await _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(16))), Ct), 409);
+        Assert.Contains("horario", error, StringComparison.Ordinal);
         Assert.Equal(Day.AddHours(20), _existing.StartTime);
 
         purchase.Tickets.ForEach(t => t.IsCancelled = true);
-        await _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(16))), Ct);
+        ResultAssert.Succeeds(await _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(16))), Ct));
         Assert.Equal(Day.AddHours(16), _existing.StartTime);
     }
 
@@ -288,7 +281,7 @@ public sealed class ShowtimeServiceTests
     {
         SeedPurchase(_existing, (1, 1));
 
-        await _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(20)) with { Price = 15m }), Ct);
+        ResultAssert.Succeeds(await _sut.UpdateAsync(_existing.Id, ToUpdate(NewRequest(Day.AddHours(20)) with { Price = 15m }), Ct));
 
         Assert.Equal(15m, _existing.Price);
     }
@@ -299,7 +292,7 @@ public sealed class ShowtimeServiceTests
         SeedPurchase(_existing, (2, 3), (2, 4));
         SeedPurchase(_existing, (5, 5)).Tickets.ForEach(t => t.IsCancelled = true);
 
-        var map = await _sut.GetSeatMapAsync(_existing.Id, Ct);
+        var map = ResultAssert.Succeeds(await _sut.GetSeatMapAsync(_existing.Id, Ct));
 
         Assert.Equal((10, 10, 10m, true), (map.Rows, map.SeatsPerRow, map.Price, map.IsOnSale));
         Assert.Equal([(2, 3), (2, 4)], map.TakenSeats.Select(s => (s.Row, s.Number)));
@@ -310,7 +303,7 @@ public sealed class ShowtimeServiceTests
     {
         _clock.Now = _existing.StartTime;
 
-        Assert.False((await _sut.GetSeatMapAsync(_existing.Id, Ct)).IsOnSale);
+        Assert.False((ResultAssert.Succeeds(await _sut.GetSeatMapAsync(_existing.Id, Ct))).IsOnSale);
     }
 
     [Fact]
@@ -334,7 +327,7 @@ public sealed class ShowtimeServiceTests
         SeedPurchase(_existing, (1, 1), (1, 2), (1, 3));
         SeedPurchase(_existing, (2, 1)).Tickets.ForEach(t => t.IsCancelled = true);
 
-        var days = await _sut.GetScheduleByMovieAsync(_movie.Id, Ct);
+        var days = ResultAssert.Succeeds(await _sut.GetScheduleByMovieAsync(_movie.Id, Ct));
 
         Assert.Equal([DateOnly.FromDateTime(Day), DateOnly.FromDateTime(Day.AddDays(1))], days.Select(d => d.Date));
         Assert.Equal([sameDayEarlier.Id, _existing.Id], days[0].Showtimes.Select(s => s.Id));
@@ -351,26 +344,26 @@ public sealed class ShowtimeServiceTests
         _screens.Seed(otherScreen);
         _showtimes.Seed(new Showtime { Id = Guid.NewGuid(), MovieId = _movie.Id, ScreenId = otherScreen.Id, StartTime = Day.AddHours(10), Price = 10m });
 
-        var days = await _sut.GetScheduleByMovieAsync(_movie.Id, Ct);
+        var days = ResultAssert.Succeeds(await _sut.GetScheduleByMovieAsync(_movie.Id, Ct));
 
         Assert.Equal([_existing.Id], days.SelectMany(d => d.Showtimes).Select(s => s.Id));
     }
 
     [Fact]
-    public async Task GetSchedule_OfAMovieNotShowing_IsEmpty_AndOfAMissingMovie_ThrowsNotFound()
+    public async Task GetSchedule_OfAMovieNotShowing_IsEmpty_AndOfAMissingMovie_FailsNotFound()
     {
         _movie.IsShowing = false;
 
-        Assert.Empty(await _sut.GetScheduleByMovieAsync(_movie.Id, Ct));
-        await Assert.ThrowsAsync<NotFoundException>(() => _sut.GetScheduleByMovieAsync(Guid.NewGuid(), Ct));
+        Assert.Empty(ResultAssert.Succeeds(await _sut.GetScheduleByMovieAsync(_movie.Id, Ct)));
+        ResultAssert.Fails(await _sut.GetScheduleByMovieAsync(Guid.NewGuid(), Ct), 404);
     }
 
     [Fact]
-    public async Task GetSchedule_OfADeletedMovie_ThrowsNotFound()
+    public async Task GetSchedule_OfADeletedMovie_FailsNotFound()
     {
         _movie.IsActive = false;
 
-        await Assert.ThrowsAsync<NotFoundException>(() => _sut.GetScheduleByMovieAsync(_movie.Id, Ct));
+        ResultAssert.Fails(await _sut.GetScheduleByMovieAsync(_movie.Id, Ct), 404);
     }
 
     [Fact]
@@ -379,7 +372,7 @@ public sealed class ShowtimeServiceTests
         var lateNight = SeedShowtime(Day.AddDays(3).AddHours(23).AddMinutes(30));
         var afterMidnight = SeedShowtime(Day.AddDays(4).AddMinutes(30));
 
-        var days = await _sut.GetScheduleByMovieAsync(_movie.Id, Ct);
+        var days = ResultAssert.Succeeds(await _sut.GetScheduleByMovieAsync(_movie.Id, Ct));
 
         Assert.Equal([lateNight.Id], days.Single(d => d.Date == DateOnly.FromDateTime(Day.AddDays(3))).Showtimes.Select(s => s.Id));
         Assert.Equal([afterMidnight.Id], days.Single(d => d.Date == DateOnly.FromDateTime(Day.AddDays(4))).Showtimes.Select(s => s.Id));

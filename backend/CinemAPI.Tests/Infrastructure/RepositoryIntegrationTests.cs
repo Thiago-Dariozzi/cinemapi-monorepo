@@ -1,8 +1,8 @@
 using Application.DTOs.Genres;
 using Application.Interfaces;
 using Application.Services;
+using CinemAPI.Tests.Application.Services;
 using Domain.Entities;
-using Domain.Exceptions;
 using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -94,15 +94,15 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
             await using (var context = database.CreateContext())
             {
                 var service = new FeeService(new FeeRepository(context), context);
-                firstId = (await service.CreateAsync(new("Primero", 10m, 0m, IsCurrent: true), CancellationToken.None)).Id;
-                secondId = (await service.CreateAsync(new("Segundo", 5m, 0m, IsCurrent: true), CancellationToken.None)).Id;
+                firstId = ResultAssert.Succeeds(await service.CreateAsync(new("Primero", 10m, 0m, IsCurrent: true), CancellationToken.None)).Id;
+                secondId = ResultAssert.Succeeds(await service.CreateAsync(new("Segundo", 5m, 0m, IsCurrent: true), CancellationToken.None)).Id;
             }
 
             await using (var context = database.CreateContext())
             {
                 var service = new FeeService(new FeeRepository(context), context);
                 Assert.Equal(secondId, (await service.GetCurrentAsync(CancellationToken.None))!.Id);
-                await service.UpdateAsync(firstId, new("Primero", 10m, 0m, IsCurrent: true), CancellationToken.None);
+                ResultAssert.Succeeds(await service.UpdateAsync(firstId, new("Primero", 10m, 0m, IsCurrent: true), CancellationToken.None));
             }
 
             await using var check = database.CreateContext();
@@ -127,14 +127,15 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
             await using (var context = database.CreateContext())
             {
                 var service = new FeeService(new FeeRepository(context), context);
-                previousId = (await service.CreateAsync(new("Anterior", 10m, 0m, IsCurrent: true), CancellationToken.None)).Id;
+                previousId = ResultAssert.Succeeds(
+                    await service.CreateAsync(new("Anterior", 10m, 0m, IsCurrent: true), CancellationToken.None)).Id;
             }
 
             await using (var context = database.CreateContext())
             {
                 var service = new FeeService(new FeeRepository(context), new FailingSecondSaveUnitOfWork(context));
-                await Assert.ThrowsAsync<FeeConflictException>(
-                    () => service.CreateAsync(new("Nuevo", 5m, 0m, IsCurrent: true), CancellationToken.None));
+                ResultAssert.Fails(
+                    await service.CreateAsync(new("Nuevo", 5m, 0m, IsCurrent: true), CancellationToken.None), 409);
             }
 
             await using var check = database.CreateContext();
@@ -295,7 +296,7 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
     }
 
     [Fact]
-    public async Task SaveChanges_TranslatesUniqueIndexViolation_ToDomainException()
+    public async Task TrySaveChanges_WhenAUniqueIndexRejectsTheSave_ReturnsFalse()
     {
         var name = $"Único {Guid.NewGuid():N}";
         await SaveAsync(new Genre { Id = Guid.NewGuid(), Name = name });
@@ -303,12 +304,12 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
         await using var context = database.CreateContext();
         context.Genres.Add(new Genre { Id = Guid.NewGuid(), Name = name.ToUpperInvariant() });
 
-        await Assert.ThrowsAsync<UniqueConstraintConflictException>(() => context.SaveChangesAsync());
+        Assert.False(await context.TrySaveChangesAsync(CancellationToken.None));
     }
 
-    // #45 de punta a punta: otro pedido inserta el mismo género entre la validación y el guardado.
+    // #45 end to end: another request inserts the same genre between the check and the save.
     [Fact]
-    public async Task GenreService_Create_WhenConcurrentInsertWinsTheRace_ThrowsGenreConflictException()
+    public async Task GenreService_Create_WhenConcurrentInsertWinsTheRace_FailsWithConflict()
     {
         var name = $"Carrera {Guid.NewGuid():N}";
         var winner = new Genre { Id = Guid.NewGuid(), Name = name };
@@ -317,10 +318,9 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
         var raceBeforeSave = new RaceUnitOfWork(context, () => SaveAsync(winner));
         var sut = new GenreService(new GenreRepository(context), new MovieRepository(context), raceBeforeSave);
 
-        var ex = await Assert.ThrowsAsync<GenreConflictException>(
-            () => sut.CreateAsync(new CreateGenreRequest(name), CancellationToken.None));
+        var error = ResultAssert.Fails(await sut.CreateAsync(new CreateGenreRequest(name), CancellationToken.None), 409);
 
-        Assert.Equal($"Ya existe un género equivalente: '{name}' (Id {winner.Id}).", ex.Message);
+        Assert.Equal($"Ya existe un género equivalente: '{name}' (Id {winner.Id}).", error);
     }
 
     [Fact]
@@ -386,22 +386,29 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
             return await inner.SaveChangesAsync(cancellationToken);
         }
 
-        public Task ExecuteInTransactionAsync(Func<CancellationToken, Task> work, CancellationToken cancellationToken) =>
+        public async Task<bool> TrySaveChangesAsync(CancellationToken cancellationToken)
+        {
+            await concurrentRequest();
+            return await inner.TrySaveChangesAsync(cancellationToken);
+        }
+
+        public Task<bool> ExecuteInTransactionAsync(Func<CancellationToken, Task<bool>> work, CancellationToken cancellationToken) =>
             inner.ExecuteInTransactionAsync(work, cancellationToken);
     }
 
-    // Guarda de verdad la primera vez y simula que la base rechaza la segunda (como si otro pedido hubiera
-    // marcado otro cargo en el medio). La transacción es la real del contexto.
+    // Really saves the first time and simulates that the database rejects the second one (as if another
+    // request had marked another fee in between). The transaction is the context's real one.
     private sealed class FailingSecondSaveUnitOfWork(IUnitOfWork inner) : IUnitOfWork
     {
         private int _saves;
 
         public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default) =>
-            ++_saves == 2
-                ? throw new UniqueConstraintConflictException(new InvalidOperationException("Simulada"))
-                : inner.SaveChangesAsync(cancellationToken);
+            inner.SaveChangesAsync(cancellationToken);
 
-        public Task ExecuteInTransactionAsync(Func<CancellationToken, Task> work, CancellationToken cancellationToken) =>
+        public Task<bool> TrySaveChangesAsync(CancellationToken cancellationToken) =>
+            ++_saves == 2 ? Task.FromResult(false) : inner.TrySaveChangesAsync(cancellationToken);
+
+        public Task<bool> ExecuteInTransactionAsync(Func<CancellationToken, Task<bool>> work, CancellationToken cancellationToken) =>
             inner.ExecuteInTransactionAsync(work, cancellationToken);
     }
 }

@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Endpoints reales de la API con su política, parámetros y DTOs. Verificado contra backend/WebApi/Controllers y backend/Application/DTOs.
-actualizado: 2026-11-30
+actualizado: 2026-12-02
 ---
 
 # Contrato de la API
@@ -14,15 +14,15 @@ Cambiar una ruta, un verbo, un campo o un código de estado es un **cambio de co
 
 ## Errores
 
-Todos salen como **ProblemDetails** ([[0008-errores-como-problemdetails]]). El mensaje para el usuario va en `detail`, y las validaciones de 400 traen `errors: { campo: [mensajes] }`. El front los lee con `readApiError` y expone `err.status`.
+Todos salen como **ProblemDetails** ([[0029-errores-con-resultados-y-problem]]): el servicio devuelve un `ServiceResult` y el controller responde con `Problem(detail, statusCode)`. El mensaje para el usuario va en `detail`, y las validaciones de 400 traen `errors: { campo: [mensajes] }`. El front los lee con `readApiError` y expone `err.status`.
 
 | Código | Cuándo |
 |---|---|
-| 400 | Validación del DTO, `InvalidReferenceException` (una referencia del body no existe o está dada de baja), `BusinessRuleException` |
-| 401 | Sin token o con token vencido, `InvalidCredentialsException` |
-| 403 | Política del endpoint o `ForbiddenException` (reglas que dependen del dato) |
-| 404 | `NotFoundException` |
-| 409 | `ConflictException` y sus derivadas (butaca vendida, superposición de funciones, email duplicado…) |
+| 400 | Validación del DTO, `ServiceResult.InvalidReference` (una referencia del body no existe o está dada de baja), `ServiceResult.BadRequest` (otra regla de negocio) |
+| 401 | Sin token o con token vencido, login fallido (`ServiceResult.Unauthorized`) |
+| 403 | Política del endpoint o `ServiceResult.Forbidden` (reglas que dependen del dato) |
+| 404 | `ServiceResult.NotFound`, o una ruta que no existe (sin `detail`) |
+| 409 | `ServiceResult.Conflict` (butaca vendida, superposición de funciones, email duplicado…) |
 
 ## Endpoints
 

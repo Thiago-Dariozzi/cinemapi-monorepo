@@ -38,6 +38,7 @@ Revisión de cada archivo de `backend/CinemAPI.Tests` después de la entrega fin
 - [ ] `backend/CinemAPI.Tests/Application/Services/MovieServiceTests.cs`
 - [ ] `backend/CinemAPI.Tests/Application/Services/PurchaseServiceTests.cs`
 - [ ] `backend/CinemAPI.Tests/Application/Services/ReportServiceTests.cs`
+- [ ] `backend/CinemAPI.Tests/Application/Services/ResultAssert.cs`
 - [ ] `backend/CinemAPI.Tests/Application/Services/ScreenServiceTests.cs`
 - [ ] `backend/CinemAPI.Tests/Application/Services/ShowtimeServiceTests.cs`
 - [ ] `backend/CinemAPI.Tests/Application/Services/UserServiceTests.cs`
@@ -58,7 +59,6 @@ Revisión de cada archivo de `backend/CinemAPI.Tests` después de la entrega fin
 - [ ] `backend/CinemAPI.Tests/WebApi/ApiFixture.cs`
 - [ ] `backend/CinemAPI.Tests/WebApi/AppSettingsTests.cs`
 - [ ] `backend/CinemAPI.Tests/WebApi/AuthorizationTests.cs`
-- [ ] `backend/CinemAPI.Tests/WebApi/GlobalExceptionHandlerTests.cs`
 - [ ] `backend/CinemAPI.Tests/WebApi/MovieApiTests.cs`
 - [ ] `backend/CinemAPI.Tests/WebApi/PurchaseApiTests.cs`
 
