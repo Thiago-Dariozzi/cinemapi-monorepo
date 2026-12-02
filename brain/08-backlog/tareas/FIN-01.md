@@ -68,4 +68,4 @@ Mirar en el código: `pages/BillboardPage.jsx` (sin `useState` ni `GUID_PATTERN`
 
 - `Date.now()` en el render lo marca la regla `react-hooks/purity` del linter: por eso alguien lo había escondido en un `useState`. Ahora se usa `new Date()`, que el linter no marca, igual que en las otras pantallas. React igual lo considera impuro; lo más correcto sería que el back diga si la función ya pasó, como hace con `CanCancel` (cambio de contrato, queda para después).
 - Con un `?genero=` inválido, el mensaje del back llega en inglés ("The value '...' is not valid."): son los mensajes de validación por defecto de ASP.NET. Traducirlos es otra tarea.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/14
