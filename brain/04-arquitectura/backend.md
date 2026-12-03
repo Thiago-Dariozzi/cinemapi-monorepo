@@ -17,7 +17,7 @@ actualizado: 2026-12-03
 | Runtime | .NET 10 (`net10.0`), C# con `Nullable` e `ImplicitUsings` activados |
 | Solución | `CinemAPI.slnx` |
 | Proyectos | `Domain`, `Application`, `Infrastructure`, `WebApi`, `CinemAPI.Tests` |
-| Base de datos | SQL Server LocalDB vía EF Core 10 (`CinemAPIContext`), migraciones en `Infrastructure/Migrations` |
+| Base de datos | SQL Server LocalDB vía EF Core 10 (`CinemAPIContext`), migraciones en `Infrastructure/Migrations`. `dotnet-ef` es herramienta local del repo (`.config/dotnet-tools.json`, misma versión que EF Core): `dotnet tool restore` y después `dotnet ef ... -p Infrastructure -s WebApi` desde `backend/` ([[BCK-02]]) |
 | Datos de prueba | `Infrastructure/Data/DbSeeder.cs` con Bogus |
 | API | Controllers (`[ApiController]`, `api/[controller]`), OpenAPI nativo (`AddOpenApi`) |
 | Casos de uso | Clases de servicio en `Application/Services` que implementan `I<Nombre>Service` (`Application/Interfaces`). NO usamos MediatR/CQRS |
