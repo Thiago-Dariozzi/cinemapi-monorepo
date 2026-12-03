@@ -4,8 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public sealed class MovieRepository(CinemAPIContext context) : BaseRepository<Movie>(context), IMovieRepository
+public sealed class MovieRepository : BaseRepository<Movie>, IMovieRepository
 {
+    public MovieRepository(CinemAPIContext context)
+        : base(context)
+    {
+    }
+
     // Cartelera: activas (filtro global) y en cartelera.
     public async Task<IReadOnlyList<Movie>> GetShowingMoviesAsync(Guid? genreId, CancellationToken ct) =>
         await Context.Movies.AsNoTracking()

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public sealed class PurchaseRepository(CinemAPIContext context) : BaseRepository<Purchase>(context), IPurchaseRepository
+public sealed class PurchaseRepository : BaseRepository<Purchase>, IPurchaseRepository
 {
     private static readonly Expression<Func<PurchaseRow, PurchaseDetails>> ToDetails = r => new PurchaseDetails(
         r.Purchase.Id,
@@ -30,6 +30,11 @@ public sealed class PurchaseRepository(CinemAPIContext context) : BaseRepository
             .OrderBy(t => t.SeatRow).ThenBy(t => t.SeatNumber)
             .Select(t => new PurchasedSeat(t.Id, t.SeatRow, t.SeatNumber, t.Price))
             .ToList());
+
+    public PurchaseRepository(CinemAPIContext context)
+        : base(context)
+    {
+    }
 
     // Con las entradas: cancelar la compra también las cancela.
     public override Task<Purchase?> GetByIdAsync(Guid id, CancellationToken ct) =>

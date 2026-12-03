@@ -9,8 +9,11 @@ using Polly.CircuitBreaker;
 namespace Infrastructure.ExternalServices;
 
 // TMDB (The Movie Database) API v3, through the "tmdb" named client registered in AddExternalServices.
-public sealed class TmdbHandler(IHttpClientFactory httpClientFactory, ILogger<TmdbHandler> logger) : IExternalMovieHandler
+public sealed class TmdbHandler : IExternalMovieHandler
 {
+    private readonly IHttpClientFactory _httpClientFactory;
+    private readonly ILogger<TmdbHandler> _logger;
+
     public const string HttpClientName = "tmdb";
     public const string BaseAddress = "https://api.themoviedb.org/3/";
 
@@ -22,6 +25,12 @@ public sealed class TmdbHandler(IHttpClientFactory httpClientFactory, ILogger<Tm
     {
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
     };
+
+    public TmdbHandler(IHttpClientFactory httpClientFactory, ILogger<TmdbHandler> logger)
+    {
+        _httpClientFactory = httpClientFactory;
+        _logger = logger;
+    }
 
     public async Task<IReadOnlyList<ExternalMovie>> SearchAsync(string title, CancellationToken ct)
     {
@@ -35,14 +44,14 @@ public sealed class TmdbHandler(IHttpClientFactory httpClientFactory, ILogger<Tm
 
     private async Task<T> GetAsync<T>(string path, CancellationToken ct)
     {
-        var client = httpClientFactory.CreateClient(HttpClientName);
+        var client = _httpClientFactory.CreateClient(HttpClientName);
         try
         {
             using var response = await client.GetAsync(new Uri(path, UriKind.Relative), ct);
             if (!response.IsSuccessStatusCode)
             {
                 // 401: the token in Tmdb:Token is missing or wrong.
-                logger.LogWarning("TMDB answered {StatusCode} to {Path}", (int)response.StatusCode, path);
+                _logger.LogWarning("TMDB answered {StatusCode} to {Path}", (int)response.StatusCode, path);
                 response.EnsureSuccessStatusCode();
             }
 
@@ -51,12 +60,12 @@ public sealed class TmdbHandler(IHttpClientFactory httpClientFactory, ILogger<Tm
         }
         catch (BrokenCircuitException ex)
         {
-            logger.LogWarning("TMDB circuit is open; {Path} was not sent", path);
+            _logger.LogWarning("TMDB circuit is open; {Path} was not sent", path);
             throw new HttpRequestException("TMDB circuit is open.", ex);
         }
         catch (TaskCanceledException ex) when (!ct.IsCancellationRequested)
         {
-            logger.LogWarning("TMDB timed out on {Path}", path);
+            _logger.LogWarning("TMDB timed out on {Path}", path);
             throw new HttpRequestException("TMDB timed out.", ex);
         }
     }

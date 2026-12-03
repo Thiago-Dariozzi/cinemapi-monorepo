@@ -6,10 +6,17 @@ namespace Application.Services;
 
 // Staff reports. The database does the sums and counts (IReportRepository); here the totals are built from
 // the already grouped rows (one per movie or per showtime) and the percentages are calculated.
-public sealed class ReportService(IReportRepository reportRepository) : IReportService
+public sealed class ReportService : IReportService
 {
+    private readonly IReportRepository _reportRepository;
+
     // A longer range would still work, but it stops being a useful report and loads the database.
     public const int MaxSalesRangeDays = 366;
+
+    public ReportService(IReportRepository reportRepository)
+    {
+        _reportRepository = reportRepository;
+    }
 
     public async Task<ServiceResult<SalesReportResponse>> GetSalesAsync(SalesReportRequest request, CancellationToken ct)
     {
@@ -33,12 +40,12 @@ public sealed class ReportService(IReportRepository reportRepository) : IReportS
         // Whole days: [from 00:00, to + 1 day 00:00).
         var start = from.ToDateTime(TimeOnly.MinValue);
         var end = to.AddDays(1).ToDateTime(TimeOnly.MinValue);
-        var byMovie = (await reportRepository.GetSalesByMovieAsync(start, end, ct))
+        var byMovie = (await _reportRepository.GetSalesByMovieAsync(start, end, ct))
             .OrderByDescending(m => m.Total)
             .ThenBy(m => m.MovieTitle)
             .Select(m => new MovieSalesResponse(m.MovieId, m.MovieTitle, m.Purchases, m.TicketsSold, m.Subtotal, m.FeeAmount, m.Total))
             .ToList();
-        var cancelled = await reportRepository.CountCancelledTicketsAsync(start, end, ct);
+        var cancelled = await _reportRepository.CountCancelledTicketsAsync(start, end, ct);
 
         return new SalesReportResponse(
             from,
@@ -63,7 +70,7 @@ public sealed class ReportService(IReportRepository reportRepository) : IReportS
         }
 
         var start = date.ToDateTime(TimeOnly.MinValue);
-        var showtimes = (await reportRepository.GetShowtimeSeatsAsync(start, start.AddDays(1), ct))
+        var showtimes = (await _reportRepository.GetShowtimeSeatsAsync(start, start.AddDays(1), ct))
             .Select(s => new ShowtimeOccupancyResponse(
                 s.ShowtimeId, s.StartTime, s.MovieId, s.MovieTitle, s.ScreenId, s.ScreenName,
                 s.Capacity, s.SoldSeats, Percentage(s.SoldSeats, s.Capacity)))

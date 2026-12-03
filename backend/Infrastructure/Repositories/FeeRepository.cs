@@ -4,8 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public sealed class FeeRepository(CinemAPIContext context) : BaseRepository<Fee>(context), IFeeRepository
+public sealed class FeeRepository : BaseRepository<Fee>, IFeeRepository
 {
+    public FeeRepository(CinemAPIContext context)
+        : base(context)
+    {
+    }
+
     public Task<Fee?> GetCurrentAsync(CancellationToken ct) =>
         Context.Fees.AsNoTracking().FirstOrDefaultAsync(f => f.IsCurrent, ct);
 

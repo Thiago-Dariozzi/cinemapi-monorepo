@@ -6,11 +6,18 @@ using Domain.Interfaces;
 
 namespace Application.Services;
 
-public sealed class ExternalMovieService(IExternalMovieHandler externalMovieHandler) : IExternalMovieService
+public sealed class ExternalMovieService : IExternalMovieService
 {
+    private readonly IExternalMovieHandler _externalMovieHandler;
+
     private const int MinimumTitleLength = 2;
     private const string UnavailableMessage =
         "No se pudo consultar TMDB. Probá de nuevo en unos minutos o cargá la película a mano.";
+
+    public ExternalMovieService(IExternalMovieHandler externalMovieHandler)
+    {
+        _externalMovieHandler = externalMovieHandler;
+    }
 
     public async Task<ServiceResult<IReadOnlyList<ExternalMovieResponse>>> SearchAsync(string? title, CancellationToken ct)
     {
@@ -22,7 +29,7 @@ public sealed class ExternalMovieService(IExternalMovieHandler externalMovieHand
 
         try
         {
-            var movies = await externalMovieHandler.SearchAsync(trimmed, ct);
+            var movies = await _externalMovieHandler.SearchAsync(trimmed, ct);
             return movies.Select(m => m.ToResponse()).ToList();
         }
         catch (HttpRequestException)
@@ -35,7 +42,7 @@ public sealed class ExternalMovieService(IExternalMovieHandler externalMovieHand
     {
         try
         {
-            var movie = await externalMovieHandler.GetByIdAsync(externalId, ct);
+            var movie = await _externalMovieHandler.GetByIdAsync(externalId, ct);
             return movie.ToResponse();
         }
         catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
