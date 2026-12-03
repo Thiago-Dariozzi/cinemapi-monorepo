@@ -1,8 +1,6 @@
 namespace Domain.Entities;
 
-/// <summary>
-/// Estados de una compra. Se guardan como texto en Purchases.Status y viajan así en el JSON.
-/// </summary>
+// Stored as text in Purchases.Status and sent as text in the JSON.
 public static class PurchaseStatus
 {
     public const string Confirmed = "Confirmed";

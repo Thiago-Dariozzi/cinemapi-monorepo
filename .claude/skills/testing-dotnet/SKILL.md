@@ -41,11 +41,11 @@ public sealed class ShowtimeServiceTests
     [InlineData("2026-11-01T22:15", false)]  // empieza justo cuando termina la otra → no choca
     public async Task CreateAsync_DetectsOverlapCorrectly(string start, bool shouldConflict)
     {
-        // Arrange: función existente 20:00; ambas películas de 120 min
+        // Arrange: existing showtime at 20:00; both movies last 120 min
         ...
         // Act
         var result = await _sut.CreateAsync(request, CancellationToken.None);
-        // Assert: ResultAssert comprueba el estado y devuelve el mensaje (ADR-0029, sin excepciones propias)
+        // Assert: ResultAssert checks the status and returns the message (ADR-0029, no custom exceptions)
         if (shouldConflict)
         {
             ResultAssert.Fails(result, 409);

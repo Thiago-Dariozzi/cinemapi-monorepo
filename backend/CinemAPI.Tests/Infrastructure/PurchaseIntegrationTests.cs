@@ -9,7 +9,7 @@ using Infrastructure.Repositories;
 
 namespace CinemAPI.Tests.Infrastructure;
 
-// Compras contra SQL Server real: el índice único filtrado de butacas y la traducción de las consultas.
+// Purchases against a real SQL Server: the filtered unique seat index and the query translation.
 [Collection(SqlServerTestGroup.Name)]
 public sealed class PurchaseIntegrationTests(SqlServerDatabaseFixture database)
 {

@@ -61,7 +61,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-// CORS antes de la autenticación (el preflight no lleva token) y todo antes de MapControllers.
+// CORS before authentication (the preflight has no token), and everything before MapControllers.
 app.UseCors("AllowReactApp");
 app.UseAuthentication();
 app.UseAuthorization();

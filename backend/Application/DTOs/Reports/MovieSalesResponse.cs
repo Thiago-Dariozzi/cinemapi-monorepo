@@ -1,6 +1,6 @@
 namespace Application.DTOs.Reports;
 
-// TicketRevenue: lo cobrado por las entradas; FeesCollected: el cargo por servicio; TotalRevenue: la suma.
+// TicketRevenue: paid for the tickets; FeesCollected: the service fee; TotalRevenue: both.
 public sealed record MovieSalesResponse(
     Guid MovieId,
     string MovieTitle,

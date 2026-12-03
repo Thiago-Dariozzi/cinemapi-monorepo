@@ -1,19 +1,19 @@
 <Project>
-  <!-- Configuración común a todos los proyectos de la solución. -->
+  <!-- Shared by every project in the solution. -->
   <PropertyGroup>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
 
-    <!-- Analizadores de .NET y reglas de estilo del .editorconfig aplicadas al compilar. -->
+    <!-- .NET analyzers and the .editorconfig style rules, enforced on build. -->
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
 
-    <!-- Necesario para que IDE0005 (usings sin uso) se reporte en el build. -->
+    <!-- Needed for IDE0005 (unused usings) to be reported on build. -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
 
-    <!-- Cualquier warning nuevo rompe el build. -->
+    <!-- Any new warning breaks the build. -->
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 </Project>

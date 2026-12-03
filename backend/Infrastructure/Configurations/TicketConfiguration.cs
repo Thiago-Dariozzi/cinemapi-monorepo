@@ -13,9 +13,8 @@ public sealed class TicketConfiguration : IEntityTypeConfiguration<Ticket>
 
         builder.HasOne<Showtime>().WithMany().HasForeignKey(e => e.ShowtimeId).OnDelete(DeleteBehavior.Restrict);
 
-        // Una butaca se vende una sola vez por función. Es la última defensa ante dos compras
-        // simultáneas que pasan juntas la validación del servicio: la segunda choca acá (409).
-        // Las entradas canceladas o dadas de baja liberan la butaca.
+        // A seat is sold once per showtime. Last line of defense when two purchases pass the service check at the
+        // same time: the second one hits this index (409). Cancelled or deleted tickets free the seat.
         builder.HasIndex(e => new { e.ShowtimeId, e.SeatRow, e.SeatNumber })
             .IsUnique()
             .HasFilter("[IsCancelled] = 0 AND [IsActive] = 1");

@@ -1,4 +1,4 @@
 namespace Domain.Models;
 
-// Una butaca de una sala: fila (1 = "A") y número dentro de la fila.
+// Row 1 = "A".
 public sealed record Seat(int Row, int Number);

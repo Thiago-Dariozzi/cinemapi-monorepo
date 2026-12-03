@@ -1,5 +1,5 @@
 namespace Domain.Models;
 
-// Lo necesario para calcular solapamientos sin pedir la película de cada función (N+1).
-// Incluye la duración aunque la película esté dada de baja: la función sigue ocupando la sala.
+// Enough to check overlaps without loading each showtime's movie (N+1). Keeps the duration even if the
+// movie was deleted: the showtime still takes up the screen.
 public sealed record ShowtimeOccupancy(Guid ShowtimeId, DateTime StartTime, int DurationMinutes, string MovieTitle);

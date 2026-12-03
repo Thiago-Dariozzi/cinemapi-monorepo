@@ -5,9 +5,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-// IgnoreQueryFilters vale para toda la consulta: las compras, las entradas y las funciones se filtran a
-// mano por IsActive, y la película y la sala cuentan aunque después se hayan dado de baja (lo vendido
-// sigue siendo vendido).
+// IgnoreQueryFilters applies to the whole query: purchases, tickets and showtimes are filtered by IsActive by
+// hand, and the movie and screen count even if they were deleted later (what was sold stays sold).
 public sealed class ReportRepository : IReportRepository
 {
     private readonly CinemAPIContext _context;
@@ -19,8 +18,8 @@ public sealed class ReportRepository : IReportRepository
 
     public async Task<IReadOnlyList<MovieSalesStat>> GetSalesByMovieAsync(DateTime start, DateTime end, CancellationToken ct)
     {
-        // Dos agrupaciones: los importes son de la compra (el cargo no se reparte por entrada) y la
-        // cantidad de entradas sale de la tabla de entradas.
+        // Two groupings: the amounts belong to the purchase (the fee isn't split per ticket) and the ticket count
+        // comes from the tickets table.
         var amounts = await (
             from p in Confirmed(start, end)
             join s in _context.Showtimes on p.ShowtimeId equals s.Id

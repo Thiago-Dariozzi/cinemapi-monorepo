@@ -3,8 +3,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-// El soft delete lo resuelve el filtro global (HasQueryFilter) de cada configuración, así que
-// estas consultas ya excluyen las entidades inactivas. Guardar es responsabilidad de IUnitOfWork.
+// The global filter (HasQueryFilter) of each configuration handles soft delete, so these queries already
+// leave out inactive entities. Saving belongs to IUnitOfWork.
 public abstract class BaseRepository<T> : IBaseRepository<T> where T : class, IEntity
 {
     protected BaseRepository(CinemAPIContext context)
@@ -17,7 +17,7 @@ public abstract class BaseRepository<T> : IBaseRepository<T> where T : class, IE
     public virtual async Task<IReadOnlyList<T>> GetAllAsync(CancellationToken ct) =>
         await Context.Set<T>().AsNoTracking().ToListAsync(ct);
 
-    // Sin FindAsync: no aplica el filtro global si la entidad ya está trackeada.
+    // Not FindAsync: it skips the global filter when the entity is already tracked.
     public virtual Task<T?> GetByIdAsync(Guid id, CancellationToken ct) =>
         Context.Set<T>().FirstOrDefaultAsync(e => e.Id == id, ct);
 

@@ -30,8 +30,8 @@ public sealed class ContractTests
         });
     }
 
-    // MVC tira InvalidOperationException (500 en cada request) si un record posicional tiene
-    // atributos de validación en la propiedad ([property: Required]) en vez del parámetro.
+    // MVC throws InvalidOperationException (500 on every request) if a positional record has validation
+    // attributes on the property ([property: Required]) instead of the parameter.
     [Fact]
     public void Requests_PutValidationOnConstructorParameters_NotProperties()
     {

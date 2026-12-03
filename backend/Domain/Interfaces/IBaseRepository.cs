@@ -1,7 +1,7 @@
 namespace Domain.Interfaces;
 
-// Las lecturas solo ven entidades activas. GetByIdAsync devuelve la entidad trackeada: el servicio
-// la modifica y guarda con IUnitOfWork, sin Update ni segunda instancia.
+// Reads only see active entities. GetByIdAsync returns the tracked entity: the service changes it and saves
+// with IUnitOfWork, without Update or a second instance.
 public interface IBaseRepository<T> where T : class, IEntity
 {
     Task<IReadOnlyList<T>> GetAllAsync(CancellationToken ct);

@@ -2,15 +2,15 @@ using Domain.Interfaces;
 
 namespace Domain.Entities;
 
-// Una compra: varias butacas de una misma función. Los importes se guardan al comprar; si después
-// cambia el precio de la función o el cargo vigente, las compras hechas no se recalculan.
+// Several seats of one showtime. Amounts are stored when buying: later changes to the showtime price
+// or the current fee don't recalculate past purchases.
 public class Purchase : IEntity
 {
     public Guid Id { get; set; }
     public Guid UserId { get; set; }
     public Guid ShowtimeId { get; set; }
 
-    // Hora local del cine, igual que Showtime.StartTime.
+    // Cinema local time, like Showtime.StartTime.
     public DateTime CreatedAt { get; set; }
 
     public decimal Subtotal { get; set; }

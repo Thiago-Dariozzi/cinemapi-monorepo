@@ -70,7 +70,7 @@ public abstract class BaseRepository<T> : IBaseRepository<T> where T : class, IE
 El patrón correcto para Update:
 
 ```csharp
-// Servicio
+// Service
 var showtime = await _showtimes.GetByIdAsync(id, ct);
 if (showtime is null) return ServiceResult.NotFound("la función", id);
 showtime.Reschedule(request.StartTime!.Value, request.Price);   // o asignar propiedades si aún no hay métodos

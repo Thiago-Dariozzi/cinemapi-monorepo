@@ -1,6 +1,5 @@
 namespace Domain.Models;
 
-// Butacas de una función: capacidad de la sala (filas × butacas por fila) y entradas vendidas.
 public sealed record ShowtimeSeatsStat(
     Guid ShowtimeId,
     DateTime StartTime,

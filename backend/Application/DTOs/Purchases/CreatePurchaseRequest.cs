@@ -2,8 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTOs.Purchases;
 
-// El usuario sale del token y los precios de la función y del cargo vigente: el cliente solo elige
-// función y butacas.
+// The user comes from the token and the prices from the showtime and the current fee: the client only picks
+// the showtime and the seats.
 public sealed record CreatePurchaseRequest(
     [Required(ErrorMessage = "La función es obligatoria.")]
     Guid? ShowtimeId,

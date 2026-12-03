@@ -8,7 +8,7 @@ public static class FeeMappings
     public static FeeResponse ToResponse(this Fee fee) =>
         new(fee.Id, fee.Name, fee.Percentage, fee.FixedAmount, fee.IsCurrent, fee.IsActive);
 
-    // IsCurrent lo maneja el servicio, que primero desmarca al vigente anterior.
+    // IsCurrent is set by the service, which first unsets the previous current fee.
     public static Fee ToEntity(this CreateFeeRequest request) =>
         new()
         {

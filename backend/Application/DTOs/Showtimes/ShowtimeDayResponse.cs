@@ -1,4 +1,4 @@
 namespace Application.DTOs.Showtimes;
 
-// Las funciones de una película en un día (hora local del cine), ordenadas por horario.
+// A movie's showtimes on one day (cinema local time), ordered by start time.
 public sealed record ShowtimeDayResponse(DateOnly Date, IReadOnlyList<ShowtimeAvailabilityResponse> Showtimes);

@@ -1,7 +1,7 @@
 namespace Domain.Models;
 
-// Una compra con lo que hace falta para mostrarla (película, sala, horario, cliente y butacas) en una
-// sola consulta. Incluye datos de películas, salas y usuarios dados de baja: la compra existió igual.
+// A purchase with what's needed to show it (movie, screen, start time, client and seats) in one query.
+// Includes deleted movies, screens and users: the purchase still happened.
 public sealed record PurchaseDetails(
     Guid Id,
     Guid UserId,

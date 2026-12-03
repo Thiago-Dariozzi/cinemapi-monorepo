@@ -19,7 +19,7 @@ public sealed class PurchaseConfiguration : IEntityTypeConfiguration<Purchase>
         builder.HasOne<Fee>().WithMany().HasForeignKey(e => e.FeeId).OnDelete(DeleteBehavior.Restrict);
         builder.HasMany(e => e.Tickets).WithOne().HasForeignKey(t => t.PurchaseId).OnDelete(DeleteBehavior.Restrict);
 
-        // "Mis compras" y el listado de ventas por fecha.
+        // Used by "my purchases".
         builder.HasIndex(e => e.UserId);
         builder.HasIndex(e => e.CreatedAt);
 

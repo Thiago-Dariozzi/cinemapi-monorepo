@@ -34,7 +34,7 @@ public sealed class UserServiceTests
         Assert.Equal(0, _unitOfWork.SaveCount);
     }
 
-    // Bug #2: el índice único incluye usuarios dados de baja; antes esto era un 500.
+    // The unique index includes deactivated users; this used to be a 500.
     [Fact]
     public async Task Create_WhenEmailBelongsToADeletedUser_ReturnsConflict()
     {
@@ -105,9 +105,9 @@ public sealed class UserServiceTests
     }
 
     [Theory]
-    [InlineData("an", "Ana")]      // parte del nombre, sin distinguir mayúsculas
-    [InlineData("BETO@", "Beto")]  // parte del email
-    [InlineData("  ana  ", "Ana")] // se ignoran los espacios de los costados
+    [InlineData("an", "Ana")]  // part of the name, ignoring case
+    [InlineData("BETO@", "Beto")]  // part of the email
+    [InlineData("  ana  ", "Ana")]  // surrounding spaces are ignored
     public async Task GetAll_SearchesByNameOrEmail(string search, string expected)
     {
         _users.Seed(NewUser("Beto", Roles.Client));
@@ -247,7 +247,7 @@ public sealed class UserServiceTests
         ResultAssert.Fails(await _sut.UpdateAsync(beto.Id, new UpdateUserRequest("Beto", _ana.Email, null), Ct), 409);
     }
 
-    // Antes el PUT recibía la entidad entera y pisaba la contraseña (#1 y #6 de la auditoría).
+    // The PUT used to take the whole entity and overwrite the password.
     [Fact]
     public async Task Update_ChangesProfileButKeepsPasswordRoleAndActiveState()
     {
@@ -284,8 +284,8 @@ public sealed class UserServiceTests
         Assert.True(_superAdmin.IsActive);
     }
 
-    // Defensa en profundidad: aunque hoy no se pueda borrar a uno mismo, nunca debe quedar el sistema
-    // sin SuperAdmin (por ejemplo, si el que borra fue dado de baja después de loguearse).
+    // Defense in depth: even if nobody can delete themselves today, the system must never be left without a
+    // SuperAdmin (for example, if the one deleting was deactivated after logging in).
     [Fact]
     public async Task Delete_TheLastActiveSuperAdmin_ReturnsForbidden()
     {

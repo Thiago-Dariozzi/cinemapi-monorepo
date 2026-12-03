@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTOs.Fees;
 
-// IsCurrent = true lo deja como el cargo vigente y desmarca al anterior.
+// IsCurrent = true makes it the current fee and unsets the previous one.
 public sealed record CreateFeeRequest(
     [Required(ErrorMessage = "El nombre es obligatorio.")]
     [StringLength(100, ErrorMessage = "El nombre no puede superar los 100 caracteres.")]

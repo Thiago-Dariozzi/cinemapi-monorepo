@@ -45,8 +45,8 @@ WebApi/
 
 ```csharp
 // Application/DTOs/Showtimes/CreateShowtimeRequest.cs
-// Atributos en el parámetro, NO con "property:": MVC tira InvalidOperationException (500) si un
-// record posicional tiene validaciones en la propiedad. Lo verifica ContractTests.
+// Attributes on the parameter, NOT with "property:": MVC throws InvalidOperationException (500) if a
+// positional record has validations on the property. ContractTests checks it.
 public sealed record CreateShowtimeRequest(
     [Required(ErrorMessage = "La película es obligatoria.")] Guid? MovieId,   // Guid? + [Required]: con Guid a secas, [Required] no detecta el valor vacío
     [Required] Guid? ScreenId,
@@ -133,8 +133,8 @@ return showtime.ToResponse();                          // éxito: conversión im
 ```
 
 ```csharp
-// Program.cs: AddProblemDetails() + UseExceptionHandler() + UseStatusCodePages() para el 500 inesperado,
-// el 401/403 de [Authorize] y las rutas inexistentes. Todo sale como ProblemDetails con el mensaje en "detail".
+// Program.cs: AddProblemDetails() + UseExceptionHandler() + UseStatusCodePages() for the unexpected 500,
+// the 401/403 from [Authorize] and unknown routes. Everything comes out as ProblemDetails with the message in "detail".
 ```
 
 Un índice único que rechaza el guardado no es una excepción para el servicio: `IUnitOfWork.TrySaveChangesAsync` devuelve `false` y el servicio responde 409.

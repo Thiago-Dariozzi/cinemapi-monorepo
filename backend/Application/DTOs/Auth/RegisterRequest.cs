@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTOs.Auth;
 
-// Sin Role: el registro público siempre crea un cliente.
+// No Role: public sign-up always creates a client.
 public sealed record RegisterRequest(
     [Required(ErrorMessage = "El nombre es obligatorio.")]
     [StringLength(100, ErrorMessage = "El nombre no puede superar los 100 caracteres.")]

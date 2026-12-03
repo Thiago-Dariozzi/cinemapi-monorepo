@@ -1,6 +1,6 @@
 namespace Application.Interfaces;
 
-// Application no conoce ASP.NET Identity: la implementación (PasswordHasher<User>) vive en Infrastructure.
+// Application doesn't know ASP.NET Core Identity: the implementation (PasswordHasher<User>) is in Infrastructure.
 public interface IPasswordHasher
 {
     string Hash(string password);

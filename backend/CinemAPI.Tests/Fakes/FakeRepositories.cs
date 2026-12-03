@@ -10,15 +10,15 @@ public sealed class FakeScreenRepository : InMemoryRepository<Screen>, IScreenRe
 
 public sealed class FakeUserRepository : InMemoryRepository<User>, IUserRepository
 {
-    // Igual que la collation de la base: sin distinguir mayúsculas.
+    // Like the database collation: case-insensitive.
     public Task<User?> GetByEmailAsync(string email, CancellationToken ct) =>
         Task.FromResult(Active().FirstOrDefault(u => SameEmail(u.Email, email)));
 
-    // Como el repositorio real: cuenta también a los dados de baja.
+    // Like the real repository: deactivated users count too.
     public Task<bool> EmailExistsAsync(string email, Guid? excludeId, CancellationToken ct) =>
         Task.FromResult(Stored.Any(u => SameEmail(u.Email, email) && u.Id != excludeId));
 
-    // Como el repositorio real: incluye a los dados de baja y busca sin distinguir mayúsculas.
+    // Like the real repository: includes deactivated users and searches case-insensitively.
     public Task<IReadOnlyList<User>> GetByRolesAsync(IReadOnlyCollection<string> roles, string? search, CancellationToken ct) =>
         Task.FromResult<IReadOnlyList<User>>(Stored
             .Where(u => roles.Contains(u.Role))
@@ -58,7 +58,7 @@ public sealed class FakeMovieRepository : InMemoryRepository<Movie>, IMovieRepos
         Task.FromResult<IReadOnlyList<Movie>>(movies.ToList());
 }
 
-// Necesita las películas para armar la ocupación, igual que el join del repositorio real.
+// Needs the movies to build the occupancy, like the real repository's join.
 public sealed class FakeShowtimeRepository(FakeMovieRepository movies) : InMemoryRepository<Showtime>, IShowtimeRepository
 {
     public Task<IReadOnlyList<Showtime>> GetByMovieIdAsync(Guid movieId, CancellationToken ct) =>
@@ -70,7 +70,7 @@ public sealed class FakeShowtimeRepository(FakeMovieRepository movies) : InMemor
             .OrderBy(s => s.StartTime)
             .ToList());
 
-    // No mira si la sala está activa (este fake no conoce las salas); eso lo cubre el test de integración.
+    // Doesn't check whether the screen is active (this fake doesn't know screens); the integration test covers it.
     public Task<IReadOnlyList<Guid>> GetMovieIdsWithShowtimesAsync(DateTime from, DateTime to, CancellationToken ct) =>
         Task.FromResult<IReadOnlyList<Guid>>(Active()
             .Where(s => s.StartTime >= from && s.StartTime < to)
@@ -87,7 +87,7 @@ public sealed class FakeShowtimeRepository(FakeMovieRepository movies) : InMemor
             .OrderBy(s => s.StartTime)
             .ToList());
 
-    // Como el repositorio real: la duración sale aunque la película esté dada de baja.
+    // Like the real repository: the duration is there even if the movie was deleted.
     public Task<IReadOnlyList<ShowtimeOccupancy>> GetOccupancyByScreenAsync(
         Guid screenId, DateTime from, DateTime to, CancellationToken ct)
     {
@@ -100,7 +100,7 @@ public sealed class FakeShowtimeRepository(FakeMovieRepository movies) : InMemor
     }
 }
 
-// Las entradas viven dentro de las compras, como en la base: se leen de FakePurchaseRepository.
+// Tickets live inside the purchases, as in the database: they are read from FakePurchaseRepository.
 public sealed class FakeTicketRepository(FakePurchaseRepository purchases, FakeShowtimeRepository showtimes) : ITicketRepository
 {
     public Task<IReadOnlyList<Ticket>> GetAllAsync(CancellationToken ct) =>
@@ -140,7 +140,7 @@ public sealed class FakeTicketRepository(FakePurchaseRepository purchases, FakeS
             && (t.SeatRow > rows || t.SeatNumber > seatsPerRow)));
     }
 
-    // Como el filtro global de Tickets: solo mira la entrada (no la compra), igual que TicketRepository.
+    // Like the Tickets global filter: only looks at the ticket (not the purchase), same as TicketRepository.
     private IEnumerable<Ticket> Active() =>
         purchases.Stored.SelectMany(p => p.Tickets).Where(t => t.IsActive);
 
@@ -154,7 +154,7 @@ public sealed class FakeFeeRepository : InMemoryRepository<Fee>, IFeeRepository
     public Task<Fee?> GetCurrentForUpdateAsync(CancellationToken ct) => GetCurrentAsync(ct);
 }
 
-// Arma los detalles con los datos de los otros fakes, incluidos los dados de baja (como el join real).
+// Builds the details from the other fakes, deleted rows included (like the real join).
 public sealed class FakePurchaseRepository(
     FakeShowtimeRepository showtimes,
     FakeMovieRepository movies,
@@ -192,8 +192,8 @@ public sealed class FakePurchaseRepository(
     });
 }
 
-// Devuelve lo que el test le carga y guarda el período que le pidieron (la agregación real la prueba el test
-// de integración contra LocalDB).
+// Returns what the test loads and keeps the requested period (the real aggregation is tested by the
+// integration test against LocalDB).
 public sealed class FakeReportRepository : IReportRepository
 {
     public List<MovieSalesStat> Sales { get; } = [];

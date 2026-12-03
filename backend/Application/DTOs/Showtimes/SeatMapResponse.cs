@@ -1,7 +1,7 @@
 namespace Application.DTOs.Showtimes;
 
-// El mapa de una función: la sala es Rows × SeatsPerRow y TakenSeats son las vendidas. IsOnSale dice
-// si hoy se pueden comprar entradas (la función no empezó y la película está en cartelera).
+// The screen is Rows × SeatsPerRow and TakenSeats are the sold ones. IsOnSale: whether tickets can be bought
+// now (the showtime hasn't started and the movie is showing).
 public sealed record SeatMapResponse(
     Guid ShowtimeId,
     Guid MovieId,

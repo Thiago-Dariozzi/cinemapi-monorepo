@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTOs.Fees;
 
-// IsCurrent = false sobre el cargo vigente deja la API sin cargo: las compras nuevas no suman nada.
+// IsCurrent = false on the current fee leaves no fee: new purchases add nothing.
 public sealed record UpdateFeeRequest(
     [Required(ErrorMessage = "El nombre es obligatorio.")]
     [StringLength(100, ErrorMessage = "El nombre no puede superar los 100 caracteres.")]
