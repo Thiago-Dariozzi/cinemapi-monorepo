@@ -7,7 +7,7 @@ estado: pendiente
 depende_de: [ENT-01]
 orden: 27
 archivos: ["frontend/src/components/Movies/Dashboard.jsx", "frontend/src/components/Movies/MovieContainer.jsx", "frontend/src/components/Movies/MovieCard.jsx", "frontend/src/components/Movies/MovieCard.test.jsx", "frontend/src/components/Movies/NewMovie.jsx", "frontend/src/components/Movies/NewMovieData.js", "frontend/src/components/Movies/movieFields.js"]
-actualizado: 2026-11-30
+actualizado: 2026-12-03
 ---
 
 # ENT-05 — Películas según la cátedra (MovieCard sobre EntityCard)
@@ -24,7 +24,7 @@ actualizado: 2026-11-30
 - [ ] `MovieCard` usa `EntityCard` (se extiende el genérico si hace falta, por ejemplo con la imagen).
 - [ ] Precios con `formatMoney` (hoy `$${suggestedPrice}`).
 - [ ] `MovieDashboard` carga salas y películas **una vez** y se las pasa al panel de funciones (prepara ENT-06).
-- [ ] Toasts al editar y eliminar (hoy no hay).
+- [x] Toasts al editar y eliminar (hoy no hay). Ya cumplido (auditoría 2026-12-03): mensajes de `useEntityCrud` en `Dashboard`.
 - [ ] DoD de `frontend/` en verde (`npm run lint`, `npm run build`, `npm run test`) y la ruta probada a mano ([[como-trabajar]]).
 
 ## Archivos

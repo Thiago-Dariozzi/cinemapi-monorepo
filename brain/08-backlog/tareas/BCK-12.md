@@ -3,7 +3,7 @@ id: BCK-12
 titulo: "API externa con IHttpClientFactory y Polly"
 epica: BCK
 tipo: feature
-estado: en revision
+estado: hecha
 depende_de: [BCK-01]
 orden: 57
 archivos: ["backend/Infrastructure/ExternalServices/", "backend/Application/Services/ExternalMovieService.cs", "backend/WebApi/Controllers/MovieController.cs", "frontend/src/components/Movies/"]
