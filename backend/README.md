@@ -122,7 +122,7 @@ La validación del servicio da el mensaje amable; el índice único decide la ca
 
 - .NET SDK 10
 - SQL Server LocalDB (`(localdb)\MSSQLLocalDB`)
-- Herramienta de EF: `dotnet tool install --global dotnet-ef`
+- Herramienta de EF (`dotnet-ef`): no se instala aparte. Está en el manifiesto del repo (`backend/.config/dotnet-tools.json`, versión 10.0.13, la misma que EF Core) y se baja con `dotnet tool restore` (ver "Base de datos y arranque").
 
 ## Configuración (una sola vez)
 
@@ -153,9 +153,12 @@ Si falta `Jwt:Key` (o es corta) o no hay SuperAdmin y faltan `SeedSuperAdmin:*`,
 ## Base de datos y arranque
 
 ```bash
+dotnet tool restore                                    # dotnet-ef del manifiesto, una vez por máquina
 dotnet ef database update -p Infrastructure -s WebApi
 dotnet run --project WebApi --launch-profile http     # http://localhost:5288
 ```
+
+Para una migración nueva, desde `backend/`: `dotnet ef migrations add <Nombre> -p Infrastructure -s WebApi`. Si tenías `dotnet-ef` instalado como herramienta global, no molesta: desde `backend/` se usa la del manifiesto.
 
 Al arrancar, en todos los ambientes, se crea el SuperAdmin inicial si hace falta. En **Development** además se cargan datos de prueba (Bogus) y los usuarios demo.
 
