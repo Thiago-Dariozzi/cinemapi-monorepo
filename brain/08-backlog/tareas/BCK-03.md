@@ -86,4 +86,4 @@ Para mirar:
 - `MapHealthChecks` responde a cualquier verbo (un POST también da 200). No se restringe a GET: no hace daño y restringirlo sería código de más. Quedó anotado en [[contrato-api]].
 - Sin chequeo de la base: necesita otro paquete (`Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore`) y el criterio dice preguntar antes. Si hace falta para el deploy, se decide en [[BCK-13]].
 - Salió de la rama de [[BCK-14]] porque tocan `Program.cs` y `AuthorizationTests`. Con #31, #32 y #33 ya mergeados, se le mergeó `dev`.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/34
