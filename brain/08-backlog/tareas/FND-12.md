@@ -60,4 +60,4 @@ Mirar en el código: `branchWarning()` en `.claude/hooks/session-start.mjs`.
 
 ## Notas
 
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/16
