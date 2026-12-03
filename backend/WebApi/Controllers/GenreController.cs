@@ -9,13 +9,20 @@ namespace WebApi.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize(Policy = Policies.Staff)]
-public sealed class GenreController(IGenreService genreService) : ControllerBase
+public sealed class GenreController : ControllerBase
 {
+    private readonly IGenreService _genreService;
+
+    public GenreController(IGenreService genreService)
+    {
+        _genreService = genreService;
+    }
+
     [AllowAnonymous]
     [HttpGet]
     [ProducesResponseType<IReadOnlyList<GenreResponse>>(StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<GenreResponse>>> GetGenres(CancellationToken ct) =>
-        Ok(await genreService.GetAllAsync(ct));
+        Ok(await _genreService.GetAllAsync(ct));
 
     [AllowAnonymous]
     [HttpGet("{id:guid}")]
@@ -23,7 +30,7 @@ public sealed class GenreController(IGenreService genreService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<GenreResponse>> GetGenre(Guid id, CancellationToken ct)
     {
-        var result = await genreService.GetByIdAsync(id, ct);
+        var result = await _genreService.GetByIdAsync(id, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -35,7 +42,7 @@ public sealed class GenreController(IGenreService genreService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<GenreResponse>> CreateGenre(CreateGenreRequest request, CancellationToken ct)
     {
-        var result = await genreService.CreateAsync(request, ct);
+        var result = await _genreService.CreateAsync(request, ct);
         return result.Value is { } created
             ? CreatedAtAction(nameof(GetGenre), new { id = created.Id }, created)
             : Problem(detail: result.Error, statusCode: result.Status);
@@ -50,7 +57,7 @@ public sealed class GenreController(IGenreService genreService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> UpdateGenre(Guid id, UpdateGenreRequest request, CancellationToken ct)
     {
-        var result = await genreService.UpdateAsync(id, request, ct);
+        var result = await _genreService.UpdateAsync(id, request, ct);
         return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -62,7 +69,7 @@ public sealed class GenreController(IGenreService genreService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> DeleteGenre(Guid id, CancellationToken ct)
     {
-        var result = await genreService.DeleteAsync(id, ct);
+        var result = await _genreService.DeleteAsync(id, ct);
         return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 }

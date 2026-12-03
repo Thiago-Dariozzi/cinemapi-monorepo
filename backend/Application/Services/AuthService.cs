@@ -7,19 +7,34 @@ using Domain.Interfaces;
 
 namespace Application.Services;
 
-public sealed class AuthService(
-    IUserRepository userRepository,
-    IPasswordHasher passwordHasher,
-    ITokenGenerator tokenGenerator,
-    ICurrentUser currentUser,
-    IUnitOfWork unitOfWork) : IAuthService
+public sealed class AuthService : IAuthService
 {
+    private readonly IUserRepository _userRepository;
+    private readonly IPasswordHasher _passwordHasher;
+    private readonly ITokenGenerator _tokenGenerator;
+    private readonly ICurrentUser _currentUser;
+    private readonly IUnitOfWork _unitOfWork;
+
     private const string EntityName = "el usuario";
+
+    public AuthService(
+        IUserRepository userRepository,
+        IPasswordHasher passwordHasher,
+        ITokenGenerator tokenGenerator,
+        ICurrentUser currentUser,
+        IUnitOfWork unitOfWork)
+    {
+        _userRepository = userRepository;
+        _passwordHasher = passwordHasher;
+        _tokenGenerator = tokenGenerator;
+        _currentUser = currentUser;
+        _unitOfWork = unitOfWork;
+    }
 
     public async Task<ServiceResult<AuthResponse>> RegisterAsync(RegisterRequest request, CancellationToken ct)
     {
         var email = request.Email.Trim();
-        if (await UserRules.CheckEmailIsFreeAsync(userRepository, email, excludeId: null, ct) is { IsSuccess: false } taken)
+        if (await UserRules.CheckEmailIsFreeAsync(_userRepository, email, excludeId: null, ct) is { IsSuccess: false } taken)
         {
             return taken;
         }
@@ -29,20 +44,20 @@ public sealed class AuthService(
             Id = Guid.NewGuid(),
             Name = request.Name.Trim(),
             Email = email,
-            PasswordHash = passwordHasher.Hash(request.Password),
+            PasswordHash = _passwordHasher.Hash(request.Password),
             Role = Roles.Client,
             IsActive = true,
         };
-        userRepository.Add(user);
-        var saved = await UserRules.SaveAsync(unitOfWork, ct);
+        _userRepository.Add(user);
+        var saved = await UserRules.SaveAsync(_unitOfWork, ct);
         return saved.IsSuccess ? CreateResponse(user) : saved;
     }
 
     // Unknown user, deactivated user or wrong password: the same 401, without hints.
     public async Task<ServiceResult<AuthResponse>> LoginAsync(LoginRequest request, CancellationToken ct)
     {
-        var user = await userRepository.GetByEmailAsync(request.Email.Trim(), ct);
-        if (user is null || !passwordHasher.Verify(user.PasswordHash, request.Password))
+        var user = await _userRepository.GetByEmailAsync(request.Email.Trim(), ct);
+        if (user is null || !_passwordHasher.Verify(user.PasswordHash, request.Password))
         {
             return ServiceResult.Unauthorized("Email o contraseña incorrectos.");
         }
@@ -52,20 +67,20 @@ public sealed class AuthService(
 
     public async Task<ServiceResult<UserResponse>> GetCurrentUserAsync(CancellationToken ct)
     {
-        var user = await userRepository.GetByIdAsync(currentUser.Id, ct);
-        return user is null ? ServiceResult.NotFound(EntityName, currentUser.Id) : user.ToResponse();
+        var user = await _userRepository.GetByIdAsync(_currentUser.Id, ct);
+        return user is null ? ServiceResult.NotFound(EntityName, _currentUser.Id) : user.ToResponse();
     }
 
     public async Task<ServiceResult> UpdateProfileAsync(UpdateProfileRequest request, CancellationToken ct)
     {
-        var user = await userRepository.GetByIdAsync(currentUser.Id, ct);
+        var user = await _userRepository.GetByIdAsync(_currentUser.Id, ct);
         if (user is null)
         {
-            return ServiceResult.NotFound(EntityName, currentUser.Id);
+            return ServiceResult.NotFound(EntityName, _currentUser.Id);
         }
 
         user.Name = request.Name.Trim();
-        await unitOfWork.SaveChangesAsync(ct);
+        await _unitOfWork.SaveChangesAsync(ct);
         return ServiceResult.Ok();
     }
 
@@ -73,28 +88,28 @@ public sealed class AuthService(
     // front end close the session).
     public async Task<ServiceResult> ChangePasswordAsync(ChangePasswordRequest request, CancellationToken ct)
     {
-        var user = await userRepository.GetByIdAsync(currentUser.Id, ct);
+        var user = await _userRepository.GetByIdAsync(_currentUser.Id, ct);
         if (user is null)
         {
-            return ServiceResult.NotFound(EntityName, currentUser.Id);
+            return ServiceResult.NotFound(EntityName, _currentUser.Id);
         }
 
-        if (!passwordHasher.Verify(user.PasswordHash, request.CurrentPassword))
+        if (!_passwordHasher.Verify(user.PasswordHash, request.CurrentPassword))
         {
             return ServiceResult.BadRequest("La contraseña actual no es correcta.");
         }
 
-        user.PasswordHash = passwordHasher.Hash(request.NewPassword);
-        await unitOfWork.SaveChangesAsync(ct);
+        user.PasswordHash = _passwordHasher.Hash(request.NewPassword);
+        await _unitOfWork.SaveChangesAsync(ct);
         return ServiceResult.Ok();
     }
 
     public async Task<string?> GetActiveRoleAsync(Guid userId, CancellationToken ct) =>
-        (await userRepository.GetByIdAsync(userId, ct))?.Role;
+        (await _userRepository.GetByIdAsync(userId, ct))?.Role;
 
     private AuthResponse CreateResponse(User user)
     {
-        var token = tokenGenerator.Create(user);
+        var token = _tokenGenerator.Create(user);
         return new AuthResponse(token.Token, token.ExpiresAt, user.ToResponse());
     }
 }

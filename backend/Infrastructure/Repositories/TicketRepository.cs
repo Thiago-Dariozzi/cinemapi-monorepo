@@ -5,8 +5,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public sealed class TicketRepository(CinemAPIContext context) : BaseRepository<Ticket>(context), ITicketRepository
+public sealed class TicketRepository : BaseRepository<Ticket>, ITicketRepository
 {
+    public TicketRepository(CinemAPIContext context)
+        : base(context)
+    {
+    }
+
     public async Task<IReadOnlyList<Seat>> GetTakenSeatsAsync(Guid showtimeId, CancellationToken ct) =>
         await Sold()
             .Where(t => t.ShowtimeId == showtimeId)

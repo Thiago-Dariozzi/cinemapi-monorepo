@@ -10,13 +10,20 @@ namespace WebApi.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize(Policy = Policies.Staff)]
-public sealed class ShowtimeController(IShowtimeService showtimeService) : ControllerBase
+public sealed class ShowtimeController : ControllerBase
 {
+    private readonly IShowtimeService _showtimeService;
+
+    public ShowtimeController(IShowtimeService showtimeService)
+    {
+        _showtimeService = showtimeService;
+    }
+
     [AllowAnonymous]
     [HttpGet]
     [ProducesResponseType<IReadOnlyList<ShowtimeResponse>>(StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<ShowtimeResponse>>> GetShowtimes(CancellationToken ct) =>
-        Ok(await showtimeService.GetAllAsync(ct));
+        Ok(await _showtimeService.GetAllAsync(ct));
 
     [AllowAnonymous]
     [HttpGet("{id:guid}")]
@@ -24,7 +31,7 @@ public sealed class ShowtimeController(IShowtimeService showtimeService) : Contr
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ShowtimeResponse>> GetShowtime(Guid id, CancellationToken ct)
     {
-        var result = await showtimeService.GetByIdAsync(id, ct);
+        var result = await _showtimeService.GetByIdAsync(id, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -33,7 +40,7 @@ public sealed class ShowtimeController(IShowtimeService showtimeService) : Contr
     [HttpGet("upcoming")]
     [ProducesResponseType<IReadOnlyList<ShowtimeResponse>>(StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<ShowtimeResponse>>> GetUpcoming([FromQuery] Guid? movieId, CancellationToken ct) =>
-        Ok(await showtimeService.GetUpcomingAsync(movieId, ct));
+        Ok(await _showtimeService.GetUpcomingAsync(movieId, ct));
 
     // Seat map of the showtime: screen size and sold seats.
     [AllowAnonymous]
@@ -42,7 +49,7 @@ public sealed class ShowtimeController(IShowtimeService showtimeService) : Contr
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<SeatMapResponse>> GetSeats(Guid id, CancellationToken ct)
     {
-        var result = await showtimeService.GetSeatMapAsync(id, ct);
+        var result = await _showtimeService.GetSeatMapAsync(id, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -51,7 +58,7 @@ public sealed class ShowtimeController(IShowtimeService showtimeService) : Contr
     [HttpGet("movie/{movieId:guid}")]
     [ProducesResponseType<IReadOnlyList<ShowtimeResponse>>(StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<ShowtimeResponse>>> GetByMovie(Guid movieId, CancellationToken ct) =>
-        Ok(await showtimeService.GetByMovieIdAsync(movieId, ct));
+        Ok(await _showtimeService.GetByMovieIdAsync(movieId, ct));
 
     // GET api/showtime/screen/{screenId}?date=2026-08-27: a screen's showtimes on one day.
     // BindRequired: without ?date it answers 400 instead of searching 01/01/0001.
@@ -61,7 +68,7 @@ public sealed class ShowtimeController(IShowtimeService showtimeService) : Contr
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<IReadOnlyList<ShowtimeResponse>>> GetByScreen(
         Guid screenId, [FromQuery, BindRequired] DateOnly date, CancellationToken ct) =>
-        Ok(await showtimeService.GetByScreenAndDateAsync(screenId, date, ct));
+        Ok(await _showtimeService.GetByScreenAndDateAsync(screenId, date, ct));
 
     // 409 if it overlaps another showtime on the same screen.
     [HttpPost]
@@ -72,7 +79,7 @@ public sealed class ShowtimeController(IShowtimeService showtimeService) : Contr
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<ShowtimeResponse>> CreateShowtime(CreateShowtimeRequest request, CancellationToken ct)
     {
-        var result = await showtimeService.CreateAsync(request, ct);
+        var result = await _showtimeService.CreateAsync(request, ct);
         return result.Value is { } created
             ? CreatedAtAction(nameof(GetShowtime), new { id = created.Id }, created)
             : Problem(detail: result.Error, statusCode: result.Status);
@@ -87,7 +94,7 @@ public sealed class ShowtimeController(IShowtimeService showtimeService) : Contr
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> UpdateShowtime(Guid id, UpdateShowtimeRequest request, CancellationToken ct)
     {
-        var result = await showtimeService.UpdateAsync(id, request, ct);
+        var result = await _showtimeService.UpdateAsync(id, request, ct);
         return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -100,7 +107,7 @@ public sealed class ShowtimeController(IShowtimeService showtimeService) : Contr
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> DeleteShowtime(Guid id, CancellationToken ct)
     {
-        var result = await showtimeService.DeleteAsync(id, ct);
+        var result = await _showtimeService.DeleteAsync(id, ct);
         return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 }

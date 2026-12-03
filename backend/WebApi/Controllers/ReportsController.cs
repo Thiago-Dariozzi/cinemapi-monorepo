@@ -10,8 +10,15 @@ namespace WebApi.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize(Policy = Policies.Staff)]
-public sealed class ReportsController(IReportService reportService) : ControllerBase
+public sealed class ReportsController : ControllerBase
 {
+    private readonly IReportService _reportService;
+
+    public ReportsController(IReportService reportService)
+    {
+        _reportService = reportService;
+    }
+
     // GET api/reports/sales?from=2026-10-01&to=2026-10-31: purchase days, both included.
     [HttpGet("sales")]
     [ProducesResponseType<SalesReportResponse>(StatusCodes.Status200OK)]
@@ -20,7 +27,7 @@ public sealed class ReportsController(IReportService reportService) : Controller
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<SalesReportResponse>> GetSales([FromQuery] SalesReportRequest request, CancellationToken ct)
     {
-        var result = await reportService.GetSalesAsync(request, ct);
+        var result = await _reportService.GetSalesAsync(request, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -32,7 +39,7 @@ public sealed class ReportsController(IReportService reportService) : Controller
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<OccupancyReportResponse>> GetOccupancy([FromQuery] OccupancyReportRequest request, CancellationToken ct)
     {
-        var result = await reportService.GetOccupancyAsync(request, ct);
+        var result = await _reportService.GetOccupancyAsync(request, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 }

@@ -5,8 +5,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public sealed class ShowtimeRepository(CinemAPIContext context) : BaseRepository<Showtime>(context), IShowtimeRepository
+public sealed class ShowtimeRepository : BaseRepository<Showtime>, IShowtimeRepository
 {
+    public ShowtimeRepository(CinemAPIContext context)
+        : base(context)
+    {
+    }
+
     public override async Task<IReadOnlyList<Showtime>> GetAllAsync(CancellationToken ct) =>
         await Context.Showtimes.AsNoTracking()
             .OrderBy(s => s.StartTime)

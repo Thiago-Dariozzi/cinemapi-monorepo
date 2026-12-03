@@ -9,54 +9,71 @@ namespace Application.Services;
 // Orquesta IShowtimeRepository + IMovieRepository (necesito la duración de la
 // película para calcular solapamientos) + IScreenRepository (la sala tiene que existir)
 // + ITicketRepository (butacas vendidas: el mapa y lo que no se puede tocar de una función con ventas).
-public sealed class ShowtimeService(
-    IShowtimeRepository showtimeRepository,
-    IMovieRepository movieRepository,
-    IScreenRepository screenRepository,
-    ITicketRepository ticketRepository,
-    TimeProvider timeProvider,
-    IUnitOfWork unitOfWork) : IShowtimeService
+public sealed class ShowtimeService : IShowtimeService
 {
+    private readonly IShowtimeRepository _showtimeRepository;
+    private readonly IMovieRepository _movieRepository;
+    private readonly IScreenRepository _screenRepository;
+    private readonly ITicketRepository _ticketRepository;
+    private readonly TimeProvider _timeProvider;
+    private readonly IUnitOfWork _unitOfWork;
+
     private const string EntityName = "la función";
 
+    public ShowtimeService(
+        IShowtimeRepository showtimeRepository,
+        IMovieRepository movieRepository,
+        IScreenRepository screenRepository,
+        ITicketRepository ticketRepository,
+        TimeProvider timeProvider,
+        IUnitOfWork unitOfWork)
+    {
+        _showtimeRepository = showtimeRepository;
+        _movieRepository = movieRepository;
+        _screenRepository = screenRepository;
+        _ticketRepository = ticketRepository;
+        _timeProvider = timeProvider;
+        _unitOfWork = unitOfWork;
+    }
+
     public async Task<IReadOnlyList<ShowtimeResponse>> GetAllAsync(CancellationToken ct) =>
-        ToResponses(await showtimeRepository.GetAllAsync(ct));
+        ToResponses(await _showtimeRepository.GetAllAsync(ct));
 
     public async Task<ServiceResult<ShowtimeResponse>> GetByIdAsync(Guid id, CancellationToken ct)
     {
-        var showtime = await showtimeRepository.GetByIdAsync(id, ct);
+        var showtime = await _showtimeRepository.GetByIdAsync(id, ct);
         return showtime is null ? ServiceResult.NotFound(EntityName, id) : showtime.ToResponse();
     }
 
     public async Task<IReadOnlyList<ShowtimeResponse>> GetByMovieIdAsync(Guid movieId, CancellationToken ct) =>
-        ToResponses(await showtimeRepository.GetByMovieIdAsync(movieId, ct));
+        ToResponses(await _showtimeRepository.GetByMovieIdAsync(movieId, ct));
 
     // The ones that haven't started yet. Whether the movie is showing is reported by the seat map (IsOnSale)
     // and enforced by the purchase.
     public async Task<IReadOnlyList<ShowtimeResponse>> GetUpcomingAsync(Guid? movieId, CancellationToken ct) =>
-        ToResponses(await showtimeRepository.GetUpcomingAsync(movieId, timeProvider.Now(), ct));
+        ToResponses(await _showtimeRepository.GetUpcomingAsync(movieId, _timeProvider.Now(), ct));
 
     public async Task<IReadOnlyList<ShowtimeResponse>> GetByScreenAndDateAsync(
         Guid screenId, DateOnly date, CancellationToken ct) =>
-        ToResponses(await showtimeRepository.GetByScreenAndDateAsync(screenId, date.ToDateTime(TimeOnly.MinValue), ct));
+        ToResponses(await _showtimeRepository.GetByScreenAndDateAsync(screenId, date.ToDateTime(TimeOnly.MinValue), ct));
 
     public async Task<ServiceResult<SeatMapResponse>> GetSeatMapAsync(Guid id, CancellationToken ct)
     {
-        var showtime = await showtimeRepository.GetByIdAsync(id, ct);
+        var showtime = await _showtimeRepository.GetByIdAsync(id, ct);
         if (showtime is null)
         {
             return ServiceResult.NotFound(EntityName, id);
         }
 
-        var screen = await screenRepository.GetByIdAsync(showtime.ScreenId, ct);
+        var screen = await _screenRepository.GetByIdAsync(showtime.ScreenId, ct);
         if (screen is null)
         {
             return ServiceResult.BadRequest("La sala de esta función no está disponible.");
         }
 
-        var movie = await movieRepository.GetByIdAsync(showtime.MovieId, ct);
-        var taken = await ticketRepository.GetTakenSeatsAsync(id, ct);
-        var isOnSale = movie is { IsShowing: true } && showtime.StartTime > timeProvider.Now();
+        var movie = await _movieRepository.GetByIdAsync(showtime.MovieId, ct);
+        var taken = await _ticketRepository.GetTakenSeatsAsync(id, ct);
+        var isOnSale = movie is { IsShowing: true } && showtime.StartTime > _timeProvider.Now();
 
         return new SeatMapResponse(
             showtime.Id,
@@ -76,7 +93,7 @@ public sealed class ShowtimeService(
     // Showtimes of a deactivated screen aren't listed: they have no seat map.
     public async Task<ServiceResult<IReadOnlyList<ShowtimeDayResponse>>> GetScheduleByMovieAsync(Guid movieId, CancellationToken ct)
     {
-        var movie = await movieRepository.GetByIdAsync(movieId, ct);
+        var movie = await _movieRepository.GetByIdAsync(movieId, ct);
         if (movie is null)
         {
             return ServiceResult.NotFound("la película", movieId);
@@ -87,15 +104,15 @@ public sealed class ShowtimeService(
             return new List<ShowtimeDayResponse>();
         }
 
-        var now = timeProvider.Now();
-        var showtimes = await showtimeRepository.GetUpcomingAsync(movieId, now, ct);
+        var now = _timeProvider.Now();
+        var showtimes = await _showtimeRepository.GetUpcomingAsync(movieId, now, ct);
         if (showtimes.Count == 0)
         {
             return new List<ShowtimeDayResponse>();
         }
 
-        var screens = (await screenRepository.GetAllAsync(ct)).ToDictionary(s => s.Id);
-        var sold = await ticketRepository.CountSoldByShowtimeAsync(movieId, now, ct);
+        var screens = (await _screenRepository.GetAllAsync(ct)).ToDictionary(s => s.Id);
+        var sold = await _ticketRepository.CountSoldByShowtimeAsync(movieId, now, ct);
 
         return showtimes
             .Where(s => screens.ContainsKey(s.ScreenId))
@@ -120,15 +137,15 @@ public sealed class ShowtimeService(
             return overlap;
         }
 
-        showtimeRepository.Add(showtime);
-        await unitOfWork.SaveChangesAsync(ct);
+        _showtimeRepository.Add(showtime);
+        await _unitOfWork.SaveChangesAsync(ct);
         return showtime.ToResponse();
     }
 
     // Validates the new data before touching the tracked entity (the overlap check excludes its own Id).
     public async Task<ServiceResult> UpdateAsync(Guid id, UpdateShowtimeRequest request, CancellationToken ct)
     {
-        var existing = await showtimeRepository.GetByIdAsync(id, ct);
+        var existing = await _showtimeRepository.GetByIdAsync(id, ct);
         if (existing is null)
         {
             return ServiceResult.NotFound(EntityName, id);
@@ -140,7 +157,7 @@ public sealed class ShowtimeService(
         var changesWhatWasSold = updated.ScreenId != existing.ScreenId
             || updated.MovieId != existing.MovieId
             || updated.StartTime != existing.StartTime;
-        if (changesWhatWasSold && await ticketRepository.HasSoldTicketsAsync(id, ct))
+        if (changesWhatWasSold && await _ticketRepository.HasSoldTicketsAsync(id, ct))
         {
             return ServiceResult.Conflict(
                 "La función tiene entradas vendidas: no se puede cambiar el horario, la sala ni la película.");
@@ -155,25 +172,25 @@ public sealed class ShowtimeService(
         existing.ScreenId = updated.ScreenId;
         existing.StartTime = updated.StartTime;
         existing.Price = updated.Price;
-        await unitOfWork.SaveChangesAsync(ct);
+        await _unitOfWork.SaveChangesAsync(ct);
         return ServiceResult.Ok();
     }
 
     public async Task<ServiceResult> DeleteAsync(Guid id, CancellationToken ct)
     {
-        var showtime = await showtimeRepository.GetByIdAsync(id, ct);
+        var showtime = await _showtimeRepository.GetByIdAsync(id, ct);
         if (showtime is null)
         {
             return ServiceResult.NotFound(EntityName, id);
         }
 
-        if (await ticketRepository.HasSoldTicketsAsync(id, ct))
+        if (await _ticketRepository.HasSoldTicketsAsync(id, ct))
         {
             return ServiceResult.Conflict("La función tiene entradas vendidas: cancelá esas compras antes de borrarla.");
         }
 
         showtime.IsActive = false;
-        await unitOfWork.SaveChangesAsync(ct);
+        await _unitOfWork.SaveChangesAsync(ct);
         return ServiceResult.Ok();
     }
 
@@ -186,14 +203,14 @@ public sealed class ShowtimeService(
     private async Task<ServiceResult> ValidateNoOverlapAsync(Showtime showtime, Showtime? previous, CancellationToken ct)
     {
         int? durationMinutes = showtime.MovieId != previous?.MovieId
-            ? (await movieRepository.GetByIdAsync(showtime.MovieId, ct))?.DurationMinutes
-            : await movieRepository.GetDurationIncludingDeletedAsync(showtime.MovieId, ct);
+            ? (await _movieRepository.GetByIdAsync(showtime.MovieId, ct))?.DurationMinutes
+            : await _movieRepository.GetDurationIncludingDeletedAsync(showtime.MovieId, ct);
         if (durationMinutes is null)
         {
             return ServiceResult.InvalidReference("la película", showtime.MovieId);
         }
 
-        if (showtime.ScreenId != previous?.ScreenId && !await screenRepository.ExistsAsync(showtime.ScreenId, ct))
+        if (showtime.ScreenId != previous?.ScreenId && !await _screenRepository.ExistsAsync(showtime.ScreenId, ct))
         {
             return ServiceResult.InvalidReference("la sala", showtime.ScreenId);
         }
@@ -203,7 +220,7 @@ public sealed class ShowtimeService(
 
         // Candidates start up to 24 h before (no movie lasts a day, so last night's showtime crossing
         // midnight is included) and up to the end of the new one.
-        var occupied = await showtimeRepository.GetOccupancyByScreenAsync(
+        var occupied = await _showtimeRepository.GetOccupancyByScreenAsync(
             showtime.ScreenId, newStart.AddDays(-1), newEnd, ct);
 
         foreach (var other in occupied.Where(o => o.ShowtimeId != showtime.Id))

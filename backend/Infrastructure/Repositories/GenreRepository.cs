@@ -3,4 +3,10 @@ using Domain.Interfaces;
 
 namespace Infrastructure.Repositories;
 
-public sealed class GenreRepository(CinemAPIContext context) : BaseRepository<Genre>(context), IGenreRepository;
+public sealed class GenreRepository : BaseRepository<Genre>, IGenreRepository
+{
+    public GenreRepository(CinemAPIContext context)
+        : base(context)
+    {
+    }
+}

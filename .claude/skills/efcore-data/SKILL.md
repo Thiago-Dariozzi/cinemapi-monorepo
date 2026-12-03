@@ -41,9 +41,15 @@ modelBuilder.ApplyConfigurationsFromAssembly(typeof(CinemAPIContext).Assembly);
 ## Repositorio base sin `new`
 
 ```csharp
-public abstract class BaseRepository<T>(CinemAPIContext context) : IBaseRepository<T> where T : class, IEntity
+public abstract class BaseRepository<T> : IBaseRepository<T> where T : class, IEntity
 {
-    protected CinemAPIContext Context { get; } = context;
+    protected BaseRepository(CinemAPIContext context)
+    {
+        Context = context;
+    }
+
+    // A property, not a protected _context field like the cátedra: CA1051 fails the build (BCK-07).
+    protected CinemAPIContext Context { get; }
 
     public virtual async Task<IReadOnlyList<T>> GetAllAsync(CancellationToken ct) =>
         await Context.Set<T>().AsNoTracking().ToListAsync(ct);
@@ -55,6 +61,7 @@ public abstract class BaseRepository<T>(CinemAPIContext context) : IBaseReposito
 }
 ```
 
+- Los repositorios hijos tienen un constructor explícito que llama a `: base(context)`, como la cátedra (§6).
 - Si un repositorio necesita otro orden u otro filtro, `override` (no `new`).
 - `IEntity` (en Domain) expone `Guid Id` e `IsActive` para poder escribir código genérico.
 

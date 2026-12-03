@@ -9,8 +9,15 @@ namespace WebApi.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-public sealed class AuthController(IAuthService authService) : ControllerBase
+public sealed class AuthController : ControllerBase
 {
+    private readonly IAuthService _authService;
+
+    public AuthController(IAuthService authService)
+    {
+        _authService = authService;
+    }
+
     [AllowAnonymous]
     [HttpPost("register")]
     [ProducesResponseType<AuthResponse>(StatusCodes.Status201Created)]
@@ -18,7 +25,7 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<AuthResponse>> Register(RegisterRequest request, CancellationToken ct)
     {
-        var result = await authService.RegisterAsync(request, ct);
+        var result = await _authService.RegisterAsync(request, ct);
         return result.IsSuccess ? CreatedAtAction(nameof(Me), null, result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -29,7 +36,7 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<AuthResponse>> Login(LoginRequest request, CancellationToken ct)
     {
-        var result = await authService.LoginAsync(request, ct);
+        var result = await _authService.LoginAsync(request, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -38,7 +45,7 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<ActionResult<UserResponse>> Me(CancellationToken ct)
     {
-        var result = await authService.GetCurrentUserAsync(ct);
+        var result = await _authService.GetCurrentUserAsync(ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -48,7 +55,7 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> UpdateProfile(UpdateProfileRequest request, CancellationToken ct)
     {
-        var result = await authService.UpdateProfileAsync(request, ct);
+        var result = await _authService.UpdateProfileAsync(request, ct);
         return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -58,7 +65,7 @@ public sealed class AuthController(IAuthService authService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     public async Task<IActionResult> ChangePassword(ChangePasswordRequest request, CancellationToken ct)
     {
-        var result = await authService.ChangePasswordAsync(request, ct);
+        var result = await _authService.ChangePasswordAsync(request, ct);
         return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 }
