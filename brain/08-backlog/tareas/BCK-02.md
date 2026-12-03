@@ -3,7 +3,7 @@ id: BCK-02
 titulo: "dotnet-ef como herramienta local del repo"
 epica: BCK
 tipo: chore
-estado: en revision
+estado: hecha
 depende_de: [BCK-01]
 orden: 47
 archivos: ["backend/.config/dotnet-tools.json", "backend/README.md", "README.md", "brain/04-arquitectura/backend.md"]

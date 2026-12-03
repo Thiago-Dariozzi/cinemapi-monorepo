@@ -3,7 +3,7 @@ id: BCK-07
 titulo: "Inyección por constructor con campos private readonly"
 epica: BCK
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [BCK-01]
 orden: 52
 archivos: ["backend/Application/Services/", "backend/Infrastructure/Repositories/", "backend/WebApi/Controllers/"]
