@@ -6,9 +6,9 @@ using Domain.Interfaces;
 
 namespace Application.Services;
 
-// ABM de cargos (solo SuperAdmin). A lo sumo uno vigente: marcar uno desmarca al anterior, y el índice
-// único filtrado de Fees.IsCurrent decide si dos pedidos lo hacen al mismo tiempo.
-// Cambiar o borrar un cargo no toca las compras hechas: cada una guarda el importe que cobró.
+// Fee CRUD (SuperAdmin only). At most one fee is current: marking one unsets the previous one, and the
+// filtered unique index on Fees.IsCurrent decides when two requests do it at the same time.
+// Changing or deleting a fee doesn't touch past purchases: each one stores the amount it charged.
 public sealed class FeeService : IFeeService
 {
     private readonly IFeeRepository _feeRepository;

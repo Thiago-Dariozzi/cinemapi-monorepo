@@ -6,9 +6,8 @@ using Domain.Interfaces;
 
 namespace Application.Services;
 
-// Orquesta IShowtimeRepository + IMovieRepository (necesito la duración de la
-// película para calcular solapamientos) + IScreenRepository (la sala tiene que existir)
-// + ITicketRepository (butacas vendidas: el mapa y lo que no se puede tocar de una función con ventas).
+// Needs the movie duration to check overlaps, the screen to exist, and the sold tickets for the seat map and
+// for what can't change on a showtime with sales.
 public sealed class ShowtimeService : IShowtimeService
 {
     private readonly IShowtimeRepository _showtimeRepository;

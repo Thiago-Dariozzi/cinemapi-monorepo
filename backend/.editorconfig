@@ -14,17 +14,17 @@ indent_size = 2
 trim_trailing_whitespace = false
 
 [*.cs]
-# --- Organización ---
+# --- Organization ---
 dotnet_sort_system_directives_first = true
 csharp_style_namespace_declarations = file_scoped:warning
 csharp_using_directive_placement = outside_namespace:warning
-# El sufijo ":warning" de las opciones solo lo respeta el IDE; para que el build lo
-# aplique hace falta dotnet_diagnostic.<id>.severity.
+# The ":warning" suffix of an option is only honored by the IDE; the build needs
+# dotnet_diagnostic.<id>.severity.
 dotnet_diagnostic.IDE0065.severity = warning
-# usings sin uso
+# unused usings
 dotnet_diagnostic.IDE0005.severity = warning
 
-# --- Preferencias de lenguaje ---
+# --- Language preferences ---
 csharp_style_var_when_type_is_apparent = true:suggestion
 csharp_style_var_for_built_in_types = true:suggestion
 csharp_style_var_elsewhere = true:suggestion
@@ -40,20 +40,20 @@ dotnet_style_coalesce_expression = true:suggestion
 dotnet_style_object_initializer = true:suggestion
 csharp_style_pattern_matching_over_is_with_cast_check = true:suggestion
 dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
-# modificadores de acceso explícitos
+# explicit access modifiers
 dotnet_diagnostic.IDE0040.severity = warning
-# namespace file-scoped
+# file-scoped namespace
 dotnet_diagnostic.IDE0161.severity = warning
-# campos readonly
+# readonly fields
 dotnet_diagnostic.IDE0044.severity = warning
-# llaves en if/else
+# braces on if/else
 dotnet_diagnostic.IDE0011.severity = warning
 
-# --- Nombres ---
-# Sin esta línea las reglas de nombres no se reportan en "dotnet build". Ojo: en el build
-# todas las reglas de nombres salen con esta severidad (se ignora la de cada regla, salvo none).
-# Limitación de Roslyn: pascal_case solo mira la primera letra, así que no detecta
-# constantes en MAYÚSCULAS_CON_GUIONES (eso queda para la revisión).
+# --- Naming ---
+# Without this line the naming rules aren't reported by "dotnet build". On build every naming
+# rule uses this severity (each rule's own one is ignored, except none).
+# Roslyn limitation: pascal_case only checks the first letter, so it doesn't catch
+# UPPER_SNAKE_CASE constants (left to code review).
 dotnet_diagnostic.IDE1006.severity = warning
 
 dotnet_naming_symbols.interfaces.applicable_kinds = interface
@@ -75,8 +75,8 @@ dotnet_naming_rule.constants_pascal.symbols = constants
 dotnet_naming_rule.constants_pascal.style = pascal
 dotnet_naming_rule.constants_pascal.severity = warning
 
-# static readonly (ej. DbSeeder.GenreNames) se trata como constante: PascalCase.
-# Al tener más modificadores es más específica que la de campos privados y gana.
+# static readonly (e.g. DbSeeder.GenreNames) is treated as a constant: PascalCase.
+# With more modifiers it is more specific than the private fields rule, so it wins.
 dotnet_naming_symbols.static_readonly_fields.applicable_kinds = field
 dotnet_naming_symbols.static_readonly_fields.required_modifiers = static, readonly
 dotnet_naming_rule.static_readonly_fields_pascal.symbols = static_readonly_fields
@@ -85,7 +85,7 @@ dotnet_naming_rule.static_readonly_fields_pascal.severity = warning
 
 dotnet_naming_symbols.private_fields.applicable_kinds = field
 dotnet_naming_symbols.private_fields.applicable_accessibilities = private
-# readonly para no chocar con la regla de constantes
+# readonly so it doesn't clash with the constants rule
 dotnet_naming_symbols.private_fields.required_modifiers = readonly
 dotnet_naming_style.underscore_camel.required_prefix = _
 dotnet_naming_style.underscore_camel.capitalization = camel_case
@@ -101,31 +101,31 @@ dotnet_naming_rule.async_methods_suffix.symbols = async_methods
 dotnet_naming_rule.async_methods_suffix.style = async_suffix
 dotnet_naming_rule.async_methods_suffix.severity = warning
 
-# --- Analizadores (CA) ajustados a ASP.NET Core ---
-# ConfigureAwait innecesario en ASP.NET Core
+# --- Analyzers (CA) tuned for ASP.NET Core ---
+# ConfigureAwait isn't needed in ASP.NET Core
 dotnet_diagnostic.CA2007.severity = none
-# LoggerMessage delegates: opcional en este proyecto
+# LoggerMessage delegates: optional in this project
 dotnet_diagnostic.CA1848.severity = suggestion
-# nullable reference types ya cubre esto
+# nullable reference types already cover this
 dotnet_diagnostic.CA1062.severity = none
-# nombres de namespaces como "Domain" son intencionales
+# namespace names like "Domain" are intentional
 dotnet_diagnostic.CA1716.severity = none
-# propagar CancellationToken
+# pass the CancellationToken along
 dotnet_diagnostic.CA2016.severity = warning
-# llamar métodos async en contexto async
+# call async methods in an async context
 dotnet_diagnostic.CA1849.severity = warning
-# miembros que podrían ser static
+# members that could be static
 dotnet_diagnostic.CA1822.severity = suggestion
 
-# Controllers: los Request/Response DTO pueden ser records públicos
+# Controllers: Request/Response DTOs can be public records
 dotnet_diagnostic.CA1515.severity = none
 
-# Acciones de controllers sin sufijo Async: ASP.NET Core lo recorta del nombre de la acción
-# (SuppressAsyncSuffixInActionNames) y CreatedAtAction(nameof(GetByIdAsync)) deja de encontrar la ruta.
+# Controller actions without the Async suffix: ASP.NET Core trims it from the action name
+# (SuppressAsyncSuffixInActionNames) and CreatedAtAction(nameof(GetByIdAsync)) no longer finds the route.
 [WebApi/Controllers/**.cs]
 dotnet_naming_rule.async_methods_suffix.severity = none
 
-# Tests: nombres Metodo_Escenario_Resultado (skill testing-dotnet).
+# Tests: Method_Scenario_Result names (testing-dotnet skill).
 [CinemAPI.Tests/**.cs]
 dotnet_naming_rule.async_methods_suffix.severity = none
 dotnet_diagnostic.CA1707.severity = none

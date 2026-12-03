@@ -23,7 +23,7 @@ public sealed class GenreServiceTests
     [Theory]
     [InlineData("  drama  ", "Drama")]
     [InlineData("ciencia ficción", "Ciencia ficción")]
-    [InlineData("Ciencia Ficción", "Ciencia Ficción")] // no toca el resto del nombre
+    [InlineData("Ciencia Ficción", "Ciencia Ficción")]  // the rest of the name isn't touched
     public async Task Create_NormalizesName_TrimAndFirstLetterUppercase(string input, string expected)
     {
         var created = ResultAssert.Succeeds(await _sut.CreateAsync(new CreateGenreRequest(input), CancellationToken.None));
@@ -43,9 +43,9 @@ public sealed class GenreServiceTests
         ResultAssert.Fails(await _sut.CreateAsync(new CreateGenreRequest(name), CancellationToken.None), 409);
     }
 
-    // Documenta la semántica elegida (#19 de la auditoría): IgnoreNonSpace trata la ñ como n con
-    // tilde, así que "Año" y "Ano" son el mismo género. La collation de la base
-    // (Modern_Spanish_CI_AI) los consideraría distintos; por eso la comparación queda en el servicio.
+    // Documents the chosen semantics: IgnoreNonSpace treats ñ as n with a diacritic, so "Año" and "Ano" are the
+    // same genre. The database collation (Modern_Spanish_CI_AI) would tell them apart; that's why the comparison
+    // is done in the service.
     [Fact]
     public async Task Create_WhenNameDiffersOnlyByEnye_ReturnsConflict()
     {
@@ -73,8 +73,8 @@ public sealed class GenreServiceTests
         Assert.True(created.IsActive);
     }
 
-    // #45: otro pedido guarda el mismo nombre entre la validación y el guardado; la base lo rechaza
-    // por el índice único y antes eso terminaba en un 500.
+    // Another request saves the same name between the check and the save; the database rejects it through the
+    // unique index, and that used to end in a 500.
     [Fact]
     public async Task Create_WhenConcurrentRequestWinsTheRace_ReturnsSameDuplicateMessage()
     {

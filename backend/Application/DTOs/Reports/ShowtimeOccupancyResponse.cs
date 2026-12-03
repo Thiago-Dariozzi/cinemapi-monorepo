@@ -1,6 +1,6 @@
 namespace Application.DTOs.Reports;
 
-// OccupancyPercentage: vendidas / capacidad × 100, con un decimal.
+// OccupancyPercentage: sold / capacity × 100, with one decimal.
 public sealed record ShowtimeOccupancyResponse(
     Guid ShowtimeId,
     DateTime StartTime,

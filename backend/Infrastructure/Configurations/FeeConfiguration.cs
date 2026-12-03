@@ -13,7 +13,7 @@ public sealed class FeeConfiguration : IEntityTypeConfiguration<Fee>
         builder.Property(e => e.Percentage).HasPrecision(5, 2);
         builder.Property(e => e.FixedAmount).HasPrecision(10, 2);
 
-        // A lo sumo un cargo vigente: el filtro deja que existan muchos no vigentes o dados de baja.
+        // At most one current fee: the filter allows many that aren't current or were deleted.
         builder.HasIndex(e => e.IsCurrent).IsUnique().HasFilter("[IsCurrent] = 1 AND [IsActive] = 1");
 
         builder.HasQueryFilter(e => e.IsActive);

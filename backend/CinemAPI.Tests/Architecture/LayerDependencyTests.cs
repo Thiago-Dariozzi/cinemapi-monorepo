@@ -2,8 +2,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CinemAPI.Tests.Architecture;
 
-// GetReferencedAssemblies solo lista lo que el código compilado usa de verdad, así que estos
-// tests detectan una violación real y no una referencia olvidada en el .csproj.
+// GetReferencedAssemblies only lists what the compiled code really uses, so these tests catch a real
+// violation, not a forgotten reference in the .csproj.
 public sealed class LayerDependencyTests
 {
     private static List<string> ReferencesOf(Type typeInAssembly) =>

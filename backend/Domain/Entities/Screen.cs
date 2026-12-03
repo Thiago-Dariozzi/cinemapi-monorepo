@@ -2,8 +2,8 @@ using Domain.Interfaces;
 
 namespace Domain.Entities;
 
-// Las butacas se identifican por fila (1 = "A") y número dentro de la fila. La sala es un rectángulo
-// Rows × SeatsPerRow: no hay butacas faltantes ni pasillos.
+// Seats are identified by row (1 = "A") and number within the row. A screen is a full Rows × SeatsPerRow
+// rectangle: no missing seats or aisles.
 public class Screen : IEntity
 {
     public const int MaxRows = 26;
@@ -14,7 +14,6 @@ public class Screen : IEntity
     public int Rows { get; set; }
     public int SeatsPerRow { get; set; }
 
-    // Calculada: no se guarda en la base.
     public int Capacity => Rows * SeatsPerRow;
 
     public bool IsActive { get; set; } = true;

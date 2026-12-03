@@ -15,7 +15,7 @@ public static class DbSeeder
     public static async Task SeedAsync(
         CinemAPIContext context, IPasswordHasher hasher, IConfiguration configuration, ILogger logger, CancellationToken ct)
     {
-        // Un hash para todos los usuarios de prueba: calcular PBKDF2 por cada uno hace lento el arranque.
+        // One hash for every demo user: computing PBKDF2 for each one slows down the startup.
         var demoPassword = configuration["DemoUsers:Password"];
         var demoPasswordHash = string.IsNullOrEmpty(demoPassword) ? null : hasher.Hash(demoPassword);
         if (demoPasswordHash is null)
@@ -23,7 +23,7 @@ public static class DbSeeder
             logger.DemoPasswordMissing();
         }
 
-        // Si ya hay películas cargadas (aunque estén dadas de baja), asumimos que ya se sembró antes.
+        // If there are movies (even deleted ones), the database was already seeded.
         var isFirstSeed = !await context.Movies.IgnoreQueryFilters().AnyAsync(ct);
 
         List<Screen> screens;
@@ -85,9 +85,9 @@ public static class DbSeeder
             await EnsureDemoUserAsync(context, "cliente@cinemapi.com", "Cliente Demo", Roles.Client, demoPasswordHash, ct);
         }
 
-        // --- Showtimes (funciones) ---
-        // Si no queda ninguna función por delante (base nueva o con funciones vencidas) se generan nuevas:
-        // sin eso no hay nada para comprar.
+        // --- Showtimes ---
+        // If no showtime is ahead (new database or only past showtimes) new ones are generated: otherwise there's
+        // nothing to buy.
         if (!await context.Showtimes.AnyAsync(s => s.StartTime > DateTime.Now, ct) && movies.Count > 0 && screens.Count > 0)
         {
             var showtimes = GenerateShowtimes(movies, screens);
@@ -99,7 +99,7 @@ public static class DbSeeder
         await SeedPurchasesAsync(context, ct);
     }
 
-    // Un cargo vigente de ejemplo para que el resumen de compra muestre subtotal + cargo + total.
+    // A sample current fee, so the purchase summary shows subtotal + fee + total.
     private static async Task SeedFeeAsync(CinemAPIContext context, CancellationToken ct)
     {
         if (await context.Fees.IgnoreQueryFilters().AnyAsync(ct))
@@ -111,8 +111,8 @@ public static class DbSeeder
         await context.SaveChangesAsync(ct);
     }
 
-    // Compras de clientes al azar en funciones próximas para que los mapas de butacas tengan lugares ocupados y Ventas tenga
-    // datos. Cada compra toma butacas libres de su función y respeta el cálculo de PurchaseService.
+    // Random client purchases in upcoming showtimes, so seat maps have taken seats and Sales has data. Each one
+    // takes free seats of its showtime and follows PurchaseService's calculation.
     private static async Task SeedPurchasesAsync(CinemAPIContext context, CancellationToken ct)
     {
         const int PurchaseCount = 60;
@@ -178,8 +178,8 @@ public static class DbSeeder
         await context.SaveChangesAsync(ct);
     }
 
-    // Un usuario demo por rol de staff y uno cliente (el SuperAdmin sale de SeedSuperAdmin). Si ya existe
-    // no se toca, así una contraseña cambiada a mano no se pisa en cada arranque.
+    // One demo user per staff role plus a client (the SuperAdmin comes from SeedSuperAdmin). An existing one isn't
+    // touched, so a password changed by hand isn't overwritten on every startup.
     private static async Task EnsureDemoUserAsync(
         CinemAPIContext context, string email, string name, string role, string passwordHash, CancellationToken ct)
     {
@@ -192,8 +192,8 @@ public static class DbSeeder
         await context.SaveChangesAsync(ct);
     }
 
-    // 3 funciones por película en salas y horarios al azar, descartando las que se superpondrían
-    // con otra ya generada en la misma sala: el seeder respeta la misma regla que ShowtimeService.
+    // 3 showtimes per movie on random screens and times, skipping the ones that would overlap another generated
+    // showtime on the same screen: the seeder follows the same rule as ShowtimeService.
     private static List<Showtime> GenerateShowtimes(List<Movie> movies, List<Screen> screens)
     {
         const int ShowtimesPerMovie = 3;

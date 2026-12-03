@@ -12,12 +12,10 @@ public class Movie : IEntity
     public string ImageUrl { get; set; } = string.Empty;
     public DateTime ReleaseDate { get; set; }
 
-    // Solo un valor de conveniencia para precargar el precio de una función nueva; el
-    // precio real de venta sigue siendo Showtime.Price, editable función por función.
+    // Only prefills the price of a new showtime; the selling price is Showtime.Price, set per showtime.
     public decimal? SuggestedPrice { get; set; }
 
-    // "En cartelera / fuera de cartelera": dato de negocio editable. No confundir con IsActive,
-    // que es solo la baja lógica.
+    // Business status, editable. Not the same as IsActive (soft delete).
     public bool IsShowing { get; set; } = true;
 
     public bool IsActive { get; set; } = true;

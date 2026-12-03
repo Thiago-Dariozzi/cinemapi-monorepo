@@ -2,8 +2,7 @@ using Domain.Interfaces;
 
 namespace Domain.Entities;
 
-// Una entrada: una butaca de una función, dentro de una compra. ShowtimeId repite el de la compra para
-// que el índice único de butaca (función, fila, número) no necesite un join.
+// ShowtimeId repeats the purchase's one so the unique seat index (showtime, row, number) needs no join.
 public class Ticket : IEntity
 {
     public Guid Id { get; set; }
@@ -12,10 +11,10 @@ public class Ticket : IEntity
     public int SeatRow { get; set; }
     public int SeatNumber { get; set; }
 
-    // Showtime.Price al momento de comprar.
+    // Showtime.Price when the ticket was bought.
     public decimal Price { get; set; }
 
-    // Cancelada junto con su compra: la butaca vuelve a quedar libre.
+    // Cancelled with its purchase: the seat is free again.
     public bool IsCancelled { get; set; }
 
     public bool IsActive { get; set; } = true;

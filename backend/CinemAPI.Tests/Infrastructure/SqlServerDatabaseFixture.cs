@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CinemAPI.Tests.Infrastructure;
 
-// Base temporal en LocalDB (SQL Server real, no el proveedor InMemory: hace falta la collation,
-// los índices filtrados y la traducción real de las consultas). Aplica las migraciones, así que
-// también verifica que se puedan aplicar desde cero. Se borra al terminar.
+// Temporary LocalDB database (real SQL Server, not the InMemory provider: the collation, filtered indexes and
+// real query translation are needed). It applies the migrations, so it also checks they apply from scratch.
+// It is dropped at the end.
 public sealed class SqlServerDatabaseFixture : IAsyncLifetime
 {
     public string ConnectionString { get; } =

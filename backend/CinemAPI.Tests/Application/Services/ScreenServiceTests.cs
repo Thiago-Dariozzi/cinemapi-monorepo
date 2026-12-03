@@ -17,7 +17,7 @@ public sealed class ScreenServiceTests
     private readonly FakeUnitOfWork _unitOfWork = new();
     private readonly ScreenService _sut;
 
-    // 10 filas (A–J) × 12 butacas.
+    // 10 rows (A–J) × 12 seats.
     private readonly Screen _screen = new() { Id = Guid.NewGuid(), Name = "Sala 1", Rows = 10, SeatsPerRow = 12 };
 
     public ScreenServiceTests()
@@ -37,8 +37,8 @@ public sealed class ScreenServiceTests
     }
 
     [Theory]
-    [InlineData(9, 12)] // se va la fila J
-    [InlineData(10, 11)] // se va la butaca 12
+    [InlineData(9, 12)]  // row J goes away
+    [InlineData(10, 11)]  // seat 12 goes away
     public async Task Update_ShrinkingOverASoldSeatOfAFutureShowtime_FailsConflict(int rows, int seatsPerRow)
     {
         SeedSoldSeat(Now.AddDays(1), row: 10, number: 12);

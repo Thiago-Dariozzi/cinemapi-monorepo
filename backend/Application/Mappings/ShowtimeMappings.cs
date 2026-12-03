@@ -8,7 +8,7 @@ public static class ShowtimeMappings
     public static ShowtimeResponse ToResponse(this Showtime showtime) =>
         new(showtime.Id, showtime.MovieId, showtime.ScreenId, showtime.StartTime, showtime.Price, showtime.IsActive);
 
-    // GetValueOrDefault: [Required] ya garantizó los valores antes de llegar al servicio.
+    // GetValueOrDefault: [Required] already guaranteed the values.
     public static Showtime ToEntity(this CreateShowtimeRequest request) => new()
     {
         MovieId = request.MovieId.GetValueOrDefault(),
@@ -17,8 +17,7 @@ public static class ShowtimeMappings
         Price = request.Price,
     };
 
-    // Devuelve una copia con los datos nuevos para validar el solapamiento antes de tocar la
-    // entidad trackeada.
+    // Returns a copy with the new data, to check overlaps before touching the tracked entity.
     public static Showtime ToEntity(this UpdateShowtimeRequest request, Guid id) => new()
     {
         Id = id,

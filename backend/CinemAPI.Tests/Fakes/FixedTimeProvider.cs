@@ -1,7 +1,7 @@
 namespace CinemAPI.Tests.Fakes;
 
-// Reloj fijo para las reglas de horario ("ya empezó", "2 horas antes"). Zona UTC: la hora local del
-// servicio es exactamente Now.
+// Fixed clock for the time rules ("already started", "2 hours before"). UTC zone: the service's local time is
+// exactly Now.
 public sealed class FixedTimeProvider(DateTime now) : TimeProvider
 {
     public DateTime Now { get; set; } = now;

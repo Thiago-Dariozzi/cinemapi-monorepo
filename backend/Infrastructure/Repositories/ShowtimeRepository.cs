@@ -39,7 +39,7 @@ public sealed class ShowtimeRepository : BaseRepository<Showtime>, IShowtimeRepo
     public Task<bool> HasUpcomingByScreenAsync(Guid screenId, DateTime after, CancellationToken ct) =>
         Context.Showtimes.AnyAsync(s => s.ScreenId == screenId && s.StartTime > after, ct);
 
-    // Rango [día, día + 1) en vez de StartTime.Date == date: así puede usar el índice (ScreenId, StartTime).
+    // Range [day, day + 1) instead of StartTime.Date == date, so it can use the (ScreenId, StartTime) index.
     public async Task<IReadOnlyList<Showtime>> GetByScreenAndDateAsync(Guid screenId, DateTime date, CancellationToken ct)
     {
         var dayStart = date.Date;
@@ -50,10 +50,9 @@ public sealed class ShowtimeRepository : BaseRepository<Showtime>, IShowtimeRepo
             .ToListAsync(ct);
     }
 
-    // IgnoreQueryFilters en películas a propósito: si la película se dio de baja pero la función
-    // sigue activa, la sala sigue ocupada durante toda su duración. La FK garantiza que existe.
-    // IgnoreQueryFilters apaga los filtros de TODA la consulta, así que s.IsActive va explícito: sin él,
-    // una función borrada seguía bloqueando la sala.
+    // IgnoreQueryFilters on purpose: if the movie was deleted but the showtime is still active, the screen stays
+    // taken for its whole duration (the FK guarantees the movie exists). It turns off the filters of the WHOLE
+    // query, so s.IsActive is explicit: without it, a deleted showtime kept blocking the screen.
     public async Task<IReadOnlyList<ShowtimeOccupancy>> GetOccupancyByScreenAsync(
         Guid screenId, DateTime from, DateTime to, CancellationToken ct)
     {

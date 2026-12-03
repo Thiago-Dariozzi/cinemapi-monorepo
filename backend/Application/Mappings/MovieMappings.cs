@@ -17,7 +17,7 @@ public static class MovieMappings
         movie.IsShowing,
         movie.IsActive);
 
-    // GetValueOrDefault: [Required] ya garantizó el valor antes de llegar al servicio.
+    // GetValueOrDefault: [Required] already guaranteed the value.
     public static Movie ToEntity(this CreateMovieRequest request) => new()
     {
         Title = request.Title,

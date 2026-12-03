@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace CinemAPI.Tests.WebApi;
 
-// Validaciones del alta de películas que dependen del model binding (no las cubren los tests del servicio).
+// Movie creation validations that depend on model binding (the service tests don't cover them).
 [Collection(ApiTestGroup.Name)]
 public sealed class MovieApiTests(ApiFixture api)
 {
@@ -29,7 +29,7 @@ public sealed class MovieApiTests(ApiFixture api)
         Assert.Equal("https://example.com/poster.jpg", movie.RootElement.GetProperty("imageUrl").GetString());
     }
 
-    // Bug: el formulario no mandaba la fecha y se guardaba 01/01/0001 ("Estreno: 1 de enero de 1").
+    // Bug: the form didn't send the date and 01/01/0001 was saved ("Estreno: 1 de enero de 1").
     [Fact]
     public async Task Create_WithoutReleaseDate_Returns400()
     {
@@ -75,7 +75,7 @@ public sealed class MovieApiTests(ApiFixture api)
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
     }
 
-    // Un precio sugerido de 0 se mostraba como "Sugerido: $0"; sin precio de referencia va vacío (null).
+    // A suggested price of 0 was shown as "Sugerido: $0"; with no reference price it's empty (null).
     [Theory]
     [InlineData(0)]
     [InlineData(-5)]

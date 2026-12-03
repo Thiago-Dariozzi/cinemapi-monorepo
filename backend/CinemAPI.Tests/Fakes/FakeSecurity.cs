@@ -3,7 +3,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Fakes;
 
-// El usuario "logueado" en un test de servicio. Se cambia el rol para probar cada permiso.
+// The signed-in user of a service test. Change the role to test each permission.
 public sealed class FakeCurrentUser : ICurrentUser
 {
     public Guid Id { get; set; } = Guid.NewGuid();
@@ -17,8 +17,8 @@ public sealed class FakeCurrentUser : ICurrentUser
     }
 }
 
-// Hash reversible y predecible: alcanza para probar que el servicio hashea y verifica (el hash real
-// se prueba aparte en PasswordHasherAdapterTests).
+// Reversible, predictable hash: enough to test that the service hashes and verifies (the real hash is tested
+// in PasswordHasherAdapterTests).
 public sealed class FakePasswordHasher : IPasswordHasher
 {
     public string Hash(string password) => $"hash:{password}";

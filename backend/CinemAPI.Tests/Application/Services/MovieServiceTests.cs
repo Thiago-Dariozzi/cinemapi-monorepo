@@ -25,7 +25,7 @@ public sealed class MovieServiceTests
         _sut = new MovieService(_movies, _genres, _showtimes, _clock, _unitOfWork);
     }
 
-    // Bug #3: antes un GenreId inexistente terminaba en una violación de FK (500).
+    // A GenreId that doesn't exist used to end in an FK violation (500).
     [Fact]
     public async Task Create_WhenGenreDoesNotExist_ReturnsBadRequest()
     {
@@ -50,7 +50,7 @@ public sealed class MovieServiceTests
         Assert.True(created.IsActive);
     }
 
-    // #13: "fuera de cartelera" es IsShowing = false; la película sigue existiendo (no es una baja).
+    // Not showing is IsShowing = false; the movie still exists (it isn't deleted).
     [Fact]
     public async Task Update_SettingNotShowing_KeepsTheMovieActiveAndListed()
     {
@@ -87,23 +87,23 @@ public sealed class MovieServiceTests
         Assert.Equal(drama.Id, Assert.Single(listed).Id);
     }
 
-    // El reloj marca el 2/11 a las 15:00.
+    // The clock says 2/11 at 15:00.
     [Fact]
     public async Task GetShowingMovies_ByDate_OnlyMoviesWithAShowtimeThatDayThatHasNotStarted()
     {
         var tonight = await CreateWithShowtimeAsync(new DateTime(2026, 11, 2, 21, 0, 0));
-        await CreateWithShowtimeAsync(new DateTime(2026, 11, 2, 11, 0, 0)); // ya empezó
-        await CreateWithShowtimeAsync(new DateTime(2026, 11, 3, 0, 0, 0));  // es del día siguiente
+        await CreateWithShowtimeAsync(new DateTime(2026, 11, 2, 11, 0, 0));  // already started
+        await CreateWithShowtimeAsync(new DateTime(2026, 11, 3, 0, 0, 0));  // next day
         var deletedShowtime = await CreateWithShowtimeAsync(new DateTime(2026, 11, 2, 22, 0, 0));
         _showtimes.Stored.Single(s => s.MovieId == deletedShowtime).IsActive = false;
-        ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(_drama.Id), Ct)); // sin funciones
+        ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(_drama.Id), Ct));  // no showtimes
 
         var listed = ResultAssert.Succeeds(await _sut.GetShowingMoviesAsync(genreId: null, new DateOnly(2026, 11, 2), Ct));
 
         Assert.Equal(tonight, Assert.Single(listed).Id);
     }
 
-    // Igual que la compra y el schedule: una función que empieza justo ahora ya no está a la venta.
+    // Same as purchases and the schedule: a showtime starting right now is no longer on sale.
     [Fact]
     public async Task GetShowingMovies_ByDate_AShowtimeStartingRightNowDoesNotCount()
     {
@@ -135,7 +135,7 @@ public sealed class MovieServiceTests
         Assert.Equal(movie, Assert.Single(ResultAssert.Succeeds(await _sut.GetShowingMoviesAsync(genreId: null, date: null, Ct))).Id);
     }
 
-    // Antes respondía 500: el filtro pide el día siguiente y 31/12/9999 no lo tiene.
+    // Used to answer 500: the filter asks for the next day and 31/12/9999 has none.
     [Fact]
     public async Task GetShowingMovies_OnTheLastRepresentableDay_ReturnsBadRequest()
     {

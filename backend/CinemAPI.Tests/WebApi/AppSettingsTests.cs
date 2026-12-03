@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace CinemAPI.Tests.WebApi;
 
-// Un appsettings.json inválido no rompe el build ni los tests unitarios, pero la API no arranca.
+// An invalid appsettings.json doesn't break the build or the unit tests, but the API doesn't start.
 public sealed class AppSettingsTests
 {
     [Fact]
@@ -16,7 +16,7 @@ public sealed class AppSettingsTests
         Assert.NotEqual(0, root.GetProperty("Cors").GetProperty("AllowedOrigins").GetArrayLength());
     }
 
-    // Los secretos van en user-secrets (desarrollo) o variables de entorno, nunca en el repo.
+    // Secrets go in user-secrets (development) or environment variables, never in the repo.
     [Fact]
     public void AppSettings_DoesNotContainSecrets()
     {

@@ -4,7 +4,7 @@ using System.Text.Json;
 
 namespace CinemAPI.Tests.WebApi;
 
-// La compra de punta a punta: model binding, políticas, reglas del servicio, índice único y ProblemDetails.
+// The purchase end to end: model binding, policies, service rules, unique index and ProblemDetails.
 [Collection(ApiTestGroup.Name)]
 public sealed class PurchaseApiTests(ApiFixture api)
 {
@@ -55,7 +55,7 @@ public sealed class PurchaseApiTests(ApiFixture api)
         Assert.Contains("A5", problem.RootElement.GetProperty("detail").GetString(), StringComparison.Ordinal);
     }
 
-    // La ficha pública de la película: sin token, con las funciones del día y las butacas que quedan.
+    // The movie's public page: no token, with the day's showtimes and the seats left.
     [Fact]
     public async Task MovieSchedule_IsPublic_AndCountsTheSoldSeats()
     {
@@ -79,8 +79,8 @@ public sealed class PurchaseApiTests(ApiFixture api)
         Assert.Contains(billboard.RootElement.EnumerateArray(), m => m.GetProperty("id").GetGuid() == movieId);
     }
 
-    // La carrera: varios clientes piden la misma butaca a la vez. Pasen o no juntos la validación del
-    // servicio, el índice único deja una sola venta y el resto recibe 409 (nunca 500).
+    // The race: several clients ask for the same seat at once. Whether or not they pass the service check
+    // together, the unique index allows one sale and the rest get 409 (never 500).
     [Fact]
     public async Task ConcurrentPurchasesOfTheSameSeat_OnlyOneSucceeds()
     {

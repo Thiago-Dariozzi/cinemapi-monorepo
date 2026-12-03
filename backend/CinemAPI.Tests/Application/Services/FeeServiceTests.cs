@@ -30,7 +30,7 @@ public sealed class FeeServiceTests
         Assert.Equal(("Nuevo", 12.5m, 50m, true), (created.Name, created.Percentage, created.FixedAmount, created.IsCurrent));
         Assert.False(_current.IsCurrent);
         Assert.Equal(created.Id, (await _sut.GetCurrentAsync(Ct))!.Id);
-        Assert.Equal(2, _unitOfWork.SaveCount); // primero desmarca al anterior, después marca al nuevo
+        Assert.Equal(2, _unitOfWork.SaveCount);  // first unsets the previous one, then marks the new one
     }
 
     [Fact]
@@ -98,7 +98,7 @@ public sealed class FeeServiceTests
         Assert.Equal(0, _unitOfWork.SaveCount);
     }
 
-    // Dos pedidos simultáneos marcan cada uno su cargo: el índice único filtrado rechaza al segundo.
+    // Two concurrent requests mark a fee each: the filtered unique index rejects the second one.
     [Fact]
     public async Task Create_WhenAnotherFeeBecameCurrentAtTheSameTime_ReturnsConflict()
     {
