@@ -3,7 +3,7 @@ id: PAG-04
 titulo: "Mis entradas según la cátedra"
 epica: PAG
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [BAS-03, GEN-04]
 orden: 32
 archivos: ["frontend/src/pages/MyPurchases.jsx", "frontend/src/components/Purchases/PurchaseCard.jsx", "frontend/src/components/Purchases/PurchaseList.jsx", "frontend/src/components/Purchases/PurchaseTotals.jsx"]

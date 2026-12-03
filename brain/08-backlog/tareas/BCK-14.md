@@ -3,7 +3,7 @@ id: BCK-14
 titulo: "Comentarios del back: solo los puntuales, en inglés"
 epica: BCK
 tipo: chore
-estado: en revision
+estado: hecha
 depende_de: [BCK-01]
 orden: 59
 archivos: ["backend/"]
