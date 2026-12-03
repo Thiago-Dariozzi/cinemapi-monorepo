@@ -34,8 +34,14 @@ Revisión de cada archivo de `frontend/src/components/ui, frontend/src/component
 - [ ] `frontend/src/components/Layout/AppLayout.jsx`
 - [ ] `frontend/src/components/Layout/PublicLayout.jsx`
 - [ ] `frontend/src/components/Layout/Sidebar.jsx`
-- [ ] `frontend/src/components/common/EntityGrid.jsx`
-- [ ] `frontend/src/components/common/LoadState.jsx`
+- [ ] `frontend/src/components/ui/entityGrid/EntityGrid.jsx`
+- [ ] `frontend/src/components/ui/entityGrid/EntityGrid.test.jsx`
+- [ ] `frontend/src/components/ui/loadingState/LoadingState.jsx`
+- [ ] `frontend/src/components/ui/loadingState/LoadingState.test.jsx`
+- [ ] `frontend/src/components/ui/errorState/ErrorState.jsx`
+- [ ] `frontend/src/components/ui/errorState/ErrorState.test.jsx`
+- [ ] `frontend/src/components/ui/emptyState/EmptyState.jsx`
+- [ ] `frontend/src/components/ui/emptyState/EmptyState.test.jsx`
 - [ ] `frontend/src/components/ui/confirmModal/ConfirmModal.jsx`
 - [ ] `frontend/src/components/ui/confirmModal/ConfirmModal.test.jsx`
 - [ ] `frontend/src/components/ui/pageNotFound/PageNotFound.jsx`

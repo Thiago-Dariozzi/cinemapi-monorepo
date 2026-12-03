@@ -14,7 +14,7 @@ actualizado: 2026-12-03
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (103 tests)
+## Qué cubren hoy (109 tests)
 
 | Archivo | Qué verifica |
 |---|---|
@@ -31,6 +31,7 @@ actualizado: 2026-12-03
 | `components/ui/fieldInput/FieldInput.test.jsx` y `FieldInput.helpers.test.js` | Label asociado, error solo si el campo se tocó, select, checkbox; `computeErrors`, `invalidFieldLabels`, `firstInvalidField` |
 | `components/ui/entityForm/EntityForm.test.jsx` y `EntityForm.helpers.test.js` | Foco en el primer campo inválido, payload con `coerce` y `omitIfEmpty`, `resetOnSuccess`, error del back en un toast; filas de campos |
 | `components/ui/entityCard/EntityCard.test.jsx` | Editar, guardar, foco en el error, cancelar, y borrar y reactivar con `ConfirmModal`; si guardar o borrar falla, el error sale en un toast |
+| `components/ui/entityGrid/EntityGrid.test.jsx`, `loadingState/`, `errorState/` y `emptyState/` | La grilla pone cada item en una `Col` de un `Row` (1, 2 y 3 columnas según el ancho); carga con `role="status"` y `Spinner`; error en un `Alert` con "Reintentar" solo si hay `onRetry`; vacío con título y `children` ([[GEN-04]]) |
 | `components/ui/pageNotFound/PageNotFound.test.jsx` | Una ruta que no existe muestra el aviso de la cátedra, y el botón vuelve a la cartelera sin sesión o al panel del staff (renderiza `App` con el provider) |
 | `helpers/validations.test.js` | `validateRequired`, `validateMaxLength`, `validateEmail` (vacío, sin arroba, sin dominio, con espacios) y `validatePassword` en los bordes (7, 8, 100 y 101 caracteres) |
 | `api/httpClient.test.js` | Sin `VITE_API_URL` el módulo falla al cargar con un mensaje claro; con la variable, arma la URL del pedido (`vi.stubEnv`, `vi.stubGlobal("fetch")` y `vi.resetModules`) |

@@ -1,14 +1,16 @@
-import { useCallback, useState } from 'react';
-import { getOccupancyReport, getSalesReport } from '../api/reportApi';
-import { useAsyncData } from '../hooks/useAsyncData';
-import { formatLongDate, toDateKey } from '../utils/dates';
-import { DEFAULT_PRESET_LABEL, rangePresets } from '../components/Reports/reportRange';
-import OccupancyDateForm from '../components/Reports/OccupancyDateForm';
-import ReportRangeForm from '../components/Reports/ReportRangeForm';
-import SummaryCards from '../components/Reports/SummaryCards';
-import MovieSalesTable from '../components/Reports/MovieSalesTable';
-import OccupancyTable from '../components/Reports/OccupancyTable';
-import { EmptyState, ErrorState, LoadingState } from '../components/common/LoadState';
+import { useCallback, useState } from "react";
+import { getOccupancyReport, getSalesReport } from "../api/reportApi";
+import { useAsyncData } from "../hooks/useAsyncData";
+import { formatLongDate, toDateKey } from "../utils/dates";
+import { DEFAULT_PRESET_LABEL, rangePresets } from "../components/Reports/reportRange";
+import OccupancyDateForm from "../components/Reports/OccupancyDateForm";
+import ReportRangeForm from "../components/Reports/ReportRangeForm";
+import SummaryCards from "../components/Reports/SummaryCards";
+import MovieSalesTable from "../components/Reports/MovieSalesTable";
+import OccupancyTable from "../components/Reports/OccupancyTable";
+import EmptyState from "../components/ui/emptyState/EmptyState";
+import ErrorState from "../components/ui/errorState/ErrorState";
+import LoadingState from "../components/ui/loadingState/LoadingState";
 
 const SalesSection = ({ sales }) => {
     if (sales.loading) return <LoadingState message="Calculando ventas..." />;

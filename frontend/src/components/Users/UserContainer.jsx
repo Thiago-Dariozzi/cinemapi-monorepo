@@ -1,12 +1,11 @@
-import EntityGrid from '../common/EntityGrid';
-import UserCard from './UserCard';
+import EntityGrid from "../ui/entityGrid/EntityGrid";
+import UserCard from "./UserCard";
 
 const UserContainer = ({ users, onDelete, onEdit, onRestore }) => (
     <EntityGrid
         items={users}
         renderItem={(user) => (
             <UserCard
-                key={user.id}
                 id={user.id}
                 name={user.name}
                 email={user.email}

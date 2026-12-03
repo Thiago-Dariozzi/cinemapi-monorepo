@@ -1,13 +1,11 @@
-import EntityGrid from '../common/EntityGrid';
-import MovieCard from './MovieCard';
+import EntityGrid from "../ui/entityGrid/EntityGrid";
+import MovieCard from "./MovieCard";
 
 const MovieContainer = ({ movies, genres = [], onDeleteMovie, onEditMovie }) => (
     <EntityGrid
         items={movies}
-        className="movies-grid"
         renderItem={(movie) => (
             <MovieCard
-                key={movie.id}
                 id={movie.id}
                 title={movie.title}
                 synopsis={movie.synopsis}
