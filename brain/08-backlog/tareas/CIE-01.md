@@ -3,7 +3,7 @@ id: CIE-01
 titulo: "Capa api: sin URL por defecto y mapeos revisados"
 epica: CIE
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [ENT-06]
 orden: 36
 archivos: ["frontend/src/api/*.js", "frontend/vite.config.js"]

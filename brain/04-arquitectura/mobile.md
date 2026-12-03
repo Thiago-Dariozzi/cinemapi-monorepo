@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Estado y objetivo de mobile/ (Expo + React Native) según la unidad 5 de la cátedra.
-actualizado: 2026-11-30
+actualizado: 2026-12-03
 ---
 
 # Mobile
@@ -11,9 +11,17 @@ Todas las rutas de esta nota son relativas a `mobile/` (antes se llamaba `Cinema
 ## Hoy
 
 - Expo SDK 57, React Native 0.86 y React 19.2.
-- Todo está en un solo `App.js`: una pantalla de login y una de bienvenida.
-- **El login es falso:** hace `GET /api/user/email/{email}`, un endpoint que **ya no existe** en el back, y no verifica la contraseña. Además, la URL `http://10.0.2.2:5000` está escrita a mano en el código ([[MOB-01]]).
-- Usa `export default function App()` en lugar de una arrow function.
+- Login real desde [[MOB-01]]: `screens/LoginScreen.js` llama a `POST /api/auth/login` con `api/authApi.js`, y `App.js` guarda la respuesta (`{ token, expiresAt, user }`) en un estado. Si sale bien, muestra `screens/ProfileScreen.js` con el nombre, el rol y "Cerrar sesión".
+- `api/httpClient.js` es el único lugar con `fetch`, como en la web: pone la URL y el token, y lanza un `Error` con el `detail` (o los `errors`) del ProblemDetails.
+- La sesión vive solo en memoria: al cerrar la app hay que volver a ingresar (guardarla necesitaría una librería nueva).
+- Todavía no hay pestañas ni React Navigation ([[MOB-02]]).
+
+## URL de la API
+
+- Sale de `EXPO_PUBLIC_API_URL`, que Expo carga de `.env.<modo>.local`, `.env.local`, `.env.<modo>` y `.env`, en ese orden de prioridad, y solo se lee como `process.env.EXPO_PUBLIC_API_URL`, sin desestructurar. Se verificó en el código de `@expo/env` 2.4.3 y `babel-preset-expo` 57.0.13, porque docs.expo.dev no estaba accesible desde la sesión.
+- En el repo solo está `.env.example`. Cada uno crea `.env.local`, que no se versiona, con la IP de su computadora en la red local, porque en Expo Go `localhost` es el celular. Para el emulador de Android se usa `10.0.2.2`.
+- El back tiene que escuchar en la red y no solo en `localhost`: `dotnet run --project WebApi --urls http://0.0.0.0:5288`.
+- Si falta la variable, `httpClient.js` falla al cargar con "Falta EXPO_PUBLIC_API_URL…", igual que la web con `VITE_API_URL` ([[CIE-01]]).
 
 ## Objetivo ([[catedra-frontend]] §10)
 

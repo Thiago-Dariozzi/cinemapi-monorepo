@@ -2,7 +2,7 @@
 tipo: epica
 id: FIN
 descripcion: "Entrega final"
-actualizado: 2026-12-02
+actualizado: 2026-12-03
 ---
 
 # FIN — Entrega final
@@ -28,9 +28,9 @@ La fecha de la defensa es P-19. Prioridad: primero lo que puede desaprobar (cód
 |---|---|---|---|
 | 1 | Código de más que marcaron los profes | [[FIN-01]], [[FIN-02]], [[FIN-03]], [[FIN-04]] | Es lo que desaprueba |
 | 2 | Malas prácticas ya detectadas en el front | [[GEN-05]] (fallos silenciosos), [[AUT-01]] (sesión con Context), [[PAG-07]] (clase), [[BAS-05]] (regex duplicada), [[CIE-01]] (URL por defecto) | Mismo criterio |
-| 3 | Deploy (en paralelo, depende de la suscripción, P-18) | [[BCK-13]], [[CIE-05]] | Lo pide la etapa final y la cuenta de Azure tarda |
-| 4 | App nativa, caso de uso más simple | [[MOB-01]], [[MOB-02]] | Lo pide la etapa final |
-| 5 | API de terceros (TMDB, P-17) | [[BCK-12]] | Lo pidió Thiago |
+| 3 | App nativa, caso de uso más simple | [[MOB-01]], [[MOB-02]] | Lo pide la etapa final |
+| 4 | API de terceros (TMDB, P-17) | [[BCK-12]] | Lo pidió Thiago |
+| 5 | Deploy (depende de la suscripción, P-18) | [[BCK-13]], [[CIE-05]] | Lo pide la etapa final. Thiago decidió dejarlo para casi el final (2026-12-03); conviene sacar antes la cuenta de Azure, que puede tardar |
 | 6 | Release y defensa | [[FIN-06]], [[FIN-05]] | Cierre |
 | 7 | Si sobra tiempo | GEN-04, ENT, PAG, AUT-02 a AUT-05, BCK-07, BCK-14, BCK-02 a BCK-04, GEN-06 | Alineación con la cátedra |
 
