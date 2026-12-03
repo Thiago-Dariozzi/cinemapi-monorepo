@@ -1,5 +1,6 @@
 using Application.Interfaces;
 using Domain.Interfaces;
+using Infrastructure.ExternalServices;
 using Infrastructure.Repositories;
 using Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +19,7 @@ public static class DependencyInjection
         services.AddDbContext<CinemAPIContext>(options => options.UseSqlServer(connectionString));
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<CinemAPIContext>());
         services.AddSecurity(configuration);
+        services.AddExternalServices(configuration);
 
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IMovieRepository, MovieRepository>();

@@ -10,7 +10,10 @@ namespace WebApi.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize(Policy = Policies.Staff)]
-public sealed class MovieController(IMovieService movieService, IShowtimeService showtimeService) : ControllerBase
+public sealed class MovieController(
+    IMovieService movieService,
+    IShowtimeService showtimeService,
+    IExternalMovieService externalMovieService) : ControllerBase
 {
     // GET api/movie/active?genreId=...&date=2026-11-02: billboard; date keeps movies with showtimes that day.
     [AllowAnonymous]
@@ -60,6 +63,32 @@ public sealed class MovieController(IMovieService movieService, IShowtimeService
     public async Task<ActionResult<MovieResponse>> GetById(Guid id, CancellationToken ct)
     {
         var result = await movieService.GetByIdAsync(id, ct);
+        return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
+    }
+
+    // GET api/movie/external?title=matrix: search in TMDB to prefill the movie form (no duration in the list).
+    [HttpGet("external")]
+    [ProducesResponseType<IReadOnlyList<ExternalMovieResponse>>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+    public async Task<ActionResult<IReadOnlyList<ExternalMovieResponse>>> SearchExternal([FromQuery] string? title, CancellationToken ct)
+    {
+        var result = await externalMovieService.SearchAsync(title, ct);
+        return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
+    }
+
+    // The TMDB movie the staff picked, now with its duration.
+    [HttpGet("external/{externalId:int}")]
+    [ProducesResponseType<ExternalMovieResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status503ServiceUnavailable)]
+    public async Task<ActionResult<ExternalMovieResponse>> GetExternalById(int externalId, CancellationToken ct)
+    {
+        var result = await externalMovieService.GetByIdAsync(externalId, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 

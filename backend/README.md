@@ -139,7 +139,12 @@ dotnet user-secrets set "SeedSuperAdmin:Password" "<mínimo 8 caracteres>" --pro
 
 # Contraseña de los usuarios demo (solo Development)
 dotnet user-secrets set "DemoUsers:Password" "<mínimo 8 caracteres>" --project WebApi
+
+# Opcional: búsqueda de películas en TMDB desde el alta de película
+dotnet user-secrets set "Tmdb:Token" "<API Read Access Token de themoviedb.org>" --project WebApi
 ```
+
+El token de TMDB se saca de themoviedb.org → Settings → API (cuenta gratuita). Hay que usar el **API Read Access Token**, el largo que empieza con `eyJ`; la "API Key" corta no sirve. Sin token, la API arranca igual y la búsqueda responde 503.
 
 Para generar una clave: `node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"`.
 

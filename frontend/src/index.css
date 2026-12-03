@@ -1658,3 +1658,10 @@ body {
 .entity-form {
   max-width: 600px;
 }
+
+.external-movie__poster {
+    width: 46px;
+    height: 69px;
+    object-fit: cover;
+    flex-shrink: 0;
+}

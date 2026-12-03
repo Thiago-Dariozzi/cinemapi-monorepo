@@ -34,3 +34,9 @@ export const updateMovie = (id, movie) =>
 
 export const deleteMovie = (id) =>
     request(`/movie/${id}`, { method: "DELETE", errorMessage: "Error al eliminar la película" });
+
+export const searchExternalMovies = (title) =>
+    request(`/movie/external?${new URLSearchParams({ title })}`, { errorMessage: "Error al buscar en TMDB" });
+
+export const getExternalMovie = (externalId) =>
+    request(`/movie/external/${externalId}`, { errorMessage: "Error al traer la película de TMDB" });

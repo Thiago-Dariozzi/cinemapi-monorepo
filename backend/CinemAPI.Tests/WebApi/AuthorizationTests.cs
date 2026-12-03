@@ -43,6 +43,17 @@ public sealed class AuthorizationTests(ApiFixture api)
         { Anonymous, "GET", "/api/movie/active?date=9999-12-31", null, HttpStatusCode.BadRequest },
         { Anonymous, "GET", $"/api/movie/{NoSuchId}/showtimes", null, HttpStatusCode.NotFound },
 
+        // TMDB: solo staff (la API usa un TMDB falso, ver ApiFixture)
+        { Anonymous, "GET", "/api/movie/external?title=matrix", null, HttpStatusCode.Unauthorized },
+        { "Client", "GET", "/api/movie/external?title=matrix", null, HttpStatusCode.Forbidden },
+        { "Admin", "GET", "/api/movie/external?title=matrix", null, HttpStatusCode.OK },
+        { "SuperAdmin", "GET", "/api/movie/external?title=matrix", null, HttpStatusCode.OK },
+        { "Admin", "GET", "/api/movie/external", null, HttpStatusCode.BadRequest },
+        { Anonymous, "GET", "/api/movie/external/603", null, HttpStatusCode.Unauthorized },
+        { "Client", "GET", "/api/movie/external/603", null, HttpStatusCode.Forbidden },
+        { "Admin", "GET", "/api/movie/external/603", null, HttpStatusCode.OK },
+        { "Admin", "GET", "/api/movie/external/999", null, HttpStatusCode.NotFound },
+
         // Reports: solo staff; las fechas son obligatorias y el rango tiene que ser válido
         { Anonymous, "GET", "/api/reports/sales?from=2026-10-01&to=2026-10-31", null, HttpStatusCode.Unauthorized },
         { "Client", "GET", "/api/reports/sales?from=2026-10-01&to=2026-10-31", null, HttpStatusCode.Forbidden },

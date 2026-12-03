@@ -43,3 +43,4 @@ actualizado: 2026-12-03
 | [[0028-deploy-en-azure\|0028]] | Deploy en Azure, como la cátedra | infra | aceptada | 2026-12-01 |
 | [[0029-errores-con-resultados-y-problem\|0029]] | Errores: el servicio devuelve un resultado y el controller responde con Problem | stack | aceptada | 2026-12-02 |
 | [[0030-back-seguridad-en-infrastructure\|0030]] | Back: toda la seguridad en Infrastructure/Security | stack | aceptada | 2026-12-03 |
+| [[0031-api-externa-tmdb-con-polly\|0031]] | API externa: TMDB con IHttpClientFactory y Polly | stack | aceptada | 2026-12-03 |

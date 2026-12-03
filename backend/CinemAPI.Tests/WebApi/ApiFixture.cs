@@ -1,10 +1,14 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using CinemAPI.Tests.Fakes;
 using CinemAPI.Tests.Infrastructure;
 using Domain.Entities;
+using Domain.Interfaces;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 using WebApi.Controllers;
 
 namespace CinemAPI.Tests.WebApi;
@@ -37,7 +41,8 @@ public sealed class ApiFixture : IAsyncLifetime
             .UseSetting("ConnectionStrings:CinemaConnection", _database.ConnectionString)
             .UseSetting("Jwt:Key", "clave-de-pruebas-de-al-menos-32-bytes!!")
             .UseSetting("SeedSuperAdmin:Email", SuperAdminEmail)
-            .UseSetting("SeedSuperAdmin:Password", SuperAdminPassword));
+            .UseSetting("SeedSuperAdmin:Password", SuperAdminPassword)
+            .ConfigureTestServices(services => services.AddScoped<IExternalMovieHandler, FakeExternalMovieHandler>()));
 
         SuperAdminToken = await LoginAsync(SuperAdminEmail, SuperAdminPassword);
 
