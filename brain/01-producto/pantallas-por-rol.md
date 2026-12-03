@@ -1,7 +1,7 @@
 ---
 tipo: producto
 descripcion: Rutas del front web, qué rol las ve, qué componente las resuelve hoy y qué tarea del backlog las corrige.
-actualizado: 2026-11-30
+actualizado: 2026-12-03
 ---
 
 # Pantallas por rol
@@ -26,8 +26,8 @@ Estado al 2026-11-30 (commit de la entrega + correcciones de noviembre). Los com
 | `/admin/administradores` | SuperAdmin | `components/Users/UserDashboard.jsx` (`role=Admin`) | `AppLayout` | [[ENT-04]] |
 | `/admin/cargos` | SuperAdmin | `components/Fees/FeeDashboard.jsx` | `AppLayout` | [[ENT-03]] |
 | `/admin/perfil` | Staff | `pages/Profile.jsx` | `AppLayout` | [[AUT-04]] |
-| `/` y `*` | Todos | `HomeRedirect` en `App.jsx` (hoy `*` redirige sin avisar) | — | [[BAS-04]]: `*` pasa a `PageNotFound` |
-| `/panel/peliculas/:movieId` | Client | `routes/LegacyMovieRedirect.jsx` (redirige a la ficha) | — | [[PAG-07]] |
+| `/` | Todos | `HomeRedirect` en `App.jsx` (cartelera, o el panel según el rol) | — | — |
+| `*` | Todos | `components/ui/pageNotFound/PageNotFound.jsx` (botón "Volver al inicio" según el rol) | — | [[BAS-04]] |
 
 ## Flujo de compra
 

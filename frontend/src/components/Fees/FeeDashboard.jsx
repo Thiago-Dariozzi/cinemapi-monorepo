@@ -23,7 +23,7 @@ const FeeDashboard = () => {
     const hasCurrent = fees.some((fee) => fee.isCurrent);
 
     return (
-        <main className="dashboard">
+        <section className="dashboard">
             <h1 className="section-title">🧾 Cargos</h1>
             {error && <p className="msg-error">{error}</p>}
             {fees.length > 0 && !hasCurrent && !error && (
@@ -32,7 +32,7 @@ const FeeDashboard = () => {
             <NewFee onAddFee={handleAdd} />
             {fees.length === 0 && !error && <p className="msg-empty">No hay cargos cargados</p>}
             <FeeContainer fees={fees} onDeleteFee={handleDelete} onEditFee={handleUpdate} />
-        </main>
+        </section>
     );
 };
 

@@ -3,7 +3,7 @@ id: AUT-01
 titulo: "AuthContext con jwt-decode"
 epica: AUT
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [BAS-01]
 orden: 12
 archivos: ["frontend/src/components/services/auth/auth.context.jsx", "frontend/src/components/services/auth/AuthContextProvider.jsx", "frontend/src/auth/session.js", "frontend/src/hooks/useSession.js", "frontend/src/main.jsx", "frontend/src/api/httpClient.js"]

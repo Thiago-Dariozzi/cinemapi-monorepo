@@ -23,7 +23,7 @@ const Dashboard = () => {
     if (loading) return <p className="msg-loading">Cargando películas...</p>;
 
     return (
-        <main className="dashboard">
+        <section className="dashboard">
             <h1 className="section-title">🎬 Películas</h1>
             {error && <p className="msg-error">{error}</p>}
             <NewMovie onAddMovie={handleAdd} />
@@ -34,7 +34,7 @@ const Dashboard = () => {
                 onDeleteMovie={handleDelete}
                 onEditMovie={handleUpdate}
             />
-        </main>
+        </section>
     );
 };
 

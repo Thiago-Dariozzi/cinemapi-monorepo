@@ -20,13 +20,13 @@ const ScreenDashboard = () => {
     if (loading) return <p className="msg-loading">Cargando salas...</p>;
 
     return (
-        <main className="dashboard">
+        <section className="dashboard">
             <h1 className="section-title">🏛️ Salas</h1>
             {error && <p className="msg-error">{error}</p>}
             <NewScreen onAddScreen={handleAdd} />
             {screens.length === 0 ? <p className="msg-empty">No hay salas cargadas</p> : null}
             <ScreenContainer screens={screens} onDeleteScreen={handleDelete} onEditScreen={handleUpdate} />
-        </main>
+        </section>
     );
 };
 
