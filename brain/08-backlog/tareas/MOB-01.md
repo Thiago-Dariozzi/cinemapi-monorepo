@@ -3,7 +3,7 @@ id: MOB-01
 titulo: "Login real en la app móvil"
 epica: MOB
 tipo: fix
-estado: en revision
+estado: hecha
 depende_de: [FND-03]
 orden: 41
 archivos: ["mobile/App.js", "mobile/index.js", "mobile/api/", "mobile/screens/", "mobile/.env.example", "mobile/AGENTS.md"]

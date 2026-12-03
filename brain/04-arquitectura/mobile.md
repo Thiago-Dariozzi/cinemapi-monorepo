@@ -14,7 +14,13 @@ Todas las rutas de esta nota son relativas a `mobile/` (antes se llamaba `Cinema
 - Login real desde [[MOB-01]]: `screens/LoginScreen.js` llama a `POST /api/auth/login` con `api/authApi.js`, y `App.js` guarda la respuesta (`{ token, expiresAt, user }`) en un estado. Si sale bien, muestra `screens/ProfileScreen.js` con el nombre, el rol y "Cerrar sesión".
 - `api/httpClient.js` es el único lugar con `fetch`, como en la web: pone la URL y el token, y lanza un `Error` con el `detail` (o los `errors`) del ProblemDetails.
 - La sesión vive solo en memoria: al cerrar la app hay que volver a ingresar (guardarla necesitaría una librería nueva).
-- Todavía no hay pestañas ni React Navigation ([[MOB-02]]).
+- Desde [[MOB-02]], con sesión, `App.js` muestra `NavigationContainer` + bottom tabs (`createBottomTabNavigator` fuera del componente, íconos Ionicons con `tabBarIcon`) y `PaperProvider`, los dos con tema oscuro:
+  - **Cartelera** (`screens/BillboardScreen.js`): `GET /api/movie/active`, `FlatList` de `components/MovieItem.js` (Card de Paper con afiche, título, duración y sinopsis).
+  - **Mis entradas** (`screens/MyPurchasesScreen.js`): `GET /api/purchase/mine` con el token, `FlatList` de `components/PurchaseItem.js` (película, fecha y sala, butacas, total y estado). Solo aparece para el rol `Client`, porque el endpoint es solo para clientes.
+  - **Perfil** (`screens/ProfileScreen.js`): nombre, rol, email y "Cerrar sesión".
+- Las listas usan `hooks/useApiList.js` (carga con `ignore`, error y recarga) y `components/ListState.js` para la carga, el vacío y el error. Se recargan tirando hacia abajo (`onRefresh` de `FlatList`).
+- `utils/format.js`: plata, fecha y hora (`Intl` con `es-AR`) y butaca "A5", con la misma lógica que la web.
+- Las pantallas que necesitan el token lo reciben por props con la función hija de `Tab.Screen`.
 
 ## URL de la API
 
@@ -37,9 +43,9 @@ Todas las rutas de esta nota son relativas a `mobile/` (antes se llamaba `Cinema
 | Navegación | **React Navigation** (`@react-navigation/native` + `@react-navigation/bottom-tabs`), con `createBottomTabNavigator` **fuera** del componente e íconos con `tabBarIcon` (Ionicons). **No** Expo Router ([[0021-mobile-react-navigation]]) |
 | UI | `react-native-paper` (Card, TextInput) e íconos de `@expo/vector-icons` |
 | Estructura | `screens/` para las pantallas, componentes separados como en la web |
-| Pantallas | Tres pestañas: **Cartelera**, **Mis entradas** y **Perfil**, como el ejemplo de la cátedra (P-06, decidido el 2026-12-01; [[MOB-02]]) |
+| Pantallas | Tres pestañas: **Cartelera**, **Mis entradas** y **Perfil**, como el ejemplo de la cátedra (P-06, decidido el 2026-12-01; hecho en [[MOB-02]]) |
 | API | La URL va por configuración, no escrita en el código. El login real usa `POST /api/auth/login` ([[contrato-api]]) |
 
 ## Al instalar dependencias
 
-Usar `npx expo install <paquete>` (resuelve versiones compatibles con el SDK). Expo cambia mucho entre versiones: antes de usar una API, revisar la documentación de la versión instalada (`https://docs.expo.dev/versions/v57.0.0/`) en lugar de confiar en la memoria.
+Usar `npx expo install <paquete>` (resuelve versiones compatibles con el SDK). Sin acceso a api.expo.dev (por ejemplo, en la sesión en la nube), `EXPO_OFFLINE=1 npx expo install ...` usa la tabla de versiones que trae el SDK instalado. Expo cambia mucho entre versiones: antes de usar una API, revisar la documentación de la versión instalada (`https://docs.expo.dev/versions/v57.0.0/`) en lugar de confiar en la memoria.

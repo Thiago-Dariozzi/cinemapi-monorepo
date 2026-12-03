@@ -7,18 +7,26 @@ const ROLE_LABELS = {
 };
 
 const ProfileScreen = ({ user, onLogout }) => (
-    <View style={styles.card}>
-        <Text style={styles.title}>CinemAPI</Text>
-        <Text style={styles.name}>Hola, {user.name}</Text>
-        <Text style={styles.role}>{ROLE_LABELS[user.role] ?? user.role}</Text>
-        <Text style={styles.email}>{user.email}</Text>
-        <Pressable style={styles.button} android_ripple={{ color: "#16213e" }} onPress={onLogout}>
-            <Text style={styles.buttonText}>Cerrar sesión</Text>
-        </Pressable>
+    <View style={styles.container}>
+        <View style={styles.card}>
+            <Text style={styles.title}>CinemAPI</Text>
+            <Text style={styles.name}>Hola, {user.name}</Text>
+            <Text style={styles.role}>{ROLE_LABELS[user.role] ?? user.role}</Text>
+            <Text style={styles.email}>{user.email}</Text>
+            <Pressable style={styles.button} android_ripple={{ color: "#16213e" }} onPress={onLogout}>
+                <Text style={styles.buttonText}>Cerrar sesión</Text>
+            </Pressable>
+        </View>
     </View>
 );
 
 const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 20,
+    },
     card: {
         width: "100%",
         backgroundColor: "#16213e",
