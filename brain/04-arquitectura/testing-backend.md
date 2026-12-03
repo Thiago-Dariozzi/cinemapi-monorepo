@@ -11,6 +11,7 @@ Proyecto: `backend/CinemAPI.Tests/`, organizado en carpetas espejo de las capas 
 | Tipo | Dónde | Cómo |
 |---|---|---|
 | Servicios (unitarios) | `Application/Services/*Tests.cs` | Fakes en memoria de `Fakes/` (sin librerías de mocking), reloj fijo `FixedTimeProvider` |
+| API externa (TMDB) | `Infrastructure/TmdbHandlerTests.cs` | El handler registrado como en producción (cliente con nombre y Polly), con un `HttpMessageHandler` falso: mapeo del JSON, reintentos y circuit breaker. Ningún test llama a TMDB; `ApiFixture` usa `FakeExternalMovieHandler` |
 | Integración de repositorios | `Infrastructure/*IntegrationTests.cs` | Contra **SQL Server LocalDB** real, con una base temporal que aplica las migraciones (`SqlServerDatabaseFixture`). **Nunca** el proveedor InMemory |
 | API | `WebApi/*Tests.cs` | `WebApplicationFactory` en el ambiente `Testing`. `AuthorizationTests` tiene la matriz 401/403/200 de cada endpoint |
 | Arquitectura | `Architecture/` | `LayerDependencyTests` (regla de dependencias) y `ContractTests` (los requests no tienen `Id` ni `IsActive`) |

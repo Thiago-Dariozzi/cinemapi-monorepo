@@ -33,6 +33,10 @@ public sealed class DependencyInjectionTests
                 ["Jwt:Issuer"] = "CinemAPI",
                 ["Jwt:Audience"] = "CinemAPI",
                 ["Jwt:Key"] = "clave-de-pruebas-de-al-menos-32-bytes!!",
+                ["Tmdb:RetryCount"] = "3",
+                ["Tmdb:RetryAttemptInSeconds"] = "1",
+                ["Tmdb:HandledEventsAllowedBeforeBreaking"] = "5",
+                ["Tmdb:DurationOfBreakInSeconds"] = "30",
             })
             .Build();
         var services = new ServiceCollection().AddLogging().AddRouting().AddApplication().AddInfrastructure(configuration);
@@ -44,5 +48,6 @@ public sealed class DependencyInjectionTests
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<IAuthService>());
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<ICurrentUser>());
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<ITokenGenerator>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<IExternalMovieService>());
     }
 }

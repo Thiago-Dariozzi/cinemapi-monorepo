@@ -23,6 +23,7 @@ Todos salen como **ProblemDetails** ([[0029-errores-con-resultados-y-problem]]):
 | 403 | Política del endpoint o `ServiceResult.Forbidden` (reglas que dependen del dato) |
 | 404 | `ServiceResult.NotFound`, o una ruta que no existe (sin `detail`) |
 | 409 | `ServiceResult.Conflict` (butaca vendida, superposición de funciones, email duplicado…) |
+| 503 | `ServiceResult.Unavailable`: TMDB falló, no respondió o el circuito está abierto ([[0031-api-externa-tmdb-con-polly]]) |
 
 ## Endpoints
 
@@ -50,12 +51,15 @@ Columna **Acceso**:
 | `GET /{id}` | Público | → `MovieResponse` |
 | `GET /{id}/showtimes` | Público | Funciones futuras por día con butacas libres → `ShowtimeDayResponse[]` = `{ date, showtimes: [{ id, startTime, screenId, screenName, price, totalSeats, availableSeats }] }` |
 | `GET /genre/{genreId}` · `GET /title/{title}` | Público | Búsquedas → `MovieResponse[]` |
+| `GET /external?title=` | Staff | Búsqueda en TMDB, hasta 10 resultados → `ExternalMovieResponse[]` sin `durationMinutes`. Título con menos de 2 letras → 400; TMDB no responde → 503 ([[0031-api-externa-tmdb-con-polly]]) |
+| `GET /external/{externalId}` | Staff | Detalle de TMDB, con la duración → `ExternalMovieResponse`. TMDB no la tiene → 404; no responde → 503 |
 | `POST /` | Staff | `CreateMovieRequest` → 201 `MovieResponse` |
 | `PUT /{id}` | Staff | `UpdateMovieRequest` → 204 |
 | `DELETE /{id}` | Staff | Baja lógica → 204 |
 
 `MovieResponse` = `{ id, title, synopsis?, durationMinutes, genreId, imageUrl, releaseDate, suggestedPrice?, isShowing, isActive }`.
 `Create/UpdateMovieRequest` = `{ title, synopsis?, durationMinutes, genreId, imageUrl?, releaseDate, suggestedPrice?, isShowing }`.
+`ExternalMovieResponse` = `{ externalId, title, synopsis?, durationMinutes?, releaseDate? (yyyy-MM-dd), imageUrl? }`.
 
 ### Géneros — `/api/genre` · Salas — `/api/screen`
 

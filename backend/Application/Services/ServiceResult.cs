@@ -21,4 +21,7 @@ public sealed record ServiceResult(string? Error, int Status)
     public static ServiceResult Forbidden(string error) => new(error, 403);
 
     public static ServiceResult Conflict(string error) => new(error, 409);
+
+    // An external provider (TMDB) failed or didn't answer.
+    public static ServiceResult Unavailable(string error) => new(error, 503);
 }

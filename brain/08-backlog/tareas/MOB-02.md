@@ -3,7 +3,7 @@ id: MOB-02
 titulo: "Pantallas y pestañas con React Navigation"
 epica: MOB
 tipo: feature
-estado: en revision
+estado: hecha
 depende_de: [MOB-01]
 orden: 42
 archivos: ["mobile/"]
