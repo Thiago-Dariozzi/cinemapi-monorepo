@@ -80,4 +80,4 @@ Mirar en el código:
 - Íconos: `Film` en la marca, y uno por link del sidebar. El emoji del pie de la cartelera se sacó. Los títulos de cada pantalla todavía tienen emojis: los cambian las tareas ENT y PAG de cada una (por ejemplo, [[ENT-01]]).
 - `ROLE_LABELS` en español: "Superadministrador", "Administrador" y "Cliente".
 - `LegacyMovieRedirect.jsx` ya se había borrado en [[FIN-01]]. Se sacó de esta nota, de [[pantallas-por-rol]] y de [[REV-08]].
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/23

@@ -47,4 +47,4 @@ Se hizo en el mismo PR que [[PAG-07]]: "Notas leídas", "Ya verificado" y "Revis
 - Se hizo junto con [[PAG-07]] (lo decidió Thiago el 2026-12-03).
 - `PageNotFound` es una `Card` de react-bootstrap con el h2 de la cátedra y un `Button` que lleva a `homePathFor(rol)`: sin sesión va a `/cartelera`. Lee el usuario del `AuthContext`.
 - El test renderiza `App` entero, así también comprueba que `*` apunta a `PageNotFound`.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/23
