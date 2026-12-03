@@ -8,7 +8,7 @@ actualizado: 2026-12-03
 
 - Los ADR con `estado: aceptada` **son vinculantes**. Si una tarea choca con uno, se avisa nombrando el ADR antes de seguir.
 - Un ADR no se edita para cambiarlo: se crea uno nuevo que lo reemplaza ([[como-trabajar]]).
-- Siguiente número libre: **0031**.
+- Siguiente número libre: **0032**.
 - Las fechas anteriores a 2026-11-30 corresponden a decisiones que ya estaban vigentes en la entrega y se registraron como ADR al armar el vault.
 
 | ADR | Decisión | Área | Estado | Fecha |
