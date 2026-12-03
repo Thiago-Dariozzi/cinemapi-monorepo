@@ -71,7 +71,7 @@ src/
 | Hoy | Objetivo | Tarea |
 |---|---|---|
 | `ProtectedRoute` envuelve `children` | `Protected` devuelve `<Outlet />` dentro de un `<Route>` sin path | [[AUT-02]] |
-| `window.confirm` (3 lugares: `MovieCard`, `PurchaseCard`, `MovieFunctionsPanel`) | `ConfirmModal` de `components/ui/confirmModal/` (ya lo usa `EntityCard` desde GEN-03) | [[ENT-05]], [[ENT-06]] y [[PAG-04]] |
+| `window.confirm` (2 lugares: `MovieCard` y `MovieFunctionsPanel`; `PurchaseCard` ya usa `ConfirmModal` desde [[PAG-04]]) | `ConfirmModal` de `components/ui/confirmModal/` (ya lo usa `EntityCard` desde GEN-03) | [[ENT-05]] y [[ENT-06]] |
 | `data-bs-theme="dark"` en cada componente | Una sola vez en `<html>` ([[0027-front-tema-oscuro-fijo-con-bootstrap]]) | [[GEN-06]] |
 | Inputs, botones y cards a mano + 1665 líneas de `index.css` | Componentes de react-bootstrap | GEN, ENT, PAG |
 | Carpetas PascalCase por entidad, varios componentes por archivo | Un componente por carpeta camelCase | ENT, PAG |

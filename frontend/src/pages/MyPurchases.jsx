@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { TicketPerforated } from "react-bootstrap-icons";
 import { cancelMyPurchase, getMyPurchases } from "../api/purchaseApi";
 import { usePurchaseList } from "../hooks/usePurchaseList";
 import PurchaseList from "../components/Purchases/PurchaseList";
@@ -18,7 +19,7 @@ const MyPurchases = () => {
 
     return (
         <section className="dashboard">
-            <h1 className="section-title">🎟️ Mis entradas</h1>
+            <h1 className="section-title"><TicketPerforated className="me-2" aria-hidden="true" />Mis entradas</h1>
 
             <h2 className="purchase-section__title">Próximas</h2>
             {upcoming.length === 0 ? (
