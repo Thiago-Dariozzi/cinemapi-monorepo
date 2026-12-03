@@ -82,4 +82,4 @@ La cátedra categoriza los tests con `[Trait("Category", "Unit" | "Integration" 
 - `reportgenerator` 5.6.2 quedó en `backend/.config/dotnet-tools.json`; `CoverageReport/` se sumó al `.gitignore` del back (`TestResults/` ya estaba).
 - Se renombraron 75 tests a `Metodo_Escenario_ResultadoEsperado` (los "pero..." quedan dentro del resultado) y `GetSchedule_OfAMovieNotShowing_IsEmpty_AndOfAMissingMovie_FailsNotFound` se separó en dos, porque probaba dos cosas sin relación. En los de integración que prueban varias clases se mantiene la clase adelante.
 - `brain/_fuentes/backend-defensa.md` nombra `ConcurrentPurchasesOfTheSameSeat_OnlyOneSucceeds`, que ahora es `Create_WithConcurrentBuyersOfTheSameSeat_OnlyOneSucceeds`; `_fuentes` no se edita.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/35
