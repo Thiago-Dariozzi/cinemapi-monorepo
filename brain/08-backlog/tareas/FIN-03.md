@@ -83,4 +83,4 @@ Mirar en el código:
 - En los archivos movidos:
   - los comentarios pasaron al inglés ([[0026-back-comentarios-puntuales-en-ingles]]);
   - la inyección es con campos `private readonly _x` ([[0025-back-que-se-toma-de-la-catedra]], P-12; el resto queda para [[BCK-07]]).
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/19

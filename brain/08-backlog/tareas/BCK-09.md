@@ -51,4 +51,4 @@ Se hizo dentro de [[FIN-03]]: ver "Cómo revisar" de esa nota.
 
 - Decidido en [[0025-back-que-se-toma-de-la-catedra]] (P-14).
 - Se cierra con [[FIN-03]]: el token y todo lo demás de seguridad quedaron en `Infrastructure/Security` ([[0030-back-seguridad-en-infrastructure]]).
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/19
