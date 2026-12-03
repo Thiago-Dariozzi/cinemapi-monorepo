@@ -1,15 +1,6 @@
-const MIN_PASSWORD_LENGTH = 8;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { validateEmail, validatePassword, validateRequired } from "../helpers/validations";
 
-const required = (message) => (value) => (value.trim() === "" ? message : null);
-
-const validateEmail = (value) => {
-    if (value.trim() === "") return "El email es obligatorio";
-    return EMAIL_PATTERN.test(value.trim()) ? null : "El email no tiene un formato válido";
-};
-
-const validateNewPassword = (value) =>
-    value.length < MIN_PASSWORD_LENGTH ? `La contraseña debe tener al menos ${MIN_PASSWORD_LENGTH} caracteres` : null;
+const required = (message) => (value) => validateRequired(value, message);
 
 const nameField = {
     key: "name",
@@ -28,7 +19,7 @@ export const loginFields = [
 export const registerFields = [
     nameField,
     { key: "email", label: "Email", type: "email", placeholder: "correo@ejemplo.com", autoComplete: "email", validate: validateEmail },
-    { key: "password", label: "Contraseña", type: "password", autoComplete: "new-password", validate: validateNewPassword },
+    { key: "password", label: "Contraseña", type: "password", autoComplete: "new-password", validate: validatePassword },
     {
         key: "confirmPassword",
         label: "Repetir contraseña",
@@ -48,7 +39,7 @@ export const changePasswordFields = [
         autoComplete: "current-password",
         validate: required("La contraseña actual es obligatoria"),
     },
-    { key: "newPassword", label: "Contraseña nueva", type: "password", autoComplete: "new-password", validate: validateNewPassword },
+    { key: "newPassword", label: "Contraseña nueva", type: "password", autoComplete: "new-password", validate: validatePassword },
     {
         key: "confirmPassword",
         label: "Repetir contraseña nueva",

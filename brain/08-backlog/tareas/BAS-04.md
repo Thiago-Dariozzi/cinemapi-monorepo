@@ -3,7 +3,7 @@ id: BAS-04
 titulo: "PageNotFound para la ruta *"
 epica: BAS
 tipo: feature
-estado: en revision
+estado: hecha
 depende_de: [BAS-01]
 orden: 10
 archivos: ["frontend/src/components/ui/pageNotFound/PageNotFound.jsx", "frontend/src/App.jsx"]

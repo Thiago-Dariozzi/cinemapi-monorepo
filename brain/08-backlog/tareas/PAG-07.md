@@ -3,7 +3,7 @@ id: PAG-07
 titulo: "Layouts sin lazy ni clase, con íconos de react-bootstrap-icons"
 epica: PAG
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [AUT-04, BAS-04]
 orden: 35
 archivos: ["frontend/src/components/Layout/*", "frontend/src/components/common/RouteErrorBoundary.jsx", "frontend/src/App.jsx", "frontend/src/auth/roles.js"]

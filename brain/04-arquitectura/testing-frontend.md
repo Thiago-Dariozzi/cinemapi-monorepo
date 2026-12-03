@@ -14,7 +14,7 @@ actualizado: 2026-12-03
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (79 tests)
+## Qué cubren hoy (89 tests)
 
 | Archivo | Qué verifica |
 |---|---|
@@ -30,6 +30,7 @@ actualizado: 2026-12-03
 | `components/ui/entityForm/EntityForm.test.jsx` y `EntityForm.helpers.test.js` | Foco en el primer campo inválido, payload con `coerce` y `omitIfEmpty`, `resetOnSuccess`, error del back en un toast; filas de campos |
 | `components/ui/entityCard/EntityCard.test.jsx` | Editar, guardar, foco en el error, cancelar, y borrar y reactivar con `ConfirmModal`; si guardar o borrar falla, el error sale en un toast |
 | `components/ui/pageNotFound/PageNotFound.test.jsx` | Una ruta que no existe muestra el aviso de la cátedra, y el botón vuelve a la cartelera sin sesión o al panel del staff (renderiza `App` con el provider) |
+| `helpers/validations.test.js` | `validateRequired`, `validateMaxLength`, `validateEmail` (vacío, sin arroba, sin dominio, con espacios) y `validatePassword` en los bordes (7, 8, 100 y 101 caracteres) |
 | `hooks/useEntityCrud.test.jsx` | Carga con `fetchAll`, alta que suma el item y muestra el toast de éxito, alta que falla (lista igual, sin toast de éxito, relanza el error) y error de carga. Usa funciones falsas y un `ToastContainer` como `wrapper` de `renderHook` |
 
 ## Al migrar (tareas AUT, GEN, ENT y PAG)

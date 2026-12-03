@@ -1,3 +1,5 @@
+import { validateMaxLength, validateRequired } from "../../helpers/validations";
+
 const MAX_ROWS = 26;
 const MAX_SEATS_PER_ROW = 40;
 const MAX_NAME_LENGTH = 50;
@@ -13,10 +15,8 @@ export const screenFields = [
         label: "Nombre",
         type: "text",
         placeholder: "Ej: Sala 1, Sala IMAX...",
-        validate: (v) => {
-            if (v.trim() === "") return "El nombre es obligatorio";
-            return v.trim().length > MAX_NAME_LENGTH ? `El nombre no puede superar los ${MAX_NAME_LENGTH} caracteres` : null;
-        },
+        validate: (value) => validateRequired(value, "El nombre es obligatorio")
+            ?? validateMaxLength(value, MAX_NAME_LENGTH, `El nombre no puede superar los ${MAX_NAME_LENGTH} caracteres`),
     },
     {
         key: "rows",
@@ -48,7 +48,7 @@ export const renderScreenView = ({ name, rows, seatsPerRow, isActive }) => (
         <div className="entity-card__detail">
             <span>{rows} filas × {seatsPerRow} butacas ({rows * seatsPerRow} lugares)</span>
         </div>
-        <div className={`status-pill ${isActive ? 'status-pill--active' : 'status-pill--inactive'}`}>
+        <div className={`status-pill ${isActive ? "status-pill--active" : "status-pill--inactive"}`}>
             {isActive ? "✅ Activa" : "❌ Inactiva"}
         </div>
     </>
