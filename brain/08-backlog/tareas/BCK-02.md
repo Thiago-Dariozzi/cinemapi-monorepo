@@ -89,4 +89,4 @@ Para mirar:
 - En el SDK 10.0.115, `dotnet new tool-manifest` creó el archivo en la carpeta actual (`backend/dotnet-tools.json`), no en `.config/`. Se movió a `.config/`, como dicen la documentación oficial y el criterio. `dotnet` lo encuentra en las dos ubicaciones.
 - La versión del manifiesto sigue a la de EF Core: si se suben los paquetes, se sube también `dotnet-ef` (anotado en la skill `efcore-data`).
 - El script del entorno de Claude en la nube instala `dotnet-ef` aparte. Cuando esto se mergee, se puede cambiar por `dotnet tool restore`.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/33
