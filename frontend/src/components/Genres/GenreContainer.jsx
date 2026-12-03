@@ -1,12 +1,11 @@
-import EntityGrid from '../common/EntityGrid';
-import GenreCard from './GenreCard';
+import EntityGrid from "../ui/entityGrid/EntityGrid";
+import GenreCard from "./GenreCard";
 
 const GenreContainer = ({ genres, movieCounts, onEdit, onDelete }) => (
     <EntityGrid
         items={genres}
         renderItem={(genre) => (
             <GenreCard
-                key={genre.id}
                 id={genre.id}
                 name={genre.name}
                 movieCount={movieCounts[genre.id] ?? 0}

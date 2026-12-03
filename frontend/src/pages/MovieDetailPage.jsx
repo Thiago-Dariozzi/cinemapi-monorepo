@@ -7,7 +7,9 @@ import { useAsyncData } from "../hooks/useAsyncData";
 import { formatDuration, formatReleaseDate } from "../utils/dates";
 import MoviePoster from "../components/Billboard/MoviePoster";
 import ShowtimeSchedule from "../components/Billboard/ShowtimeSchedule";
-import { EmptyState, ErrorState, LoadingState } from "../components/common/LoadState";
+import EmptyState from "../components/ui/emptyState/EmptyState";
+import ErrorState from "../components/ui/errorState/ErrorState";
+import LoadingState from "../components/ui/loadingState/LoadingState";
 import { AuthContext } from "../components/services/auth/auth.context";
 
 const LOGIN_NOTICE = "Ingresá o creá tu cuenta para comprar entradas. Después volvés a esta película.";

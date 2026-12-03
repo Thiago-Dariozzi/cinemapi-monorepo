@@ -41,22 +41,11 @@ body {
 }
 
 /* =========================================
-   MOVIES GRID
-   ========================================= */
-.movies-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 30px;
-  justify-content: center;
-  padding: 0 20px 40px 20px;
-}
-
-/* =========================================
    MOVIE CARD
    ========================================= */
 .movie-card {
   background-color: var(--bg-card);
-  width: 300px;
+  height: 100%;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
@@ -443,13 +432,6 @@ body {
 
 .entity-card__detail {
   margin-bottom: 10px;
-}
-
-.entity-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
-  padding: 20px 0;
 }
 
 /* =========================================
@@ -1078,29 +1060,6 @@ body {
   color: var(--text-muted);
   font-size: 0.85rem;
   padding: 16px 0;
-}
-
-/* =========================================
-   LOAD STATES (cargando, vacío, error)
-   ========================================= */
-.state-block {
-  text-align: center;
-  padding: 40px 16px;
-  color: var(--text-muted);
-}
-
-.state-block__spinner {
-  color: var(--accent-gold);
-  margin-bottom: 12px;
-}
-
-.state-block__title {
-  color: var(--text-main);
-  font-size: 1.1rem;
-}
-
-.state-block--error p {
-  color: var(--danger);
 }
 
 /* =========================================

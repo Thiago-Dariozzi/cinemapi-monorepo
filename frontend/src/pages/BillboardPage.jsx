@@ -1,12 +1,14 @@
-import { useCallback } from 'react';
-import { useSearchParams } from 'react-router';
-import { getActiveMovies } from '../api/movieApi';
-import { getAllGenres } from '../api/genreApi';
-import { useAsyncData } from '../hooks/useAsyncData';
-import { isDateKey, nextDateKeys } from '../utils/dates';
-import BillboardFilters from '../components/Billboard/BillboardFilters';
-import PosterCard from '../components/Billboard/PosterCard';
-import { EmptyState, ErrorState, LoadingState } from '../components/common/LoadState';
+import { useCallback } from "react";
+import { useSearchParams } from "react-router";
+import { getActiveMovies } from "../api/movieApi";
+import { getAllGenres } from "../api/genreApi";
+import { useAsyncData } from "../hooks/useAsyncData";
+import { isDateKey, nextDateKeys } from "../utils/dates";
+import BillboardFilters from "../components/Billboard/BillboardFilters";
+import PosterCard from "../components/Billboard/PosterCard";
+import EmptyState from "../components/ui/emptyState/EmptyState";
+import ErrorState from "../components/ui/errorState/ErrorState";
+import LoadingState from "../components/ui/loadingState/LoadingState";
 
 const DAYS_AHEAD = 7;
 
@@ -14,8 +16,8 @@ const BillboardPage = () => {
     const [params, setParams] = useSearchParams();
     const today = new Date();
     const dateKeys = nextDateKeys(DAYS_AHEAD, today);
-    const dateParam = params.get('fecha') ?? "";
-    const genreId = params.get('genero') ?? "";
+    const dateParam = params.get("fecha") ?? "";
+    const genreId = params.get("genero") ?? "";
     const date = isDateKey(dateParam) && dateKeys.includes(dateParam) ? dateParam : "";
 
     const fetchMovies = useCallback(() => getActiveMovies({ genreId, date }), [genreId, date]);
@@ -48,8 +50,8 @@ const BillboardPage = () => {
                 today={today}
                 genreId={genreId}
                 date={date}
-                onGenreChange={(value) => setFilter('genero', value)}
-                onDateChange={(value) => setFilter('fecha', value)}
+                onGenreChange={(value) => setFilter("genero", value)}
+                onDateChange={(value) => setFilter("fecha", value)}
             />
             {genres.error && <p className="msg-inline-error">{genres.error} Podés seguir viendo la cartelera sin filtrar por género.</p>}
 
