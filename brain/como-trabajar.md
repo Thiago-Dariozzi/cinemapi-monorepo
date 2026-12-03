@@ -17,7 +17,7 @@ actualizado: 2026-12-03
 - Nunca se hace commit directo en `main`.
 - Cada tarea tiene su rama, que sale de `dev` y vuelve a `dev` por pull request.
 - El paso de `dev` a `main` también va por pull request, con el título `release: <qué incluye>`, y se anota en la bitácora.
-- La rama por defecto del repo en GitHub es `dev`: es la que clona una sesión nueva de Claude Code en la nube. Con `main` por defecto, una sesión del 2026-12-03 leyó el vault viejo de `main` y rehízo BAS-01, que ya estaba hecha ([[FND-12]]). Si una sesión arranca en una rama que no tiene lo último de `dev`, el hook `SessionStart` lo avisa antes que nada.
+- La rama por defecto del repo en GitHub sigue siendo `main`, y una sesión nueva de Claude Code en la nube puede arrancar ahí. Por eso lo primero de cada sesión es pasarse a `dev` (paso 0 del arranque en `AGENTS.md`), y el hook `SessionStart` avisa si la rama no tiene lo último de `dev`. El 2026-12-03 una sesión leyó el vault viejo de `main` y rehízo BAS-01, que ya estaba hecha ([[FND-12]]). Para que `main` tenga ese paso 0 y el hook, hace falta un `release:` de `dev` a `main`.
 
 ## Pasos para una tarea
 

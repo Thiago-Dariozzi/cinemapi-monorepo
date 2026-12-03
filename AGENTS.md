@@ -6,6 +6,7 @@ Instrucciones para cualquier agente (Claude Code u otro) y para cualquier person
 
 ## Arranque (en este orden, en cada sesión nueva)
 
+0. **Trabajar sobre `dev`.** La rama por defecto del repo es `main`, y una sesión nueva puede arrancar ahí o en una rama que no tiene lo último de `dev`: ese vault y ese código están atrasados. Si la sesión no está en `dev` ni en una rama que salió de `dev`, o si el hook avisa que la rama está atrasada, lo primero es `git fetch origin dev` y pasarse a `dev` (o crear la rama de la tarea desde `origin/dev`), y recién ahí leer el vault y elegir tarea.
 1. El hook `SessionStart` (`.claude/hooks/session-start.mjs`) ya carga en el contexto lo esencial del vault: el orden de lectura y la prioridad de fuentes de `brain/README.md`, la lista de decisiones, las preguntas abiertas y las tareas activas (`0024-contexto-de-sesion-con-hook-y-skill-tarea`). Si ese bloque no aparece en el contexto, leer `brain/README.md` y seguir su orden de lectura a mano.
 2. Si hay una tarea, usar la skill `/tarea <ID>`: escribe en un archivo su nota, visión, glosario, cómo trabajar y todo lo que la tarea cita (cátedra, ADR, arquitectura), y avisa si una dependencia no está hecha. Ese archivo se lee entero. La lista "Notas leídas" que devuelve va en el PR.
    Sin tarea (una pregunta, una revisión), leer visión, glosario y cómo trabajar si hacen falta.
