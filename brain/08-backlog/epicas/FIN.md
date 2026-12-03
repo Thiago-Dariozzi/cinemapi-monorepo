@@ -22,17 +22,23 @@ El estado de cada tarea vive en su propia nota (no se repite acá).
 
 ## Plan de la entrega (en este orden)
 
-La fecha de la defensa es P-19. Prioridad: primero lo que puede desaprobar (código de más y malas prácticas), después lo que pide la etapa final, y al final lo demás.
+La defensa de Thiago es el **2026-12-14**. Prioridad: primero lo que puede desaprobar (código de más y malas prácticas), después lo que pide la etapa final, y al final lo demás.
 
-| # | Qué | Tareas | Por qué |
+**Plan nuevo (Thiago, 2026-12-03):** antes del deploy se hace todo lo pendiente del front y del back. La **fecha de corte es el 2026-12-10**: ese día empieza el deploy aunque quede algo sin hacer, y lo que quede se anota como pendiente. Así quedan el 11, el 12 y el 13 para deploy, release y ensayo.
+
+Una auditoría del 2026-12-03 revisó cada tarea pendiente contra el código (bitácora [[2026-12-03-auditoria-de-estados]]). Las 28 siguen pendientes. En algunas ya se tildaron criterios cumplidos por otras tareas.
+
+| # | Qué | Tareas | Estado |
 |---|---|---|---|
-| 1 | Código de más que marcaron los profes | [[FIN-01]], [[FIN-02]], [[FIN-03]], [[FIN-04]] | Es lo que desaprueba |
-| 2 | Malas prácticas ya detectadas en el front | [[GEN-05]] (fallos silenciosos), [[AUT-01]] (sesión con Context), [[PAG-07]] (clase), [[BAS-05]] (regex duplicada), [[CIE-01]] (URL por defecto) | Mismo criterio |
-| 3 | App nativa, caso de uso más simple | [[MOB-01]], [[MOB-02]] | Lo pide la etapa final |
-| 4 | API de terceros (TMDB, P-17) | [[BCK-12]] | Lo pidió Thiago |
-| 5 | Deploy (depende de la suscripción, P-18) | [[BCK-13]], [[CIE-05]] | Lo pide la etapa final. Thiago decidió dejarlo para casi el final (2026-12-03); conviene sacar antes la cuenta de Azure, que puede tardar |
-| 6 | Release y defensa | [[FIN-06]], [[FIN-05]] | Cierre |
-| 7 | Si sobra tiempo | GEN-04, ENT, PAG, AUT-02 a AUT-05, BCK-07, BCK-14, BCK-02 a BCK-04, GEN-06 | Alineación con la cátedra |
+| 1 | Código de más que marcaron los profes | [[FIN-01]], [[FIN-02]], [[FIN-03]], [[FIN-04]] | Hecho |
+| 2 | Malas prácticas ya detectadas en el front | [[GEN-05]], [[AUT-01]], [[PAG-07]], [[BAS-05]], [[CIE-01]] | Hecho |
+| 3 | App nativa | [[MOB-01]], [[MOB-02]] | Hecho (falta probar en Expo Go) |
+| 4 | API de terceros (TMDB) | [[BCK-12]] | Hecho |
+| 5 | Mala práctica que queda: `window.confirm` al cancelar una compra | [[PAG-04]] | Primero |
+| 6 | Back, tareas cortas | [[BCK-07]], [[BCK-14]], [[BCK-02]], [[BCK-03]], [[BCK-04]] | Pendiente |
+| 7 | Front, en orden de dependencias | [[GEN-04]], [[AUT-02]], [[AUT-03]], [[AUT-05]], [[ENT-01]] a [[ENT-06]], [[PAG-01]] a [[PAG-06]], [[GEN-06]], [[CIE-02]], [[CIE-03]], [[CIE-04]] | Pendiente |
+| 8 | Deploy, desde el 2026-12-10 | [[BCK-13]], [[CIE-05]] | Cuenta de Azure lista (P-18) |
+| 9 | Release y defensa | [[FIN-06]], [[FIN-05]] | 2026-12-11 al 13 |
 
 Después de la entrega: revisión archivo por archivo ([[REV]]).
 
