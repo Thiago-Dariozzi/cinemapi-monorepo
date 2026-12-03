@@ -83,4 +83,4 @@ Para mirar:
 - Sale de la rama de [[BCK-07]] (`bck-07-campos-readonly`), que toca los mismos archivos: se mergea después de ese PR.
 - `WebApi/WebApi.http` queda en español: no es código sino una guía para personas (como el README), con los pasos para probar la API.
 - También se tradujeron los comentarios de los ejemplos de código de las skills `clean-architecture`, `efcore-data` y `testing-dotnet`, y la skill `dotnet-csharp` suma la regla.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/32
