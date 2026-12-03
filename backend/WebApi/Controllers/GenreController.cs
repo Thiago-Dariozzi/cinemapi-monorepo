@@ -1,8 +1,8 @@
 using Application.DTOs.Genres;
 using Application.Interfaces;
+using Infrastructure.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WebApi.Security;
 
 namespace WebApi.Controllers;
 

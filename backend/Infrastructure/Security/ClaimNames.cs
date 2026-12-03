@@ -1,7 +1,6 @@
-namespace WebApi.Security;
+namespace Infrastructure.Security;
 
-// Nombres cortos de los claims del token. MapInboundClaims = false hace que lleguen tal cual, sin
-// traducirlos a las URIs de ClaimTypes.
+// Short claim names. MapInboundClaims = false keeps them as they are instead of mapping them to the ClaimTypes URIs.
 public static class ClaimNames
 {
     public const string Subject = "sub";

@@ -3,14 +3,14 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Infrastructure.Security;
 
-// PasswordHasher<User> de Microsoft.Extensions.Identity.Core: PBKDF2 con salt aleatorio y el formato
-// versionado de ASP.NET Identity, sin traer el resto de Identity.
+// PasswordHasher<User> from Microsoft.Extensions.Identity.Core: PBKDF2 with a random salt and the versioned
+// ASP.NET Identity format, without bringing in the rest of Identity.
 public sealed class PasswordHasherAdapter : global::Application.Interfaces.IPasswordHasher
 {
-    // Todo hash v3 empieza con el byte 0x01 seguido de la PRF en big endian: en base64, "AQAAAA".
+    // Every v3 hash starts with byte 0x01 followed by the big-endian PRF: "AQAAAA" in base64.
     internal const string HashPrefix = "AQAAAA";
 
-    // El usuario no participa del cálculo en la implementación por defecto.
+    // The default implementation doesn't use the user in the computation.
     private static readonly User NoUser = new();
 
     private readonly PasswordHasher<User> _hasher = new();
@@ -20,8 +20,8 @@ public sealed class PasswordHasherAdapter : global::Application.Interfaces.IPass
     public bool Verify(string passwordHash, string password) =>
         IsHash(passwordHash) && _hasher.VerifyHashedPassword(NoUser, passwordHash, password) != PasswordVerificationResult.Failed;
 
-    // Distingue un hash de una contraseña vieja guardada en texto plano: base64 válido con la marca
-    // de versión 3 y el largo mínimo del formato (marca + PRF + iteraciones + largo de salt).
+    // Tells a hash apart from an old plain-text password: valid base64 with the version 3 marker and the
+    // format's minimum length (marker + PRF + iterations + salt length).
     internal static bool IsHash(string value)
     {
         if (!value.StartsWith(HashPrefix, StringComparison.Ordinal))

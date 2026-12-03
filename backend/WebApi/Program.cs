@@ -1,7 +1,7 @@
 using Application;
 using Infrastructure;
 using Infrastructure.Data;
-using WebApi.Security;
+using WebApi.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -45,7 +45,6 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddApiSecurity(builder.Configuration);
 
 var app = builder.Build();
 

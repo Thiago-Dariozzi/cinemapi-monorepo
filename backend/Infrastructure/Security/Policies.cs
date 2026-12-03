@@ -1,8 +1,8 @@
-namespace WebApi.Security;
+namespace Infrastructure.Security;
 
 public static class Policies
 {
-    // Admin y SuperAdmin.
+    // Admin and SuperAdmin.
     public const string Staff = "Staff";
     public const string SuperAdminOnly = "SuperAdminOnly";
     public const string ClientOnly = "ClientOnly";
