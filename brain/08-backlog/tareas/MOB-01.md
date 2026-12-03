@@ -23,7 +23,7 @@ El login de hoy usa un endpoint que ya no existe (`/api/user/email/{email}`) y *
 - [x] `POST /api/auth/login` con email y contraseña; los errores de la API (`detail`) se muestran.
 - [x] URL por configuración (`EXPO_PUBLIC_API_URL` en `.env.local`). Verificado en el código de Expo SDK 57 y no en la documentación, porque docs.expo.dev no estaba accesible desde la sesión (ver Notas).
 - [x] Arrow functions; estilos con `StyleSheet.create`; sin comentarios en español.
-- [ ] Probado en Expo Go contra el back local. **Falta: lo prueba Thiago con su celular** (la sesión en la nube no tiene Expo Go).
+- [ ] Probado en Expo Go contra el back local. **Falta: lo prueba Thiago con su celular** (la sesión en la nube no tiene Expo Go; se probó como web con React Native Web, ver "Ya verificado").
 
 ## Archivos
 
@@ -68,7 +68,13 @@ El login de hoy usa un endpoint que ya no existe (`/api/user/email/{email}`) y *
   - contraseña incorrecta: error "Email o contraseña incorrectos." (401, el `detail` del back);
   - sin servidor: "No se pudo conectar con el servidor";
   - sin `EXPO_PUBLIC_API_URL`: "Falta EXPO_PUBLIC_API_URL: copiá .env.example a .env.local y poné la IP de tu computadora".
-- No verificado: la app en Expo Go (pantallas, teclado, `android_ripple`) ni que Expo Go acepte `http://` sin TLS contra la IP local. Lo prueba Thiago.
+- Las mismas pantallas renderizadas con React Native Web (`npx expo export --platform web` con `react-dom`, `react-native-web` y `@expo/metro-runtime` instalados con `--no-save`, sin tocar `package.json`), en un viewport de celular con Playwright, contra la API local:
+  - "Iniciar sesión" con los campos vacíos muestra "Completá email y contraseña";
+  - con la contraseña incorrecta aparece "Email o contraseña incorrectos." debajo de los campos, y el mensaje se borra al volver a escribir;
+  - con la contraseña correcta aparece "Hola, Cliente Demo", el rol "Cliente" y el email;
+  - "Cerrar sesión" vuelve al login con los campos vacíos;
+  - en la consola solo aparece el 401 esperado del intento fallido.
+- No verificado: la app en Expo Go o en un emulador (teclado nativo, `android_ripple`) ni que Expo Go acepte `http://` sin TLS contra la IP local. Lo prueba Thiago.
 
 ### Revisión rápida
 
