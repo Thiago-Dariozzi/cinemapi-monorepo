@@ -152,7 +152,7 @@ dotnet ef database update -p Infrastructure -s WebApi
 dotnet run --project WebApi --launch-profile http     # http://localhost:5288
 ```
 
-Al arrancar, en todos los ambientes, se hashean las contraseñas que hubieran quedado en texto plano de versiones anteriores y se crea el SuperAdmin inicial si hace falta. En **Development** además se cargan datos de prueba (Bogus) y los usuarios demo.
+Al arrancar, en todos los ambientes, se crea el SuperAdmin inicial si hace falta. En **Development** además se cargan datos de prueba (Bogus) y los usuarios demo.
 
 OpenAPI (solo Development): `http://localhost:5288/openapi/v1.json`. Las operaciones protegidas declaran el esquema `Bearer`.
 

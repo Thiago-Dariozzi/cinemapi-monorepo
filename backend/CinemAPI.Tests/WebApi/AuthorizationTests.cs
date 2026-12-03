@@ -2,11 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
-using Application.Interfaces;
-using Domain.Entities;
-using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace CinemAPI.Tests.WebApi;
 
@@ -293,29 +289,5 @@ public sealed class AuthorizationTests(ApiFixture api)
         Assert.Equal(HttpStatusCode.Unauthorized, (await asFormerAdmin.GetAsync("/api/user")).StatusCode);
         using var asClient = api.CreateClient(await api.LoginAsync(email, ApiFixture.DefaultPassword));
         Assert.Equal(HttpStatusCode.Forbidden, (await asClient.GetAsync("/api/user")).StatusCode);
-    }
-
-    // Las contraseñas de antes de la autenticación estaban en texto plano: al arrancar se reemplazan por
-    // su hash y se puede seguir entrando con la misma contraseña.
-    [Fact]
-    public async Task DataInitializer_HashesLegacyPlainTextPasswords()
-    {
-        var email = ApiFixture.UniqueEmail("legacy");
-        await using (var context = api.Database.CreateContext())
-        {
-            context.Users.Add(new User { Id = Guid.NewGuid(), Name = "Legacy", Email = email, PasswordHash = "vieja-clave", Role = Roles.Client });
-            await context.SaveChangesAsync();
-        }
-
-        await DataInitializer.InitializeAsync(api.Services, seedDemoData: false);
-
-        await using (var context = api.Database.CreateContext())
-        {
-            var stored = await context.Users.SingleAsync(u => u.Email == email);
-            Assert.NotEqual("vieja-clave", stored.PasswordHash);
-            Assert.True(api.Services.GetRequiredService<IPasswordHasher>().Verify(stored.PasswordHash, "vieja-clave"));
-        }
-
-        Assert.False(string.IsNullOrEmpty(await api.LoginAsync(email, "vieja-clave")));
     }
 }

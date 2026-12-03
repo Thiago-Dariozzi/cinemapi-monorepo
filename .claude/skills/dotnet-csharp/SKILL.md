@@ -98,4 +98,4 @@ public async Task<IReadOnlyList<ShowtimeResponse>> GetAllAsync(CancellationToken
 
 - Nunca devolver `Password` en una respuesta (ya existe `UserResponseDto`: usarlo siempre).
 - Nunca armar SQL concatenando strings; EF ya parametriza.
-- Contraseñas en texto plano: deuda conocida; no implementar auth sin pedido explícito, pero no empeorarlo (no loguearlas, no exponerlas, no aceptar `Password` en el PUT si no corresponde).
+- Contraseñas: siempre con `IPasswordHasher` (PBKDF2, `Infrastructure/Security`); nunca loguearlas, exponerlas ni aceptar `Password` en el PUT de usuario.

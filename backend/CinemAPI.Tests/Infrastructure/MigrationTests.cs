@@ -41,8 +41,8 @@ public sealed class MigrationTests
         }
     }
 
-    // Editada a mano: EF proponía borrar Password y crear PasswordHash vacía. El valor viejo tiene que
-    // llegar intacto para que DataInitializer lo hashee.
+    // Edited by hand: EF proposed dropping Password and creating an empty PasswordHash. The old value has to
+    // arrive intact.
     [Fact]
     public async Task RenameUserPasswordToPasswordHash_KeepsExistingPasswords()
     {

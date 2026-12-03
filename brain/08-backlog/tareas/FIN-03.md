@@ -3,7 +3,7 @@ id: FIN-03
 titulo: "Back: la seguridad en una sola carpeta"
 epica: FIN
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [FIN-01]
 orden: 65
 archivos: ["backend/WebApi/Security/", "backend/Infrastructure/Security/", "backend/Application/Interfaces/", "backend/WebApi/Program.cs"]

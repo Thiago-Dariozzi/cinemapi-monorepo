@@ -10,7 +10,7 @@ using WebApi.Controllers;
 namespace CinemAPI.Tests.WebApi;
 
 // La API completa en memoria (pipeline real: autenticación, políticas, ProblemDetails) contra una base
-// LocalDB propia. Ambiente "Testing": corre el rehash y el SuperAdmin inicial, pero no los datos de Bogus.
+// LocalDB propia. Ambiente "Testing": crea el SuperAdmin inicial, pero no los datos de Bogus.
 public sealed class ApiFixture : IAsyncLifetime
 {
     public const string SuperAdminEmail = "root@cine.test";

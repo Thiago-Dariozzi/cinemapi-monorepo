@@ -1,6 +1,5 @@
 using Application.Interfaces;
 using Domain.Entities;
-using Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -8,8 +7,8 @@ using Microsoft.Extensions.Logging;
 
 namespace Infrastructure.Data;
 
-// Se ejecuta al arrancar la API, después de aplicar las migraciones. Los dos primeros pasos corren en
-// todos los ambientes y son idempotentes; los datos de prueba, solo en Development.
+// Runs when the API starts. The initial SuperAdmin is ensured in every environment (idempotent); demo data
+// only in Development.
 public static class DataInitializer
 {
     private const int MinimumPasswordLength = 8;
@@ -23,7 +22,6 @@ public static class DataInitializer
         var configuration = provider.GetRequiredService<IConfiguration>();
         var logger = provider.GetRequiredService<ILoggerFactory>().CreateLogger(typeof(DataInitializer).FullName!);
 
-        await UpgradeLegacyPasswordsAsync(context, hasher, logger, ct);
         await EnsureSuperAdminAsync(context, hasher, configuration, logger, ct);
 
         if (seedDemoData)
@@ -32,31 +30,8 @@ public static class DataInitializer
         }
     }
 
-    // Las contraseñas de antes de la autenticación se guardaban en texto plano. El hash se calcula en
-    // C# (PBKDF2), así que no se puede hacer en la migración SQL: se reemplazan acá, una sola vez.
-    // Incluye usuarios dados de baja para que no quede ninguna contraseña legible en la base.
-    private static async Task UpgradeLegacyPasswordsAsync(CinemAPIContext context, IPasswordHasher hasher, ILogger logger, CancellationToken ct)
-    {
-        var candidates = await context.Users.IgnoreQueryFilters()
-            .Where(u => !u.PasswordHash.StartsWith(PasswordHasherAdapter.HashPrefix))
-            .ToListAsync(ct);
-        var legacy = candidates.Where(u => !PasswordHasherAdapter.IsHash(u.PasswordHash)).ToList();
-        if (legacy.Count == 0)
-        {
-            return;
-        }
-
-        foreach (var user in legacy)
-        {
-            user.PasswordHash = hasher.Hash(user.PasswordHash);
-        }
-
-        await context.SaveChangesAsync(ct);
-        logger.LegacyPasswordsUpgraded(legacy.Count);
-    }
-
-    // Sin un SuperAdmin activo nadie podría crear Admins ni cargos: se crea (o se recupera) con las
-    // credenciales de configuración. En desarrollo van en user-secrets (ver README).
+    // Without an active SuperAdmin nobody could create Admins or fees: it is created (or recovered) from the
+    // configured credentials, which live in user-secrets during development (see README).
     private static async Task EnsureSuperAdminAsync(
         CinemAPIContext context, IPasswordHasher hasher, IConfiguration configuration, ILogger logger, CancellationToken ct)
     {
@@ -76,8 +51,8 @@ public static class DataInitializer
                 "dotnet user-secrets set \"SeedSuperAdmin:Email\" \"...\" --project WebApi (ver README).");
         }
 
-        // Si el email ya existe (por ejemplo, el SuperAdmin fue dado de baja) se recupera esa cuenta
-        // en lugar de chocar contra el índice único.
+        // If the email already exists (for example, the SuperAdmin was deactivated) that account is recovered
+        // instead of hitting the unique index.
         var user = await context.Users.IgnoreQueryFilters().FirstOrDefaultAsync(u => u.Email == email, ct);
         if (user is null)
         {
