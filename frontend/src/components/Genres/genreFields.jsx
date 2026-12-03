@@ -1,3 +1,5 @@
+import { validateMaxLength, validateRequired } from "../../helpers/validations";
+
 const MAX_NAME_LENGTH = 50;
 
 export const genreFields = [
@@ -6,10 +8,8 @@ export const genreFields = [
         label: "Nombre",
         type: "text",
         placeholder: "Ej: Acción, Comedia...",
-        validate: (v) => {
-            if (v.trim() === "") return "El nombre es obligatorio";
-            return v.trim().length > MAX_NAME_LENGTH ? `El nombre no puede superar los ${MAX_NAME_LENGTH} caracteres` : null;
-        },
+        validate: (value) => validateRequired(value, "El nombre es obligatorio")
+            ?? validateMaxLength(value, MAX_NAME_LENGTH, `El nombre no puede superar los ${MAX_NAME_LENGTH} caracteres`),
     },
 ];
 

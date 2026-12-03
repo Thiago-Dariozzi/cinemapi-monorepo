@@ -1,6 +1,11 @@
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MIN_PASSWORD_LENGTH = 8;
-const MAX_PASSWORD_LENGTH = 100;
+import {
+    MIN_PASSWORD_LENGTH,
+    validateEmail,
+    validateMaxLength,
+    validatePassword,
+    validateRequired,
+} from "../../helpers/validations";
+
 const MAX_NAME_LENGTH = 100;
 const MAX_EMAIL_LENGTH = 150;
 
@@ -10,10 +15,8 @@ const nameField = {
     type: "text",
     placeholder: "Nombre completo",
     group: "identity",
-    validate: (v) => {
-        if (v.trim() === "") return "El nombre es obligatorio";
-        return v.trim().length > MAX_NAME_LENGTH ? `El nombre no puede superar los ${MAX_NAME_LENGTH} caracteres` : null;
-    },
+    validate: (value) => validateRequired(value, "El nombre es obligatorio")
+        ?? validateMaxLength(value, MAX_NAME_LENGTH, `El nombre no puede superar los ${MAX_NAME_LENGTH} caracteres`),
 };
 
 const emailField = {
@@ -23,10 +26,8 @@ const emailField = {
     placeholder: "correo@ejemplo.com",
     group: "identity",
     autoComplete: "off",
-    validate: (v) => {
-        if (!EMAIL_PATTERN.test(v.trim())) return "Ingresá un email válido";
-        return v.trim().length > MAX_EMAIL_LENGTH ? `El email no puede superar los ${MAX_EMAIL_LENGTH} caracteres` : null;
-    },
+    validate: (value) => validateEmail(value)
+        ?? validateMaxLength(value, MAX_EMAIL_LENGTH, `El email no puede superar los ${MAX_EMAIL_LENGTH} caracteres`),
 };
 
 const passwordField = {
@@ -35,9 +36,7 @@ const passwordField = {
     type: "password",
     placeholder: `Mínimo ${MIN_PASSWORD_LENGTH} caracteres`,
     autoComplete: "new-password",
-    validate: (v) => (v.length >= MIN_PASSWORD_LENGTH && v.length <= MAX_PASSWORD_LENGTH
-        ? null
-        : `La contraseña debe tener entre ${MIN_PASSWORD_LENGTH} y ${MAX_PASSWORD_LENGTH} caracteres`),
+    validate: validatePassword,
 };
 
 export const createUserFields = [nameField, emailField, passwordField];
@@ -54,7 +53,7 @@ export const renderUserView = ({ name, email, isActive }) => (
         <div className="entity-card__detail">
             <span>{email}</span>
         </div>
-        <div className={`status-pill ${isActive ? 'status-pill--active' : 'status-pill--inactive'}`}>
+        <div className={`status-pill ${isActive ? "status-pill--active" : "status-pill--inactive"}`}>
             {isActive ? "✅ Activo" : "❌ Dado de baja"}
         </div>
     </>

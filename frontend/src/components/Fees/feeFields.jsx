@@ -1,4 +1,5 @@
-import { formatMoney } from '../../utils/money';
+import { formatMoney } from "../../utils/money";
+import { validateMaxLength, validateRequired } from "../../helpers/validations";
 
 const MAX_PERCENTAGE = 100;
 const MAX_FIXED_AMOUNT = 1_000_000;
@@ -10,7 +11,7 @@ const validateAmount = (label, max) => (v) => {
     if (String(v).trim() === "") return `${label} es obligatorio (ingresá un número)`;
     const value = Number(v);
     if (!hasAtMostTwoDecimals(v) || value < 0 || value > max) {
-        return `${label} debe ser un número entre 0 y ${max.toLocaleString('es-AR')}, con hasta 2 decimales`;
+        return `${label} debe ser un número entre 0 y ${max.toLocaleString("es-AR")}, con hasta 2 decimales`;
     }
     return null;
 };
@@ -21,10 +22,8 @@ export const feeFields = [
         label: "Nombre",
         type: "text",
         placeholder: "Ej: Cargo por servicio",
-        validate: (v) => {
-            if (v.trim() === "") return "El nombre es obligatorio";
-            return v.trim().length > MAX_NAME_LENGTH ? `El nombre no puede superar los ${MAX_NAME_LENGTH} caracteres` : null;
-        },
+        validate: (value) => validateRequired(value, "El nombre es obligatorio")
+            ?? validateMaxLength(value, MAX_NAME_LENGTH, `El nombre no puede superar los ${MAX_NAME_LENGTH} caracteres`),
     },
     {
         key: "percentage",
@@ -63,7 +62,7 @@ export const renderFeeView = ({ name, percentage, fixedAmount, isCurrent }) => (
         <div className="entity-card__detail">
             <span>{Number(percentage)} % del subtotal + {formatMoney(fixedAmount)} por compra</span>
         </div>
-        <div className={`status-pill ${isCurrent ? 'status-pill--active' : 'status-pill--inactive'}`}>
+        <div className={`status-pill ${isCurrent ? "status-pill--active" : "status-pill--inactive"}`}>
             {isCurrent ? "✅ Vigente" : "No vigente"}
         </div>
     </>

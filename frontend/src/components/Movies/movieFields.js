@@ -1,3 +1,5 @@
+import { validateMaxLength, validateRequired } from "../../helpers/validations";
+
 const MAX_TITLE_LENGTH = 150;
 const MAX_SYNOPSIS_LENGTH = 5000;
 const MAX_IMAGE_URL_LENGTH = 500;
@@ -12,10 +14,8 @@ export const movieFormFields = [
         label: "Título",
         type: "text",
         placeholder: "Ingresar título",
-        validate: (v) => {
-            if (v.trim() === "") return "El título es obligatorio";
-            return v.trim().length > MAX_TITLE_LENGTH ? `El título no puede superar los ${MAX_TITLE_LENGTH} caracteres` : null;
-        },
+        validate: (value) => validateRequired(value, "El título es obligatorio")
+            ?? validateMaxLength(value, MAX_TITLE_LENGTH, `El título no puede superar los ${MAX_TITLE_LENGTH} caracteres`),
     },
     {
         key: "genreId",
@@ -82,7 +82,7 @@ export const movieFormFields = [
             const value = Number(v);
             return value > 0 && value <= MAX_SUGGESTED_PRICE
                 ? null
-                : `El precio sugerido debe ser mayor a 0 y no superar ${MAX_SUGGESTED_PRICE.toLocaleString('es-AR')}`;
+                : `El precio sugerido debe ser mayor a 0 y no superar ${MAX_SUGGESTED_PRICE.toLocaleString("es-AR")}`;
         },
     },
     {
