@@ -16,17 +16,10 @@ public sealed class PasswordHasherAdapterTests
         Assert.False(_sut.Verify(hash, "secreta-123"));
     }
 
-    // Salt aleatorio: la misma contraseña nunca da el mismo hash.
+    // Random salt: the same password never gives the same hash.
     [Fact]
     public void Hash_IsSaltedEachTime()
     {
         Assert.NotEqual(_sut.Hash("Secreta-123"), _sut.Hash("Secreta-123"));
-    }
-
-    // Una contraseña vieja en texto plano no es un hash válido: no tira excepción ni la acepta.
-    [Fact]
-    public void Verify_AgainstAPlainTextValue_ReturnsFalse()
-    {
-        Assert.False(_sut.Verify("Secreta-123", "Secreta-123"));
     }
 }

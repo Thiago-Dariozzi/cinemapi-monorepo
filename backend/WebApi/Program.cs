@@ -53,8 +53,7 @@ var app = builder.Build();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
-// Rehash de contraseñas viejas y SuperAdmin inicial en todos los ambientes; datos de prueba (Bogus y
-// usuarios demo) nunca fuera de Development.
+// Initial SuperAdmin in every environment; demo data (Bogus and demo users) never outside Development.
 await DataInitializer.InitializeAsync(app.Services, seedDemoData: app.Environment.IsDevelopment());
 
 if (app.Environment.IsDevelopment())

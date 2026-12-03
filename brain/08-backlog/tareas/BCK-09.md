@@ -3,7 +3,7 @@ id: BCK-09
 titulo: "Autenticación con la estructura de la cátedra"
 epica: BCK
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [BCK-01]
 orden: 54
 archivos: ["backend/WebApi/Security/", "backend/Application/Services/AuthService.cs", "backend/Infrastructure/"]
