@@ -14,7 +14,7 @@ actualizado: 2026-12-03
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (92 tests)
+## Qué cubren hoy (103 tests)
 
 | Archivo | Qué verifica |
 |---|---|
@@ -22,6 +22,8 @@ actualizado: 2026-12-03
 | `auth/ProtectedRoute.test.jsx` | Redirección por rol y sesión vencida, con el `AuthContextProvider` y un token de prueba en `cinemapi-token` |
 | `components/services/auth/AuthContextProvider.test.jsx` | Sesión desde el token guardado, token vencido, ingresar y salir, token en los pedidos y 401 que cierra la sesión avisando, vencimiento con timers falsos y cierre en otra pestaña (evento `storage`) |
 | `components/Purchases/SeatMap.test.jsx` | Selección de butacas, máximo 10 y butacas que se venden mientras se elige |
+| `components/Purchases/PurchaseCard.test.jsx` | Estado en un `Badge`; cancelar pide `ConfirmModal` (nunca `window.confirm`), "Volver" no cancela y un error sale en un toast; sin poder cancelar se ve el aviso; el staff ve al cliente ([[PAG-04]]) |
+| `components/Movies/externalMovieSearch/ExternalMovieSearch.test.jsx` y `components/Movies/NewMovie.test.jsx` | Buscador de TMDB: no busca vacío, muestra la atribución, los resultados con año y póster, el aviso sin resultados y el error en un toast; al elegir una película se precarga el formulario con su detalle ([[BCK-12]]) |
 | `components/Purchases/PurchaseSummary.test.jsx` | Cálculo del subtotal, el cargo y el total (redondeo igual que el back) |
 | `components/ui/notifications.test.jsx` | `successToast` y `errorToast` muestran el mensaje (con un `ToastContainer` renderizado en el test) |
 | `components/Movies/MovieCard.test.jsx` | Validaciones de `movieFormFields` (fecha de estreno, URL, precio sugerido) y edición en la card |
