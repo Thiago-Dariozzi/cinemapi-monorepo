@@ -90,4 +90,4 @@ Mirar en el código:
   - `handleUserNameChange`, para Perfil.
 - **Tests:** `src/test/fakeToken.js` arma un JWT de prueba sin firma válida, que alcanza para `jwt-decode`.
 - **Fuera de alcance:** `httpClient` todavía tiene una URL por defecto. Eso lo saca [[CIE-01]].
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/22

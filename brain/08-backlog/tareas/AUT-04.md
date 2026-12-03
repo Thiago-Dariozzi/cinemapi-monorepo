@@ -50,4 +50,4 @@ Se hizo en el mismo PR que [[AUT-01]]: "Notas leídas", "Ya verificado" y "Revis
 - Se hizo junto con [[AUT-01]] (decidido por Thiago el 2026-12-03). Si los consumidores seguían con `session.js` mientras el login usaba el contexto, había dos sesiones a la vez.
 - Además de estos archivos pasaron al contexto `ProtectedRoute`, `Login` y `Register`, que siguen en [[AUT-02]] y [[AUT-03]] para el resto.
 - El toast de éxito de Perfil ya estaba desde [[GEN-05]].
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/22
