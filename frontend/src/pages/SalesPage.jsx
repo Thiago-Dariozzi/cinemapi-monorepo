@@ -34,7 +34,7 @@ const SalesPage = () => {
     const ticketCount = confirmed.reduce((sum, purchase) => sum + purchase.tickets.length, 0);
 
     return (
-        <main className="dashboard">
+        <section className="dashboard">
             <h1 className="section-title">💰 Ventas</h1>
             <SalesFilters
                 filters={filters}
@@ -54,7 +54,7 @@ const SalesPage = () => {
                         : <PurchaseList purchases={purchases} showCustomer onCancel={cancel} />}
                 </>
             )}
-        </main>
+        </section>
     );
 };
 

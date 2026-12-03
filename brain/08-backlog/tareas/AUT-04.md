@@ -3,7 +3,7 @@ id: AUT-04
 titulo: "Consumidores del contexto (layouts, perfil, ficha)"
 epica: AUT
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [AUT-01]
 orden: 15
 archivos: ["frontend/src/components/Layout/Sidebar.jsx", "frontend/src/components/Layout/PublicLayout.jsx", "frontend/src/pages/Profile.jsx", "frontend/src/pages/MovieDetailPage.jsx", "frontend/src/App.jsx (HomeRedirect)"]

@@ -1,12 +1,12 @@
-import LazyOutlet from './LazyOutlet';
-import Sidebar from './Sidebar';
+import { Outlet } from "react-router";
+import Sidebar from "./Sidebar";
 
 const AppLayout = () => {
     return (
         <div className="app-layout">
             <Sidebar />
             <main className="app-layout__content">
-                <LazyOutlet />
+                <Outlet />
             </main>
         </div>
     );

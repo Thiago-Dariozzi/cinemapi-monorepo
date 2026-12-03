@@ -7,7 +7,7 @@ estado: bloqueada
 depende_de: [FIN-06]
 orden: 76
 archivos: ["frontend/src/components/ui", "frontend/src/components/common", "frontend/src/components/routes", "frontend/src/components/Layout"]
-actualizado: 2026-12-02
+actualizado: 2026-12-03
 ---
 
 # REV-08 — Revisar archivo por archivo: frontend: componentes genéricos y layout
@@ -32,15 +32,14 @@ Revisión de cada archivo de `frontend/src/components/ui, frontend/src/component
 ### Archivos a revisar
 
 - [ ] `frontend/src/components/Layout/AppLayout.jsx`
-- [ ] `frontend/src/components/Layout/LazyOutlet.jsx`
 - [ ] `frontend/src/components/Layout/PublicLayout.jsx`
 - [ ] `frontend/src/components/Layout/Sidebar.jsx`
 - [ ] `frontend/src/components/common/EntityGrid.jsx`
 - [ ] `frontend/src/components/common/LoadState.jsx`
-- [ ] `frontend/src/components/common/RouteErrorBoundary.jsx`
-- [ ] `frontend/src/components/routes/LegacyMovieRedirect.jsx`
 - [ ] `frontend/src/components/ui/confirmModal/ConfirmModal.jsx`
 - [ ] `frontend/src/components/ui/confirmModal/ConfirmModal.test.jsx`
+- [ ] `frontend/src/components/ui/pageNotFound/PageNotFound.jsx`
+- [ ] `frontend/src/components/ui/pageNotFound/PageNotFound.test.jsx`
 - [ ] `frontend/src/components/ui/entityCard/EntityCard.jsx`
 - [ ] `frontend/src/components/ui/entityCard/EntityCard.test.jsx`
 - [ ] `frontend/src/components/ui/entityForm/EntityForm.helpers.js`

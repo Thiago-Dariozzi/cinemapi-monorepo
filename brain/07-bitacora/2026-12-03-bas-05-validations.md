@@ -23,4 +23,4 @@ actualizado: 2026-12-03
 ## Pendientes
 
 - [[AUT-05]] suma la regla de mayúscula y minúscula a `validatePassword` (back y front).
-- El PR de [[PAG-07]] sigue abierto; cuando se mergee, PAG-07 y [[BAS-04]] pasan a `hecha`.
+- [[PAG-07]] y [[BAS-04]] se mergearon durante la sesión: se mergeó `dev` en la rama de BAS-05 (conflicto solo en la cuenta de tests de [[testing-frontend]]) y pasan a `hecha` acá.

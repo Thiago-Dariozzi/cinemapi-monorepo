@@ -45,12 +45,13 @@ src/
   api/          Única capa que habla con el backend (request() agrega el token y traduce ProblemDetails)
   auth/         Login, Register, ProtectedRoute, roles
   components/
-    common/     EntityForm, EntityCard, EntityGrid, FieldInput, LoadState, RouteErrorBoundary
+    common/     EntityGrid, LoadState
+    ui/         EntityForm, EntityCard, FieldInput, ConfirmModal, PageNotFound, notifications
     Billboard/  Cartelera pública (afiches, filtros, horarios)
     Purchases/  Mapa de butacas, resumen, compras y filtros de ventas
     Reports/    Rango de fechas, tarjetas de totales y tablas
     Fees/ Genres/ Movies/ Screens/ Users/   ABM de cada entidad
-    Layout/     PublicLayout, AppLayout, Sidebar, LazyOutlet
+    Layout/     PublicLayout, AppLayout, Sidebar
     services/auth/  AuthContext (auth.context.jsx + AuthContextProvider.jsx)
   hooks/        useEntityCrud, useEntityList, useAsyncData, useSeatSelection, usePurchaseList
   pages/        Pantallas compuestas (BillboardPage, MovieDetailPage, PurchasePage, MyPurchases, SalesPage, ReportsPage, Profile)
@@ -62,7 +63,6 @@ Decisiones principales en la versión entregada (las vigentes están en [`../bra
 - **Genéricos para los ABM.** Géneros, salas, cargos, clientes y administradores son una configuración de campos sobre `EntityForm` + `EntityCard` + `EntityGrid` + `useEntityCrud`, no componentes copiados.
 - **La API está aislada.** Los componentes nunca llaman a `fetch`; la forma del JSON se adapta solo en `src/api/`.
 - **Los importes los decide el backend.** El resumen de compra calcula subtotal + cargo igual que la API para mostrarlo antes de confirmar, pero el total que vale es el que devuelve la compra.
-- **Carga liviana.** Las pantallas que no son públicas se cargan con `React.lazy`, así la cartelera abre con ~300 kB de JS.
 - **Sin estilos inline.** Todo está en `index.css` (variables en `:root`) o en utilidades de Bootstrap.
 
 ## Scripts

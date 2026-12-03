@@ -1,25 +1,25 @@
-import { lazy, useContext } from "react";
+import { useContext } from "react";
 import { Routes, Route, Navigate } from "react-router";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
 import ProtectedRoute from "./auth/ProtectedRoute";
 import { ROLES, STAFF_ROLES, homePathFor } from "./auth/roles";
 import AppLayout from "./components/Layout/AppLayout";
-import { AuthContext } from "./components/services/auth/auth.context";
 import PublicLayout from "./components/Layout/PublicLayout";
+import { AuthContext } from "./components/services/auth/auth.context";
+import PageNotFound from "./components/ui/pageNotFound/PageNotFound";
+import Dashboard from "./components/Movies/Dashboard";
+import GenreDashboard from "./components/Genres/GenreDashboard";
+import ScreenDashboard from "./components/Screens/ScreenDashboard";
+import UserDashboard from "./components/Users/UserDashboard";
+import FeeDashboard from "./components/Fees/FeeDashboard";
 import BillboardPage from "./pages/BillboardPage";
 import MovieDetailPage from "./pages/MovieDetailPage";
-
-const Dashboard = lazy(() => import("./components/Movies/Dashboard"));
-const GenreDashboard = lazy(() => import("./components/Genres/GenreDashboard"));
-const ScreenDashboard = lazy(() => import("./components/Screens/ScreenDashboard"));
-const UserDashboard = lazy(() => import("./components/Users/UserDashboard"));
-const FeeDashboard = lazy(() => import("./components/Fees/FeeDashboard"));
-const SalesPage = lazy(() => import("./pages/SalesPage"));
-const ReportsPage = lazy(() => import("./pages/ReportsPage"));
-const Profile = lazy(() => import("./pages/Profile"));
-const PurchasePage = lazy(() => import("./pages/PurchasePage"));
-const MyPurchases = lazy(() => import("./pages/MyPurchases"));
+import SalesPage from "./pages/SalesPage";
+import ReportsPage from "./pages/ReportsPage";
+import Profile from "./pages/Profile";
+import PurchasePage from "./pages/PurchasePage";
+import MyPurchases from "./pages/MyPurchases";
 
 const HomeRedirect = () => {
     const { user } = useContext(AuthContext);
@@ -64,7 +64,7 @@ const App = () => {
             </Route>
 
             <Route path="/" element={<HomeRedirect />} />
-            <Route path="*" element={<HomeRedirect />} />
+            <Route path="*" element={<PageNotFound />} />
         </Routes>
     );
 };

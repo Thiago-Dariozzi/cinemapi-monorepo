@@ -35,7 +35,7 @@ const GenreDashboard = () => {
     if (isLoading) return <p className="msg-loading">Cargando géneros...</p>;
 
     return (
-        <main className="dashboard">
+        <section className="dashboard">
             <h1 className="section-title">🎭 Géneros</h1>
 
             {error && <p className="msg-error">{error}</p>}
@@ -45,7 +45,7 @@ const GenreDashboard = () => {
             {genres.length === 0 ? <p className="msg-empty">No hay géneros cargados</p> : null}
 
             <GenreContainer genres={genres} movieCounts={movieCounts} onEdit={handleUpdate} onDelete={handleDelete} />
-        </main>
+        </section>
     );
 };
 

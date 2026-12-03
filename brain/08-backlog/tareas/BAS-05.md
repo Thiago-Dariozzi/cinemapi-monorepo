@@ -59,7 +59,7 @@ Hoy el regex de email está duplicado y las reglas de contraseña están repetid
 
 ### Ya verificado
 
-- `npm run lint`, `npm run build` y `npm run test` en verde desde `frontend/` (87 tests; 10 nuevos en `helpers/validations.test.js`).
+- `npm run lint`, `npm run build` y `npm run test` en verde desde `frontend/` (89 tests con `dev` ya mergeado; 10 nuevos en `helpers/validations.test.js`).
 - Con Playwright, contra la API y la base locales:
   - `/registro`: "abc" da "El email no tiene un formato válido"; "corta" y 101 caracteres dan "La contraseña debe tener entre 8 y 100 caracteres"; vacío da "El email es obligatorio"; con datos válidos no queda ningún error.
   - `/admin/clientes` (como admin): nombre de 101 caracteres, "mal@formato" y una contraseña de 7 caracteres muestran los tres mensajes.
