@@ -83,4 +83,4 @@ Mirar en el código:
 - `.movie-card` pasó de `width: 300px` a `height: 100%` para llenar su columna. La card de película en sí se rehace en [[ENT-05]].
 - "Reintentar" es un `Button variant="danger"`: los botones *outline* pierden el borde por la regla vieja `.btn { border: none }` de `index.css`, que se va en las tareas que siguen.
 - Boy scout: comillas dobles en los archivos tocados.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/36
