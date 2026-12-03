@@ -3,11 +3,11 @@ id: FIN-02
 titulo: "Back: errores con lo que trae ASP.NET Core"
 epica: FIN
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [FIN-01]
 orden: 64
 archivos: ["backend/Domain/Exceptions/", "backend/WebApi/ErrorHandling/GlobalExceptionHandler.cs", "backend/Application/Services/", "backend/Application/Interfaces/", "backend/Infrastructure/CinemAPIContext.cs", "backend/WebApi/Controllers/", "backend/WebApi/Program.cs", "backend/CinemAPI.Tests/"]
-actualizado: 2026-12-02
+actualizado: 2026-12-03
 ---
 
 # FIN-02 — Back: errores con lo que trae ASP.NET Core
