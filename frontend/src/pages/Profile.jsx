@@ -1,19 +1,19 @@
+import { useContext } from "react";
+import { AuthContext } from "../components/services/auth/auth.context";
 import EntityForm from "../components/ui/entityForm/EntityForm";
 import { successToast } from "../components/ui/notifications";
 import { changePassword, updateProfile } from "../api/authApi";
 import { changePasswordFields, profileFields } from "../auth/authFields";
 import { ROLE_LABELS } from "../auth/roles";
-import { updateSessionName } from "../auth/session";
-import { useSession } from "../hooks/useSession";
 
 const emptyPasswordForm = { currentPassword: "", newPassword: "", confirmPassword: "" };
 
 const Profile = () => {
-    const session = useSession();
+    const { user, handleUserNameChange } = useContext(AuthContext);
 
     const handleUpdateProfile = async (profile) => {
         await updateProfile(profile);
-        updateSessionName(profile.name.trim());
+        handleUserNameChange(profile.name.trim());
         successToast("Tus datos se actualizaron.");
     };
 
@@ -27,14 +27,14 @@ const Profile = () => {
             <h1 className="section-title">👤 Mi perfil</h1>
 
             <p className="profile-summary">
-                <strong>{session.email}</strong> · {ROLE_LABELS[session.role] ?? session.role}
+                <strong>{user.email}</strong> · {ROLE_LABELS[user.role] ?? user.role}
             </p>
 
             <EntityForm
                 title="Mis datos"
                 submitLabel="Guardar cambios"
                 fields={profileFields}
-                initialValues={{ name: session.name }}
+                initialValues={{ name: user.name }}
                 resetOnSuccess={false}
                 onSubmit={handleUpdateProfile}
             />

@@ -14,12 +14,13 @@ actualizado: 2026-12-03
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (70 tests)
+## Qué cubren hoy (77 tests)
 
 | Archivo | Qué verifica |
 |---|---|
-| `auth/Login.test.jsx` | Muestra en un toast el error del back y el mensaje cuando el servidor no responde, y valida el email antes de llamar a la API |
-| `auth/ProtectedRoute.test.jsx` | Redirección por rol y sesión vencida |
+| `auth/Login.test.jsx` | Ingresa, guarda el token y lleva a la cartelera; muestra en un toast el error del back y el mensaje cuando el servidor no responde, y valida el email antes de llamar a la API |
+| `auth/ProtectedRoute.test.jsx` | Redirección por rol y sesión vencida, con el `AuthContextProvider` y un token de prueba en `cinemapi-token` |
+| `components/services/auth/AuthContextProvider.test.jsx` | Sesión desde el token guardado, token vencido, ingresar y salir, token en los pedidos y 401 que cierra la sesión avisando, vencimiento con timers falsos y cierre en otra pestaña (evento `storage`) |
 | `components/Purchases/SeatMap.test.jsx` | Selección de butacas, máximo 10 y butacas que se venden mientras se elige |
 | `components/Purchases/PurchaseSummary.test.jsx` | Cálculo del subtotal, el cargo y el total (redondeo igual que el back) |
 | `components/ui/notifications.test.jsx` | `successToast` y `errorToast` muestran el mensaje (con un `ToastContainer` renderizado en el test) |
@@ -33,5 +34,5 @@ actualizado: 2026-12-03
 ## Al migrar (tareas AUT, GEN, ENT y PAG)
 
 - Si una tarea cambia cómo se ve algo (por ejemplo, un toast en lugar de un `<p>`), los tests se actualizan en la misma tarea. **No se borra un test para que pase.** Para ver un toast, el test renderiza un `ToastContainer` junto al componente (así se hizo en [[GEN-05]]) en lugar de mockear `notifications.js`.
-- Al pasar a `AuthContext`, los tests que escriben en `localStorage` (`signInAs`) se adaptan a la nueva key y renderizan con el provider.
+- Desde [[AUT-01]] un test con sesión renderiza dentro de `AuthContextProvider` y guarda en `cinemapi-token` un token armado con `fakeToken()` de `src/test/fakeToken.js` (un JWT sin firma válida, que alcanza para `jwt-decode`).
 - Las tareas que no tenían tests suman al menos uno del comportamiento que tocan (por ejemplo, `ConfirmModal` y `PageNotFound`).

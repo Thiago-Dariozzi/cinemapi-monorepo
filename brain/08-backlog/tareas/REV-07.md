@@ -7,7 +7,7 @@ estado: bloqueada
 depende_de: [FIN-06]
 orden: 75
 archivos: ["frontend/src/api", "frontend/src/auth", "frontend/src/hooks", "frontend/src/utils", "frontend/src/helpers"]
-actualizado: 2026-12-02
+actualizado: 2026-12-03
 ---
 
 # REV-07 — Revisar archivo por archivo: frontend: api, auth, hooks, utils y helpers
@@ -49,13 +49,11 @@ Revisión de cada archivo de `frontend/src/api, frontend/src/auth, frontend/src/
 - [ ] `frontend/src/auth/Register.jsx`
 - [ ] `frontend/src/auth/authFields.js`
 - [ ] `frontend/src/auth/roles.js`
-- [ ] `frontend/src/auth/session.js`
 - [ ] `frontend/src/hooks/useAsyncData.js`
 - [ ] `frontend/src/hooks/useEntityCrud.js`
 - [ ] `frontend/src/hooks/useEntityList.js`
 - [ ] `frontend/src/hooks/usePurchaseList.js`
 - [ ] `frontend/src/hooks/useSeatSelection.js`
-- [ ] `frontend/src/hooks/useSession.js`
 - [ ] `frontend/src/utils/dates.js`
 - [ ] `frontend/src/utils/formatShowtime.js`
 - [ ] `frontend/src/utils/money.js`

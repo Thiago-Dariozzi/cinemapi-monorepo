@@ -43,7 +43,7 @@ flowchart TD
 ```
 src/
   api/          Única capa que habla con el backend (request() agrega el token y traduce ProblemDetails)
-  auth/         Login, Register, ProtectedRoute, session, roles
+  auth/         Login, Register, ProtectedRoute, roles
   components/
     common/     EntityForm, EntityCard, EntityGrid, FieldInput, LoadState, RouteErrorBoundary
     Billboard/  Cartelera pública (afiches, filtros, horarios)
@@ -51,7 +51,8 @@ src/
     Reports/    Rango de fechas, tarjetas de totales y tablas
     Fees/ Genres/ Movies/ Screens/ Users/   ABM de cada entidad
     Layout/     PublicLayout, AppLayout, Sidebar, LazyOutlet
-  hooks/        useEntityCrud, useAsyncData, useSeatSelection, usePurchaseList, useSession…
+    services/auth/  AuthContext (auth.context.jsx + AuthContextProvider.jsx)
+  hooks/        useEntityCrud, useEntityList, useAsyncData, useSeatSelection, usePurchaseList
   pages/        Pantallas compuestas (BillboardPage, MovieDetailPage, PurchasePage, MyPurchases, SalesPage, ReportsPage, Profile)
   utils/        Fechas, dinero y butacas (sin estado)
 ```

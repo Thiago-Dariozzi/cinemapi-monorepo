@@ -70,7 +70,6 @@ src/
 
 | Hoy | Objetivo | Tarea |
 |---|---|---|
-| `auth/session.js` + `useSyncExternalStore` (`hooks/useSession.js`) | `AuthContext` en `components/services/auth/` con `handleUserLogin` / `handleUserLogout` y `jwt-decode` | [[AUT-01]] |
 | `ProtectedRoute` envuelve `children` | `Protected` devuelve `<Outlet />` dentro de un `<Route>` sin path | [[AUT-02]] |
 | `window.confirm` (3 lugares: `MovieCard`, `PurchaseCard`, `MovieFunctionsPanel`) | `ConfirmModal` de `components/ui/confirmModal/` (ya lo usa `EntityCard` desde GEN-03) | [[ENT-05]], [[ENT-06]] y [[PAG-04]] |
 | `*` redirige sin avisar | `PageNotFound` | [[BAS-04]] |

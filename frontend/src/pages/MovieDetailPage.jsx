@@ -1,14 +1,14 @@
-import { useCallback } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { getMovieById, getMovieSchedule } from '../api/movieApi';
-import { getAllGenres } from '../api/genreApi';
-import { ROLES, isStaff } from '../auth/roles';
-import { useAsyncData } from '../hooks/useAsyncData';
-import { useSession } from '../hooks/useSession';
-import { formatDuration, formatReleaseDate } from '../utils/dates';
-import MoviePoster from '../components/Billboard/MoviePoster';
-import ShowtimeSchedule from '../components/Billboard/ShowtimeSchedule';
-import { EmptyState, ErrorState, LoadingState } from '../components/common/LoadState';
+import { useCallback, useContext } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { getMovieById, getMovieSchedule } from "../api/movieApi";
+import { getAllGenres } from "../api/genreApi";
+import { ROLES, isStaff } from "../auth/roles";
+import { useAsyncData } from "../hooks/useAsyncData";
+import { formatDuration, formatReleaseDate } from "../utils/dates";
+import MoviePoster from "../components/Billboard/MoviePoster";
+import ShowtimeSchedule from "../components/Billboard/ShowtimeSchedule";
+import { EmptyState, ErrorState, LoadingState } from "../components/common/LoadState";
+import { AuthContext } from "../components/services/auth/auth.context";
 
 const LOGIN_NOTICE = "Ingresá o creá tu cuenta para comprar entradas. Después volvés a esta película.";
 
@@ -43,9 +43,9 @@ const MovieDetailPage = () => {
     const { movieId } = useParams();
     const [params, setParams] = useSearchParams();
     const navigate = useNavigate();
-    const session = useSession();
+    const { user } = useContext(AuthContext);
     const today = new Date();
-    const selectedDate = params.get('dia');
+    const selectedDate = params.get("dia");
     const selectDate = (date) => setParams({ dia: date }, { replace: true });
 
     const fetchMovie = useCallback(() => getMovieById(movieId), [movieId]);
@@ -69,13 +69,13 @@ const MovieDetailPage = () => {
     const data = movie.data;
     const genreName = (genres.data ?? []).find((genre) => genre.id === data.genreId)?.name;
     const releaseDate = formatReleaseDate(data.releaseDate);
-    const staffHint = session && isStaff(session.role)
+    const staffHint = user && isStaff(user.role)
         ? "Entraste como staff: la compra de entradas es para clientes."
         : null;
 
     const handleBuy = (showtime, date) => {
-        if (!session) {
-            navigate('/login', { state: { from: `/cartelera/${movieId}?dia=${date}`, notice: LOGIN_NOTICE } });
+        if (!user) {
+            navigate("/login", { state: { from: `/cartelera/${movieId}?dia=${date}`, notice: LOGIN_NOTICE } });
             return;
         }
         navigate(`/panel/funciones/${showtime.id}/comprar`);
@@ -107,7 +107,7 @@ const MovieDetailPage = () => {
                     selectedDate={selectedDate}
                     onSelectDate={selectDate}
                     onBuy={handleBuy}
-                    canBuy={!session || session.role === ROLES.client}
+                    canBuy={!user || user.role === ROLES.client}
                     staffHint={staffHint}
                 />
             </section>

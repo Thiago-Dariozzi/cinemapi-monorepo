@@ -1,11 +1,11 @@
-import { lazy } from "react";
+import { lazy, useContext } from "react";
 import { Routes, Route, Navigate } from "react-router";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
 import ProtectedRoute from "./auth/ProtectedRoute";
 import { ROLES, STAFF_ROLES, homePathFor } from "./auth/roles";
-import { useSession } from "./hooks/useSession";
 import AppLayout from "./components/Layout/AppLayout";
+import { AuthContext } from "./components/services/auth/auth.context";
 import PublicLayout from "./components/Layout/PublicLayout";
 import BillboardPage from "./pages/BillboardPage";
 import MovieDetailPage from "./pages/MovieDetailPage";
@@ -22,8 +22,8 @@ const PurchasePage = lazy(() => import("./pages/PurchasePage"));
 const MyPurchases = lazy(() => import("./pages/MyPurchases"));
 
 const HomeRedirect = () => {
-    const session = useSession();
-    const homePath = session ? homePathFor(session.role) : "/cartelera";
+    const { user } = useContext(AuthContext);
+    const homePath = user ? homePathFor(user.role) : "/cartelera";
 
     return <Navigate to={homePath} replace />;
 };

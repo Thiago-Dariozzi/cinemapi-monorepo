@@ -1,25 +1,25 @@
-import { NavLink } from 'react-router';
-import { logout } from '../../auth/session';
-import { ROLES, ROLE_LABELS } from '../../auth/roles';
-import { useSession } from '../../hooks/useSession';
+import { useContext } from "react";
+import { NavLink } from "react-router";
+import { ROLES, ROLE_LABELS } from "../../auth/roles";
+import { AuthContext } from "../services/auth/auth.context";
 
 const staffItems = [
-    { path: '/admin/peliculas', label: 'Películas', icon: '🎬' },
-    { path: '/admin/generos', label: 'Géneros', icon: '🎭' },
-    { path: '/admin/salas', label: 'Salas', icon: '🏛️' },
-    { path: '/admin/ventas', label: 'Ventas', icon: '💰' },
-    { path: '/admin/reportes', label: 'Reportes', icon: '📊' },
-    { path: '/admin/clientes', label: 'Clientes', icon: '👥' },
+    { path: "/admin/peliculas", label: "Películas", icon: "🎬" },
+    { path: "/admin/generos", label: "Géneros", icon: "🎭" },
+    { path: "/admin/salas", label: "Salas", icon: "🏛️" },
+    { path: "/admin/ventas", label: "Ventas", icon: "💰" },
+    { path: "/admin/reportes", label: "Reportes", icon: "📊" },
+    { path: "/admin/clientes", label: "Clientes", icon: "👥" },
 ];
 
 const superAdminItems = [
-    { path: '/admin/administradores', label: 'Administradores', icon: '🛡️' },
-    { path: '/admin/cargos', label: 'Cargos', icon: '🧾' },
+    { path: "/admin/administradores", label: "Administradores", icon: "🛡️" },
+    { path: "/admin/cargos", label: "Cargos", icon: "🧾" },
 ];
 
 const commonItems = [
-    { path: '/cartelera', label: 'Ver cartelera', icon: '🍿' },
-    { path: '/admin/perfil', label: 'Mi perfil', icon: '👤' },
+    { path: "/cartelera", label: "Ver cartelera", icon: "🍿" },
+    { path: "/admin/perfil", label: "Mi perfil", icon: "👤" },
 ];
 
 const itemsFor = (role) => (role === ROLES.superAdmin
@@ -27,23 +27,23 @@ const itemsFor = (role) => (role === ROLES.superAdmin
     : [...staffItems, ...commonItems]);
 
 const Sidebar = () => {
-    const session = useSession();
-    if (!session) return null;
+    const { user, handleUserLogout } = useContext(AuthContext);
+    if (!user) return null;
 
     return (
         <aside className="sidebar">
             <div className="sidebar__header">
                 <h2 className="sidebar__title">🎥 CinemAPI</h2>
-                <span className="sidebar__role">{ROLE_LABELS[session.role] ?? session.role}</span>
+                <span className="sidebar__role">{ROLE_LABELS[user.role] ?? user.role}</span>
             </div>
 
             <nav className="sidebar__nav">
-                {itemsFor(session.role).map((item) => (
+                {itemsFor(user.role).map((item) => (
                     <NavLink
                         key={item.path}
                         to={item.path}
                         className={({ isActive }) =>
-                            `sidebar__link ${isActive ? 'sidebar__link--active' : ''}`
+                            `sidebar__link ${isActive ? "sidebar__link--active" : ""}`
                         }
                     >
                         <span className="sidebar__icon">{item.icon}</span>
@@ -53,9 +53,9 @@ const Sidebar = () => {
             </nav>
 
             <div className="sidebar__footer">
-                <span className="sidebar__name">{session.name}</span>
-                <span className="sidebar__email">{session.email}</span>
-                <button className="sidebar__logout" onClick={logout}>
+                <span className="sidebar__name">{user.name}</span>
+                <span className="sidebar__email">{user.email}</span>
+                <button className="sidebar__logout" onClick={handleUserLogout}>
                     Cerrar sesión
                 </button>
             </div>
