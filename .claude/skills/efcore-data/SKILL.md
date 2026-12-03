@@ -120,7 +120,7 @@ Duplicados de `Genre`: la columna ya tiene collation accent/case-insensitive, as
 ## Migraciones
 
 - Nombre descriptivo en PascalCase: `AddShowtimeScreenStartTimeIndex`.
-- `dotnet ef migrations add <Nombre> -p Infrastructure -s WebApi`.
+- `dotnet ef migrations add <Nombre> -p Infrastructure -s WebApi`, desde `backend/`. `dotnet-ef` es una herramienta local (`backend/.config/dotnet-tools.json`, misma versión que EF Core): `dotnet tool restore` la baja; no se instala global (BCK-02). Si se sube EF Core, se sube también la versión del manifiesto.
 - Revisar el código generado antes de aplicar; nunca editar ni borrar migraciones ya aplicadas/compartidas.
 - Un cambio de modelo = una migración en el mismo commit.
 - Cambiar tipos/columnas existentes (ej. pasar `Ticket` a referenciar `ShowtimeId`) es un cambio de esquema: preguntar antes.

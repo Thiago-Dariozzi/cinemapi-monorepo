@@ -6,7 +6,7 @@ Sistema de gestión para un complejo de cines: cartelera pública, compra de ent
 
 | Carpeta | Qué es | Cómo se levanta |
 |---|---|---|
-| [`backend/`](backend/) | API REST en .NET 10 (Clean Architecture, EF Core, SQL Server LocalDB, JWT) | Ver [`backend/README.md`](backend/README.md): user-secrets, `dotnet ef database update -p Infrastructure -s WebApi` y `dotnet run --project WebApi --launch-profile http` (queda en `http://localhost:5288`) |
+| [`backend/`](backend/) | API REST en .NET 10 (Clean Architecture, EF Core, SQL Server LocalDB, JWT) | Ver [`backend/README.md`](backend/README.md): user-secrets, `dotnet tool restore`, `dotnet ef database update -p Infrastructure -s WebApi` y `dotnet run --project WebApi --launch-profile http` (queda en `http://localhost:5288`) |
 | [`frontend/`](frontend/) | Web en React 19 + Vite + react-bootstrap | `npm install` y `npm run dev` (queda en `http://localhost:5173`, usa `VITE_API_URL` de `.env.development`) |
 | [`mobile/`](mobile/) | App Expo / React Native | Copiar `.env.example` a `.env.local` con la IP de la computadora, levantar el back con `--urls http://0.0.0.0:5288`, y `npm install` y `npx expo start` (con Expo Go en el celular) |
 | [`brain/`](brain/) | Vault de Obsidian: producto, reglas, decisiones, cátedra y backlog | Abrir la carpeta `brain/` como vault en Obsidian (o leerla como Markdown) |
