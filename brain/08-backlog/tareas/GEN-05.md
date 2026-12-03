@@ -3,7 +3,7 @@ id: GEN-05
 titulo: "Hooks de datos con toasts (sin fallos silenciosos)"
 epica: GEN
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [BAS-02]
 orden: 22
 archivos: ["frontend/src/hooks/useEntityCrud.js", "frontend/src/hooks/useEntityList.js", "frontend/src/hooks/useAsyncData.js", "frontend/src/hooks/usePurchaseList.js"]

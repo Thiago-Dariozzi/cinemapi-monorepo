@@ -1,13 +1,12 @@
-import { useState } from 'react';
-import { Container, Nav, Navbar } from 'react-bootstrap';
-import { Link, NavLink, useLocation } from 'react-router';
-import LazyOutlet from './LazyOutlet';
-import { logout } from '../../auth/session';
-import { ROLES, isStaff } from '../../auth/roles';
-import { useSession } from '../../hooks/useSession';
+import { useContext, useState } from "react";
+import { Container, Nav, Navbar } from "react-bootstrap";
+import { Link, NavLink, useLocation } from "react-router";
+import LazyOutlet from "./LazyOutlet";
+import { ROLES, isStaff } from "../../auth/roles";
+import { AuthContext } from "../services/auth/auth.context";
 
-const accountLinks = (session, location) => {
-    if (!session) {
+const accountLinks = (user, location, onLogout) => {
+    if (!user) {
         const from = `${location.pathname}${location.search}`;
         return (
             <>
@@ -19,22 +18,22 @@ const accountLinks = (session, location) => {
 
     return (
         <>
-            {session.role === ROLES.client && (
+            {user.role === ROLES.client && (
                 <>
                     <Nav.Link as={NavLink} to="/panel/mis-entradas">Mis entradas</Nav.Link>
                     <Nav.Link as={NavLink} to="/panel/perfil">Mi perfil</Nav.Link>
                 </>
             )}
-            {isStaff(session.role) && <Nav.Link as={NavLink} to="/admin/peliculas">Panel de administración</Nav.Link>}
-            <Nav.Link as="button" type="button" onClick={logout} className="public-nav__logout">
-                Salir ({session.name})
+            {isStaff(user.role) && <Nav.Link as={NavLink} to="/admin/peliculas">Panel de administración</Nav.Link>}
+            <Nav.Link as="button" type="button" onClick={onLogout} className="public-nav__logout">
+                Salir ({user.name})
             </Nav.Link>
         </>
     );
 };
 
 const PublicLayout = () => {
-    const session = useSession();
+    const { user, handleUserLogout } = useContext(AuthContext);
     const location = useLocation();
     const [expanded, setExpanded] = useState(false);
 
@@ -47,7 +46,7 @@ const PublicLayout = () => {
                     <Navbar.Collapse id="public-nav-links">
                         <Nav className="ms-auto align-items-md-center" onClick={() => setExpanded(false)}>
                             <Nav.Link as={NavLink} to="/cartelera">Cartelera</Nav.Link>
-                            {accountLinks(session, location)}
+                            {accountLinks(user, location, handleUserLogout)}
                         </Nav>
                     </Navbar.Collapse>
                 </Container>

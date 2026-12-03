@@ -1,7 +1,7 @@
 ---
 tipo: producto
 descripcion: Términos del dominio en español y cómo se llaman en el código (backend, frontend y API).
-actualizado: 2026-11-30
+actualizado: 2026-12-03
 ---
 
 # Glosario
@@ -36,4 +36,4 @@ En la UI y en la documentación se usa el término en español; en el código, e
 | Ventas | `SalesPage` (`/admin/ventas`) | Todas las compras, con filtros, para el staff | — |
 | Reporte de ventas | `SalesReport` (`GET /api/reports/sales`) | Totales por período y por película | Lo calcula el back |
 | Reporte de ocupación | `OccupancyReport` (`GET /api/reports/occupancy`) | Vendidas / capacidad por función de un día | — |
-| Sesión | hoy `session.js`; objetivo `AuthContext` | Token + datos del usuario logueado | Ver [[0014-front-auth-con-context-y-jwt-decode]] |
+| Sesión | `AuthContext` (`components/services/auth/`) | Token (key `cinemapi-token`) + datos del usuario logueado, que salen del token | Ver [[0014-front-auth-con-context-y-jwt-decode]] |

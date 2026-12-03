@@ -1,17 +1,20 @@
-import { Link, Navigate, useLocation } from 'react-router';
-import EntityForm from '../components/ui/entityForm/EntityForm';
-import { useSession } from '../hooks/useSession';
-import { registerFields } from './authFields';
-import { pathAfterLogin } from './roles';
-import { register } from './session';
+import { useContext } from "react";
+import { Link, Navigate, useLocation } from "react-router";
+import { register } from "../api/authApi";
+import { AuthContext } from "../components/services/auth/auth.context";
+import EntityForm from "../components/ui/entityForm/EntityForm";
+import { registerFields } from "./authFields";
+import { pathAfterLogin } from "./roles";
 
 const initialForm = { name: "", email: "", password: "", confirmPassword: "" };
 
 const Register = () => {
-    const session = useSession();
+    const { user, handleUserLogin } = useContext(AuthContext);
     const location = useLocation();
 
-    if (session) return <Navigate to={pathAfterLogin(session.role, location.state?.from)} replace />;
+    const handleRegister = async (account) => handleUserLogin(await register(account));
+
+    if (user) return <Navigate to={pathAfterLogin(user.role, location.state?.from)} replace />;
 
     return (
         <main className="auth-page">
@@ -22,7 +25,7 @@ const Register = () => {
                     submittingLabel="Creando cuenta..."
                     fields={registerFields}
                     initialValues={initialForm}
-                    onSubmit={register}
+                    onSubmit={handleRegister}
                 />
                 <p className="auth-page__footer">
                     ¿Ya tenés cuenta? <Link to="/login" state={location.state}>Ingresá</Link>

@@ -19,8 +19,9 @@ actualizado: 2026-12-03
 | | react-router (se usa la v7; la v8 no se adopta sin un ADR) | 7.18 | |
 | | date-fns, react-datepicker | 4.4 / 9.1 | |
 | | react-toastify (sus estilos se cargan solos, sin importar CSS) | 11.2 | [[BAS-02]] |
+| | jwt-decode (expiración y datos del token) | 4.0 | [[AUT-01]] |
 | | Vitest + Testing Library + jsdom | 5.0 | |
-| | **A sumar** (lo pide la cátedra): `jwt-decode`, `react-bootstrap-icons` | — | [[AUT-01]], [[PAG-07]] |
+| | **A sumar** (lo pide la cátedra): `react-bootstrap-icons` | — | [[PAG-07]] |
 | Mobile | Expo + React Native | SDK 57 / 0.86 | `mobile/package.json` |
 | | **A sumar** (lo pide la cátedra): `@react-navigation/native`, `@react-navigation/bottom-tabs`, `react-native-paper` | — | [[MOB-02]] |
 
