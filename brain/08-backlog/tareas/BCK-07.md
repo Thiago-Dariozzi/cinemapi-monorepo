@@ -88,4 +88,4 @@ Para mirar:
 - Decidido en [[0025-back-que-se-toma-de-la-catedra]] (P-12).
 - **Excepción: `BaseRepository`.** La cátedra usa `protected readonly _context` (§6). El analizador lo rechaza con CA1051 (no declarar campos de instancia visibles), y con `TreatWarningsAsErrors` el build falla. Por eso el contexto sigue en la propiedad `protected CinemAPIContext Context { get; }`, asignada en el constructor. Los repositorios hijos llaman a `: base(context)`, como en la cátedra.
 - Orden dentro de cada clase: campos `private readonly`, constantes, constructor y después los métodos. Los comentarios que explicaban un método quedaron pegados a ese método.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/31
