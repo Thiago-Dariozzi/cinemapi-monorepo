@@ -72,4 +72,4 @@ Mirar en el código: `Application/Services/ServiceResult.cs` (todo el diseño), 
 - `ServiceResult` y `ServiceResult<T>` están en `Application/Services`. El controller responde `Problem(detail: result.Error, statusCode: result.Status)`, y `title` ahora es el de ASP.NET Core ("Conflict", "Not Found"), que el front no usa.
 - `IUnitOfWork` cambió: `TrySaveChangesAsync` (devuelve `false` si un índice único rechaza el guardado) y `ExecuteInTransactionAsync` con `Func<CancellationToken, Task<bool>>` (hace commit solo si el trabajo devuelve `true`).
 - Los comentarios de los servicios y controllers que se tocaron quedaron en inglés ([[0026-back-comentarios-puntuales-en-ingles]]).
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/15
