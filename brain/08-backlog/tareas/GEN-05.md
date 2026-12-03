@@ -84,4 +84,4 @@ Mirar en el código:
 - Quedan dos cosas para otras tareas:
   - `RouteErrorBoundary` todavía tiene un `console.error`, pero muestra una pantalla de error, y lo borra [[PAG-07]];
   - los `window.confirm` de `MovieCard`, `PurchaseCard` y `MovieFunctionsPanel` siguen hasta [[ENT-05]], [[ENT-06]] y [[PAG-04]].
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/21
