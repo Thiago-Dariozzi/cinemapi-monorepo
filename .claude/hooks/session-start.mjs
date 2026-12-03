@@ -5,6 +5,9 @@
 // salida se mantiene por debajo de MAX_CHARS. Lo largo (visión, glosario, cómo trabajar) lo
 // carga la skill /tarea. Nunca frena la sesión: ante cualquier problema avisa y sale con
 // código 0. Funciona en Windows, macOS y Linux (ADR-0024).
+// Si la sesión arranca en main o en una rama que no tiene lo último de dev, avisa primero: el vault
+// de esa rama está atrasado y las tareas que figuran como pendientes pueden estar hechas (FND-12).
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +37,53 @@ const section = (text, heading) => {
 };
 
 const missing = (relativePath) => `> Aviso: no se encontró \`${relativePath}\`. Leelo a mano si existe con otro nombre.`;
+
+const git = (...args) => execFileSync("git", args, { cwd: root, stdio: ["ignore", "pipe", "ignore"], timeout: 15000 })
+  .toString()
+  .trim();
+
+const hasRef = (ref) => {
+  try {
+    git("rev-parse", "--verify", "--quiet", ref);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+// Exit code 1 of merge-base --is-ancestor means "no"; anything else (no git, no history) is unknown.
+const containsDev = () => {
+  try {
+    git("merge-base", "--is-ancestor", "origin/dev", "HEAD");
+    return true;
+  } catch (error) {
+    return error.status === 1 ? false : null;
+  }
+};
+
+const branchWarning = () => {
+  let branch;
+  try {
+    branch = git("rev-parse", "--abbrev-ref", "HEAD");
+  } catch {
+    return null;
+  }
+  if (branch === "dev") return null;
+  if (!hasRef("origin/dev")) {
+    try {
+      git("fetch", "--quiet", "origin", "dev:refs/remotes/origin/dev");
+    } catch {
+      // Without network or without the dev branch there is nothing to compare against.
+    }
+  }
+  const upToDate = hasRef("origin/dev") ? containsDev() : null;
+  if (branch !== "main" && upToDate !== false) return null;
+  return [
+    `> **Aviso: esta sesión está en ${branch === "HEAD" ? "un commit suelto" : `la rama \`${branch}\``}, que no tiene lo último de \`dev\`.**`,
+    "> El vault y el código de esta rama están atrasados: una tarea que acá figura como pendiente puede estar hecha en `dev`.",
+    "> Antes de elegir o empezar una tarea, pasate a `dev` (`git fetch origin dev && git checkout dev`) y las tareas salen de ahí ([[0004-ramas-main-y-dev]]).",
+  ].join("\n");
+};
 
 const readingOrder = () => {
   const text = read("brain/README.md");
@@ -95,6 +145,7 @@ const activeTasks = () => {
 
 const main = () => {
   const output = [
+    branchWarning(),
     "# Contexto de CinemAPI (hook SessionStart, ADR-0024)",
     "brain/ es la fuente de verdad. Esto es lo esencial del vault; no hace falta releerlo.",
     "Para trabajar en una tarea, usá primero la skill /tarea <ID>: carga la tarea, lo que cita, visión, glosario y cómo trabajar.",
@@ -103,7 +154,9 @@ const main = () => {
     professorsFeedback(),
     openQuestions(),
     activeTasks(),
-  ].join("\n\n");
+  ]
+    .filter(Boolean)
+    .join("\n\n");
   const text = output.length > MAX_CHARS
     ? `${output.slice(0, MAX_CHARS)}\n\n> Aviso: el contexto se cortó en ${MAX_CHARS} caracteres. Leé brain/README.md, indice-decisiones y preguntas-abiertas a mano.`
     : output;
