@@ -16,6 +16,7 @@ description: Buenas prácticas de C# y ASP.NET Core (.NET 10) para CinemAPI. Usa
 | Métodos asíncronos | sufijo `Async` (excepto acciones de controllers, ver abajo) | `GetByIdAsync` |
 | Archivos | un tipo público por archivo, mismo nombre | `Showtime.cs` |
 
+- Comentarios solo cuando explican un **porqué** que el código no muestra (por ejemplo, un `IgnoreQueryFilters()`, una transacción o un índice filtrado), y **en inglés**. Los mensajes al usuario siguen en español (ADR-0026, BCK-14).
 - Namespaces file-scoped (`namespace Domain.Entities;`).
 - Sin `using System;` ni otros usings que ya cubre `ImplicitUsings`; sin usings sin uso.
 - Clases `sealed` por defecto (servicios, controllers, DTOs) salvo que se hereden.
