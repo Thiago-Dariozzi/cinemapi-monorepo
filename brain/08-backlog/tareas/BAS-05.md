@@ -82,4 +82,4 @@ Para mirar:
 
 ## Notas
 
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/24
