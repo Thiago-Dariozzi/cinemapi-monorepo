@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from "react";
 
 export const useAsyncData = (fetchFn, errorMessage = "No se pudieron cargar los datos.") => {
     const [state, setState] = useState({ data: null, error: null, errorStatus: null, source: null });
@@ -12,7 +12,6 @@ export const useAsyncData = (fetchFn, errorMessage = "No se pudieron cargar los 
             })
             .catch((err) => {
                 if (ignore) return;
-                console.error(err);
                 setState((prev) => ({
                     data: prev.source === fetchFn ? prev.data : null,
                     error: err?.message || errorMessage,
@@ -27,7 +26,7 @@ export const useAsyncData = (fetchFn, errorMessage = "No se pudieron cargar los 
 
     const setData = useCallback((updater) => setState((prev) => ({
         ...prev,
-        data: typeof updater === 'function' ? updater(prev.data) : updater,
+        data: typeof updater === "function" ? updater(prev.data) : updater,
     })), []);
 
     const loading = state.source !== fetchFn;

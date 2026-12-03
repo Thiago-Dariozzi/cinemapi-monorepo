@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Button, Card, Col, Form, Row, Spinner } from "react-bootstrap";
 import FieldInput from "../fieldInput/FieldInput";
+import { errorToast } from "../notifications";
 import { computeErrors, firstInvalidField, invalidFieldLabels } from "../fieldInput/FieldInput.helpers";
 import { buildPayload, groupFields, rowClassName } from "./EntityForm.helpers";
 
@@ -17,7 +18,6 @@ const EntityForm = ({
 }) => {
     const [form, setForm] = useState(initialValues);
     const [touched, setTouched] = useState({});
-    const [submitError, setSubmitError] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const fieldRefs = useRef({});
 
@@ -39,7 +39,6 @@ const EntityForm = ({
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-        setSubmitError(null);
 
         const invalidField = firstInvalidField(fields, errors);
         if (invalidField) {
@@ -56,7 +55,7 @@ const EntityForm = ({
             }
             setTouched({});
         } catch (error) {
-            setSubmitError(error?.message || "Ocurrió un error");
+            errorToast(error?.message || "Ocurrió un error");
         } finally {
             setIsSubmitting(false);
         }
@@ -67,7 +66,6 @@ const EntityForm = ({
             <Card.Body className="p-4">
                 <Card.Title as="h2" className="text-warning mb-4">{title}</Card.Title>
                 <Form noValidate onSubmit={handleSubmit}>
-                    {submitError && <p className="text-danger">{submitError}</p>}
 
                     {rows.map((row) => (
                         <Row key={row.key} className={rowClassName(row)}>

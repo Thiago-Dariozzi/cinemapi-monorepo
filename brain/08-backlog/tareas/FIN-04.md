@@ -3,7 +3,7 @@ id: FIN-04
 titulo: "Back: sacar el código muerto"
 epica: FIN
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [FIN-02]
 orden: 66
 archivos: ["backend/Infrastructure/Data/DataInitializer.cs", "backend/Application/Interfaces/IUnitOfWork.cs"]

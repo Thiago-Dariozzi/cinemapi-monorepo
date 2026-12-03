@@ -1,14 +1,15 @@
-import { useCallback, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
-import { getSeatMap } from '../api/showtimeApi';
-import { getCurrentFee } from '../api/feeApi';
-import { createPurchase } from '../api/purchaseApi';
-import { useAsyncData } from '../hooks/useAsyncData';
-import { useSeatSelection } from '../hooks/useSeatSelection';
-import { formatShowtime } from '../utils/formatShowtime';
-import { seatKey } from '../utils/seats';
-import SeatMap from '../components/Purchases/SeatMap';
-import PurchaseSummary from '../components/Purchases/PurchaseSummary';
+import { useCallback, useMemo, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router";
+import { getSeatMap } from "../api/showtimeApi";
+import { getCurrentFee } from "../api/feeApi";
+import { createPurchase } from "../api/purchaseApi";
+import { useAsyncData } from "../hooks/useAsyncData";
+import { useSeatSelection } from "../hooks/useSeatSelection";
+import { formatShowtime } from "../utils/formatShowtime";
+import { seatKey } from "../utils/seats";
+import SeatMap from "../components/Purchases/SeatMap";
+import PurchaseSummary from "../components/Purchases/PurchaseSummary";
+import { errorToast, successToast } from "../components/ui/notifications";
 
 const PurchaseView = ({ showtimeId }) => {
     const navigate = useNavigate();
@@ -19,17 +20,16 @@ const PurchaseView = ({ showtimeId }) => {
     const takenKeys = useMemo(() => new Set((map?.takenSeats ?? []).map(seatKey)), [map]);
     const { selected: chosenSeats, toggle, maxSeats } = useSeatSelection(takenKeys);
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [submitError, setSubmitError] = useState(null);
     const selectedKeys = new Set(chosenSeats.map(seatKey));
 
     const handleConfirm = async () => {
-        setSubmitError(null);
         setIsSubmitting(true);
         try {
-            const purchase = await createPurchase({ showtimeId, seats: chosenSeats });
-            navigate('/panel/mis-entradas', { state: { purchasedId: purchase.id } });
+            await createPurchase({ showtimeId, seats: chosenSeats });
+            successToast("¡Compra confirmada! Tus entradas están en \"Próximas\".");
+            navigate("/panel/mis-entradas");
         } catch (err) {
-            setSubmitError(err?.message || "No se pudo confirmar la compra");
+            errorToast(err?.message || "No se pudo confirmar la compra");
             if (err?.status === 409) seatMap.reload();
             setIsSubmitting(false);
         }
@@ -47,7 +47,6 @@ const PurchaseView = ({ showtimeId }) => {
             {!map.isOnSale && <p className="msg-error">Esta función ya no está a la venta.</p>}
             {seatMap.error && <p className="msg-error">{seatMap.error}</p>}
             {fee.error && <p className="msg-error">{fee.error} El total final se calcula al confirmar.</p>}
-            {submitError && <p className="msg-error">{submitError}</p>}
 
             <div className="purchase-layout">
                 <SeatMap

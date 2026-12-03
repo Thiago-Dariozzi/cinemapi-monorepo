@@ -1,23 +1,24 @@
-import { useEffect, useState } from 'react';
-import DatePicker, { registerLocale } from 'react-datepicker';
-import { es } from 'date-fns/locale/es';
-import 'react-datepicker/dist/react-datepicker.css';
-import { getAllScreens } from '../../api/screenApi';
-import { getAllMovies } from '../../api/movieApi';
+import { useEffect, useState } from "react";
+import DatePicker, { registerLocale } from "react-datepicker";
+import { es } from "date-fns/locale/es";
+import "react-datepicker/dist/react-datepicker.css";
+import { getAllScreens } from "../../api/screenApi";
+import { getAllMovies } from "../../api/movieApi";
 import {
     getShowtimesByMovie,
     getOccupiedShowtimesByScreen,
     addShowtime,
     deleteShowtime,
-} from '../../api/showtimeApi';
-import { formatShowtime } from '../../utils/formatShowtime';
+} from "../../api/showtimeApi";
+import { formatShowtime } from "../../utils/formatShowtime";
+import { errorToast } from "../ui/notifications";
 
 const CLEANING_BUFFER_MINUTES = 15;
 const MAX_PRICE = 1_000_000;
 
-registerLocale('es', es);
+registerLocale("es", es);
 
-const pad = (n) => String(n).padStart(2, '0');
+const pad = (n) => String(n).padStart(2, "0");
 
 const startOfToday = () => {
     const d = new Date();
@@ -43,8 +44,8 @@ const toLocalIsoString = (date) => `${toDateOnlyString(date)}T${pad(date.getHour
 const buildOccupancyKey = (screenId, date) => `${screenId}|${toDateOnlyString(date)}`;
 
 const formatRange = (range) => {
-    const opts = { hour: '2-digit', minute: '2-digit' };
-    return `${range.start.toLocaleTimeString('es-AR', opts)} a ${range.end.toLocaleTimeString('es-AR', opts)}`;
+    const opts = { hour: "2-digit", minute: "2-digit" };
+    return `${range.start.toLocaleTimeString("es-AR", opts)} a ${range.end.toLocaleTimeString("es-AR", opts)}`;
 };
 
 const validate = ({ screenId, selectedDate, selectedTime, price }) => ({
@@ -58,7 +59,7 @@ const validate = ({ screenId, selectedDate, selectedTime, price }) => ({
     price: String(price).trim() === ""
         ? "El precio es obligatorio"
         : Number(price) < 0 || Number(price) > MAX_PRICE
-            ? `El precio debe estar entre 0 y ${MAX_PRICE.toLocaleString('es-AR')}`
+            ? `El precio debe estar entre 0 y ${MAX_PRICE.toLocaleString("es-AR")}`
             : null,
 });
 
@@ -122,16 +123,13 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
     useEffect(() => {
         let isMounted = true;
 
-        // Cada carga es su propia función async, así las 3 salen en paralelo (ninguna
-        // espera a la anterior), igual que antes con los .then() sueltos.
         const loadFunctions = async () => {
             setIsLoading(true);
             try {
                 const data = await getShowtimesByMovie(movieId);
                 if (isMounted) { setFunctions(data); setIsLoading(false); }
-            } catch (err) {
+            } catch {
                 if (isMounted) {
-                    console.error(err);
                     setError("No se pudieron cargar las funciones de esta película");
                     setIsLoading(false);
                 }
@@ -142,8 +140,8 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
             try {
                 const data = await getAllScreens();
                 if (isMounted) setScreens(data);
-            } catch (err) {
-                console.error(err);
+            } catch {
+                if (isMounted) errorToast("No se pudieron cargar las salas");
             }
         };
 
@@ -151,8 +149,8 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
             try {
                 const data = await getAllMovies();
                 if (isMounted) setMovies(data);
-            } catch (err) {
-                console.error(err);
+            } catch {
+                if (isMounted) errorToast("No se pudieron cargar las películas");
             }
         };
 
@@ -176,7 +174,6 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
                 if (!ignore) setOccupancy({ key, list: data, error: null });
             })
             .catch((err) => {
-                console.error(err);
                 if (!ignore) setOccupancy({ key, list: [], error: err.message || "No se pudo consultar la ocupación de la sala" });
             });
 
@@ -255,7 +252,6 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
             await deleteShowtime(id);
             setFunctions((prev) => prev.filter((f) => f.id !== id));
         } catch (err) {
-            console.error(err);
             setError(err.message || "Error al eliminar la función");
         }
     };
@@ -316,7 +312,7 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
 
                     <label className="functions-label">Sala</label>
                     <select
-                        className={`form-input form-input--compact ${touched.screenId && errors.screenId ? 'form-input--error' : ''}`}
+                        className={`form-input form-input--compact ${touched.screenId && errors.screenId ? "form-input--error" : ""}`}
                         value={screenId}
                         onChange={(event) => setScreenId(event.target.value)}
                         onBlur={() => handleBlur("screenId")}
@@ -335,7 +331,7 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
                         locale="es"
                         dateFormat="dd/MM/yyyy"
                         placeholderText="Elegir fecha"
-                        customInput={<input className={`form-input form-input--compact ${touched.selectedDate && errors.selectedDate ? 'form-input--error' : ''}`} />}
+                        customInput={<input className={`form-input form-input--compact ${touched.selectedDate && errors.selectedDate ? "form-input--error" : ""}`} />}
                         portalId="cinemapi-datepicker-portal"
                     />
                     {touched.selectedDate && errors.selectedDate && <p className="functions-field-error">{errors.selectedDate}</p>}
@@ -352,13 +348,13 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
                         dateFormat="HH:mm"
                         locale="es"
                         placeholderText="Elegir hora"
-                        customInput={<input className={`form-input form-input--compact ${touched.selectedTime && errors.selectedTime ? 'form-input--error' : ''}`} />}
+                        customInput={<input className={`form-input form-input--compact ${touched.selectedTime && errors.selectedTime ? "form-input--error" : ""}`} />}
                         portalId="cinemapi-datepicker-portal"
                     />
                     {touched.selectedTime && errors.selectedTime && <p className="functions-field-error">{errors.selectedTime}</p>}
 
                     {screenId && selectedDate && (
-                        <p className={`functions-status ${isLoadingOccupied ? 'functions-status--loading' : conflict || occupancyError ? 'functions-status--conflict' : 'functions-status--ok'}`}>
+                        <p className={`functions-status ${isLoadingOccupied ? "functions-status--loading" : conflict || occupancyError ? "functions-status--conflict" : "functions-status--ok"}`}>
                             {describeOccupancy({ isLoading: isLoadingOccupied, error: occupancyError, hasTime: Boolean(selectedTime), conflict, occupiedRanges })}
                         </p>
                     )}
@@ -368,7 +364,7 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
                         type="number"
                         min="0"
                         step="0.01"
-                        className={`form-input form-input--compact ${touched.price && errors.price ? 'form-input--error' : ''}`}
+                        className={`form-input form-input--compact ${touched.price && errors.price ? "form-input--error" : ""}`}
                         value={price}
                         onChange={(event) => setPrice(event.target.value)}
                         onBlur={() => handleBlur("price")}
@@ -380,7 +376,7 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
                         <button
                             type="submit"
                             disabled={!isFormValid}
-                            className={`btn ${isFormValid ? 'btn--primary' : 'btn--disabled'}`}
+                            className={`btn ${isFormValid ? "btn--primary" : "btn--disabled"}`}
                         >
                             Guardar función
                         </button>

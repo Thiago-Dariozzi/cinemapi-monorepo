@@ -1,10 +1,10 @@
-import { useCallback, useState } from 'react';
-import { getAllUsers, addUser, updateUser, deleteUser, reactivateUser } from '../../api/userApi';
-import { ROLES } from '../../auth/roles';
-import { useEntityCrud } from '../../hooks/useEntityCrud';
-import NewUser from './NewUser';
-import UserContainer from './UserContainer';
-import UserSearch from './UserSearch';
+import { useCallback, useState } from "react";
+import { getAllUsers, addUser, updateUser, deleteUser, reactivateUser } from "../../api/userApi";
+import { ROLES } from "../../auth/roles";
+import { useEntityCrud } from "../../hooks/useEntityCrud";
+import NewUser from "./NewUser";
+import UserContainer from "./UserContainer";
+import UserSearch from "./UserSearch";
 
 const TEXTS = {
     [ROLES.client]: { page: "👥 Clientes", form: "Agregar nuevo cliente", loading: "Cargando clientes...", empty: "No hay clientes" },
@@ -14,7 +14,7 @@ const TEXTS = {
 const UserDashboard = ({ role }) => {
     const [search, setSearch] = useState("");
     const fetchUsers = useCallback(() => getAllUsers(role, search), [role, search]);
-    const { list: users, loading, refreshing, error, success, handleAdd, handleUpdate, handleDelete, handleRestore } = useEntityCrud({
+    const { list: users, loading, refreshing, error, handleAdd, handleUpdate, handleDelete, handleRestore } = useEntityCrud({
         fetchAll: fetchUsers,
         addFn: addUser,
         updateFn: updateUser,
@@ -27,7 +27,6 @@ const UserDashboard = ({ role }) => {
             deleteSuccess: "Usuario dado de baja",
             restoreSuccess: "Usuario reactivado",
         },
-        silentMutationErrors: true,
         softDelete: true,
         reloadAfterMutation: true,
     });
@@ -39,7 +38,6 @@ const UserDashboard = ({ role }) => {
         <main className="dashboard">
             <h1 className="section-title">{texts.page}</h1>
             {error && <p className="msg-error">{error}</p>}
-            {success && <p className="msg-success">{success}</p>}
             <NewUser title={texts.form} role={role} onAddUser={handleAdd} />
             <UserSearch search={search} onSearch={setSearch} />
             {refreshing && <p className="msg-loading">Actualizando la lista...</p>}

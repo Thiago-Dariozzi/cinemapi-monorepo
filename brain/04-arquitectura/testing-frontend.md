@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Cómo se testea frontend/ (Vitest + Testing Library + jsdom).
-actualizado: 2026-12-01
+actualizado: 2026-12-03
 ---
 
 # Testing del frontend
@@ -14,11 +14,11 @@ actualizado: 2026-12-01
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (65 tests)
+## Qué cubren hoy (70 tests)
 
 | Archivo | Qué verifica |
 |---|---|
-| `auth/Login.test.jsx` | Muestra el error del back, valida el email antes de llamar a la API y el mensaje cuando el servidor no responde |
+| `auth/Login.test.jsx` | Muestra en un toast el error del back y el mensaje cuando el servidor no responde, y valida el email antes de llamar a la API |
 | `auth/ProtectedRoute.test.jsx` | Redirección por rol y sesión vencida |
 | `components/Purchases/SeatMap.test.jsx` | Selección de butacas, máximo 10 y butacas que se venden mientras se elige |
 | `components/Purchases/PurchaseSummary.test.jsx` | Cálculo del subtotal, el cargo y el total (redondeo igual que el back) |
@@ -26,11 +26,12 @@ actualizado: 2026-12-01
 | `components/Movies/MovieCard.test.jsx` | Validaciones de `movieFormFields` (fecha de estreno, URL, precio sugerido) y edición en la card |
 | `components/ui/confirmModal/ConfirmModal.test.jsx` | Textos por defecto y propios, confirmar, cancelar, Escape y bloqueo mientras procesa |
 | `components/ui/fieldInput/FieldInput.test.jsx` y `FieldInput.helpers.test.js` | Label asociado, error solo si el campo se tocó, select, checkbox; `computeErrors`, `invalidFieldLabels`, `firstInvalidField` |
-| `components/ui/entityForm/EntityForm.test.jsx` y `EntityForm.helpers.test.js` | Foco en el primer campo inválido, payload con `coerce` y `omitIfEmpty`, `resetOnSuccess`, error del back; filas de campos |
-| `components/ui/entityCard/EntityCard.test.jsx` | Editar, guardar, foco en el error, cancelar, y borrar y reactivar con `ConfirmModal` |
+| `components/ui/entityForm/EntityForm.test.jsx` y `EntityForm.helpers.test.js` | Foco en el primer campo inválido, payload con `coerce` y `omitIfEmpty`, `resetOnSuccess`, error del back en un toast; filas de campos |
+| `components/ui/entityCard/EntityCard.test.jsx` | Editar, guardar, foco en el error, cancelar, y borrar y reactivar con `ConfirmModal`; si guardar o borrar falla, el error sale en un toast |
+| `hooks/useEntityCrud.test.jsx` | Carga con `fetchAll`, alta que suma el item y muestra el toast de éxito, alta que falla (lista igual, sin toast de éxito, relanza el error) y error de carga. Usa funciones falsas y un `ToastContainer` como `wrapper` de `renderHook` |
 
 ## Al migrar (tareas AUT, GEN, ENT y PAG)
 
-- Si una tarea cambia cómo se ve algo (por ejemplo, un toast en lugar de un `<p>`), los tests se actualizan en la misma tarea. **No se borra un test para que pase.**
+- Si una tarea cambia cómo se ve algo (por ejemplo, un toast en lugar de un `<p>`), los tests se actualizan en la misma tarea. **No se borra un test para que pase.** Para ver un toast, el test renderiza un `ToastContainer` junto al componente (así se hizo en [[GEN-05]]) en lugar de mockear `notifications.js`.
 - Al pasar a `AuthContext`, los tests que escriben en `localStorage` (`signInAs`) se adaptan a la nueva key y renderizan con el provider.
 - Las tareas que no tenían tests suman al menos uno del comportamiento que tocan (por ejemplo, `ConfirmModal` y `PageNotFound`).
