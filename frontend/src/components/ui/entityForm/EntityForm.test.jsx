@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { ToastContainer } from "react-toastify";
 import { describe, expect, it, vi } from "vitest";
 import EntityForm from "./EntityForm";
 
@@ -15,7 +16,10 @@ const fields = [
 const initialValues = { name: "", rows: "", seats: "", notes: "" };
 
 const renderForm = (props = {}) => render(
-    <EntityForm title="Nueva sala" submitLabel="Guardar sala" fields={fields} initialValues={initialValues} onSubmit={vi.fn()} {...props} />
+    <>
+        <EntityForm title="Nueva sala" submitLabel="Guardar sala" fields={fields} initialValues={initialValues} onSubmit={vi.fn()} {...props} />
+        <ToastContainer />
+    </>
 );
 
 describe("EntityForm", () => {
@@ -70,7 +74,7 @@ describe("EntityForm", () => {
         expect(screen.getByLabelText("Nombre")).toHaveValue("Sala 1");
     });
 
-    it("si el envío falla muestra el error y no limpia el formulario", async () => {
+    it("si el envío falla avisa con un toast y no limpia el formulario", async () => {
         const user = userEvent.setup();
         const onSubmit = vi.fn().mockRejectedValue(new Error("Ya existe una sala con ese nombre"));
         renderForm({ onSubmit });

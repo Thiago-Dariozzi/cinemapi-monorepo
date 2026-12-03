@@ -1,10 +1,10 @@
-import { useEntityCrud } from '../../hooks/useEntityCrud';
-import { getAllFees, addFee, updateFee, deleteFee } from '../../api/feeApi';
-import NewFee from './NewFee';
-import FeeContainer from './FeeContainer';
+import { useEntityCrud } from "../../hooks/useEntityCrud";
+import { getAllFees, addFee, updateFee, deleteFee } from "../../api/feeApi";
+import NewFee from "./NewFee";
+import FeeContainer from "./FeeContainer";
 
 const FeeDashboard = () => {
-    const { list: fees, loading, error, success, handleAdd, handleUpdate, handleDelete } = useEntityCrud({
+    const { list: fees, loading, error, handleAdd, handleUpdate, handleDelete } = useEntityCrud({
         fetchAll: getAllFees,
         addFn: addFee,
         updateFn: updateFee,
@@ -15,7 +15,6 @@ const FeeDashboard = () => {
             updateSuccess: "Cargo actualizado correctamente",
             deleteSuccess: "Cargo eliminado",
         },
-        silentMutationErrors: true,
         reloadAfterMutation: true,
     });
 
@@ -27,7 +26,6 @@ const FeeDashboard = () => {
         <main className="dashboard">
             <h1 className="section-title">🧾 Cargos</h1>
             {error && <p className="msg-error">{error}</p>}
-            {success && <p className="msg-success">{success}</p>}
             {fees.length > 0 && !hasCurrent && !error && (
                 <p className="msg-empty">No hay ningún cargo vigente: las compras nuevas no suman cargo por servicio.</p>
             )}

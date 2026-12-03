@@ -1,12 +1,11 @@
-import { Link, useLocation } from 'react-router';
-import { cancelMyPurchase, getMyPurchases } from '../api/purchaseApi';
-import { usePurchaseList } from '../hooks/usePurchaseList';
-import PurchaseList from '../components/Purchases/PurchaseList';
+import { Link } from "react-router";
+import { cancelMyPurchase, getMyPurchases } from "../api/purchaseApi";
+import { usePurchaseList } from "../hooks/usePurchaseList";
+import PurchaseList from "../components/Purchases/PurchaseList";
 
 const CANCEL_HINT = "Ya no se puede cancelar: faltan 2 horas o menos para la función.";
 
 const MyPurchases = () => {
-    const location = useLocation();
     const now = new Date();
     const { purchases, loading, error, cancel } = usePurchaseList(getMyPurchases, cancelMyPurchase, "No se pudieron cargar tus compras.");
 
@@ -16,12 +15,10 @@ const MyPurchases = () => {
     const isUpcoming = (purchase) => new Date(purchase.startTime) > now;
     const upcoming = purchases.filter(isUpcoming).reverse();
     const past = purchases.filter((purchase) => !isUpcoming(purchase));
-    const justPurchased = location.state?.purchasedId && purchases.some((p) => p.id === location.state.purchasedId);
 
     return (
         <section className="dashboard">
             <h1 className="section-title">🎟️ Mis entradas</h1>
-            {justPurchased && <p className="msg-success">¡Compra confirmada! Tus entradas están en "Próximas".</p>}
 
             <h2 className="purchase-section__title">Próximas</h2>
             {upcoming.length === 0 ? (

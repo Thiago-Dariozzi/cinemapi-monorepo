@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
+import { ToastContainer } from 'react-toastify';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Login from './Login';
 
@@ -10,7 +11,7 @@ const problem = (status, detail) =>
         headers: { 'Content-Type': 'application/problem+json' },
     });
 
-const renderLogin = () => render(<MemoryRouter><Login /></MemoryRouter>);
+const renderLogin = () => render(<MemoryRouter><Login /><ToastContainer /></MemoryRouter>);
 
 describe('Login', () => {
     afterEach(() => vi.restoreAllMocks());

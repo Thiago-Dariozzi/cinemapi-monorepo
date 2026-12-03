@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import MovieFunctionsPanel from '../Showtimes/MovieFunctionsPanel';
-import MoviePoster from '../Billboard/MoviePoster';
-import FieldInput from '../ui/fieldInput/FieldInput';
-import { computeErrors, invalidFieldLabels } from '../ui/fieldInput/FieldInput.helpers';
-import { movieFormFields } from './movieFields';
+import { useState } from "react";
+import MovieFunctionsPanel from "../Showtimes/MovieFunctionsPanel";
+import MoviePoster from "../Billboard/MoviePoster";
+import FieldInput from "../ui/fieldInput/FieldInput";
+import { computeErrors, invalidFieldLabels } from "../ui/fieldInput/FieldInput.helpers";
+import { errorToast } from "../ui/notifications";
+import { movieFormFields } from "./movieFields";
 
 const toDateInputValue = (value) => (value ? value.slice(0, 10) : "");
 
@@ -23,8 +24,6 @@ const MovieCard = ({
 }) => {
     const [isEditing, setIsEditing] = useState(false);
     const [isFunctionsListOpen, setIsFunctionsListOpen] = useState(false);
-    const [saveError, setSaveError] = useState(null);
-    const [deleteError, setDeleteError] = useState(null);
     const buildForm = () => ({
         title,
         synopsis: synopsis ?? "",
@@ -51,13 +50,10 @@ const MovieCard = ({
     const startEditing = () => {
         setForm(buildForm());
         setTouched({});
-        setSaveError(null);
         setIsEditing(true);
     };
 
     const handleSave = async () => {
-        setSaveError(null);
-
         if (!isFormValid) {
             setTouched(Object.fromEntries(movieFormFields.map((f) => [f.key, true])));
             return;
@@ -68,31 +64,27 @@ const MovieCard = ({
             await onEdit(id, { ...form, suggestedPrice: suggestedPriceToSend, id });
             setIsEditing(false);
         } catch (err) {
-            setSaveError(err?.message || "Error al actualizar la película");
+            errorToast(err?.message || "Error al actualizar la película");
         }
     };
 
     const handleDelete = async () => {
         if (!window.confirm("¿Estás seguro de eliminar esta pelicula?")) return;
-        setDeleteError(null);
         try {
             await onDelete(id);
         } catch (err) {
-            setDeleteError(err?.message || "Error al eliminar la película");
+            errorToast(err?.message || "Error al eliminar la película");
         }
     };
 
     const cancelEditing = () => {
         setIsEditing(false);
-        setSaveError(null);
     };
 
     if (isEditing) {
         return (
             <div className="movie-card">
                 <div className="movie-info">
-                    {saveError && <p className="msg-inline-error--sm">{saveError}</p>}
-
                     {movieFormFields.map((field) => (
                         <div key={field.key}>
                             <FieldInput
@@ -115,7 +107,7 @@ const MovieCard = ({
                     <button
                         onClick={handleSave}
                         disabled={!isFormValid}
-                        className={`btn ${isFormValid ? 'btn--save' : 'btn--disabled'} btn-group`}
+                        className={`btn ${isFormValid ? "btn--save" : "btn--disabled"} btn-group`}
                     >
                         Guardar
                     </button>
@@ -132,7 +124,7 @@ const MovieCard = ({
 
     return (
         <div
-            className={`movie-card ${isFunctionsListOpen ? 'movie-card--highlighted' : ''}`}
+            className={`movie-card ${isFunctionsListOpen ? "movie-card--highlighted" : ""}`}
         >
             <div className="movie-image">
                 <MoviePoster key={imageUrl} src={imageUrl} title={title} />
@@ -148,11 +140,9 @@ const MovieCard = ({
 
                 <p className="movie-synopsis">{synopsis}</p>
 
-                <div className={`status-badge ${isShowing ? 'status-active' : 'status-inactive'}`}>
+                <div className={`status-badge ${isShowing ? "status-active" : "status-inactive"}`}>
                     {isShowing ? "🎬 En Cartelera" : "❌ Fuera de Cartelera"}
                 </div>
-
-                {deleteError && <p className="msg-inline-error--sm">{deleteError}</p>}
 
                 {onEdit && (
                     <button

@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { ToastContainer } from "react-toastify";
 import { describe, expect, it, vi } from "vitest";
 import EntityCard from "./EntityCard";
 
@@ -11,13 +12,16 @@ const fields = [
 const renderView = ({ name, rows }) => <h2>{name} ({rows} filas)</h2>;
 
 const renderCard = (props = {}) => render(
-    <EntityCard
-        id="s1"
-        values={{ name: "Sala 1", rows: "10" }}
-        fields={fields}
-        renderView={renderView}
-        confirmDeleteMessage="¿Estás seguro de eliminar esta sala?"
-        {...props} />
+    <>
+        <EntityCard
+            id="s1"
+            values={{ name: "Sala 1", rows: "10" }}
+            fields={fields}
+            renderView={renderView}
+            confirmDeleteMessage="¿Estás seguro de eliminar esta sala?"
+            {...props} />
+        <ToastContainer />
+    </>
 );
 
 describe("EntityCard", () => {
@@ -60,7 +64,7 @@ describe("EntityCard", () => {
         expect(screen.getByLabelText("Nombre")).toHaveFocus();
     });
 
-    it("si guardar falla muestra el error y sigue editando", async () => {
+    it("si guardar falla avisa con un toast y sigue editando", async () => {
         const user = userEvent.setup();
         const onEdit = vi.fn().mockRejectedValue(new Error("Ya existe una sala con ese nombre"));
         renderCard({ onEdit });
@@ -113,7 +117,7 @@ describe("EntityCard", () => {
         await waitFor(() => expect(screen.queryByText("¿Desea eliminarlo?")).not.toBeInTheDocument());
     });
 
-    it("si eliminar falla muestra el error en la card", async () => {
+    it("si eliminar falla avisa con un toast", async () => {
         const user = userEvent.setup();
         const onDelete = vi.fn().mockRejectedValue(new Error("La sala tiene funciones programadas"));
         renderCard({ onDelete });

@@ -1,12 +1,12 @@
-import { useCallback, useState } from 'react';
-import { getAllMovies } from '../api/movieApi';
-import { getShowtimesByMovie } from '../api/showtimeApi';
-import { cancelPurchase, getPurchases } from '../api/purchaseApi';
-import { useEntityList } from '../hooks/useEntityList';
-import { usePurchaseList } from '../hooks/usePurchaseList';
-import { formatMoney } from '../utils/money';
-import SalesFilters from '../components/Purchases/SalesFilters';
-import PurchaseList from '../components/Purchases/PurchaseList';
+import { useCallback, useState } from "react";
+import { getAllMovies } from "../api/movieApi";
+import { getShowtimesByMovie } from "../api/showtimeApi";
+import { cancelPurchase, getPurchases } from "../api/purchaseApi";
+import { useEntityList } from "../hooks/useEntityList";
+import { usePurchaseList } from "../hooks/usePurchaseList";
+import { formatMoney } from "../utils/money";
+import SalesFilters from "../components/Purchases/SalesFilters";
+import PurchaseList from "../components/Purchases/PurchaseList";
 
 const EMPTY_FILTERS = { movieId: "", showtimeId: "", from: "", to: "", status: "" };
 
@@ -14,19 +14,19 @@ const noShowtimes = () => Promise.resolve([]);
 
 const SalesPage = () => {
     const [filters, setFilters] = useState(EMPTY_FILTERS);
-    const movies = useEntityList(getAllMovies);
+    const { list: movies } = useEntityList(getAllMovies, "No se pudieron cargar las películas.");
     const fetchShowtimes = useCallback(
         () => (filters.movieId ? getShowtimesByMovie(filters.movieId) : noShowtimes()),
         [filters.movieId],
     );
-    const showtimes = useEntityList(fetchShowtimes);
+    const { list: showtimes } = useEntityList(fetchShowtimes, "No se pudieron cargar las funciones.");
     const fetchPurchases = useCallback(() => getPurchases(filters), [filters]);
     const { purchases, loading, error, cancel } = usePurchaseList(fetchPurchases, cancelPurchase, "No se pudieron cargar las ventas.");
 
     const handleChange = (key, value) => setFilters((prev) => ({
         ...prev,
         [key]: value,
-        ...(key === 'movieId' && { showtimeId: "" }),
+        ...(key === "movieId" && { showtimeId: "" }),
     }));
 
     const confirmed = purchases.filter((purchase) => purchase.status === "Confirmed");
@@ -47,7 +47,7 @@ const SalesPage = () => {
             {loading ? <p className="msg-loading">Cargando ventas...</p> : (
                 <>
                     <p className="sales-summary">
-                        {purchases.length} {purchases.length === 1 ? 'compra' : 'compras'} · {ticketCount} entradas vendidas · Recaudado: {formatMoney(revenue)}
+                        {purchases.length} {purchases.length === 1 ? "compra" : "compras"} · {ticketCount} entradas vendidas · Recaudado: {formatMoney(revenue)}
                     </p>
                     {purchases.length === 0
                         ? !error && <p className="msg-empty">No hay ventas con esos filtros.</p>

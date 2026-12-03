@@ -484,15 +484,6 @@ body {
   border: 1px solid #e74c3c;
 }
 
-.msg-success {
-  color: #2ecc71;
-  text-align: center;
-  padding: 10px;
-  background-color: var(--bg-card);
-  border-radius: 8px;
-  border: 1px solid #2ecc71;
-}
-
 .msg-loading,
 .msg-empty {
   color: white;

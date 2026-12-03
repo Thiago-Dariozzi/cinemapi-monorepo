@@ -1,9 +1,9 @@
-import { useEntityCrud } from '../../hooks/useEntityCrud';
-import { useEntityList } from '../../hooks/useEntityList';
-import { getAllGenres, addGenre, updateGenre, deleteGenre } from '../../api/genreApi';
-import { getAllMovies } from '../../api/movieApi';
-import NewGenre from './NewGenre';
-import GenreContainer from './GenreContainer';
+import { useEntityCrud } from "../../hooks/useEntityCrud";
+import { useEntityList } from "../../hooks/useEntityList";
+import { getAllGenres, addGenre, updateGenre, deleteGenre } from "../../api/genreApi";
+import { getAllMovies } from "../../api/movieApi";
+import NewGenre from "./NewGenre";
+import GenreContainer from "./GenreContainer";
 
 const GenreDashboard = () => {
     const {
@@ -18,10 +18,14 @@ const GenreDashboard = () => {
         addFn: addGenre,
         updateFn: updateGenre,
         deleteFn: deleteGenre,
-        messages: { fetchError: "No se pudo conectar con el servidor. ¿Está corriendo el backend?" },
-        silentMutationErrors: true,
+        messages: {
+            fetchError: "No se pudo conectar con el servidor. ¿Está corriendo el backend?",
+            addSuccess: "Género creado correctamente",
+            updateSuccess: "Género actualizado correctamente",
+            deleteSuccess: "Género eliminado",
+        },
     });
-    const movies = useEntityList(getAllMovies);
+    const { list: movies } = useEntityList(getAllMovies, "No se pudieron cargar las películas de cada género.");
 
     const movieCounts = {};
     movies.forEach((m) => {
