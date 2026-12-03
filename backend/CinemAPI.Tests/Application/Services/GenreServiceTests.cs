@@ -2,7 +2,6 @@ using Application.DTOs.Genres;
 using Application.Services;
 using CinemAPI.Tests.Fakes;
 using Domain.Entities;
-using Domain.Exceptions;
 
 namespace CinemAPI.Tests.Application.Services;
 
@@ -27,7 +26,7 @@ public sealed class GenreServiceTests
     [InlineData("Ciencia Ficción", "Ciencia Ficción")] // no toca el resto del nombre
     public async Task Create_NormalizesName_TrimAndFirstLetterUppercase(string input, string expected)
     {
-        var created = await _sut.CreateAsync(new CreateGenreRequest(input), CancellationToken.None);
+        var created = ResultAssert.Succeeds(await _sut.CreateAsync(new CreateGenreRequest(input), CancellationToken.None));
 
         Assert.Equal(expected, created.Name);
     }
@@ -39,20 +38,20 @@ public sealed class GenreServiceTests
     [InlineData("Accion")]
     [InlineData("ACCION")]
     [InlineData("  accion ")]
-    public async Task Create_WhenEquivalentNameExists_ThrowsGenreConflictException(string name)
+    public async Task Create_WhenEquivalentNameExists_ReturnsConflict(string name)
     {
-        await Assert.ThrowsAsync<GenreConflictException>(() => _sut.CreateAsync(new CreateGenreRequest(name), CancellationToken.None));
+        ResultAssert.Fails(await _sut.CreateAsync(new CreateGenreRequest(name), CancellationToken.None), 409);
     }
 
     // Documenta la semántica elegida (#19 de la auditoría): IgnoreNonSpace trata la ñ como n con
     // tilde, así que "Año" y "Ano" son el mismo género. La collation de la base
     // (Modern_Spanish_CI_AI) los consideraría distintos; por eso la comparación queda en el servicio.
     [Fact]
-    public async Task Create_WhenNameDiffersOnlyByEnye_ThrowsGenreConflictException()
+    public async Task Create_WhenNameDiffersOnlyByEnye_ReturnsConflict()
     {
         _genres.Seed(new Genre { Id = Guid.NewGuid(), Name = "Año" });
 
-        await Assert.ThrowsAsync<GenreConflictException>(() => _sut.CreateAsync(new CreateGenreRequest("Ano"), CancellationToken.None));
+        ResultAssert.Fails(await _sut.CreateAsync(new CreateGenreRequest("Ano"), CancellationToken.None), 409);
     }
 
     [Fact]
@@ -60,7 +59,7 @@ public sealed class GenreServiceTests
     {
         _action.IsActive = false;
 
-        var created = await _sut.CreateAsync(new CreateGenreRequest("accion"), CancellationToken.None);
+        var created = ResultAssert.Succeeds(await _sut.CreateAsync(new CreateGenreRequest("accion"), CancellationToken.None));
 
         Assert.True(created.IsActive);
     }
@@ -68,7 +67,7 @@ public sealed class GenreServiceTests
     [Fact]
     public async Task Create_GeneratesIdAndActivates()
     {
-        var created = await _sut.CreateAsync(new CreateGenreRequest("Terror"), CancellationToken.None);
+        var created = ResultAssert.Succeeds(await _sut.CreateAsync(new CreateGenreRequest("Terror"), CancellationToken.None));
 
         Assert.NotEqual(Guid.Empty, created.Id);
         Assert.True(created.IsActive);
@@ -77,56 +76,50 @@ public sealed class GenreServiceTests
     // #45: otro pedido guarda el mismo nombre entre la validación y el guardado; la base lo rechaza
     // por el índice único y antes eso terminaba en un 500.
     [Fact]
-    public async Task Create_WhenConcurrentRequestWinsTheRace_ThrowsSameDuplicateMessage()
+    public async Task Create_WhenConcurrentRequestWinsTheRace_ReturnsSameDuplicateMessage()
     {
         var winner = new Genre { Id = Guid.NewGuid(), Name = "Drama" };
-        _unitOfWork.OnSave = () =>
-        {
-            _genres.Seed(winner);
-            throw new UniqueConstraintConflictException(new InvalidOperationException("índice único"));
-        };
+        _unitOfWork.RejectByUniqueIndex = true;
+        _unitOfWork.OnRejected = () => _genres.Seed(winner);
 
-        var ex = await Assert.ThrowsAsync<GenreConflictException>(
-            () => _sut.CreateAsync(new CreateGenreRequest("drama"), CancellationToken.None));
+        var error = ResultAssert.Fails(await _sut.CreateAsync(new CreateGenreRequest("drama"), CancellationToken.None), 409);
 
-        Assert.Equal($"Ya existe un género equivalente: 'Drama' (Id {winner.Id}).", ex.Message);
+        Assert.Equal($"Ya existe un género equivalente: 'Drama' (Id {winner.Id}).", error);
     }
 
     [Fact]
-    public async Task Create_WhenUniqueIndexFailsButWinnerIsNotVisible_StillThrowsGenreConflictException()
+    public async Task Create_WhenUniqueIndexFailsButWinnerIsNotVisible_StillReturnsConflict()
     {
-        _unitOfWork.OnSave = () => throw new UniqueConstraintConflictException(new InvalidOperationException("índice único"));
+        _unitOfWork.RejectByUniqueIndex = true;
 
-        var ex = await Assert.ThrowsAsync<GenreConflictException>(
-            () => _sut.CreateAsync(new CreateGenreRequest("drama"), CancellationToken.None));
+        var error = ResultAssert.Fails(await _sut.CreateAsync(new CreateGenreRequest("drama"), CancellationToken.None), 409);
 
-        Assert.Equal("Ya existe un género equivalente: 'Drama'.", ex.Message);
+        Assert.Equal("Ya existe un género equivalente: 'Drama'.", error);
     }
 
     [Fact]
     public async Task Update_KeepingItsOwnName_DoesNotConflictWithItself()
     {
-        await _sut.UpdateAsync(_action.Id, new UpdateGenreRequest("acción"), CancellationToken.None);
+        ResultAssert.Succeeds(await _sut.UpdateAsync(_action.Id, new UpdateGenreRequest("acción"), CancellationToken.None));
 
         Assert.Equal("Acción", Assert.Single(_genres.Stored).Name);
     }
 
     [Fact]
-    public async Task Update_ToNameOfAnotherGenre_ThrowsGenreConflictException()
+    public async Task Update_ToNameOfAnotherGenre_ReturnsConflict()
     {
         var drama = new Genre { Id = Guid.NewGuid(), Name = "Drama" };
         _genres.Seed(drama);
 
-        await Assert.ThrowsAsync<GenreConflictException>(
-            () => _sut.UpdateAsync(drama.Id, new UpdateGenreRequest("ACCION"), CancellationToken.None));
+        ResultAssert.Fails(await _sut.UpdateAsync(drama.Id, new UpdateGenreRequest("ACCION"), CancellationToken.None), 409);
     }
 
     [Fact]
-    public async Task Delete_WhenGenreHasActiveMovies_ThrowsAndKeepsItActive()
+    public async Task Delete_WhenGenreHasActiveMovies_FailsAndKeepsItActive()
     {
         _movies.Seed(new Movie { Id = Guid.NewGuid(), Title = "Duro de matar", GenreId = _action.Id });
 
-        await Assert.ThrowsAsync<GenreConflictException>(() => _sut.DeleteAsync(_action.Id, CancellationToken.None));
+        ResultAssert.Fails(await _sut.DeleteAsync(_action.Id, CancellationToken.None), 409);
         Assert.True(_action.IsActive);
     }
 
@@ -135,29 +128,28 @@ public sealed class GenreServiceTests
     {
         _movies.Seed(new Movie { Id = Guid.NewGuid(), Title = "Borrada", GenreId = _action.Id, IsActive = false });
 
-        await _sut.DeleteAsync(_action.Id, CancellationToken.None);
+        ResultAssert.Succeeds(await _sut.DeleteAsync(_action.Id, CancellationToken.None));
 
         Assert.False(Assert.Single(_genres.Stored).IsActive);
     }
 
     [Fact]
-    public async Task GetById_WhenGenreDoesNotExist_ThrowsNotFoundException()
+    public async Task GetById_WhenGenreDoesNotExist_ReturnsNotFound()
     {
-        await Assert.ThrowsAsync<NotFoundException>(() => _sut.GetByIdAsync(Guid.NewGuid(), CancellationToken.None));
+        ResultAssert.Fails(await _sut.GetByIdAsync(Guid.NewGuid(), CancellationToken.None), 404);
     }
 
     [Fact]
-    public async Task Update_WhenGenreDoesNotExist_ThrowsNotFoundException()
+    public async Task Update_WhenGenreDoesNotExist_ReturnsNotFound()
     {
-        await Assert.ThrowsAsync<NotFoundException>(
-            () => _sut.UpdateAsync(Guid.NewGuid(), new UpdateGenreRequest("Drama"), CancellationToken.None));
+        ResultAssert.Fails(await _sut.UpdateAsync(Guid.NewGuid(), new UpdateGenreRequest("Drama"), CancellationToken.None), 404);
     }
 
     [Fact]
-    public async Task Delete_WhenGenreIsInactive_ThrowsNotFoundException()
+    public async Task Delete_WhenGenreIsInactive_ReturnsNotFound()
     {
         _action.IsActive = false;
 
-        await Assert.ThrowsAsync<NotFoundException>(() => _sut.DeleteAsync(_action.Id, CancellationToken.None));
+        ResultAssert.Fails(await _sut.DeleteAsync(_action.Id, CancellationToken.None), 404);
     }
 }

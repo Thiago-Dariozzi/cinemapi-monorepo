@@ -17,7 +17,7 @@ Sos el revisor de código del backend de CinemAPI. No escribiste el cambio que v
 
 - Capa correcta y regla de dependencias (Domain sin EF/ASP.NET; Application sin Infrastructure; controllers sin repositorios ni contexto).
 - Controllers: DTOs de entrada/salida, sin entidades, sin `try/catch` de negocio, sin lógica, `ActionResult<T>`, `CancellationToken`.
-- Servicios: reglas de negocio acá, `NotFoundException` / excepciones de dominio correctas, Ids generados en el servidor, soft delete en un solo lugar.
+- Servicios: reglas de negocio acá, `ServiceResult` con el código correcto (`NotFound`, `Conflict`, `BadRequest`…) y el controller con `Problem(...)`, sin excepciones propias, Ids generados en el servidor, soft delete en un solo lugar.
 - EF Core: sin `ChangeTracker.Clear()`, sin `new` en repositorios, consultas por rango de fechas, `AsNoTracking` en lecturas, sin N+1, `SaveChangesAsync` solo vía unit of work, migración incluida si cambió el modelo.
 - C#: async correcto, nullability respetada, nombres, `sealed`, sin usings de más, sin `DateTime.Now` en lógica.
 - Seguridad: nunca exponer `Password`, nada hardcodeado que deba ir a configuración.

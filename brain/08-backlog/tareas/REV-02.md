@@ -63,6 +63,8 @@ Revisión de cada archivo de `backend/Application` después de la entrega final,
 - [ ] `backend/Application/Services/ReportService.cs`
 - [ ] `backend/Application/Services/ScreenService.cs`
 - [ ] `backend/Application/Services/SeatLabels.cs`
+- [ ] `backend/Application/Services/ServiceResult.cs`
+- [ ] `backend/Application/Services/ServiceResultOfT.cs`
 - [ ] `backend/Application/Services/ShowtimeService.cs`
 - [ ] `backend/Application/Services/UserRules.cs`
 - [ ] `backend/Application/Services/UserService.cs`

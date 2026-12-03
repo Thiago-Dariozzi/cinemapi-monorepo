@@ -41,7 +41,6 @@ Revisión de cada archivo de `backend/WebApi` después de la entrega final, con 
 - [ ] `backend/WebApi/Controllers/ScreenController.cs`
 - [ ] `backend/WebApi/Controllers/ShowtimeController.cs`
 - [ ] `backend/WebApi/Controllers/UserController.cs`
-- [ ] `backend/WebApi/ErrorHandling/GlobalExceptionHandler.cs`
 - [ ] `backend/WebApi/Program.cs`
 - [ ] `backend/WebApi/Properties/launchSettings.json`
 - [ ] `backend/WebApi/Security/BearerSecurityTransformer.cs`

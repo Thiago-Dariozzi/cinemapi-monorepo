@@ -3,11 +3,11 @@ id: FIN-01
 titulo: "Front: sacar el código de más que marcaron los profes"
 epica: FIN
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: []
 orden: 63
 archivos: ["frontend/src/pages/BillboardPage.jsx", "frontend/src/pages/MovieDetailPage.jsx", "frontend/src/pages/ReportsPage.jsx", "frontend/src/pages/MyPurchases.jsx", "frontend/src/auth/Login.jsx", "frontend/src/components/routes/LegacyMovieRedirect.jsx", "frontend/src/App.jsx", "frontend/src/pages/BillboardPage.test.jsx"]
-actualizado: 2026-12-02
+actualizado: 2026-12-03
 ---
 
 # FIN-01 — Front: sacar el código de más que marcaron los profes

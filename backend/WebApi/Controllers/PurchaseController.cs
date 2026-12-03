@@ -6,8 +6,8 @@ using WebApi.Security;
 
 namespace WebApi.Controllers;
 
-// [Authorize] de clase: cliente y staff comparten GET {id}. Los endpoints exclusivos llevan su política.
-// Ver una compra: el dueño o el staff (lo decide el servicio).
+// Class-level [Authorize]: client and staff share GET {id} (the service lets in the owner or staff).
+// The exclusive endpoints carry their own policy.
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
@@ -21,8 +21,11 @@ public sealed class PurchaseController(IPurchaseService purchaseService) : Contr
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<IReadOnlyList<PurchaseResponse>>> GetPurchases(
-        [FromQuery] PurchaseSearchRequest filter, CancellationToken ct) =>
-        Ok(await purchaseService.SearchAsync(filter, ct));
+        [FromQuery] PurchaseSearchRequest filter, CancellationToken ct)
+    {
+        var result = await purchaseService.SearchAsync(filter, ct);
+        return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
+    }
 
     [HttpGet("mine")]
     [Authorize(Policy = Policies.ClientOnly)]
@@ -37,10 +40,13 @@ public sealed class PurchaseController(IPurchaseService purchaseService) : Contr
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
-    public async Task<ActionResult<PurchaseResponse>> GetPurchase(Guid id, CancellationToken ct) =>
-        Ok(await purchaseService.GetByIdAsync(id, ct));
+    public async Task<ActionResult<PurchaseResponse>> GetPurchase(Guid id, CancellationToken ct)
+    {
+        var result = await purchaseService.GetByIdAsync(id, ct);
+        return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
+    }
 
-    // 409 si alguna butaca ya está vendida (incluida la carrera de dos compras simultáneas).
+    // 409 if a seat is already sold (including two simultaneous purchases racing for it).
     [HttpPost]
     [Authorize(Policy = Policies.ClientOnly)]
     [ProducesResponseType<PurchaseResponse>(StatusCodes.Status201Created)]
@@ -50,12 +56,14 @@ public sealed class PurchaseController(IPurchaseService purchaseService) : Contr
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<PurchaseResponse>> CreatePurchase(CreatePurchaseRequest request, CancellationToken ct)
     {
-        var created = await purchaseService.CreateAsync(request, ct);
-        return CreatedAtAction(nameof(GetPurchase), new { id = created.Id }, created);
+        var result = await purchaseService.CreateAsync(request, ct);
+        return result.Value is { } created
+            ? CreatedAtAction(nameof(GetPurchase), new { id = created.Id }, created)
+            : Problem(detail: result.Error, statusCode: result.Status);
     }
 
-    // POST y no DELETE: la compra no se borra, cambia de estado (y libera las butacas).
-    // El cliente cancela las suyas hasta 2 h antes de la función.
+    // POST and not DELETE: the purchase isn't deleted, it changes state (and frees the seats).
+    // A client cancels their own up to 2 hours before the showtime.
     [HttpPost("mine/{id:guid}/cancel")]
     [Authorize(Policy = Policies.ClientOnly)]
     [ProducesResponseType<PurchaseResponse>(StatusCodes.Status200OK)]
@@ -64,10 +72,13 @@ public sealed class PurchaseController(IPurchaseService purchaseService) : Contr
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
-    public async Task<ActionResult<PurchaseResponse>> CancelMyPurchase(Guid id, CancellationToken ct) =>
-        Ok(await purchaseService.CancelMineAsync(id, ct));
+    public async Task<ActionResult<PurchaseResponse>> CancelMyPurchase(Guid id, CancellationToken ct)
+    {
+        var result = await purchaseService.CancelMineAsync(id, ct);
+        return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
+    }
 
-    // El staff cancela cualquier compra, sin límite de tiempo.
+    // Staff cancel any purchase, with no time limit.
     [HttpPost("{id:guid}/cancel")]
     [Authorize(Policy = Policies.Staff)]
     [ProducesResponseType<PurchaseResponse>(StatusCodes.Status200OK)]
@@ -75,6 +86,9 @@ public sealed class PurchaseController(IPurchaseService purchaseService) : Contr
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
-    public async Task<ActionResult<PurchaseResponse>> CancelPurchase(Guid id, CancellationToken ct) =>
-        Ok(await purchaseService.CancelAnyAsync(id, ct));
+    public async Task<ActionResult<PurchaseResponse>> CancelPurchase(Guid id, CancellationToken ct)
+    {
+        var result = await purchaseService.CancelAnyAsync(id, ct);
+        return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
+    }
 }

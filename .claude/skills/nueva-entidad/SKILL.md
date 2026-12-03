@@ -26,7 +26,7 @@ Antes de escribir, leer la implementación de referencia más parecida (`Genre` 
 3. **Application**
    - `DTOs/<Plural>/Create<Nombre>Request.cs`, `Update<Nombre>Request.cs` (DataAnnotations), `<Nombre>Response.cs`.
    - `Mappings/<Nombre>Mappings.cs` con `ToResponse()`.
-   - `Interfaces/I<Nombre>Service.cs` y `Services/<Nombre>Service.cs` (Id generado en el servicio, `NotFoundException`, soft delete, `CancellationToken`).
+   - `Interfaces/I<Nombre>Service.cs` y `Services/<Nombre>Service.cs` (Id generado en el servicio, `ServiceResult` / `ServiceResult<T>` con `NotFound` y `Conflict`, soft delete, `CancellationToken`).
    - Registrar en `AddApplication`.
 4. **WebApi**
    - `Controllers/<Nombre>Controller.cs` delgado: GET (todos), GET `{id:guid}`, POST (201 + `CreatedAtAction`), PUT `{id:guid}` (204), DELETE `{id:guid}` (204). `ActionResult<T>` y `ProducesResponseType`.

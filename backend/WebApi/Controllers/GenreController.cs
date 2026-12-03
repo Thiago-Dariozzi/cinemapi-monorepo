@@ -21,8 +21,11 @@ public sealed class GenreController(IGenreService genreService) : ControllerBase
     [HttpGet("{id:guid}")]
     [ProducesResponseType<GenreResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<GenreResponse>> GetGenre(Guid id, CancellationToken ct) =>
-        Ok(await genreService.GetByIdAsync(id, ct));
+    public async Task<ActionResult<GenreResponse>> GetGenre(Guid id, CancellationToken ct)
+    {
+        var result = await genreService.GetByIdAsync(id, ct);
+        return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
+    }
 
     [HttpPost]
     [ProducesResponseType<GenreResponse>(StatusCodes.Status201Created)]
@@ -32,8 +35,10 @@ public sealed class GenreController(IGenreService genreService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<GenreResponse>> CreateGenre(CreateGenreRequest request, CancellationToken ct)
     {
-        var created = await genreService.CreateAsync(request, ct);
-        return CreatedAtAction(nameof(GetGenre), new { id = created.Id }, created);
+        var result = await genreService.CreateAsync(request, ct);
+        return result.Value is { } created
+            ? CreatedAtAction(nameof(GetGenre), new { id = created.Id }, created)
+            : Problem(detail: result.Error, statusCode: result.Status);
     }
 
     [HttpPut("{id:guid}")]
@@ -45,8 +50,8 @@ public sealed class GenreController(IGenreService genreService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> UpdateGenre(Guid id, UpdateGenreRequest request, CancellationToken ct)
     {
-        await genreService.UpdateAsync(id, request, ct);
-        return NoContent();
+        var result = await genreService.UpdateAsync(id, request, ct);
+        return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 
     [HttpDelete("{id:guid}")]
@@ -57,7 +62,7 @@ public sealed class GenreController(IGenreService genreService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> DeleteGenre(Guid id, CancellationToken ct)
     {
-        await genreService.DeleteAsync(id, ct);
-        return NoContent();
+        var result = await genreService.DeleteAsync(id, ct);
+        return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 }

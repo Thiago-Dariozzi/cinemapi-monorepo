@@ -2,14 +2,13 @@ using Application.DTOs.Purchases;
 using Application.Interfaces;
 using Application.Mappings;
 using Domain.Entities;
-using Domain.Exceptions;
 using Domain.Interfaces;
 using Domain.Models;
 
 namespace Application.Services;
 
-// Compra y cancelación de entradas. El cliente compra para sí mismo (el usuario sale del token) y solo
-// ve y cancela lo suyo; el staff ve todas las ventas y cancela cualquiera, sin límite de tiempo.
+// Buying and cancelling tickets. A client buys for themselves (the user comes from the token) and only sees
+// and cancels their own purchases; staff see every sale and cancel any of them, with no time limit.
 public sealed class PurchaseService(
     IPurchaseRepository purchaseRepository,
     IShowtimeRepository showtimeRepository,
@@ -23,54 +22,68 @@ public sealed class PurchaseService(
 {
     public const int MaxSeatsPerPurchase = 10;
 
-    // El cliente puede cancelar mientras falten MÁS de 2 horas para la función.
+    // A client can cancel while there are MORE than 2 hours left before the showtime.
     public static readonly TimeSpan ClientCancellationNotice = TimeSpan.FromHours(2);
 
     private const string EntityName = "la compra";
 
     private bool IsStaff => Roles.IsStaff(currentUser.Role);
 
-    public async Task<PurchaseResponse> CreateAsync(CreatePurchaseRequest request, CancellationToken ct)
+    public async Task<ServiceResult<PurchaseResponse>> CreateAsync(CreatePurchaseRequest request, CancellationToken ct)
     {
-        // [Required] no valida los elementos: "seats":[null] llega hasta acá.
+        // [Required] doesn't validate the items: "seats":[null] gets here.
         if (request.Seats?.Any(s => s is null) == true)
         {
-            throw new BusinessRuleException("Cada butaca tiene que indicar fila y número.");
+            return ServiceResult.BadRequest("Cada butaca tiene que indicar fila y número.");
         }
 
         var seats = (request.Seats ?? []).Select(s => new Seat(s!.Row, s.Number)).ToList();
-        EnsureSeatCount(seats);
+        if (CheckSeatCount(seats) is { IsSuccess: false } badCount)
+        {
+            return badCount;
+        }
 
         var showtimeId = request.ShowtimeId.GetValueOrDefault();
-        var showtime = await showtimeRepository.GetByIdAsync(showtimeId, ct)
-            ?? throw new InvalidReferenceException("la función", showtimeId);
+        var showtime = await showtimeRepository.GetByIdAsync(showtimeId, ct);
+        if (showtime is null)
+        {
+            return ServiceResult.InvalidReference("la función", showtimeId);
+        }
+
         var now = timeProvider.Now();
         if (showtime.StartTime <= now)
         {
-            throw new BusinessRuleException("La función ya empezó: no se pueden comprar entradas.");
+            return ServiceResult.BadRequest("La función ya empezó: no se pueden comprar entradas.");
         }
 
         var movie = await movieRepository.GetByIdAsync(showtime.MovieId, ct);
         if (movie is not { IsShowing: true })
         {
-            throw new BusinessRuleException("La película de esta función no está en cartelera.");
+            return ServiceResult.BadRequest("La película de esta función no está en cartelera.");
         }
 
-        var screen = await screenRepository.GetByIdAsync(showtime.ScreenId, ct)
-            ?? throw new BusinessRuleException("La sala de esta función no está disponible.");
-        EnsureSeatsExist(seats, screen);
-        await EnsureSeatsAreFreeAsync(showtime.Id, seats, ct);
+        var screen = await screenRepository.GetByIdAsync(showtime.ScreenId, ct);
+        if (screen is null)
+        {
+            return ServiceResult.BadRequest("La sala de esta función no está disponible.");
+        }
+
+        if (CheckSeatsExist(seats, screen) is { IsSuccess: false } missing)
+        {
+            return missing;
+        }
+
+        if (await CheckSeatsAreFreeAsync(showtime.Id, seats, ct) is { IsSuccess: false } taken)
+        {
+            return taken;
+        }
 
         var purchase = await BuildPurchaseAsync(showtime, seats, now, ct);
         purchaseRepository.Add(purchase);
-        try
+        // Another purchase may take one of these seats between the check and the save: the unique index decides.
+        if (!await unitOfWork.TrySaveChangesAsync(ct))
         {
-            await unitOfWork.SaveChangesAsync(ct);
-        }
-        catch (UniqueConstraintConflictException ex)
-        {
-            // Otra compra tomó alguna de estas butacas entre la validación y el guardado.
-            throw new SeatConflictException("Alguna de las butacas elegidas se acaba de vender. Actualizá el mapa y elegí otras.", ex);
+            return ServiceResult.Conflict("Alguna de las butacas elegidas se acaba de vender. Actualizá el mapa y elegí otras.");
         }
 
         return await GetResponseAsync(purchase.Id, now, ct);
@@ -82,82 +95,104 @@ public sealed class PurchaseService(
         return (await purchaseRepository.GetByUserAsync(currentUser.Id, ct)).Select(p => ToResponse(p, now)).ToList();
     }
 
-    public async Task<PurchaseResponse> GetByIdAsync(Guid id, CancellationToken ct)
+    public async Task<ServiceResult<PurchaseResponse>> GetByIdAsync(Guid id, CancellationToken ct)
     {
-        var purchase = await purchaseRepository.GetDetailsAsync(id, ct) ?? throw new NotFoundException(EntityName, id);
-        EnsureCanAccess(purchase.UserId, "Solo podés ver tus propias compras.");
+        var purchase = await purchaseRepository.GetDetailsAsync(id, ct);
+        if (purchase is null)
+        {
+            return ServiceResult.NotFound(EntityName, id);
+        }
+
+        if (!IsStaff && purchase.UserId != currentUser.Id)
+        {
+            return ServiceResult.Forbidden("Solo podés ver tus propias compras.");
+        }
+
         return ToResponse(purchase, timeProvider.Now());
     }
 
-    public async Task<IReadOnlyList<PurchaseResponse>> SearchAsync(PurchaseSearchRequest request, CancellationToken ct)
+    public async Task<ServiceResult<IReadOnlyList<PurchaseResponse>>> SearchAsync(PurchaseSearchRequest request, CancellationToken ct)
     {
         if (request.Status is not (null or PurchaseStatus.Confirmed or PurchaseStatus.Cancelled))
         {
-            throw new BusinessRuleException($"El estado '{request.Status}' no existe. Usá {PurchaseStatus.Confirmed} o {PurchaseStatus.Cancelled}.");
+            return ServiceResult.BadRequest($"El estado '{request.Status}' no existe. Usá {PurchaseStatus.Confirmed} o {PurchaseStatus.Cancelled}.");
         }
 
         if (request.From > request.To)
         {
-            throw new BusinessRuleException("La fecha 'desde' no puede ser posterior a la fecha 'hasta'.");
+            return ServiceResult.BadRequest("La fecha 'desde' no puede ser posterior a la fecha 'hasta'.");
         }
 
-        // Días completos: [From 00:00, To + 1 día 00:00).
+        if (request.To is { } last && !DateRules.HasNextDay(last))
+        {
+            return ServiceResult.BadRequest(DateRules.OutOfRangeMessage);
+        }
+
+        // Whole days: [From 00:00, To + 1 day 00:00).
         var filter = new PurchaseFilter(
             request.MovieId,
             request.ShowtimeId,
             request.From?.ToDateTime(TimeOnly.MinValue),
-            request.To is { } to ? DateRules.EnsureHasNextDay(to).AddDays(1).ToDateTime(TimeOnly.MinValue) : null,
+            request.To?.AddDays(1).ToDateTime(TimeOnly.MinValue),
             request.Status);
         var now = timeProvider.Now();
         return (await purchaseRepository.SearchAsync(filter, ct)).Select(p => ToResponse(p, now)).ToList();
     }
 
-    // El cliente cancela solo lo suyo y con el límite de 2 h.
-    public async Task<PurchaseResponse> CancelMineAsync(Guid id, CancellationToken ct)
+    // A client cancels only their own purchases, up to 2 hours before.
+    public async Task<ServiceResult<PurchaseResponse>> CancelMineAsync(Guid id, CancellationToken ct)
     {
-        var purchase = await GetPurchaseAsync(id, ct);
-        if (purchase.UserId != currentUser.Id)
+        var purchase = await purchaseRepository.GetByIdAsync(id, ct);
+        if (purchase is null)
         {
-            throw new ForbiddenException("Solo podés cancelar tus propias compras.");
+            return ServiceResult.NotFound(EntityName, id);
         }
 
-        EnsureNotCancelled(purchase);
+        if (purchase.UserId != currentUser.Id)
+        {
+            return ServiceResult.Forbidden("Solo podés cancelar tus propias compras.");
+        }
+
+        // After the owner check: for someone else's purchase, the 409 would tell a client that it exists.
+        if (purchase.IsCancelled)
+        {
+            return AlreadyCancelled();
+        }
 
         var now = timeProvider.Now();
         var showtime = await showtimeRepository.GetByIdAsync(purchase.ShowtimeId, ct);
         if (showtime is null || !IsBeforeClientDeadline(showtime.StartTime, now))
         {
-            throw new BusinessRuleException("Las compras se pueden cancelar hasta 2 horas antes de la función.");
+            return ServiceResult.BadRequest("Las compras se pueden cancelar hasta 2 horas antes de la función.");
         }
 
         return await CancelAsync(purchase, now, ct);
     }
 
-    // El staff cancela cualquier compra, sin límite de tiempo. La política del endpoint ya lo exige;
-    // el servicio lo vuelve a verificar para no depender solo de la ruta.
-    public async Task<PurchaseResponse> CancelAnyAsync(Guid id, CancellationToken ct)
+    // Staff cancel any purchase, with no time limit. The endpoint policy already requires it; the service
+    // checks it again so it doesn't depend only on the route.
+    public async Task<ServiceResult<PurchaseResponse>> CancelAnyAsync(Guid id, CancellationToken ct)
     {
         if (!IsStaff)
         {
-            throw new ForbiddenException("Solo el staff puede cancelar compras de otros clientes.");
+            return ServiceResult.Forbidden("Solo el staff puede cancelar compras de otros clientes.");
         }
 
-        var purchase = await GetPurchaseAsync(id, ct);
-        EnsureNotCancelled(purchase);
+        var purchase = await purchaseRepository.GetByIdAsync(id, ct);
+        if (purchase is null)
+        {
+            return ServiceResult.NotFound(EntityName, id);
+        }
+
+        if (purchase.IsCancelled)
+        {
+            return AlreadyCancelled();
+        }
+
         return await CancelAsync(purchase, timeProvider.Now(), ct);
     }
 
-    private async Task<Purchase> GetPurchaseAsync(Guid id, CancellationToken ct) =>
-        await purchaseRepository.GetByIdAsync(id, ct) ?? throw new NotFoundException(EntityName, id);
-
-    // Va después de verificar el dueño: a un cliente, el 409 de una compra ajena le revelaría que existe.
-    private static void EnsureNotCancelled(Purchase purchase)
-    {
-        if (purchase.IsCancelled)
-        {
-            throw new PurchaseConflictException("La compra ya estaba cancelada.");
-        }
-    }
+    private static ServiceResult AlreadyCancelled() => ServiceResult.Conflict("La compra ya estaba cancelada.");
 
     private async Task<PurchaseResponse> CancelAsync(Purchase purchase, DateTime now, CancellationToken ct)
     {
@@ -172,47 +207,53 @@ public sealed class PurchaseService(
         return await GetResponseAsync(purchase.Id, now, ct);
     }
 
-    private static void EnsureSeatCount(List<Seat> seats)
+    private static ServiceResult CheckSeatCount(List<Seat> seats)
     {
         if (seats.Count is 0 or > MaxSeatsPerPurchase)
         {
-            throw new BusinessRuleException($"Elegí entre 1 y {MaxSeatsPerPurchase} butacas por compra.");
+            return ServiceResult.BadRequest($"Elegí entre 1 y {MaxSeatsPerPurchase} butacas por compra.");
         }
 
         var repeated = seats.GroupBy(s => s).Where(g => g.Count() > 1).Select(g => g.Key).ToList();
         if (repeated.Count > 0)
         {
-            throw new BusinessRuleException(repeated.Count == 1
+            return ServiceResult.BadRequest(repeated.Count == 1
                 ? $"Elegiste más de una vez la butaca {SeatLabels.Join(repeated)}."
                 : $"Elegiste más de una vez las butacas {SeatLabels.Join(repeated)}.");
         }
+
+        return ServiceResult.Ok();
     }
 
-    private static void EnsureSeatsExist(List<Seat> seats, Screen screen)
+    private static ServiceResult CheckSeatsExist(List<Seat> seats, Screen screen)
     {
         var missing = seats.Where(s => !screen.HasSeat(s.Row, s.Number)).ToList();
         if (missing.Count > 0)
         {
-            throw new BusinessRuleException(
+            return ServiceResult.BadRequest(
                 $"La sala \"{screen.Name}\" no tiene la butaca {SeatLabels.Join(missing)} " +
                 $"(filas A a {(char)('A' + screen.Rows - 1)}, butacas 1 a {screen.SeatsPerRow}).");
         }
+
+        return ServiceResult.Ok();
     }
 
-    private async Task EnsureSeatsAreFreeAsync(Guid showtimeId, List<Seat> seats, CancellationToken ct)
+    private async Task<ServiceResult> CheckSeatsAreFreeAsync(Guid showtimeId, List<Seat> seats, CancellationToken ct)
     {
         var taken = (await ticketRepository.GetTakenSeatsAsync(showtimeId, ct)).ToHashSet();
         var conflicts = seats.Where(taken.Contains).ToList();
         if (conflicts.Count > 0)
         {
-            throw new SeatConflictException(conflicts.Count == 1
+            return ServiceResult.Conflict(conflicts.Count == 1
                 ? $"La butaca {SeatLabels.Join(conflicts)} ya está vendida. Elegí otra."
                 : $"Las butacas {SeatLabels.Join(conflicts)} ya están vendidas. Elegí otras.");
         }
+
+        return ServiceResult.Ok();
     }
 
-    // Los importes quedan guardados: si después cambia el precio de la función o el cargo vigente,
-    // la compra no se recalcula.
+    // Amounts are stored: if the showtime price or the current fee changes later, the purchase isn't
+    // recalculated.
     private async Task<Purchase> BuildPurchaseAsync(Showtime showtime, List<Seat> seats, DateTime now, CancellationToken ct)
     {
         var fee = await feeRepository.GetCurrentAsync(ct);
@@ -245,17 +286,11 @@ public sealed class PurchaseService(
         };
     }
 
-    private void EnsureCanAccess(Guid ownerId, string message)
-    {
-        if (!IsStaff && ownerId != currentUser.Id)
-        {
-            throw new ForbiddenException(message);
-        }
-    }
-
+    // Only called right after saving the purchase, so it always exists.
     private async Task<PurchaseResponse> GetResponseAsync(Guid id, DateTime now, CancellationToken ct)
     {
-        var purchase = await purchaseRepository.GetDetailsAsync(id, ct) ?? throw new NotFoundException(EntityName, id);
+        var purchase = await purchaseRepository.GetDetailsAsync(id, ct)
+            ?? throw new InvalidOperationException($"Purchase {id} was saved but could not be read back.");
         return ToResponse(purchase, now);
     }
 

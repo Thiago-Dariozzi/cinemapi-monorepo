@@ -21,8 +21,11 @@ public sealed class ScreenController(IScreenService screenService) : ControllerB
     [HttpGet("{id:guid}")]
     [ProducesResponseType<ScreenResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<ScreenResponse>> GetScreen(Guid id, CancellationToken ct) =>
-        Ok(await screenService.GetByIdAsync(id, ct));
+    public async Task<ActionResult<ScreenResponse>> GetScreen(Guid id, CancellationToken ct)
+    {
+        var result = await screenService.GetByIdAsync(id, ct);
+        return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
+    }
 
     [HttpPost]
     [ProducesResponseType<ScreenResponse>(StatusCodes.Status201Created)]
@@ -44,8 +47,8 @@ public sealed class ScreenController(IScreenService screenService) : ControllerB
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> UpdateScreen(Guid id, UpdateScreenRequest request, CancellationToken ct)
     {
-        await screenService.UpdateAsync(id, request, ct);
-        return NoContent();
+        var result = await screenService.UpdateAsync(id, request, ct);
+        return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 
     [HttpDelete("{id:guid}")]
@@ -56,7 +59,7 @@ public sealed class ScreenController(IScreenService screenService) : ControllerB
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> DeleteScreen(Guid id, CancellationToken ct)
     {
-        await screenService.DeleteAsync(id, ct);
-        return NoContent();
+        var result = await screenService.DeleteAsync(id, ct);
+        return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 }

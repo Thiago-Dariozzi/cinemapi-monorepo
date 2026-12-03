@@ -2,7 +2,6 @@ using Application.DTOs.Movies;
 using Application.Services;
 using CinemAPI.Tests.Fakes;
 using Domain.Entities;
-using Domain.Exceptions;
 
 namespace CinemAPI.Tests.Application.Services;
 
@@ -28,24 +27,24 @@ public sealed class MovieServiceTests
 
     // Bug #3: antes un GenreId inexistente terminaba en una violación de FK (500).
     [Fact]
-    public async Task Create_WhenGenreDoesNotExist_ThrowsInvalidReferenceException()
+    public async Task Create_WhenGenreDoesNotExist_ReturnsBadRequest()
     {
-        await Assert.ThrowsAsync<InvalidReferenceException>(() => _sut.CreateAsync(NewRequest(Guid.NewGuid()), Ct));
+        ResultAssert.Fails(await _sut.CreateAsync(NewRequest(Guid.NewGuid()), Ct), 400);
         Assert.Empty(_movies.Stored);
     }
 
     [Fact]
-    public async Task Create_WhenGenreIsInactive_ThrowsInvalidReferenceException()
+    public async Task Create_WhenGenreIsInactive_ReturnsBadRequest()
     {
         _drama.IsActive = false;
 
-        await Assert.ThrowsAsync<InvalidReferenceException>(() => _sut.CreateAsync(NewRequest(_drama.Id), Ct));
+        ResultAssert.Fails(await _sut.CreateAsync(NewRequest(_drama.Id), Ct), 400);
     }
 
     [Fact]
     public async Task Create_DefaultsToShowing_AndKeepsIsActiveForSoftDeleteOnly()
     {
-        var created = await _sut.CreateAsync(NewRequest(_drama.Id), Ct);
+        var created = ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(_drama.Id), Ct));
 
         Assert.True(created.IsShowing);
         Assert.True(created.IsActive);
@@ -55,9 +54,9 @@ public sealed class MovieServiceTests
     [Fact]
     public async Task Update_SettingNotShowing_KeepsTheMovieActiveAndListed()
     {
-        var created = await _sut.CreateAsync(NewRequest(_drama.Id), Ct);
+        var created = ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(_drama.Id), Ct));
 
-        await _sut.UpdateAsync(created.Id, ToUpdate(NewRequest(_drama.Id)) with { IsShowing = false }, Ct);
+        ResultAssert.Succeeds(await _sut.UpdateAsync(created.Id, ToUpdate(NewRequest(_drama.Id)) with { IsShowing = false }, Ct));
 
         var listed = Assert.Single(await _sut.GetAllAsync(Ct));
         Assert.False(listed.IsShowing);
@@ -67,10 +66,10 @@ public sealed class MovieServiceTests
     [Fact]
     public async Task GetShowingMovies_ExcludesMoviesNotShowing()
     {
-        var showing = await _sut.CreateAsync(NewRequest(_drama.Id), Ct);
-        await _sut.CreateAsync(NewRequest(_drama.Id) with { IsShowing = false }, Ct);
+        var showing = ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(_drama.Id), Ct));
+        ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(_drama.Id) with { IsShowing = false }, Ct));
 
-        var listed = await _sut.GetShowingMoviesAsync(genreId: null, date: null, Ct);
+        var listed = ResultAssert.Succeeds(await _sut.GetShowingMoviesAsync(genreId: null, date: null, Ct));
 
         Assert.Equal(showing.Id, Assert.Single(listed).Id);
     }
@@ -80,10 +79,10 @@ public sealed class MovieServiceTests
     {
         var comedy = new Genre { Id = Guid.NewGuid(), Name = "Comedia" };
         _genres.Seed(comedy);
-        var drama = await _sut.CreateAsync(NewRequest(_drama.Id), Ct);
-        await _sut.CreateAsync(NewRequest(comedy.Id), Ct);
+        var drama = ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(_drama.Id), Ct));
+        ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(comedy.Id), Ct));
 
-        var listed = await _sut.GetShowingMoviesAsync(_drama.Id, date: null, Ct);
+        var listed = ResultAssert.Succeeds(await _sut.GetShowingMoviesAsync(_drama.Id, date: null, Ct));
 
         Assert.Equal(drama.Id, Assert.Single(listed).Id);
     }
@@ -97,9 +96,9 @@ public sealed class MovieServiceTests
         await CreateWithShowtimeAsync(new DateTime(2026, 11, 3, 0, 0, 0));  // es del día siguiente
         var deletedShowtime = await CreateWithShowtimeAsync(new DateTime(2026, 11, 2, 22, 0, 0));
         _showtimes.Stored.Single(s => s.MovieId == deletedShowtime).IsActive = false;
-        await _sut.CreateAsync(NewRequest(_drama.Id), Ct); // sin funciones
+        ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(_drama.Id), Ct)); // sin funciones
 
-        var listed = await _sut.GetShowingMoviesAsync(genreId: null, new DateOnly(2026, 11, 2), Ct);
+        var listed = ResultAssert.Succeeds(await _sut.GetShowingMoviesAsync(genreId: null, new DateOnly(2026, 11, 2), Ct));
 
         Assert.Equal(tonight, Assert.Single(listed).Id);
     }
@@ -110,7 +109,7 @@ public sealed class MovieServiceTests
     {
         await CreateWithShowtimeAsync(new DateTime(2026, 11, 2, 15, 0, 0));
 
-        Assert.Empty(await _sut.GetShowingMoviesAsync(genreId: null, new DateOnly(2026, 11, 2), Ct));
+        Assert.Empty(ResultAssert.Succeeds(await _sut.GetShowingMoviesAsync(genreId: null, new DateOnly(2026, 11, 2), Ct)));
     }
 
     [Fact]
@@ -120,7 +119,7 @@ public sealed class MovieServiceTests
         var lastMinute = await CreateWithShowtimeAsync(new DateTime(2026, 11, 5, 23, 59, 0));
         await CreateWithShowtimeAsync(new DateTime(2026, 11, 6, 0, 0, 0));
 
-        var listed = await _sut.GetShowingMoviesAsync(genreId: null, new DateOnly(2026, 11, 5), Ct);
+        var listed = ResultAssert.Succeeds(await _sut.GetShowingMoviesAsync(genreId: null, new DateOnly(2026, 11, 5), Ct));
 
         Assert.Equal(new[] { atMidnight, lastMinute }.Order(), listed.Select(m => m.Id).Order());
     }
@@ -130,33 +129,33 @@ public sealed class MovieServiceTests
     {
         var movie = await CreateWithShowtimeAsync(new DateTime(2026, 11, 4, 20, 0, 0));
 
-        Assert.Single(await _sut.GetShowingMoviesAsync(_drama.Id, new DateOnly(2026, 11, 4), Ct));
-        Assert.Empty(await _sut.GetShowingMoviesAsync(Guid.NewGuid(), new DateOnly(2026, 11, 4), Ct));
-        Assert.Empty(await _sut.GetShowingMoviesAsync(genreId: null, new DateOnly(2026, 11, 1), Ct));
-        Assert.Equal(movie, Assert.Single(await _sut.GetShowingMoviesAsync(genreId: null, date: null, Ct)).Id);
+        Assert.Single(ResultAssert.Succeeds(await _sut.GetShowingMoviesAsync(_drama.Id, new DateOnly(2026, 11, 4), Ct)));
+        Assert.Empty(ResultAssert.Succeeds(await _sut.GetShowingMoviesAsync(Guid.NewGuid(), new DateOnly(2026, 11, 4), Ct)));
+        Assert.Empty(ResultAssert.Succeeds(await _sut.GetShowingMoviesAsync(genreId: null, new DateOnly(2026, 11, 1), Ct)));
+        Assert.Equal(movie, Assert.Single(ResultAssert.Succeeds(await _sut.GetShowingMoviesAsync(genreId: null, date: null, Ct))).Id);
     }
 
     // Antes respondía 500: el filtro pide el día siguiente y 31/12/9999 no lo tiene.
     [Fact]
-    public async Task GetShowingMovies_OnTheLastRepresentableDay_ThrowsBusinessRuleException()
+    public async Task GetShowingMovies_OnTheLastRepresentableDay_ReturnsBadRequest()
     {
-        await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.GetShowingMoviesAsync(genreId: null, DateOnly.MaxValue, Ct));
+        ResultAssert.Fails(await _sut.GetShowingMoviesAsync(genreId: null, DateOnly.MaxValue, Ct), 400);
     }
 
     [Fact]
     public async Task Update_WhenItsGenreWasDeleted_CanStillBeEditedWithoutChangingIt()
     {
-        var created = await _sut.CreateAsync(NewRequest(_drama.Id), Ct);
+        var created = ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(_drama.Id), Ct));
         _drama.IsActive = false;
 
-        await _sut.UpdateAsync(created.Id, ToUpdate(NewRequest(_drama.Id)) with { Title = "Nuevo título" }, Ct);
+        ResultAssert.Succeeds(await _sut.UpdateAsync(created.Id, ToUpdate(NewRequest(_drama.Id)) with { Title = "Nuevo título" }, Ct));
 
         Assert.Equal("Nuevo título", Assert.Single(_movies.Stored).Title);
     }
 
     private async Task<Guid> CreateWithShowtimeAsync(DateTime start)
     {
-        var movie = await _sut.CreateAsync(NewRequest(_drama.Id), Ct);
+        var movie = ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(_drama.Id), Ct));
         _showtimes.Seed(new Showtime { Id = Guid.NewGuid(), MovieId = movie.Id, ScreenId = Guid.NewGuid(), StartTime = start, Price = 10m });
         return movie.Id;
     }

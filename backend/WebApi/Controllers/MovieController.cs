@@ -12,22 +12,28 @@ namespace WebApi.Controllers;
 [Authorize(Policy = Policies.Staff)]
 public sealed class MovieController(IMovieService movieService, IShowtimeService showtimeService) : ControllerBase
 {
-    // GET api/movie/active?genreId=...&date=2026-11-02 — cartelera; date: películas con funciones ese día.
+    // GET api/movie/active?genreId=...&date=2026-11-02: billboard; date keeps movies with showtimes that day.
     [AllowAnonymous]
     [HttpGet("active")]
     [ProducesResponseType<IReadOnlyList<MovieResponse>>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<IReadOnlyList<MovieResponse>>> GetShowingMovies(
-        [FromQuery] Guid? genreId, [FromQuery] DateOnly? date, CancellationToken ct) =>
-        Ok(await movieService.GetShowingMoviesAsync(genreId, date, ct));
+        [FromQuery] Guid? genreId, [FromQuery] DateOnly? date, CancellationToken ct)
+    {
+        var result = await movieService.GetShowingMoviesAsync(genreId, date, ct);
+        return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
+    }
 
-    // Funciones futuras de la película agrupadas por día, con butacas libres.
+    // Upcoming showtimes of the movie grouped by day, with free seats.
     [AllowAnonymous]
     [HttpGet("{id:guid}/showtimes")]
     [ProducesResponseType<IReadOnlyList<ShowtimeDayResponse>>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<IReadOnlyList<ShowtimeDayResponse>>> GetSchedule(Guid id, CancellationToken ct) =>
-        Ok(await showtimeService.GetScheduleByMovieAsync(id, ct));
+    public async Task<ActionResult<IReadOnlyList<ShowtimeDayResponse>>> GetSchedule(Guid id, CancellationToken ct)
+    {
+        var result = await showtimeService.GetScheduleByMovieAsync(id, ct);
+        return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
+    }
 
     [AllowAnonymous]
     [HttpGet("genre/{genreId:guid}")]
@@ -51,8 +57,11 @@ public sealed class MovieController(IMovieService movieService, IShowtimeService
     [HttpGet("{id:guid}")]
     [ProducesResponseType<MovieResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<MovieResponse>> GetById(Guid id, CancellationToken ct) =>
-        Ok(await movieService.GetByIdAsync(id, ct));
+    public async Task<ActionResult<MovieResponse>> GetById(Guid id, CancellationToken ct)
+    {
+        var result = await movieService.GetByIdAsync(id, ct);
+        return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
+    }
 
     [HttpPost]
     [ProducesResponseType<MovieResponse>(StatusCodes.Status201Created)]
@@ -61,8 +70,10 @@ public sealed class MovieController(IMovieService movieService, IShowtimeService
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<MovieResponse>> Add(CreateMovieRequest request, CancellationToken ct)
     {
-        var created = await movieService.CreateAsync(request, ct);
-        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+        var result = await movieService.CreateAsync(request, ct);
+        return result.Value is { } created
+            ? CreatedAtAction(nameof(GetById), new { id = created.Id }, created)
+            : Problem(detail: result.Error, statusCode: result.Status);
     }
 
     [HttpDelete("{id:guid}")]
@@ -72,8 +83,8 @@ public sealed class MovieController(IMovieService movieService, IShowtimeService
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
     {
-        await movieService.DeleteAsync(id, ct);
-        return NoContent();
+        var result = await movieService.DeleteAsync(id, ct);
+        return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 
     [HttpPut("{id:guid}")]
@@ -84,7 +95,7 @@ public sealed class MovieController(IMovieService movieService, IShowtimeService
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> Update(Guid id, UpdateMovieRequest request, CancellationToken ct)
     {
-        await movieService.UpdateAsync(id, request, ct);
-        return NoContent();
+        var result = await movieService.UpdateAsync(id, request, ct);
+        return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 }
