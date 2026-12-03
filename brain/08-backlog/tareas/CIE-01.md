@@ -85,4 +85,4 @@ Para mirar:
 - `updateGenre` y `updateUser` devolvían el ítem armado a mano con `isActive: true` fijo. Como `useEntityCrud` ya mezcla lo enviado con el ítem de la lista (`mergeResult`), ahora no devuelven nada y el ítem conserva su `isActive` real. `updateMovie` queda igual de corta, y `updateScreen` deja de calcular `capacity`, que el front no usa.
 - El build de producción (`npm run build`) no lee `.env.development`: antes caía en silencio en `localhost:5288`, ahora falla al cargar si no se pasa `VITE_API_URL`. Quedó anotado en [[CIE-05]] para el deploy.
 - Los tests corren en modo `test`, que tampoco lee `.env.development`: `vite.config.js` les da `VITE_API_URL=http://api.test`.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/25
