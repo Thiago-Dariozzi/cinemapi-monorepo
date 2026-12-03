@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Cómo está construido backend/ (.NET 10, Clean Architecture). Reglas vinculantes para cualquier cambio en la API.
-actualizado: 2026-12-02
+actualizado: 2026-12-03
 ---
 
 # Backend
@@ -30,16 +30,16 @@ actualizado: 2026-12-02
 
 ## Decisiones tomadas (no cambiar sin pedido explícito)
 
-Registradas como ADR: [[0005-backend-services-repositories-controllers]], [[0006-autenticacion-jwt-propio-y-roles]], [[0007-baja-logica-con-isactive]], [[0029-errores-con-resultados-y-problem]] (reemplaza a [[0008-errores-como-problemdetails]]), [[0025-back-que-se-toma-de-la-catedra]], [[0026-back-comentarios-puntuales-en-ingles]] y [[0028-deploy-en-azure]].
+Registradas como ADR: [[0005-backend-services-repositories-controllers]], [[0006-autenticacion-jwt-propio-y-roles]], [[0007-baja-logica-con-isactive]], [[0029-errores-con-resultados-y-problem]] (reemplaza a [[0008-errores-como-problemdetails]]), [[0025-back-que-se-toma-de-la-catedra]], [[0026-back-comentarios-puntuales-en-ingles]], [[0028-deploy-en-azure]] y [[0030-back-seguridad-en-infrastructure]].
 
 
 - Se mantiene el estilo **Services + Repositories + Controllers**. No introducir MediatR, CQRS, AutoMapper, FluentValidation ni otras librerías "de arquitectura": se usan las herramientas que trae .NET (DataAnnotations, `ProblemDetails` y `Problem(...)`, mapeo manual).
-- Autenticación: **JWT propio** (`Microsoft.AspNetCore.Authentication.JwtBearer`) + `PasswordHasher<User>` (`Microsoft.Extensions.Identity.Core`). Nada de ASP.NET Identity completo. Roles `SuperAdmin`, `Admin`, `Client` (`Domain/Entities/Roles.cs`).
+- Autenticación: **JWT propio** (`Microsoft.AspNetCore.Authentication.JwtBearer`) + `PasswordHasher<User>` (viene en el framework de ASP.NET Core). Nada de ASP.NET Identity completo. Todo en `Infrastructure/Security` ([[0030-back-seguridad-en-infrastructure]]). Roles `SuperAdmin`, `Admin`, `Client` (`Domain/Entities/Roles.cs`).
 - Los Ids son `Guid` generados en el servicio, nunca confiados del cliente.
 - Soft delete con `IsActive` en todas las entidades.
 - Identificadores (clases, métodos, variables, rutas) en **inglés**. Mensajes al usuario en **español**.
 - Comentarios: solo los puntuales que explican un **porqué** que el código no muestra, y en **inglés** ([[0026-back-comentarios-puntuales-en-ingles]], [[BCK-14]]).
-- Qué se toma de la cátedra de backend y qué no: [[0025-back-que-se-toma-de-la-catedra]]. Inyección por constructor con campos `private readonly _x` ([[BCK-07]]); la generación del token pasa a Infrastructure ([[BCK-09]]).
+- Qué se toma de la cátedra de backend y qué no: [[0025-back-que-se-toma-de-la-catedra]]. Inyección por constructor con campos `private readonly _x` ([[BCK-07]]); toda la seguridad (token, hash, usuario actual, políticas y `JwtBearer`) está en `Infrastructure/Security` ([[0030-back-seguridad-en-infrastructure]]).
 
 ## Convenciones decididas en la auditoría (`_fuentes/backend-auditoria.md`)
 
@@ -50,12 +50,12 @@ Registradas como ADR: [[0005-backend-services-repositories-controllers]], [[0006
 - **Tests:** `CinemAPI.Tests/` en carpetas espejo; fakes en memoria en `CinemAPI.Tests/Fakes` (sin librerías de mocking); integración contra **LocalDB** con una base temporal que aplica las migraciones (`SqlServerDatabaseFixture`). Nunca el proveedor InMemory.
 - **Verificación de cambios en la API:** además de los tests, levantar la API contra una base LocalDB aparte y probar los endpoints tocados con `Origin: http://localhost:5173` (estado, content-type, CORS, cuerpo). Los tests unitarios no detectan configuración inválida, consultas no traducibles ni errores de model binding.
 - **Build:** `TreatWarningsAsErrors` está activo, sin excepciones (incluye los avisos de paquetes vulnerables NU190x). `Infrastructure` referencia directamente `System.Security.Cryptography.Pkcs` para forzar la versión parcheada (#47).
-- **Autorización:** políticas `Staff` (Admin + SuperAdmin), `SuperAdminOnly` y `ClientOnly` (`WebApi/Security/Policies.cs`). Cada controller lleva `[Authorize(Policy = ...)]` a nivel de clase y `[AllowAnonymous]` solo en las lecturas públicas del catálogo. Si el controller tiene endpoints que comparten clientes y staff (`PurchaseController`, `FeeController`), la clase lleva `[Authorize]` y **cada endpoint exclusivo lleva su política** (ej. `GET /api/purchase` → `Staff`, `POST /api/purchase/mine/{id}/cancel` → `ClientOnly`, el ABM de cargos → `SuperAdminOnly`); cuando la misma acción cambia según el rol, se separa en dos rutas con su política en vez de decidirlo con un `if` del rol. Las reglas que dependen del dato (un cliente solo ve lo suyo, un Admin no administra Admins) van en el **servicio**, con `ICurrentUser` (el id y el rol salen del token, nunca del body ni de la ruta) y `ServiceResult.Forbidden` → 403. Login fallido → `ServiceResult.Unauthorized` (401); otra regla de negocio → `ServiceResult.BadRequest` (400).
+- **Autorización:** políticas `Staff` (Admin + SuperAdmin), `SuperAdminOnly` y `ClientOnly` (`Infrastructure/Security/Policies.cs`). Cada controller lleva `[Authorize(Policy = ...)]` a nivel de clase y `[AllowAnonymous]` solo en las lecturas públicas del catálogo. Si el controller tiene endpoints que comparten clientes y staff (`PurchaseController`, `FeeController`), la clase lleva `[Authorize]` y **cada endpoint exclusivo lleva su política** (ej. `GET /api/purchase` → `Staff`, `POST /api/purchase/mine/{id}/cancel` → `ClientOnly`, el ABM de cargos → `SuperAdminOnly`); cuando la misma acción cambia según el rol, se separa en dos rutas con su política en vez de decidirlo con un `if` del rol. Las reglas que dependen del dato (un cliente solo ve lo suyo, un Admin no administra Admins) van en el **servicio**, con `ICurrentUser` (el id y el rol salen del token, nunca del body ni de la ruta) y `ServiceResult.Forbidden` → 403. Login fallido → `ServiceResult.Unauthorized` (401); otra regla de negocio → `ServiceResult.BadRequest` (400).
 - **Secretos:** `Jwt:Key`, `SeedSuperAdmin:*` y `DemoUsers:Password` van en `dotnet user-secrets` (ver `README.md`); `AppSettingsTests` falla si aparecen en `appsettings*.json`. La API valida `Jwt` al arrancar.
 - **Arranque:** `DataInitializer` hashea contraseñas viejas en texto plano y crea el SuperAdmin inicial (todos los ambientes); `DbSeeder` (Bogus + usuarios demo) solo en Development.
 - **Compras:** `PurchaseService` concentra las reglas (función activa y futura, película en cartelera, 1 a 10 butacas sin repetir y dentro de `Rows` × `SeatsPerRow`, butacas libres, cargo vigente guardado en la compra; el cliente cancela las suyas hasta 2 h antes con `CancelMineAsync`, el staff cualquiera y siempre con `CancelAnyAsync`). Con entradas vendidas, una función no se borra ni cambia de horario, sala o película; una sala con funciones próximas no se da de baja (409). La carrera por una butaca la decide el índice único filtrado `(ShowtimeId, SeatRow, SeatNumber)` de `Tickets` → `IUnitOfWork.TrySaveChangesAsync` devuelve `false` y el servicio responde 409. La hora sale de `TimeProvider` (hora local del cine, igual que `Showtime.StartTime`): nunca `DateTime.Now` en servicios; los tests usan `FixedTimeProvider`.
 - **Tests de autorización:** `CinemAPI.Tests/WebApi/AuthorizationTests.cs` levanta la API con `WebApplicationFactory` (ambiente `Testing`, base LocalDB propia). Todo endpoint nuevo suma sus casos 401/403/permitido ahí.
-- **Inyección de dependencias:** cada capa registra lo suyo: `Application/DependencyInjection.cs` (`AddApplication()`, servicios; el proyecto solo referencia `Microsoft.Extensions.DependencyInjection.Abstractions`) e `Infrastructure/DependencyInjection.cs` (`AddInfrastructure()`, contexto, repositorios y hasher); lo de la request y el JWT en `WebApi/Security` (`AddApiSecurity()`). `DependencyInjectionTests` valida que todo el grafo se resuelva.
+- **Inyección de dependencias:** cada capa registra lo suyo: `Application/DependencyInjection.cs` (`AddApplication()`, servicios; el proyecto solo referencia `Microsoft.Extensions.DependencyInjection.Abstractions`) e `Infrastructure/DependencyInjection.cs` (`AddInfrastructure()`: contexto, repositorios y la seguridad con `AddSecurity()` de `Infrastructure/Security`: hash, JWT, políticas y usuario actual). `Program.cs` solo llama a los dos. `DependencyInjectionTests` valida que todo el grafo se resuelva.
 
 ## Regla de dependencias (innegociable)
 
@@ -64,10 +64,10 @@ WebApi ─────────► Application ──► Domain
 Infrastructure ─► Application ──► Domain
 ```
 
-- `Domain`: entidades, interfaces de repositorio, excepciones de dominio. No referencia a ningún otro proyecto ni a EF Core/ASP.NET.
+- `Domain`: entidades e interfaces de repositorio. No referencia a ningún otro proyecto ni a EF Core/ASP.NET.
 - `Application`: servicios (casos de uso), DTOs, interfaces de servicio, mapeos. Solo referencia a `Domain`.
-- `Infrastructure`: `CinemAPIContext`, configuración EF, repositorios, migraciones, seeder.
-- `WebApi`: controllers delgados + composition root. Cero lógica de negocio.
+- `Infrastructure`: `CinemAPIContext`, configuración EF, repositorios, migraciones, seeder y `Security/` (JWT, hash de contraseñas, usuario actual y políticas).
+- `WebApi`: controllers delgados + composition root (`Program.cs`) + `OpenApi/` (esquema Bearer de la documentación). Cero lógica de negocio.
 
 ## Contrato con el frontend
 

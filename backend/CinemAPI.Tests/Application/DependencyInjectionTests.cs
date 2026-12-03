@@ -1,6 +1,5 @@
 using Application;
 using Application.Interfaces;
-using CinemAPI.Tests.Fakes;
 using Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -22,7 +21,8 @@ public sealed class DependencyInjectionTests
         Assert.All(serviceInterfaces, i => Assert.Contains(i, registered));
     }
 
-    // ValidateOnBuild arma cada servicio sin conectarse a la base: detecta un repositorio sin registrar.
+    // ValidateOnBuild builds every service without connecting to the database: it catches an unregistered repository.
+    // AddLogging and AddRouting stand in for what the web host gives to authentication and authorization.
     [Fact]
     public void ApplicationAndInfrastructure_ResolveTheWholeGraph()
     {
@@ -30,18 +30,19 @@ public sealed class DependencyInjectionTests
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["ConnectionStrings:CinemaConnection"] = "Server=localhost;Database=NoSeUsa",
+                ["Jwt:Issuer"] = "CinemAPI",
+                ["Jwt:Audience"] = "CinemAPI",
+                ["Jwt:Key"] = "clave-de-pruebas-de-al-menos-32-bytes!!",
             })
             .Build();
-        var services = new ServiceCollection().AddApplication().AddInfrastructure(configuration);
-        // Los provee WebApi (dependen de la request y del esquema JWT); el grafo completo de la API
-        // lo cubren los tests de integración de autorización.
-        services.AddScoped<ICurrentUser, FakeCurrentUser>();
-        services.AddSingleton<ITokenGenerator, FakeTokenGenerator>();
+        var services = new ServiceCollection().AddLogging().AddRouting().AddApplication().AddInfrastructure(configuration);
 
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
         using var scope = provider.CreateScope();
 
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<IShowtimeService>());
         Assert.NotNull(scope.ServiceProvider.GetRequiredService<IAuthService>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<ICurrentUser>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<ITokenGenerator>());
     }
 }

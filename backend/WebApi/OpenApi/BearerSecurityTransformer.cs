@@ -2,10 +2,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
 
-namespace WebApi.Security;
+namespace WebApi.OpenApi;
 
-// Documenta el esquema Bearer en OpenAPI y lo marca como requerido solo en las operaciones que piden
-// autenticación (las que tienen [Authorize] y no [AllowAnonymous]).
+// Documents the Bearer scheme in OpenAPI and marks it as required only on operations that need
+// authentication (those with [Authorize] and without [AllowAnonymous]).
 public sealed class BearerSecurityTransformer : IOpenApiDocumentTransformer, IOpenApiOperationTransformer
 {
     private const string SchemeName = "Bearer";

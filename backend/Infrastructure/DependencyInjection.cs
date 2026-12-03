@@ -17,7 +17,7 @@ public static class DependencyInjection
 
         services.AddDbContext<CinemAPIContext>(options => options.UseSqlServer(connectionString));
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<CinemAPIContext>());
-        services.AddSingleton<IPasswordHasher, PasswordHasherAdapter>();
+        services.AddSecurity(configuration);
 
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IMovieRepository, MovieRepository>();

@@ -1,9 +1,9 @@
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
 
-namespace WebApi.Security;
+namespace Infrastructure.Security;
 
-// Sección "Jwt" de la configuración. Key va en user-secrets en desarrollo, nunca en appsettings.
+// "Jwt" configuration section. Key lives in user-secrets during development, never in appsettings.
 public sealed class JwtOptions
 {
     public const string SectionName = "Jwt";

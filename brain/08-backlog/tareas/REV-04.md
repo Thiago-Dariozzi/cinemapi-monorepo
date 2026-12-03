@@ -55,7 +55,13 @@ Revisión de cada archivo de `backend/Infrastructure` después de la entrega fin
 - [ ] `backend/Infrastructure/Repositories/ShowtimeRepository.cs`
 - [ ] `backend/Infrastructure/Repositories/TicketRepository.cs`
 - [ ] `backend/Infrastructure/Repositories/UserRepository.cs`
+- [ ] `backend/Infrastructure/Security/ClaimNames.cs`
+- [ ] `backend/Infrastructure/Security/HttpCurrentUser.cs`
+- [ ] `backend/Infrastructure/Security/JwtOptions.cs`
+- [ ] `backend/Infrastructure/Security/JwtTokenGenerator.cs`
 - [ ] `backend/Infrastructure/Security/PasswordHasherAdapter.cs`
+- [ ] `backend/Infrastructure/Security/Policies.cs`
+- [ ] `backend/Infrastructure/Security/SecurityServiceCollectionExtensions.cs`
 
 ## Archivos
 

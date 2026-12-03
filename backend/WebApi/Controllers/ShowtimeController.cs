@@ -1,9 +1,9 @@
 using Application.DTOs.Showtimes;
 using Application.Interfaces;
+using Infrastructure.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
-using WebApi.Security;
 
 namespace WebApi.Controllers;
 

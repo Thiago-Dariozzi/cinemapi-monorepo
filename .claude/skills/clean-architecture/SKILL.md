@@ -11,8 +11,8 @@ description: Reglas de Clean Architecture de CinemAPI (Domain, Application/Servi
 |---|---|---|
 | **Domain** | Entidades (`Movie`, `Showtime`, ...), interfaces de repositorio (`IShowtimeRepository`), reglas e invariantes de la entidad | EF Core, atributos `[Table]`/`[JsonProperty]`, DTOs, servicios, logging |
 | **Application** | Servicios (`ShowtimeService`), `ServiceResult`, interfaces de servicio (`IShowtimeService`), DTOs de request/response, mapeos entidad↔DTO, `DependencyInjection.cs` con `AddApplication()` | `CinemAPIContext`, `HttpContext`, `IActionResult`, SQL |
-| **Infrastructure** | `CinemAPIContext`, configuraciones `IEntityTypeConfiguration<T>`, repositorios, migraciones, `DbSeeder`, `DependencyInjection.cs` con `AddInfrastructure(IConfiguration)` | Reglas de negocio (validar solapamientos, duplicados, etc.) |
-| **WebApi** | Controllers, configuración de ProblemDetails, CORS y OpenAPI, `Program.cs` | Lógica de negocio, acceso directo a repositorios o al contexto |
+| **Infrastructure** | `CinemAPIContext`, configuraciones `IEntityTypeConfiguration<T>`, repositorios, migraciones, `DbSeeder`, `Security/` (JWT, hash de contraseñas, usuario actual, políticas y `AddSecurity`, ADR-0030), `DependencyInjection.cs` con `AddInfrastructure(IConfiguration)` | Reglas de negocio (validar solapamientos, duplicados, etc.) |
+| **WebApi** | Controllers, configuración de ProblemDetails, CORS y OpenAPI (`OpenApi/`), `Program.cs`. Sin carpeta `Security` | Lógica de negocio, acceso directo a repositorios o al contexto |
 
 ## Estructura objetivo
 
@@ -32,10 +32,12 @@ Infrastructure/
   Repositories/
   Migrations/
   Data/DbSeeder.cs
+  Security/            JwtTokenGenerator.cs, PasswordHasherAdapter.cs, HttpCurrentUser.cs, Policies.cs, ...
   CinemAPIContext.cs
   DependencyInjection.cs
 WebApi/
   Controllers/
+  OpenApi/             BearerSecurityTransformer.cs
   Program.cs
 ```
 

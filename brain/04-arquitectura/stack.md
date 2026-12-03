@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Tecnologías y versiones de backend, frontend y mobile, y qué no se agrega sin preguntar.
-actualizado: 2026-11-30
+actualizado: 2026-12-03
 ---
 
 # Stack
@@ -9,7 +9,8 @@ actualizado: 2026-11-30
 | Parte | Tecnología | Versión (al 2026-11-30) | Dónde se ve |
 |---|---|---|---|
 | Backend | .NET / C# | `net10.0` | `backend/Directory.Build.props` |
-| | ASP.NET Core (controllers, OpenAPI nativo, JwtBearer) | 10.0.13 | `backend/WebApi/WebApi.csproj` |
+| | ASP.NET Core (controllers, OpenAPI nativo) | 10.0.13 | `backend/WebApi/WebApi.csproj` |
+| | JwtBearer y `PasswordHasher<User>` (framework de ASP.NET Core) | 10.0.13 | `backend/Infrastructure/Infrastructure.csproj` ([[0030-back-seguridad-en-infrastructure]]) |
 | | EF Core + SQL Server LocalDB | 10.0.13 | `backend/Infrastructure/Infrastructure.csproj` |
 | | Bogus (datos de prueba, solo en Development) | 35.6.5 | `backend/Infrastructure` |
 | | xUnit + `Microsoft.AspNetCore.Mvc.Testing` | 2.9.3 / 10.0.13 | `backend/CinemAPI.Tests` |

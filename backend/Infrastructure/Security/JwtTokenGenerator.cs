@@ -4,22 +4,29 @@ using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 
-namespace WebApi.Security;
+namespace Infrastructure.Security;
 
-public sealed class JwtTokenGenerator(IOptions<JwtOptions> options, TimeProvider timeProvider) : ITokenGenerator
+public sealed class JwtTokenGenerator : ITokenGenerator
 {
+    private readonly JwtOptions _jwt;
+    private readonly TimeProvider _timeProvider;
     private readonly JsonWebTokenHandler _handler = new();
+
+    public JwtTokenGenerator(IOptions<JwtOptions> options, TimeProvider timeProvider)
+    {
+        _jwt = options.Value;
+        _timeProvider = timeProvider;
+    }
 
     public AccessToken Create(User user)
     {
-        var jwt = options.Value;
-        var now = timeProvider.GetUtcNow().UtcDateTime;
-        var expiresAt = now.AddHours(jwt.ExpirationHours);
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var expiresAt = now.AddHours(_jwt.ExpirationHours);
 
         var descriptor = new SecurityTokenDescriptor
         {
-            Issuer = jwt.Issuer,
-            Audience = jwt.Audience,
+            Issuer = _jwt.Issuer,
+            Audience = _jwt.Audience,
             IssuedAt = now,
             NotBefore = now,
             Expires = expiresAt,
@@ -30,7 +37,7 @@ public sealed class JwtTokenGenerator(IOptions<JwtOptions> options, TimeProvider
                 [ClaimNames.Name] = user.Name,
                 [ClaimNames.Role] = user.Role,
             },
-            SigningCredentials = new SigningCredentials(jwt.CreateSigningKey(), SecurityAlgorithms.HmacSha256),
+            SigningCredentials = new SigningCredentials(_jwt.CreateSigningKey(), SecurityAlgorithms.HmacSha256),
         };
 
         return new AccessToken(_handler.CreateToken(descriptor), expiresAt);

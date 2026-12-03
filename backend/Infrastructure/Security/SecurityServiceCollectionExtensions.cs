@@ -3,20 +3,24 @@ using System.Text;
 using Application.Interfaces;
 using Domain.Entities;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 
-namespace WebApi.Security;
+namespace Infrastructure.Security;
 
 public static class SecurityServiceCollectionExtensions
 {
     private const int MinimumKeyBytes = 32;
 
-    // JWT + políticas por rol + usuario actual. La configuración inválida corta el arranque con un
-    // mensaje que dice qué falta, en lugar de fallar en el primer login.
-    public static IServiceCollection AddApiSecurity(this IServiceCollection services, IConfiguration configuration)
+    // Password hashing, JWT, role policies and the current user. An invalid configuration stops the startup
+    // with a message saying what is missing, instead of failing on the first login.
+    public static IServiceCollection AddSecurity(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddSingleton<IPasswordHasher, PasswordHasherAdapter>();
+
         services.AddOptions<JwtOptions>()
             .Bind(configuration.GetSection(JwtOptions.SectionName))
             .Validate(o => !string.IsNullOrWhiteSpace(o.Issuer) && !string.IsNullOrWhiteSpace(o.Audience),
@@ -58,8 +62,8 @@ public static class SecurityServiceCollectionExtensions
         return services;
     }
 
-    // Un usuario dado de baja, o al que le cambiaron el rol, deja de poder usar ese token en el momento
-    // (401: el front cierra la sesión y vuelve a pedir login, que emite un token con el rol nuevo).
+    // A deactivated user, or one whose role changed, can't use that token anymore (401: the front end
+    // closes the session and asks to log in again, which issues a token with the new role).
     private static async Task RejectOutdatedTokenAsync(TokenValidatedContext context)
     {
         var subject = context.Principal?.FindFirstValue(ClaimNames.Subject);
