@@ -35,7 +35,7 @@ const UserDashboard = ({ role }) => {
     if (loading) return <p className="msg-loading">{texts.loading}</p>;
 
     return (
-        <main className="dashboard">
+        <section className="dashboard">
             <h1 className="section-title">{texts.page}</h1>
             {error && <p className="msg-error">{error}</p>}
             <NewUser title={texts.form} role={role} onAddUser={handleAdd} />
@@ -45,7 +45,7 @@ const UserDashboard = ({ role }) => {
                 <p className="msg-empty">{search ? `Nadie coincide con "${search}"` : texts.empty}</p>
             )}
             <UserContainer users={users} onDelete={handleDelete} onEdit={handleUpdate} onRestore={handleRestore} />
-        </main>
+        </section>
     );
 };
 

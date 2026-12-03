@@ -20,8 +20,8 @@ actualizado: 2026-12-03
 | | date-fns, react-datepicker | 4.4 / 9.1 | |
 | | react-toastify (sus estilos se cargan solos, sin importar CSS) | 11.2 | [[BAS-02]] |
 | | jwt-decode (expiración y datos del token) | 4.0 | [[AUT-01]] |
+| | react-bootstrap-icons | 1.11 | [[PAG-07]] |
 | | Vitest + Testing Library + jsdom | 5.0 | |
-| | **A sumar** (lo pide la cátedra): `react-bootstrap-icons` | — | [[PAG-07]] |
 | Mobile | Expo + React Native | SDK 57 / 0.86 | `mobile/package.json` |
 | | **A sumar** (lo pide la cátedra): `@react-navigation/native`, `@react-navigation/bottom-tabs`, `react-native-paper` | — | [[MOB-02]] |
 

@@ -72,10 +72,8 @@ src/
 |---|---|---|
 | `ProtectedRoute` envuelve `children` | `Protected` devuelve `<Outlet />` dentro de un `<Route>` sin path | [[AUT-02]] |
 | `window.confirm` (3 lugares: `MovieCard`, `PurchaseCard`, `MovieFunctionsPanel`) | `ConfirmModal` de `components/ui/confirmModal/` (ya lo usa `EntityCard` desde GEN-03) | [[ENT-05]], [[ENT-06]] y [[PAG-04]] |
-| `*` redirige sin avisar | `PageNotFound` | [[BAS-04]] |
 | `data-bs-theme="dark"` en cada componente | Una sola vez en `<html>` ([[0027-front-tema-oscuro-fijo-con-bootstrap]]) | [[GEN-06]] |
 | Inputs, botones y cards a mano + 1665 líneas de `index.css` | Componentes de react-bootstrap | GEN, ENT, PAG |
-| `React.lazy` + `RouteErrorBoundary` (clase) | Imports normales | [[PAG-07]] |
 | Carpetas PascalCase por entidad, varios componentes por archivo | Un componente por carpeta camelCase | ENT, PAG |
 | `MovieFunctionsPanel` (401 líneas, 3 pedidos por película) | Hook `useMovieShowtimes` + `ShowtimeList` + `ShowtimeForm` | [[ENT-06]] |
 | Contraseña: solo largo | [[0020-contrasena-segura-en-back-y-front]] | [[AUT-05]] |

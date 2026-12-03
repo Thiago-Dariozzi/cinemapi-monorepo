@@ -29,7 +29,7 @@ En la UI y en la documentación se usa el término en español; en el código, e
 | Usuario | `User` | Cuenta con nombre, email único y rol | — |
 | Cliente | rol `Client` | Se registra solo, compra y ve lo suyo | — |
 | Administrador | rol `Admin` | Staff: catálogo, ventas, reportes y clientes | — |
-| Superadministrador | rol `SuperAdmin` | Todo lo del Admin + administradores + cargos | En la UI se muestra "SuperAdmin" (ver BAS/PAG) |
+| Superadministrador | rol `SuperAdmin` | Todo lo del Admin + administradores + cargos | En la UI se muestra "Superadministrador" (`ROLE_LABELS`) |
 | Staff | `STAFF_ROLES` / política `Staff` | Admin + SuperAdmin | — |
 | Cartelera | `Billboard` (`/cartelera`) | Pantalla pública con las películas en cartelera | — |
 | Mis entradas | `MyPurchases` (`/panel/mis-entradas`) | Compras del cliente: próximas y pasadas | — |
