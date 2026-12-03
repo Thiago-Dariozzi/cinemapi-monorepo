@@ -91,4 +91,4 @@ Para mirar:
 - La Cartelera muestra la lista sin filtros ni ficha de la película, y no se compra desde la app: la consigna pide el caso de uso más simple ([[FIN]]).
 - La sesión sigue en memoria ([[MOB-01]]); guardarla necesitaría `expo-secure-store` o AsyncStorage, que no están en el stack.
 - `npx expo install` intenta consultar api.expo.dev, bloqueado en la sesión en la nube: se usó `EXPO_OFFLINE=1`. Quedó anotado en [[mobile]].
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/27
