@@ -8,7 +8,7 @@ const mapScreenToBackend = (screen) => ({
 
 export const getAllScreens = () => request("/screen", { errorMessage: "Error al obtener las salas" });
 
-export const getScreenById = (id) => request(`/screen/${id}`, { errorMessage: "Error al obtener la Sala" });
+export const getScreenById = (id) => request(`/screen/${id}`, { errorMessage: "Error al obtener la sala" });
 
 export const addNewScreen = (screen) =>
     request("/screen", { method: "POST", body: mapScreenToBackend(screen), errorMessage: "Error al añadir una sala" });
@@ -16,7 +16,7 @@ export const addNewScreen = (screen) =>
 export const updateScreen = async (id, screen) => {
     const body = mapScreenToBackend(screen);
     await request(`/screen/${id}`, { method: "PUT", body, errorMessage: "Error al actualizar la sala" });
-    return { ...body, capacity: body.rows * body.seatsPerRow };
+    return body;
 };
 
 export const deleteScreen = (id) =>

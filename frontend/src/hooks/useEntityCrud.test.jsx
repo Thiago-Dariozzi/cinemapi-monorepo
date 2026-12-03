@@ -52,6 +52,18 @@ describe("useEntityCrud", () => {
         expect(screen.queryByText("Género creado correctamente")).not.toBeInTheDocument();
     });
 
+    it("al editar mezcla lo enviado con el item y conserva lo que la api no devuelve", async () => {
+        const fetchAll = vi.fn().mockResolvedValue([{ id: "u1", name: "Ana", email: "ana@cine.test", isActive: true }]);
+        const updateFn = vi.fn().mockResolvedValue(null);
+        const { result } = renderCrud({ fetchAll, updateFn, messages: { updateSuccess: "Usuario actualizado" } });
+        await waitFor(() => expect(result.current.loading).toBe(false));
+
+        await act(() => result.current.handleUpdate("u1", { id: "u1", name: "Ana María", email: "ana@cine.test" }));
+
+        expect(result.current.list).toEqual([{ id: "u1", name: "Ana María", email: "ana@cine.test", isActive: true }]);
+        expect(await screen.findByText("Usuario actualizado")).toBeInTheDocument();
+    });
+
     it("si la carga falla deja el mensaje de error", async () => {
         const fetchAll = vi.fn().mockRejectedValue(new Error("Failed to fetch"));
         const { result } = renderCrud({ fetchAll, messages: { fetchError: "No se pudieron cargar los géneros." } });

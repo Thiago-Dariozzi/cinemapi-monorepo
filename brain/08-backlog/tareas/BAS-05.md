@@ -3,7 +3,7 @@ id: BAS-05
 titulo: "helpers/validations.js"
 epica: BAS
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [FND-03]
 orden: 11
 archivos: ["frontend/src/helpers/validations.js", "frontend/src/auth/authFields.js", "frontend/src/components/Users/userFields.jsx", "frontend/src/components/Fees/feeFields.jsx", "frontend/src/components/Genres/genreFields.jsx", "frontend/src/components/Movies/movieFields.js", "frontend/src/components/Screens/screenFields.jsx"]

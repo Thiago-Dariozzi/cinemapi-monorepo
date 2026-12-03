@@ -21,7 +21,7 @@ Según [[0028-deploy-en-azure]], el front se publica en Azure Static Web App, ap
 ## Criterios de aceptación
 
 - [ ] P-18 respondida (suscripción de Azure).
-- [ ] Workflow que publica `frontend/` desde `main`, con `VITE_API_URL` de la API publicada.
+- [ ] Workflow que publica `frontend/` desde `main`, con `VITE_API_URL` de la API publicada. Desde [[CIE-01]] es obligatoria: sin ella la app falla al cargar.
 - [ ] Las rutas de react-router funcionan al recargar (configuración de rutas de la Static Web App).
 - [ ] CORS del back permite la URL publicada.
 - [ ] DoD de `frontend/` en verde (`npm run lint`, `npm run build`, `npm run test`) y la ruta probada a mano ([[como-trabajar]]).
