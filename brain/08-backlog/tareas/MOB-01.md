@@ -96,4 +96,4 @@ Para mirar:
 - `api/httpClient.js` ya queda listo para [[MOB-02]] (acepta `token`), así las pantallas de Cartelera y Mis entradas no repiten el `fetch`.
 - Se sacó el link "¿No tenés cuenta? Registrate", que solo mostraba "Próximamente: registro", y los emojis.
 - La sesión vive en memoria: al cerrar la app hay que volver a ingresar. Guardarla necesitaría `expo-secure-store` o AsyncStorage, que no están en el stack; si hace falta, se pregunta en [[MOB-02]].
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/26
