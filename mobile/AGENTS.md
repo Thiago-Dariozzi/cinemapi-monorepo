@@ -14,4 +14,10 @@ Reglas de Expo que siguen valiendo:
 - Expo cambia entre versiones: antes de usar una API, leer la documentación de la versión instalada (`expo` ~57 → https://docs.expo.dev/versions/v57.0.0/) en lugar de confiar en la memoria.
 - No crear ni editar `ios/` ni `android/` a mano.
 
-Probar con `npx expo start` y Expo Go en el celular.
+Probar con `npx expo start` y Expo Go en el celular:
+
+1. Copiar `.env.example` a `.env.local` y poner la IP de la computadora en la red local (en Expo Go, `localhost` es el celular).
+2. Levantar el back escuchando en la red: `dotnet run --project WebApi --urls http://0.0.0.0:5288` desde `backend/`.
+3. `npx expo start` y escanear el QR con Expo Go (el celular y la computadora en la misma red).
+
+Estructura: `screens/` para las pantallas y `api/` para los pedidos (`httpClient.js` es el único lugar con `fetch`).
