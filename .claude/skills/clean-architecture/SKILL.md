@@ -91,14 +91,21 @@ public interface IShowtimeService
 ```csharp
 [ApiController]
 [Route("api/[controller]")]
-public sealed class ShowtimeController(IShowtimeService showtimeService) : ControllerBase
+public sealed class ShowtimeController : ControllerBase
 {
+    private readonly IShowtimeService _showtimeService;
+
+    public ShowtimeController(IShowtimeService showtimeService)
+    {
+        _showtimeService = showtimeService;
+    }
+
     [HttpPost]
     [ProducesResponseType<ShowtimeResponse>(StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<ShowtimeResponse>> Create(CreateShowtimeRequest request, CancellationToken ct)
     {
-        var result = await showtimeService.CreateAsync(request, ct);
+        var result = await _showtimeService.CreateAsync(request, ct);
         return result.Value is { } created
             ? CreatedAtAction(nameof(GetById), new { id = created.Id }, created)
             : Problem(detail: result.Error, statusCode: result.Status);

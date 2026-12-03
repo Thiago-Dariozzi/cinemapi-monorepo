@@ -40,7 +40,7 @@ Registradas como ADR: [[0005-backend-services-repositories-controllers]], [[0006
 - Soft delete con `IsActive` en todas las entidades.
 - Identificadores (clases, métodos, variables, rutas) en **inglés**. Mensajes al usuario en **español**.
 - Comentarios: solo los puntuales que explican un **porqué** que el código no muestra, y en **inglés** ([[0026-back-comentarios-puntuales-en-ingles]], [[BCK-14]]).
-- Qué se toma de la cátedra de backend y qué no: [[0025-back-que-se-toma-de-la-catedra]]. Inyección por constructor con campos `private readonly _x` ([[BCK-07]]); toda la seguridad (token, hash, usuario actual, políticas y `JwtBearer`) está en `Infrastructure/Security` ([[0030-back-seguridad-en-infrastructure]]).
+- Qué se toma de la cátedra de backend y qué no: [[0025-back-que-se-toma-de-la-catedra]]. Inyección por constructor explícito con campos `private readonly _x`, sin constructores primarios ([[BCK-07]]). La única excepción es `BaseRepository`, que guarda el contexto en la propiedad protegida `Context`: un campo protegido rompe el build por CA1051; toda la seguridad (token, hash, usuario actual, políticas y `JwtBearer`) está en `Infrastructure/Security` ([[0030-back-seguridad-en-infrastructure]]).
 
 ## Convenciones decididas en la auditoría (`_fuentes/backend-auditoria.md`)
 
