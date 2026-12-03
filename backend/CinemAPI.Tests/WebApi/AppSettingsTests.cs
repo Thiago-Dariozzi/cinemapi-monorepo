@@ -3,10 +3,11 @@ using System.Text.Json;
 namespace CinemAPI.Tests.WebApi;
 
 // An invalid appsettings.json doesn't break the build or the unit tests, but the API doesn't start.
+[Trait("Category", "Unit")]
 public sealed class AppSettingsTests
 {
     [Fact]
-    public void AppSettings_IsValidJsonWithConnectionStringAndCorsOrigins()
+    public void AppSettingsJson_WhenParsed_HasConnectionStringAndCorsOrigins()
     {
         using var document = JsonDocument.Parse(File.ReadAllText(Path.Combine(FindRepositoryRoot(), "WebApi", "appsettings.json")));
         var root = document.RootElement;
@@ -18,7 +19,7 @@ public sealed class AppSettingsTests
 
     // Secrets go in user-secrets (development) or environment variables, never in the repo.
     [Fact]
-    public void AppSettings_DoesNotContainSecrets()
+    public void AppSettingsFiles_OfWebApi_DoNotContainSecrets()
     {
         var root = FindRepositoryRoot();
         foreach (var file in new[] { "appsettings.json", "appsettings.Development.json" })

@@ -8,6 +8,7 @@ namespace CinemAPI.Tests.WebApi;
 // Authorization end to end: real token, role policies and the error shape. At least one protected endpoint
 // (401 / 403 / allowed) and one public endpoint per controller.
 [Collection(ApiTestGroup.Name)]
+[Trait("Category", "E2E")]
 public sealed class AuthorizationTests(ApiFixture api)
 {
     private const string Anonymous = "Anonymous";
@@ -155,7 +156,7 @@ public sealed class AuthorizationTests(ApiFixture api)
 
     [Theory]
     [MemberData(nameof(Cases))]
-    public async Task Endpoint_RespondsAccordingToTheRole(string role, string method, string url, string? body, HttpStatusCode expected)
+    public async Task Endpoint_WithEachRole_RespondsAccordingToItsPolicy(string role, string method, string url, string? body, HttpStatusCode expected)
     {
         using var client = api.CreateClient(role == Anonymous ? null : api.TokenFor(role));
         using var request = new HttpRequestMessage(new HttpMethod(method), url);
@@ -172,7 +173,7 @@ public sealed class AuthorizationTests(ApiFixture api)
     [Theory]
     [InlineData(Anonymous, HttpStatusCode.Unauthorized, "No autenticado")]
     [InlineData("Client", HttpStatusCode.Forbidden, "Acceso denegado")]
-    public async Task UnauthorizedAndForbidden_AreProblemDetailsInSpanish(string role, HttpStatusCode status, string title)
+    public async Task GetUsers_WithoutTokenOrPermission_ReturnsProblemDetailsInSpanish(string role, HttpStatusCode status, string title)
     {
         using var client = api.CreateClient(role == Anonymous ? null : api.TokenFor(role));
 
@@ -198,7 +199,7 @@ public sealed class AuthorizationTests(ApiFixture api)
     }
 
     [Fact]
-    public async Task Responses_NeverIncludeThePasswordOrItsHash()
+    public async Task UserResponses_AsSuperAdmin_NeverIncludeThePasswordOrItsHash()
     {
         using var asAnonymous = api.CreateClient();
         using var asSuperAdmin = api.CreateClient(api.SuperAdminToken);
@@ -242,7 +243,7 @@ public sealed class AuthorizationTests(ApiFixture api)
     // A SuperAdmin creates an Admin, deactivates them (can't log in) and reactivates them (can log in again). An
     // Admin can't reactivate or deactivate a peer, and the SuperAdmin can't deactivate themselves.
     [Fact]
-    public async Task Admin_CreatedDeletedAndReactivatedBySuperAdmin()
+    public async Task AdminLifecycle_BySuperAdmin_CreatesDeletesAndReactivates()
     {
         var email = ApiFixture.UniqueEmail("admin");
         using var asSuperAdmin = api.CreateClient(api.SuperAdminToken);
@@ -286,7 +287,7 @@ public sealed class AuthorizationTests(ApiFixture api)
 
     // An Admin changed to Client doesn't keep staff permissions until their token expires.
     [Fact]
-    public async Task Token_IsRejectedAfterARoleChange()
+    public async Task Token_AfterARoleChange_IsRejected()
     {
         var email = ApiFixture.UniqueEmail("degradado");
         using var asSuperAdmin = api.CreateClient(api.SuperAdminToken);

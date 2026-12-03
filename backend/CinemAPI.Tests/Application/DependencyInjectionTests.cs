@@ -6,10 +6,11 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace CinemAPI.Tests.Application;
 
+[Trait("Category", "Unit")]
 public sealed class DependencyInjectionTests
 {
     [Fact]
-    public void AddApplication_RegistersEveryServiceInterface()
+    public void AddApplication_ForEveryServiceInterface_RegistersAnImplementation()
     {
         var registered = new ServiceCollection().AddApplication().Select(d => d.ServiceType).ToList();
 
@@ -24,7 +25,7 @@ public sealed class DependencyInjectionTests
     // ValidateOnBuild builds every service without connecting to the database: it catches an unregistered repository.
     // AddLogging and AddRouting stand in for what the web host gives to authentication and authorization.
     [Fact]
-    public void ApplicationAndInfrastructure_ResolveTheWholeGraph()
+    public void AddApplicationAndInfrastructure_WithInMemoryConfiguration_ResolvesTheWholeGraph()
     {
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>

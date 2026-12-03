@@ -7,10 +7,11 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace CinemAPI.Tests.Infrastructure;
 
 // Its own database (not the fixture's shared one): it has to sit at an earlier migration.
+[Trait("Category", "Integration")]
 public sealed class MigrationTests
 {
     [Fact]
-    public async Task AddMovieIsShowing_LeavesExistingMoviesShowing()
+    public async Task AddMovieIsShowing_WithExistingMovies_LeavesThemShowing()
     {
         var connectionString =
             $@"Server=(localdb)\MSSQLLocalDB;Database=CinemAPI_MigrationTests_{Guid.NewGuid():N};Trusted_Connection=True;TrustServerCertificate=True;";
@@ -44,7 +45,7 @@ public sealed class MigrationTests
     // Edited by hand: EF proposed dropping Password and creating an empty PasswordHash. The old value has to
     // arrive intact.
     [Fact]
-    public async Task RenameUserPasswordToPasswordHash_KeepsExistingPasswords()
+    public async Task RenameUserPasswordToPasswordHash_WithExistingUsers_KeepsTheirPasswords()
     {
         var connectionString =
             $@"Server=(localdb)\MSSQLLocalDB;Database=CinemAPI_MigrationTests_{Guid.NewGuid():N};Trusted_Connection=True;TrustServerCertificate=True;";
@@ -74,7 +75,7 @@ public sealed class MigrationTests
 
     // Old tickets (movie + screen + user, no showtime or seat) become purchases with a seat.
     [Fact]
-    public async Task AddSeatLayoutFeesAndPurchases_MigratesScreensAndExistingTickets()
+    public async Task AddSeatLayoutFeesAndPurchases_WithExistingScreensAndTickets_MigratesThem()
     {
         var connectionString =
             $@"Server=(localdb)\MSSQLLocalDB;Database=CinemAPI_MigrationTests_{Guid.NewGuid():N};Trusted_Connection=True;TrustServerCertificate=True;";

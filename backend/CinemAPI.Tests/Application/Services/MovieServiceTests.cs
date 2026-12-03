@@ -5,6 +5,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class MovieServiceTests
 {
     private static readonly CancellationToken Ct = CancellationToken.None;
@@ -64,7 +65,7 @@ public sealed class MovieServiceTests
     }
 
     [Fact]
-    public async Task GetShowingMovies_ExcludesMoviesNotShowing()
+    public async Task GetShowingMovies_WithoutFilters_ExcludesMoviesNotShowing()
     {
         var showing = ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(_drama.Id), Ct));
         ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(_drama.Id) with { IsShowing = false }, Ct));
@@ -113,7 +114,7 @@ public sealed class MovieServiceTests
     }
 
     [Fact]
-    public async Task GetShowingMovies_ByAFutureDate_IncludesMidnight_AndExcludesTheNextMidnight()
+    public async Task GetShowingMovies_ByAFutureDate_IncludesMidnightAndExcludesTheNextMidnight()
     {
         var atMidnight = await CreateWithShowtimeAsync(new DateTime(2026, 11, 5, 0, 0, 0));
         var lastMinute = await CreateWithShowtimeAsync(new DateTime(2026, 11, 5, 23, 59, 0));
@@ -125,7 +126,7 @@ public sealed class MovieServiceTests
     }
 
     [Fact]
-    public async Task GetShowingMovies_ByDate_CombinesWithTheGenre_AndAPastDayHasNone()
+    public async Task GetShowingMovies_ByDate_CombinesWithTheGenreAndAPastDayHasNone()
     {
         var movie = await CreateWithShowtimeAsync(new DateTime(2026, 11, 4, 20, 0, 0));
 

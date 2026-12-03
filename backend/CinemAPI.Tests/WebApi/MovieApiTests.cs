@@ -6,6 +6,7 @@ namespace CinemAPI.Tests.WebApi;
 
 // Movie creation validations that depend on model binding (the service tests don't cover them).
 [Collection(ApiTestGroup.Name)]
+[Trait("Category", "E2E")]
 public sealed class MovieApiTests(ApiFixture api)
 {
     [Fact]

@@ -5,6 +5,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class AuthServiceTests
 {
     private static readonly CancellationToken Ct = CancellationToken.None;
@@ -58,7 +59,7 @@ public sealed class AuthServiceTests
     }
 
     [Fact]
-    public async Task Register_AlwaysCreatesAClientWithAHashedPassword()
+    public async Task Register_WithValidData_CreatesAClientWithAHashedPassword()
     {
         var response = ResultAssert.Succeeds(await _sut.RegisterAsync(new RegisterRequest(" Beto ", "beto@cine.com", "12345678"), Ct));
 
@@ -107,7 +108,7 @@ public sealed class AuthServiceTests
     }
 
     [Fact]
-    public async Task UpdateProfile_ChangesOnlyTheNameOfTheCurrentUser()
+    public async Task UpdateProfile_OfTheCurrentUser_ChangesOnlyTheName()
     {
         _currentUser.As(_ana);
 

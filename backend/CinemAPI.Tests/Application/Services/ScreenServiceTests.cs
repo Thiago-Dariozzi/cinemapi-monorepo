@@ -5,6 +5,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class ScreenServiceTests
 {
     private static readonly DateTime Now = new(2026, 11, 1, 12, 0, 0);
