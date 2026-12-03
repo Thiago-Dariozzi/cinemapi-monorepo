@@ -1,7 +1,7 @@
 ---
 tipo: guia
 descripcion: Cómo tomar, hacer y cerrar una tarea del backlog, y cómo se usan las ramas main y dev.
-actualizado: 2026-12-01
+actualizado: 2026-12-03
 ---
 
 # Cómo trabajar
@@ -17,6 +17,7 @@ actualizado: 2026-12-01
 - Nunca se hace commit directo en `main`.
 - Cada tarea tiene su rama, que sale de `dev` y vuelve a `dev` por pull request.
 - El paso de `dev` a `main` también va por pull request, con el título `release: <qué incluye>`, y se anota en la bitácora.
+- La rama por defecto del repo en GitHub es `dev`: es la que clona una sesión nueva de Claude Code en la nube. Con `main` por defecto, una sesión del 2026-12-03 leyó el vault viejo de `main` y rehízo BAS-01, que ya estaba hecha ([[FND-12]]). Si una sesión arranca en una rama que no tiene lo último de `dev`, el hook `SessionStart` lo avisa antes que nada.
 
 ## Pasos para una tarea
 
