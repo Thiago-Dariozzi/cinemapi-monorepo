@@ -84,4 +84,4 @@ Para mirar:
 
 ## Notas
 
-- PR:
+- PR: [#30](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/30)
