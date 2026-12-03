@@ -32,6 +32,12 @@ Columna **Acceso**:
 - **Auth**: cualquier usuario con sesión.
 - **Staff**, **SuperAdmin** y **Client**: según la política del endpoint.
 
+### Salud — `/api/health`
+
+| Verbo y ruta | Acceso | Body → Respuesta |
+|---|---|---|
+| `GET /api/health` | Público | → 200 `Healthy` (`text/plain`) mientras la API está levantada. Es `MapHealthChecks` de ASP.NET Core, sin controller y sin chequear la base. Responde a cualquier verbo, pero se usa con GET ([[BCK-03]]) |
+
 ### Auth — `/api/auth`
 
 | Verbo y ruta | Acceso | Body → Respuesta |

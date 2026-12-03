@@ -20,6 +20,9 @@ public sealed class AuthorizationTests(ApiFixture api)
 
     public static TheoryData<string, string, string, string?, HttpStatusCode> Cases => new()
     {
+        // Health: public, for the deploy
+        { Anonymous, "GET", "/api/health", null, HttpStatusCode.OK },
+
         // Auth
         { Anonymous, "GET", "/api/auth/me", null, HttpStatusCode.Unauthorized },
         { "Client", "GET", "/api/auth/me", null, HttpStatusCode.OK },
