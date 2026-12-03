@@ -74,4 +74,4 @@ Mirar en el código:
   - `ExecuteInTransactionAsync`: solo en `FeeService`. El índice único filtrado de `IsCurrent` obliga a desmarcar el cargo vigente anterior antes de marcar el nuevo, y EF no ordena así los `UPDATE`. Se probó sacarla y da 409.
 - Se buscaron métodos de interfaces, estáticos y tipos sin uso en el back: no hay otros. Lo que aparece sin referencias se usa por reflexión (controllers, configuraciones de EF) o como extensiones.
 - Una base que todavía tenga contraseñas en texto plano dejaría de poder entrar con esos usuarios. No hay ninguna: la conversión corría en cada arranque desde que se sumó la autenticación (commit `989d886`, 2026-10-26, antes de la entrega), y la base de la entrega en Azure se crea de cero ([[BCK-13]]).
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/20
