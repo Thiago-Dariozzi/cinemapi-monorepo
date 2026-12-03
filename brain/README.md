@@ -16,10 +16,10 @@ Este vault de Obsidian es la **fuente de verdad** del proyecto ([[0002-brain-com
 2. [[glosario]]: qué significa cada término y cómo se llama en el código.
 3. [[indice-decisiones]]: lo decidido no se reabre sin pedido explícito.
 4. [[preguntas-abiertas]]: lo que **no** se puede inventar.
-5. [[como-trabajar]]: cómo tomar, hacer y cerrar una tarea, y cómo se usan las ramas.
+5. [[como-trabajar]]: cómo tomar, hacer y cerrar una tarea, y cómo se usan las ramas. Para revisar un PR antes de mergearlo: [[como-revisar]].
 6. Según la tarea:
    - su nota en `08-backlog/tareas/`;
-   - las reglas de la cátedra: [[catedra-frontend]] para front y mobile, y [[react-oficial]] para lo que la cátedra no cubre;
+   - las reglas de la cátedra: [[catedra-frontend]] para front y mobile, y [[react-oficial]] para lo que la cátedra no cubre; [[catedra-backend]] y [[dotnet-oficial]] para el back;
    - la nota de arquitectura que corresponda: [[backend]], [[frontend]], [[mobile]], [[contrato-api]], [[testing-backend]] o [[testing-frontend]].
 
 ## Prioridad cuando dos fuentes chocan
@@ -27,7 +27,7 @@ Este vault de Obsidian es la **fuente de verdad** del proyecto ([[0002-brain-com
 1. Pedido explícito de una persona del equipo en la sesión.
 2. ADR con `estado: aceptada` ([[indice-decisiones]]). Acá también entra el feedback escrito del profesor.
 3. Apuntes de la cátedra (`05-catedra/`), según [[0013-la-catedra-gana-sobre-decisiones-previas]].
-4. Documentación oficial: react.dev ([[react-oficial]]), learn.microsoft.com para .NET y docs.expo.dev para el mobile.
+4. Documentación oficial: react.dev ([[react-oficial]]), learn.microsoft.com para .NET ([[dotnet-oficial]]) y docs.expo.dev para el mobile.
 5. Si nada de eso lo cubre: **preguntar** y anotarlo en [[preguntas-abiertas]].
 
 ## Mapa del vault
@@ -39,7 +39,7 @@ Este vault de Obsidian es la **fuente de verdad** del proyecto ([[0002-brain-com
 | `02-dominio/` | [[entidades-y-estados]], [[reglas-de-compra]], [[reglas-de-catalogo]], [[reglas-de-usuarios-y-roles]] |
 | `03-decisiones/` | ADR numerados + [[indice-decisiones]] |
 | `04-arquitectura/` | [[stack]], [[backend]], [[frontend]], [[mobile]], [[contrato-api]], [[testing-backend]], [[testing-frontend]], [[segundo-cerebro]] |
-| `05-catedra/` | [[catedra-frontend]] (literal), [[react-oficial]], [[catedra-backend]] |
+| `05-catedra/` | [[catedra-frontend]] (literal), [[react-oficial]], [[catedra-backend]] (literal), [[dotnet-oficial]], [[consigna-entrega-final]], [[devolucion-profesores-2026-12-01]] |
 | `06-preguntas-abiertas/` | [[preguntas-abiertas]]: todo lo `[A DEFINIR]` |
 | `07-bitacora/` | Una nota por sesión con cambios relevantes |
 | `08-backlog/` | [[backlog]], épicas y tareas (el estado vive en el frontmatter de cada tarea) |

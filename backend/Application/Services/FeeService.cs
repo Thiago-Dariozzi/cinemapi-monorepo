@@ -2,7 +2,6 @@ using Application.DTOs.Fees;
 using Application.Interfaces;
 using Application.Mappings;
 using Domain.Entities;
-using Domain.Exceptions;
 using Domain.Interfaces;
 
 namespace Application.Services;
@@ -13,11 +12,13 @@ namespace Application.Services;
 public sealed class FeeService(IFeeRepository feeRepository, IUnitOfWork unitOfWork) : IFeeService
 {
     private const string EntityName = "el cargo";
+    private const string ConcurrentCurrentMessage = "Otro cargo se marcó como vigente al mismo tiempo. Recargá la lista y volvé a intentar.";
+    private const string CentsMessage = "El porcentaje y el monto fijo admiten hasta 2 decimales.";
 
     public async Task<FeeResponse?> GetCurrentAsync(CancellationToken ct) =>
         (await feeRepository.GetCurrentAsync(ct))?.ToResponse();
 
-    // El vigente primero.
+    // The current one first.
     public async Task<IReadOnlyList<FeeResponse>> GetAllAsync(CancellationToken ct) =>
         (await feeRepository.GetAllAsync(ct))
             .OrderByDescending(f => f.IsCurrent)
@@ -25,42 +26,64 @@ public sealed class FeeService(IFeeRepository feeRepository, IUnitOfWork unitOfW
             .Select(f => f.ToResponse())
             .ToList();
 
-    public async Task<FeeResponse> GetByIdAsync(Guid id, CancellationToken ct) =>
-        (await GetEntityAsync(id, ct)).ToResponse();
+    public async Task<ServiceResult<FeeResponse>> GetByIdAsync(Guid id, CancellationToken ct)
+    {
+        var fee = await feeRepository.GetByIdAsync(id, ct);
+        return fee is null ? ServiceResult.NotFound(EntityName, id) : fee.ToResponse();
+    }
 
-    public async Task<FeeResponse> CreateAsync(CreateFeeRequest request, CancellationToken ct)
+    public async Task<ServiceResult<FeeResponse>> CreateAsync(CreateFeeRequest request, CancellationToken ct)
     {
         var fee = request.ToEntity();
-        EnsureCents(fee);
+        if (!HasAtMostTwoDecimals(fee))
+        {
+            return ServiceResult.BadRequest(CentsMessage);
+        }
+
         fee.Id = Guid.NewGuid();
         fee.IsActive = true;
         feeRepository.Add(fee);
-        await SaveAsync(fee, request.IsCurrent.GetValueOrDefault(), ct);
-        return fee.ToResponse();
+        var saved = await SaveAsync(fee, request.IsCurrent.GetValueOrDefault(), ct);
+        return saved.IsSuccess ? fee.ToResponse() : saved;
     }
 
-    public async Task UpdateAsync(Guid id, UpdateFeeRequest request, CancellationToken ct)
+    public async Task<ServiceResult> UpdateAsync(Guid id, UpdateFeeRequest request, CancellationToken ct)
     {
-        var fee = await GetEntityAsync(id, ct);
+        var fee = await feeRepository.GetByIdAsync(id, ct);
+        if (fee is null)
+        {
+            return ServiceResult.NotFound(EntityName, id);
+        }
+
         request.ApplyTo(fee);
-        EnsureCents(fee);
-        await SaveAsync(fee, request.IsCurrent.GetValueOrDefault(), ct);
+        if (!HasAtMostTwoDecimals(fee))
+        {
+            return ServiceResult.BadRequest(CentsMessage);
+        }
+
+        return await SaveAsync(fee, request.IsCurrent.GetValueOrDefault(), ct);
     }
 
-    // Borrar el vigente deja la API sin cargo hasta que se marque otro.
-    public async Task DeleteAsync(Guid id, CancellationToken ct)
+    // Deleting the current fee leaves the API without one until another is marked.
+    public async Task<ServiceResult> DeleteAsync(Guid id, CancellationToken ct)
     {
-        var fee = await GetEntityAsync(id, ct);
+        var fee = await feeRepository.GetByIdAsync(id, ct);
+        if (fee is null)
+        {
+            return ServiceResult.NotFound(EntityName, id);
+        }
+
         fee.IsActive = false;
         fee.IsCurrent = false;
         await unitOfWork.SaveChangesAsync(ct);
+        return ServiceResult.Ok();
     }
 
-    // El índice único filtrado se verifica sentencia por sentencia y EF no ordena los UPDATE según él:
-    // en un solo SaveChanges podía marcar al nuevo antes de desmarcar al anterior. Por eso se guarda
-    // primero la baja del vigente anterior y después el resto, en una transacción.
-    private Task SaveAsync(Fee fee, bool isCurrent, CancellationToken ct) =>
-        unitOfWork.ExecuteInTransactionAsync(async token =>
+    // The filtered unique index is checked statement by statement and EF doesn't order the UPDATEs by it,
+    // so the previous current fee is unmarked and saved first, then the rest, in one transaction.
+    private async Task<ServiceResult> SaveAsync(Fee fee, bool isCurrent, CancellationToken ct)
+    {
+        var saved = await unitOfWork.ExecuteInTransactionAsync(async token =>
         {
             if (isCurrent && !fee.IsCurrent)
             {
@@ -68,35 +91,21 @@ public sealed class FeeService(IFeeRepository feeRepository, IUnitOfWork unitOfW
                 if (previous is not null)
                 {
                     previous.IsCurrent = false;
-                    await SaveChangesAsync(token);
+                    if (!await unitOfWork.TrySaveChangesAsync(token))
+                    {
+                        return false;
+                    }
                 }
             }
 
             fee.IsCurrent = isCurrent;
-            await SaveChangesAsync(token);
+            return await unitOfWork.TrySaveChangesAsync(token);
         }, ct);
 
-    // Las columnas guardan 2 decimales: con más, la base redondearía en silencio.
-    private static void EnsureCents(Fee fee)
-    {
-        if (decimal.Round(fee.Percentage, 2) != fee.Percentage || decimal.Round(fee.FixedAmount, 2) != fee.FixedAmount)
-        {
-            throw new BusinessRuleException("El porcentaje y el monto fijo admiten hasta 2 decimales.");
-        }
+        return saved ? ServiceResult.Ok() : ServiceResult.Conflict(ConcurrentCurrentMessage);
     }
 
-    private async Task SaveChangesAsync(CancellationToken ct)
-    {
-        try
-        {
-            await unitOfWork.SaveChangesAsync(ct);
-        }
-        catch (UniqueConstraintConflictException)
-        {
-            throw new FeeConflictException("Otro cargo se marcó como vigente al mismo tiempo. Recargá la lista y volvé a intentar.");
-        }
-    }
-
-    private async Task<Fee> GetEntityAsync(Guid id, CancellationToken ct) =>
-        await feeRepository.GetByIdAsync(id, ct) ?? throw new NotFoundException(EntityName, id);
+    // The columns keep 2 decimals: with more, the database would round silently.
+    private static bool HasAtMostTwoDecimals(Fee fee) =>
+        decimal.Round(fee.Percentage, 2) == fee.Percentage && decimal.Round(fee.FixedAmount, 2) == fee.FixedAmount;
 }

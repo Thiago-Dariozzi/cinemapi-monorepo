@@ -14,6 +14,7 @@ Sistema de gestión para un complejo de cines: cartelera pública, compra de ent
 ## Cómo se trabaja
 
 - `main` es la versión estable y `dev` es la rama de trabajo diario. Cada tarea sale de `dev` y vuelve a `dev` por PR, y `dev` pasa a `main` cada tanto. Ver [`brain/como-trabajar.md`](brain/como-trabajar.md).
+- Antes de mergear un PR: CI en verde y la "Revisión rápida" del PR (unos 5 minutos). Ver [`brain/como-revisar.md`](brain/como-revisar.md).
 - Las tareas están en [`brain/08-backlog/`](brain/08-backlog/backlog.md), con su estado en el frontmatter.
 - Las decisiones están en [`brain/03-decisiones/`](brain/03-decisiones/indice-decisiones.md).
 

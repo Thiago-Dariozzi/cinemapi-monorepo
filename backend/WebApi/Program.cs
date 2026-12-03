@@ -1,7 +1,6 @@
 using Application;
 using Infrastructure;
 using Infrastructure.Data;
-using WebApi.ErrorHandling;
 using WebApi.Security;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,8 +15,8 @@ builder.Services.AddControllers();
 builder.Services.AddProblemDetails(options =>
     options.CustomizeProblemDetails = context =>
     {
-        // El 500 genérico sale con título en español y sin detalles internos. El 401/403 de [Authorize]
-        // llega sin detalle (el de las excepciones de dominio ya trae el suyo y no se pisa).
+        // The generic 500 gets a Spanish title and no internal details. The 401/403 from [Authorize] has no
+        // detail; the ones a controller answers with Problem(...) already carry theirs and aren't overwritten.
         var problem = context.ProblemDetails;
         switch (problem.Status)
         {
@@ -34,7 +33,6 @@ builder.Services.AddProblemDetails(options =>
                 break;
         }
     });
-builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options =>
@@ -51,9 +49,9 @@ builder.Services.AddApiSecurity(builder.Configuration);
 
 var app = builder.Build();
 
+// Unhandled exceptions are logged and answered with a generic 500. With AddProblemDetails, error responses
+// without a body (unknown route, 405) also come out as ProblemDetails: the front end always gets the same shape.
 app.UseExceptionHandler();
-// Con AddProblemDetails, las respuestas de error sin cuerpo (ruta inexistente, 405) también salen
-// como ProblemDetails: el front siempre recibe el mismo formato.
 app.UseStatusCodePages();
 
 // Rehash de contraseñas viejas y SuperAdmin inicial en todos los ambientes; datos de prueba (Bogus y

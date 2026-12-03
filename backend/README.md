@@ -12,7 +12,7 @@ Clean Architecture con cuatro proyectos y una regla de dependencias que verifica
 flowchart LR
     subgraph WebApi
         C[Controllers delgados]
-        H[GlobalExceptionHandler<br/>excepción de dominio → ProblemDetails]
+        H[ProblemDetails<br/>Problem en el controller y 500 genérico]
         S[Security: JWT, políticas, ICurrentUser]
     end
     subgraph Application
@@ -22,7 +22,6 @@ flowchart LR
     subgraph Domain
         E[Entidades]
         I[Interfaces de repositorio]
-        X[Excepciones de dominio]
     end
     subgraph Infrastructure
         R[Repositorios EF Core]
@@ -34,7 +33,7 @@ flowchart LR
     CTX --> DB[(SQL Server LocalDB)]
 ```
 
-Un pedido entra por un controller (que solo recibe y devuelve DTOs), el servicio aplica las reglas usando interfaces de repositorio, guarda una vez con `IUnitOfWork.SaveChangesAsync` y cualquier regla violada sale como una excepción de dominio que el handler global traduce a ProblemDetails (`NotFoundException` → 404, `ConflictException` → 409, `ForbiddenException` → 403, `BusinessRuleException` → 400).
+Un pedido entra por un controller (que solo recibe y devuelve DTOs), el servicio aplica las reglas usando interfaces de repositorio, guarda una vez con `IUnitOfWork.SaveChangesAsync` y devuelve un `ServiceResult`. Si una regla no se cumple, el resultado lleva el mensaje y el código (`NotFound` → 404, `Conflict` → 409, `Forbidden` → 403, `BadRequest` → 400) y el controller responde `Problem(detail, statusCode)`, que sale como ProblemDetails ([ADR-0029](../brain/03-decisiones/0029-errores-con-resultados-y-problem.md)).
 
 ### Modelo de datos
 

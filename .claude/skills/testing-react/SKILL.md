@@ -11,7 +11,7 @@ Vitest + Testing Library + jsdom están en `frontend/package.json`. La configura
 
 ## Qué testear primero
 
-1. `src/components/common/fieldValidation.js` y las `validate` de cada `<entidad>Fields.js` (funciones puras, fáciles).
+1. `src/components/ui/fieldInput/FieldInput.helpers.js` (`computeErrors`, `invalidFieldLabels`) y las `validate` de cada `<entidad>Fields.js` (funciones puras, fáciles).
 2. `EntityForm`: no envía si es inválido, muestra errores al hacer blur, llama a `onSubmit` con el payload (`coerce`, `omitIfEmpty`), muestra el error que devuelve `onSubmit`.
 3. `EntityCard`: modo edición, cancelar, confirmar borrado.
 4. `useEntityCrud`: carga inicial, alta/edición/baja actualizan la lista, mensajes de error.

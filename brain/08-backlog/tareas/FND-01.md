@@ -24,7 +24,7 @@ Unir `CinemAPI`, `CinemAPIFront` y `CinemapiPhone` en un monorepo conservando el
 - [x] `.gitignore` y `.editorconfig` en la raíz; `.claude/` unificado en la raíz.
 - [x] `frontend/eslint.config.js` y el hook de formato ya no mencionan `CinemapiPhone`.
 - [x] `frontend/`: lint, build y 27 tests en verde desde la nueva ubicación.
-- [ ] `backend/`: `dotnet build` y `dotnet test` en la máquina de alguien del equipo (en la sesión donde se armó no había SDK de .NET).
+- [x] `backend/`: `dotnet build` y `dotnet test` desde la nueva ubicación. Lo verificó el CI de [[FND-04]] el 2026-11-30: build OK y 352/352 tests, con integración en LocalDB.
 
 ## Archivos
 

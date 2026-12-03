@@ -1,5 +1,5 @@
-import { Link, Navigate, useLocation } from 'react-router-dom';
-import EntityForm from '../components/common/EntityForm';
+import { Link, Navigate, useLocation } from 'react-router';
+import EntityForm from '../components/ui/entityForm/EntityForm';
 import { useSession } from '../hooks/useSession';
 import { registerFields } from './authFields';
 import { pathAfterLogin } from './roles';

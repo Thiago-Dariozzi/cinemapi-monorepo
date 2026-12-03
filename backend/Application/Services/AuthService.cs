@@ -3,7 +3,6 @@ using Application.DTOs.Users;
 using Application.Interfaces;
 using Application.Mappings;
 using Domain.Entities;
-using Domain.Exceptions;
 using Domain.Interfaces;
 
 namespace Application.Services;
@@ -17,10 +16,13 @@ public sealed class AuthService(
 {
     private const string EntityName = "el usuario";
 
-    public async Task<AuthResponse> RegisterAsync(RegisterRequest request, CancellationToken ct)
+    public async Task<ServiceResult<AuthResponse>> RegisterAsync(RegisterRequest request, CancellationToken ct)
     {
         var email = request.Email.Trim();
-        await UserRules.EnsureEmailIsFreeAsync(userRepository, email, excludeId: null, ct);
+        if (await UserRules.CheckEmailIsFreeAsync(userRepository, email, excludeId: null, ct) is { IsSuccess: false } taken)
+        {
+            return taken;
+        }
 
         var user = new User
         {
@@ -32,45 +34,59 @@ public sealed class AuthService(
             IsActive = true,
         };
         userRepository.Add(user);
-        await UserRules.SaveAsync(unitOfWork, ct);
-
-        return CreateResponse(user);
+        var saved = await UserRules.SaveAsync(unitOfWork, ct);
+        return saved.IsSuccess ? CreateResponse(user) : saved;
     }
 
-    // Usuario inexistente, dado de baja o contraseña incorrecta: el mismo 401, sin pistas.
-    public async Task<AuthResponse> LoginAsync(LoginRequest request, CancellationToken ct)
+    // Unknown user, deactivated user or wrong password: the same 401, without hints.
+    public async Task<ServiceResult<AuthResponse>> LoginAsync(LoginRequest request, CancellationToken ct)
     {
         var user = await userRepository.GetByEmailAsync(request.Email.Trim(), ct);
         if (user is null || !passwordHasher.Verify(user.PasswordHash, request.Password))
         {
-            throw new InvalidCredentialsException();
+            return ServiceResult.Unauthorized("Email o contraseña incorrectos.");
         }
 
         return CreateResponse(user);
     }
 
-    public async Task<UserResponse> GetCurrentUserAsync(CancellationToken ct) =>
-        (await GetCurrentEntityAsync(ct)).ToResponse();
-
-    public async Task UpdateProfileAsync(UpdateProfileRequest request, CancellationToken ct)
+    public async Task<ServiceResult<UserResponse>> GetCurrentUserAsync(CancellationToken ct)
     {
-        var user = await GetCurrentEntityAsync(ct);
-        user.Name = request.Name.Trim();
-        await unitOfWork.SaveChangesAsync(ct);
+        var user = await userRepository.GetByIdAsync(currentUser.Id, ct);
+        return user is null ? ServiceResult.NotFound(EntityName, currentUser.Id) : user.ToResponse();
     }
 
-    // 400 y no 401: el usuario sí está autenticado, solo se equivocó la contraseña actual (un 401
-    // haría que el front cierre la sesión).
-    public async Task ChangePasswordAsync(ChangePasswordRequest request, CancellationToken ct)
+    public async Task<ServiceResult> UpdateProfileAsync(UpdateProfileRequest request, CancellationToken ct)
     {
-        var user = await GetCurrentEntityAsync(ct);
+        var user = await userRepository.GetByIdAsync(currentUser.Id, ct);
+        if (user is null)
+        {
+            return ServiceResult.NotFound(EntityName, currentUser.Id);
+        }
+
+        user.Name = request.Name.Trim();
+        await unitOfWork.SaveChangesAsync(ct);
+        return ServiceResult.Ok();
+    }
+
+    // 400 and not 401: the user is authenticated, only the current password is wrong (a 401 would make the
+    // front end close the session).
+    public async Task<ServiceResult> ChangePasswordAsync(ChangePasswordRequest request, CancellationToken ct)
+    {
+        var user = await userRepository.GetByIdAsync(currentUser.Id, ct);
+        if (user is null)
+        {
+            return ServiceResult.NotFound(EntityName, currentUser.Id);
+        }
+
         if (!passwordHasher.Verify(user.PasswordHash, request.CurrentPassword))
         {
-            throw new BusinessRuleException("La contraseña actual no es correcta.");
+            return ServiceResult.BadRequest("La contraseña actual no es correcta.");
         }
 
         user.PasswordHash = passwordHasher.Hash(request.NewPassword);
         await unitOfWork.SaveChangesAsync(ct);
+        return ServiceResult.Ok();
     }
 
     public async Task<string?> GetActiveRoleAsync(Guid userId, CancellationToken ct) =>
@@ -81,7 +97,4 @@ public sealed class AuthService(
         var token = tokenGenerator.Create(user);
         return new AuthResponse(token.Token, token.ExpiresAt, user.ToResponse());
     }
-
-    private async Task<User> GetCurrentEntityAsync(CancellationToken ct) =>
-        await userRepository.GetByIdAsync(currentUser.Id, ct) ?? throw new NotFoundException(EntityName, currentUser.Id);
 }

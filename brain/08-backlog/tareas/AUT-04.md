@@ -41,6 +41,10 @@ Todo lo que hoy usa `useSession()` pasa a `useContext(AuthContext)` con desestru
 
 - [[AUT-01]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: "Notas leídas", "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

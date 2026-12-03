@@ -23,6 +23,6 @@ Proyecto: `backend/CinemAPI.Tests/`, organizado en carpetas espejo de las capas 
 - Los tests de cada servicio nuevo van en la misma tarea que el servicio.
 - La hora sale siempre de `TimeProvider` y los bordes ("2 horas antes", "ya empezó") se prueban con `FixedTimeProvider`.
 
-## Limitación
+## CI
 
-LocalDB existe solo en Windows. Hasta resolver [[preguntas-abiertas]] (CI), los tests de integración se corren en la máquina de cada uno.
+`.github/workflows/backend.yml` corre build, **todos** los tests (incluida la integración con LocalDB) y `dotnet format` en `windows-latest`, en cada PR que toca `backend/` ([[FND-04]]). En Linux (por ejemplo, una sesión de IA en la nube) no hay LocalDB: ahí solo se pueden correr los tests que no usan la base.

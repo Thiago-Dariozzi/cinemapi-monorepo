@@ -1,0 +1,61 @@
+name: Backend
+
+on:
+  pull_request:
+    branches: [dev, main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend.yml"
+  push:
+    branches: [dev, main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test-format:
+    name: build, tests y format
+    # Windows: los tests de integración usan SQL Server LocalDB, que solo existe en Windows.
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Iniciar SQL Server LocalDB
+        shell: pwsh
+        run: |
+          $exe = (Get-Command SqlLocalDB.exe -ErrorAction SilentlyContinue).Source
+          if (-not $exe) {
+            $exe = Get-ChildItem "C:\Program Files\Microsoft SQL Server" -Recurse -Filter SqlLocalDB.exe -ErrorAction SilentlyContinue |
+              Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+          }
+          if (-not $exe) { throw "No se encontró SqlLocalDB.exe en el runner." }
+          Write-Host "SqlLocalDB: $exe"
+          & $exe info
+          $instances = & $exe info
+          if ($instances -notcontains "MSSQLLocalDB") { & $exe create MSSQLLocalDB }
+          & $exe start MSSQLLocalDB
+          & $exe info MSSQLLocalDB
+
+      - name: Restore
+        run: dotnet restore CinemAPI.slnx
+
+      - name: Build
+        run: dotnet build CinemAPI.slnx --no-restore
+
+      - name: Tests (unitarios, integración con LocalDB y API)
+        run: dotnet test CinemAPI.slnx --no-build --logger "console;verbosity=normal"
+
+      - name: Format
+        run: dotnet format CinemAPI.slnx --verify-no-changes --no-restore

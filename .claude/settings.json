@@ -55,7 +55,9 @@
       "Edit(./brain/_fuentes/**)",
       "Write(./brain/_fuentes/**)",
       "Edit(./brain/05-catedra/catedra-frontend.md)",
-      "Write(./brain/05-catedra/catedra-frontend.md)"
+      "Write(./brain/05-catedra/catedra-frontend.md)",
+      "Edit(./brain/05-catedra/catedra-backend.md)",
+      "Write(./brain/05-catedra/catedra-backend.md)"
     ]
   },
   "hooks": {
@@ -67,6 +69,17 @@
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format.mjs\"",
             "timeout": 60
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.mjs\"",
+            "timeout": 30
           }
         ]
       }

@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router';
 import RouteErrorBoundary from '../common/RouteErrorBoundary';
 import { LoadingState } from '../common/LoadState';
 

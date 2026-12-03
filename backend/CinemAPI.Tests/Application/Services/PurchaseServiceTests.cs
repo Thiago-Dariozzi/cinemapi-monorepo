@@ -2,7 +2,6 @@ using Application.DTOs.Purchases;
 using Application.Services;
 using CinemAPI.Tests.Fakes;
 using Domain.Entities;
-using Domain.Exceptions;
 
 namespace CinemAPI.Tests.Application.Services;
 
@@ -48,7 +47,7 @@ public sealed class PurchaseServiceTests
     [Fact]
     public async Task Create_WithFreeSeatsAndNoFee_SavesThePurchaseWithItsTickets()
     {
-        var result = await _sut.CreateAsync(Request(_showtime, (1, 1), (1, 2), (2, 5)), Ct);
+        var result = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1), (1, 2), (2, 5)), Ct));
 
         Assert.Equal(1, _unitOfWork.SaveCount);
         var saved = Assert.Single(_purchases.Stored);
@@ -70,7 +69,7 @@ public sealed class PurchaseServiceTests
         var fee = new Fee { Id = Guid.NewGuid(), Name = "Servicio", Percentage = 10m, FixedAmount = 1.50m, IsCurrent = true };
         _fees.Seed(new Fee { Id = Guid.NewGuid(), Name = "Viejo", Percentage = 50m, IsCurrent = false }, fee);
 
-        var result = await _sut.CreateAsync(Request(showtime, (1, 1), (1, 2), (1, 3)), Ct);
+        var result = ResultAssert.Succeeds(await _sut.CreateAsync(Request(showtime, (1, 1), (1, 2), (1, 3)), Ct));
 
         // 3 × 10,50 = 31,50; 10 % = 3,15 + 1,50 fijo = 4,65.
         Assert.Equal((31.50m, 4.65m, 36.15m), (result.Subtotal, result.FeeAmount, result.Total));
@@ -87,7 +86,7 @@ public sealed class PurchaseServiceTests
         var showtime = SeedShowtime(Now.AddDays(3), price);
         _fees.Seed(new Fee { Id = Guid.NewGuid(), Name = "Cargo", Percentage = percentage, FixedAmount = fixedAmount, IsCurrent = true });
 
-        var result = await _sut.CreateAsync(Request(showtime, (1, 1)), Ct);
+        var result = ResultAssert.Succeeds(await _sut.CreateAsync(Request(showtime, (1, 1)), Ct));
 
         Assert.Equal(expectedFee, result.FeeAmount);
         Assert.Equal(price + expectedFee, result.Total);
@@ -96,51 +95,51 @@ public sealed class PurchaseServiceTests
     [Theory]
     [InlineData(0)]    // empieza justo ahora
     [InlineData(-30)]  // empezó hace media hora
-    public async Task Create_WhenTheShowtimeAlreadyStarted_Throws(int minutesFromNow)
+    public async Task Create_WhenTheShowtimeAlreadyStarted_Fails(int minutesFromNow)
     {
         var showtime = SeedShowtime(Now.AddMinutes(minutesFromNow), price: 10m);
 
-        var ex = await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.CreateAsync(Request(showtime, (1, 1)), Ct));
+        var error = ResultAssert.Fails(await _sut.CreateAsync(Request(showtime, (1, 1)), Ct), 400);
 
-        Assert.Contains("ya empezó", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("ya empezó", error, StringComparison.Ordinal);
         Assert.Empty(_purchases.Stored);
     }
 
     [Fact]
-    public async Task Create_WhenTheMovieIsNotShowing_Throws()
+    public async Task Create_WhenTheMovieIsNotShowing_Fails()
     {
         _movie.IsShowing = false;
 
-        var ex = await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
+        var error = ResultAssert.Fails(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct), 400);
 
-        Assert.Contains("no está en cartelera", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("no está en cartelera", error, StringComparison.Ordinal);
     }
 
     [Fact]
-    public async Task Create_WhenTheMovieWasDeleted_Throws()
+    public async Task Create_WhenTheMovieWasDeleted_Fails()
     {
         _movie.IsActive = false;
 
-        await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
+        ResultAssert.Fails(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct), 400);
     }
 
     [Fact]
-    public async Task Create_WhenTheShowtimeDoesNotExist_ThrowsInvalidReference()
+    public async Task Create_WhenTheShowtimeDoesNotExist_FailsInvalidReference()
     {
         var request = new CreatePurchaseRequest(Guid.NewGuid(), [new SeatRequest(1, 1)]);
 
-        await Assert.ThrowsAsync<InvalidReferenceException>(() => _sut.CreateAsync(request, Ct));
+        ResultAssert.Fails(await _sut.CreateAsync(request, Ct), 400);
     }
 
     [Fact]
-    public async Task Create_WhenASeatIsTaken_ThrowsConflictNamingTheSeats()
+    public async Task Create_WhenASeatIsTaken_FailsConflictNamingTheSeats()
     {
-        await _sut.CreateAsync(Request(_showtime, (2, 3), (2, 4)), Ct);
+        ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (2, 3), (2, 4)), Ct));
         _currentUser.As(_otherClient);
 
-        var ex = await Assert.ThrowsAsync<SeatConflictException>(() => _sut.CreateAsync(Request(_showtime, (2, 2), (2, 3), (2, 4)), Ct));
+        var error = ResultAssert.Fails(await _sut.CreateAsync(Request(_showtime, (2, 2), (2, 3), (2, 4)), Ct), 409);
 
-        Assert.Contains("B3, B4", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("B3, B4", error, StringComparison.Ordinal);
         Assert.Single(_purchases.Stored);
     }
 
@@ -148,9 +147,9 @@ public sealed class PurchaseServiceTests
     public async Task Create_TheSameSeatInAnotherShowtime_IsFree()
     {
         var other = SeedShowtime(Now.AddDays(2), price: 10m);
-        await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct);
+        ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
 
-        await _sut.CreateAsync(Request(other, (1, 1)), Ct);
+        ResultAssert.Succeeds(await _sut.CreateAsync(Request(other, (1, 1)), Ct));
 
         Assert.Equal(2, _purchases.Stored.Count);
     }
@@ -158,13 +157,13 @@ public sealed class PurchaseServiceTests
     [Theory]
     [InlineData(0)]
     [InlineData(11)]
-    public async Task Create_WithoutSeatsOrMoreThanTen_Throws(int count)
+    public async Task Create_WithoutSeatsOrMoreThanTen_Fails(int count)
     {
         var seats = Enumerable.Range(1, count).Select(n => (1 + (n - 1) / 8, 1 + (n - 1) % 8)).ToArray();
 
-        var ex = await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.CreateAsync(Request(_showtime, seats), Ct));
+        var error = ResultAssert.Fails(await _sut.CreateAsync(Request(_showtime, seats), Ct), 400);
 
-        Assert.Contains("entre 1 y 10", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("entre 1 y 10", error, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -172,49 +171,49 @@ public sealed class PurchaseServiceTests
     {
         var seats = Enumerable.Range(1, 10).Select(n => (1 + (n - 1) / 8, 1 + (n - 1) % 8)).ToArray();
 
-        var result = await _sut.CreateAsync(Request(_showtime, seats), Ct);
+        var result = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, seats), Ct));
 
         Assert.Equal(10, result.Tickets.Count);
     }
 
     // [Required] no valida los elementos de la lista: antes daba un 500.
     [Fact]
-    public async Task Create_WithANullSeat_Throws()
+    public async Task Create_WithANullSeat_Fails()
     {
         var request = new CreatePurchaseRequest(_showtime.Id, [new SeatRequest(1, 1), null!]);
 
-        await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.CreateAsync(request, Ct));
+        ResultAssert.Fails(await _sut.CreateAsync(request, Ct), 400);
         Assert.Empty(_purchases.Stored);
     }
 
     [Fact]
-    public async Task Create_WithARepeatedSeat_Throws()
+    public async Task Create_WithARepeatedSeat_Fails()
     {
-        var ex = await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.CreateAsync(Request(_showtime, (1, 1), (1, 1)), Ct));
+        var error = ResultAssert.Fails(await _sut.CreateAsync(Request(_showtime, (1, 1), (1, 1)), Ct), 400);
 
-        Assert.Contains("A1", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("A1", error, StringComparison.Ordinal);
     }
 
     [Theory]
     [InlineData(6, 1)] // la sala tiene filas A–E
     [InlineData(1, 9)] // y 8 butacas por fila
-    public async Task Create_WithASeatOutsideTheScreen_Throws(int row, int number)
+    public async Task Create_WithASeatOutsideTheScreen_Fails(int row, int number)
     {
-        var ex = await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.CreateAsync(Request(_showtime, (1, 1), (row, number)), Ct));
+        var error = ResultAssert.Fails(await _sut.CreateAsync(Request(_showtime, (1, 1), (row, number)), Ct), 400);
 
-        Assert.Contains("no tiene la butaca", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("no tiene la butaca", error, StringComparison.Ordinal);
         Assert.Empty(_purchases.Stored);
     }
 
     // Dos compras simultáneas pasan juntas la validación: el índice único de la base rechaza la segunda.
     [Fact]
-    public async Task Create_WhenTheDatabaseRejectsTheSeat_ThrowsSeatConflict()
+    public async Task Create_WhenTheDatabaseRejectsTheSeat_FailsSeatConflict()
     {
-        _unitOfWork.OnSave = () => throw new UniqueConstraintConflictException(new InvalidOperationException());
+        _unitOfWork.RejectByUniqueIndex = true;
 
-        var ex = await Assert.ThrowsAsync<SeatConflictException>(() => _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
+        var error = ResultAssert.Fails(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct), 409);
 
-        Assert.Contains("se acaba de vender", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("se acaba de vender", error, StringComparison.Ordinal);
     }
 
     [Theory]
@@ -223,20 +222,20 @@ public sealed class PurchaseServiceTests
     [InlineData(30, false)]
     public async Task Cancel_ByTheOwner_OnlyMoreThanTwoHoursBefore(int minutesBeforeStart, bool allowed)
     {
-        var purchase = await _sut.CreateAsync(Request(_showtime, (3, 3)), Ct);
+        var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (3, 3)), Ct));
         _clock.Now = _showtime.StartTime.AddMinutes(-minutesBeforeStart);
 
         if (allowed)
         {
-            var result = await _sut.CancelMineAsync(purchase.Id, Ct);
+            var result = ResultAssert.Succeeds(await _sut.CancelMineAsync(purchase.Id, Ct));
             Assert.Equal(PurchaseStatus.Cancelled, result.Status);
             Assert.Equal(_clock.Now, result.CancelledAt);
             Assert.False(result.CanCancel);
         }
         else
         {
-            var ex = await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.CancelMineAsync(purchase.Id, Ct));
-            Assert.Contains("2 horas", ex.Message, StringComparison.Ordinal);
+            var error = ResultAssert.Fails(await _sut.CancelMineAsync(purchase.Id, Ct), 400);
+            Assert.Contains("2 horas", error, StringComparison.Ordinal);
             Assert.Equal(PurchaseStatus.Confirmed, _purchases.Stored.Single().Status);
         }
     }
@@ -244,99 +243,99 @@ public sealed class PurchaseServiceTests
     [Fact]
     public async Task Cancel_FreesTheSeats()
     {
-        var purchase = await _sut.CreateAsync(Request(_showtime, (3, 3), (3, 4)), Ct);
+        var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (3, 3), (3, 4)), Ct));
 
-        await _sut.CancelMineAsync(purchase.Id, Ct);
+        ResultAssert.Succeeds(await _sut.CancelMineAsync(purchase.Id, Ct));
 
         Assert.All(_purchases.Stored.Single().Tickets, t => Assert.True(t.IsCancelled));
         Assert.Empty(await _tickets.GetTakenSeatsAsync(_showtime.Id, Ct));
         _currentUser.As(_otherClient);
-        await _sut.CreateAsync(Request(_showtime, (3, 3)), Ct);
+        ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (3, 3)), Ct));
     }
 
     [Fact]
-    public async Task Cancel_APurchaseOfAnotherClient_ThrowsForbidden()
+    public async Task Cancel_APurchaseOfAnotherClient_FailsForbidden()
     {
-        var purchase = await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct);
+        var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
         _currentUser.As(_otherClient);
 
-        await Assert.ThrowsAsync<ForbiddenException>(() => _sut.CancelMineAsync(purchase.Id, Ct));
+        ResultAssert.Fails(await _sut.CancelMineAsync(purchase.Id, Ct), 403);
         Assert.Equal(PurchaseStatus.Confirmed, _purchases.Stored.Single().Status);
     }
 
     [Fact]
     public async Task Cancel_ByStaff_WorksEvenAfterTheShowtimeStarted()
     {
-        var purchase = await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct);
+        var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
         _clock.Now = _showtime.StartTime.AddMinutes(10);
         _currentUser.As(_admin);
 
-        var result = await _sut.CancelAnyAsync(purchase.Id, Ct);
+        var result = ResultAssert.Succeeds(await _sut.CancelAnyAsync(purchase.Id, Ct));
 
         Assert.Equal(PurchaseStatus.Cancelled, result.Status);
     }
 
     [Fact]
-    public async Task CancelMine_OnAnotherClientsCancelledPurchase_ThrowsForbidden_NotConflict()
+    public async Task CancelMine_OnAnotherClientsCancelledPurchase_FailsForbidden_NotConflict()
     {
-        var purchase = await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct);
-        await _sut.CancelMineAsync(purchase.Id, Ct);
+        var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
+        ResultAssert.Succeeds(await _sut.CancelMineAsync(purchase.Id, Ct));
         _currentUser.As(_otherClient);
 
-        await Assert.ThrowsAsync<ForbiddenException>(() => _sut.CancelMineAsync(purchase.Id, Ct));
+        ResultAssert.Fails(await _sut.CancelMineAsync(purchase.Id, Ct), 403);
     }
 
     [Fact]
-    public async Task CancelAny_ByAClient_ThrowsForbidden_EvenForTheirOwnPurchase()
+    public async Task CancelAny_ByAClient_FailsForbidden_EvenForTheirOwnPurchase()
     {
-        var purchase = await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct);
+        var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
 
-        await Assert.ThrowsAsync<ForbiddenException>(() => _sut.CancelAnyAsync(purchase.Id, Ct));
+        ResultAssert.Fails(await _sut.CancelAnyAsync(purchase.Id, Ct), 403);
         Assert.Equal(PurchaseStatus.Confirmed, _purchases.Stored.Single().Status);
     }
 
     [Fact]
-    public async Task CancelMine_ByStaff_ThrowsForbidden_ForAPurchaseOfAClient()
+    public async Task CancelMine_ByStaff_FailsForbidden_ForAPurchaseOfAClient()
     {
-        var purchase = await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct);
+        var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
         _currentUser.As(_admin);
 
-        await Assert.ThrowsAsync<ForbiddenException>(() => _sut.CancelMineAsync(purchase.Id, Ct));
+        ResultAssert.Fails(await _sut.CancelMineAsync(purchase.Id, Ct), 403);
     }
 
     [Fact]
-    public async Task Cancel_Twice_ThrowsConflict()
+    public async Task Cancel_Twice_FailsConflict()
     {
-        var purchase = await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct);
-        await _sut.CancelMineAsync(purchase.Id, Ct);
+        var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
+        ResultAssert.Succeeds(await _sut.CancelMineAsync(purchase.Id, Ct));
 
-        await Assert.ThrowsAsync<PurchaseConflictException>(() => _sut.CancelMineAsync(purchase.Id, Ct));
+        ResultAssert.Fails(await _sut.CancelMineAsync(purchase.Id, Ct), 409);
     }
 
     [Fact]
-    public async Task Cancel_WhenThePurchaseDoesNotExist_ThrowsNotFound()
+    public async Task Cancel_WhenThePurchaseDoesNotExist_FailsNotFound()
     {
-        await Assert.ThrowsAsync<NotFoundException>(() => _sut.CancelMineAsync(Guid.NewGuid(), Ct));
+        ResultAssert.Fails(await _sut.CancelMineAsync(Guid.NewGuid(), Ct), 404);
     }
 
     [Fact]
-    public async Task GetById_OfAnotherClient_ThrowsForbidden_ButStaffCanSeeIt()
+    public async Task GetById_OfAnotherClient_FailsForbidden_ButStaffCanSeeIt()
     {
-        var purchase = await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct);
+        var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
 
         _currentUser.As(_otherClient);
-        await Assert.ThrowsAsync<ForbiddenException>(() => _sut.GetByIdAsync(purchase.Id, Ct));
+        ResultAssert.Fails(await _sut.GetByIdAsync(purchase.Id, Ct), 403);
 
         _currentUser.As(_admin);
-        Assert.Equal(purchase.Id, (await _sut.GetByIdAsync(purchase.Id, Ct)).Id);
+        Assert.Equal(purchase.Id, (ResultAssert.Succeeds(await _sut.GetByIdAsync(purchase.Id, Ct))).Id);
     }
 
     [Fact]
     public async Task GetMine_ReturnsOnlyThePurchasesOfTheTokenUser()
     {
-        var mine = await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct);
+        var mine = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
         _currentUser.As(_otherClient);
-        await _sut.CreateAsync(Request(_showtime, (1, 2)), Ct);
+        ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 2)), Ct));
         _currentUser.As(_client);
 
         var result = await _sut.GetMineAsync(Ct);
@@ -346,12 +345,11 @@ public sealed class PurchaseServiceTests
 
     // Antes respondía 500: el filtro pide el día siguiente y 31/12/9999 no lo tiene.
     [Fact]
-    public async Task Search_UpToTheLastRepresentableDay_ThrowsBusinessRuleException()
+    public async Task Search_UpToTheLastRepresentableDay_ReturnsBadRequest()
     {
         _currentUser.As(_admin);
 
-        await Assert.ThrowsAsync<BusinessRuleException>(
-            () => _sut.SearchAsync(new(null, null, null, DateOnly.MaxValue, null), Ct));
+        ResultAssert.Fails(await _sut.SearchAsync(new(null, null, null, DateOnly.MaxValue, null), Ct), 400);
     }
 
     [Fact]
@@ -360,33 +358,33 @@ public sealed class PurchaseServiceTests
         var otherMovie = new Movie { Id = Guid.NewGuid(), Title = "Otra", DurationMinutes = 90, IsShowing = true };
         _movies.Seed(otherMovie);
         var otherShowtime = SeedShowtime(Now.AddDays(1).AddHours(4), price: 8m, otherMovie);
-        var first = await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct);
+        var first = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
         _clock.Now = Now.AddDays(-3);
-        var older = await _sut.CreateAsync(Request(_showtime, (1, 2)), Ct);
-        var cancelled = await _sut.CreateAsync(Request(otherShowtime, (1, 1)), Ct);
-        await _sut.CancelMineAsync(cancelled.Id, Ct);
+        var older = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 2)), Ct));
+        var cancelled = ResultAssert.Succeeds(await _sut.CreateAsync(Request(otherShowtime, (1, 1)), Ct));
+        ResultAssert.Succeeds(await _sut.CancelMineAsync(cancelled.Id, Ct));
         _currentUser.As(_admin);
 
-        Assert.Equal([first.Id, older.Id], Ids(await _sut.SearchAsync(new(_movie.Id, null, null, null, null), Ct)));
-        Assert.Equal([cancelled.Id], Ids(await _sut.SearchAsync(new(null, otherShowtime.Id, null, null, null), Ct)));
-        Assert.Equal([first.Id], Ids(await _sut.SearchAsync(new(null, null, DateOnly.FromDateTime(Now), DateOnly.FromDateTime(Now), null), Ct)));
-        Assert.Equal([cancelled.Id], Ids(await _sut.SearchAsync(new(null, null, null, null, PurchaseStatus.Cancelled), Ct)));
+        Assert.Equal([first.Id, older.Id], Ids(ResultAssert.Succeeds(await _sut.SearchAsync(new(_movie.Id, null, null, null, null), Ct))));
+        Assert.Equal([cancelled.Id], Ids(ResultAssert.Succeeds(await _sut.SearchAsync(new(null, otherShowtime.Id, null, null, null), Ct))));
+        Assert.Equal([first.Id], Ids(ResultAssert.Succeeds(await _sut.SearchAsync(new(null, null, DateOnly.FromDateTime(Now), DateOnly.FromDateTime(Now), null), Ct))));
+        Assert.Equal([cancelled.Id], Ids(ResultAssert.Succeeds(await _sut.SearchAsync(new(null, null, null, null, PurchaseStatus.Cancelled), Ct))));
     }
 
     [Theory]
     [InlineData("Pagada")]
     [InlineData("confirmed")]
-    public async Task Search_WithAnUnknownStatus_Throws(string status)
+    public async Task Search_WithAnUnknownStatus_Fails(string status)
     {
-        await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.SearchAsync(new(null, null, null, null, status), Ct));
+        ResultAssert.Fails(await _sut.SearchAsync(new(null, null, null, null, status), Ct), 400);
     }
 
     [Fact]
-    public async Task Search_WithFromAfterTo_Throws()
+    public async Task Search_WithFromAfterTo_Fails()
     {
         var day = DateOnly.FromDateTime(Now);
 
-        await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.SearchAsync(new(null, null, day, day.AddDays(-1), null), Ct));
+        ResultAssert.Fails(await _sut.SearchAsync(new(null, null, day, day.AddDays(-1), null), Ct), 400);
     }
 
     private static List<Guid> Ids(IEnumerable<PurchaseResponse> purchases) => purchases.Select(p => p.Id).ToList();

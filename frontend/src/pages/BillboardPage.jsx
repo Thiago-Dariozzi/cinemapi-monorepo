@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useCallback } from 'react';
+import { useSearchParams } from 'react-router';
 import { getActiveMovies } from '../api/movieApi';
 import { getAllGenres } from '../api/genreApi';
 import { useAsyncData } from '../hooks/useAsyncData';
@@ -9,15 +9,13 @@ import PosterCard from '../components/Billboard/PosterCard';
 import { EmptyState, ErrorState, LoadingState } from '../components/common/LoadState';
 
 const DAYS_AHEAD = 7;
-const GUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const BillboardPage = () => {
     const [params, setParams] = useSearchParams();
-    const [today] = useState(() => new Date());
+    const today = new Date();
     const dateKeys = nextDateKeys(DAYS_AHEAD, today);
-    const genreParam = params.get('genero') ?? "";
     const dateParam = params.get('fecha') ?? "";
-    const genreId = GUID_PATTERN.test(genreParam) ? genreParam : "";
+    const genreId = params.get('genero') ?? "";
     const date = isDateKey(dateParam) && dateKeys.includes(dateParam) ? dateParam : "";
 
     const fetchMovies = useCallback(() => getActiveMovies({ genreId, date }), [genreId, date]);

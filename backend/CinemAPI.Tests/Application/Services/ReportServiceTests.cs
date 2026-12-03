@@ -1,7 +1,6 @@
 using Application.DTOs.Reports;
 using Application.Services;
 using CinemAPI.Tests.Fakes;
-using Domain.Exceptions;
 using Domain.Models;
 
 namespace CinemAPI.Tests.Application.Services;
@@ -24,7 +23,7 @@ public sealed class ReportServiceTests
         _reports.Sales.Add(new MovieSalesStat(bigger, "Grande", Purchases: 3, TicketsSold: 5, Subtotal: 50m, FeeAmount: 4.5m, Total: 54.5m));
         _reports.CancelledTickets = 7;
 
-        var report = await _sut.GetSalesAsync(new SalesReportRequest(new DateOnly(2026, 10, 1), new DateOnly(2026, 10, 31)), Ct);
+        var report = ResultAssert.Succeeds(await _sut.GetSalesAsync(new SalesReportRequest(new DateOnly(2026, 10, 1), new DateOnly(2026, 10, 31)), Ct));
 
         Assert.Equal((4, 7, 7, 70m, 6.5m, 76.5m),
             (report.Purchases, report.TicketsSold, report.TicketsCancelled, report.TicketRevenue, report.FeesCollected, report.TotalRevenue));
@@ -36,7 +35,7 @@ public sealed class ReportServiceTests
     [Fact]
     public async Task Sales_AsksTheDatabaseForWholeDays_BothIncluded()
     {
-        await _sut.GetSalesAsync(new SalesReportRequest(new DateOnly(2026, 10, 1), new DateOnly(2026, 10, 1)), Ct);
+        ResultAssert.Succeeds(await _sut.GetSalesAsync(new SalesReportRequest(new DateOnly(2026, 10, 1), new DateOnly(2026, 10, 1)), Ct));
 
         Assert.Equal((new DateTime(2026, 10, 1), new DateTime(2026, 10, 2)), _reports.LastPeriod);
     }
@@ -44,7 +43,7 @@ public sealed class ReportServiceTests
     [Fact]
     public async Task Sales_AllowsUpTo366DaysCountingBoth()
     {
-        await _sut.GetSalesAsync(new SalesReportRequest(new DateOnly(2025, 10, 1), new DateOnly(2026, 10, 1)), Ct);
+        ResultAssert.Succeeds(await _sut.GetSalesAsync(new SalesReportRequest(new DateOnly(2025, 10, 1), new DateOnly(2026, 10, 1)), Ct));
 
         Assert.NotNull(_reports.LastPeriod);
     }
@@ -52,7 +51,7 @@ public sealed class ReportServiceTests
     [Fact]
     public async Task Sales_WithoutSales_ReturnsZeros()
     {
-        var report = await _sut.GetSalesAsync(new SalesReportRequest(new DateOnly(2026, 10, 1), new DateOnly(2026, 10, 7)), Ct);
+        var report = ResultAssert.Succeeds(await _sut.GetSalesAsync(new SalesReportRequest(new DateOnly(2026, 10, 1), new DateOnly(2026, 10, 7)), Ct));
 
         Assert.Equal((0, 0, 0m), (report.TicketsSold, report.Purchases, report.TotalRevenue));
         Assert.Empty(report.ByMovie);
@@ -61,10 +60,9 @@ public sealed class ReportServiceTests
     [Theory]
     [InlineData("2026-10-10", "2026-10-09")]  // desde después de hasta
     [InlineData("2025-09-30", "2026-10-01")]  // 367 días contando los dos
-    public async Task Sales_WithAnInvalidRange_ThrowsBusinessRuleException(string from, string to)
+    public async Task Sales_WithAnInvalidRange_ReturnsBadRequest(string from, string to)
     {
-        await Assert.ThrowsAsync<BusinessRuleException>(
-            () => _sut.GetSalesAsync(new SalesReportRequest(DateOnly.Parse(from, System.Globalization.CultureInfo.InvariantCulture), DateOnly.Parse(to, System.Globalization.CultureInfo.InvariantCulture)), Ct));
+        ResultAssert.Fails(await _sut.GetSalesAsync(new SalesReportRequest(DateOnly.Parse(from, System.Globalization.CultureInfo.InvariantCulture), DateOnly.Parse(to, System.Globalization.CultureInfo.InvariantCulture)), Ct), 400);
         Assert.Null(_reports.LastPeriod);
     }
 
@@ -76,7 +74,7 @@ public sealed class ReportServiceTests
         _reports.Seats.Add(Seats(capacity: 30, sold: 10));  // 33,333… → 33,3
         _reports.Seats.Add(Seats(capacity: 0, sold: 0));    // sin butacas: 0 %, no división por cero
 
-        var report = await _sut.GetOccupancyAsync(new OccupancyReportRequest(date), Ct);
+        var report = ResultAssert.Succeeds(await _sut.GetOccupancyAsync(new OccupancyReportRequest(date), Ct));
 
         Assert.Equal([25m, 33.3m, 0m], report.Showtimes.Select(s => s.OccupancyPercentage));
         // 35 de 130 butacas, no el promedio de los porcentajes.
@@ -85,17 +83,16 @@ public sealed class ReportServiceTests
     }
 
     [Fact]
-    public async Task TheLastRepresentableDay_ThrowsBusinessRuleException_InsteadOfOverflowing()
+    public async Task TheLastRepresentableDay_ReturnsBadRequest_InsteadOfOverflowing()
     {
-        await Assert.ThrowsAsync<BusinessRuleException>(() => _sut.GetOccupancyAsync(new OccupancyReportRequest(DateOnly.MaxValue), Ct));
-        await Assert.ThrowsAsync<BusinessRuleException>(
-            () => _sut.GetSalesAsync(new SalesReportRequest(DateOnly.MaxValue.AddDays(-3), DateOnly.MaxValue), Ct));
+        ResultAssert.Fails(await _sut.GetOccupancyAsync(new OccupancyReportRequest(DateOnly.MaxValue), Ct), 400);
+        ResultAssert.Fails(await _sut.GetSalesAsync(new SalesReportRequest(DateOnly.MaxValue.AddDays(-3), DateOnly.MaxValue), Ct), 400);
     }
 
     [Fact]
     public async Task Occupancy_OfADayWithoutShowtimes_IsZero()
     {
-        var report = await _sut.GetOccupancyAsync(new OccupancyReportRequest(new DateOnly(2026, 10, 27)), Ct);
+        var report = ResultAssert.Succeeds(await _sut.GetOccupancyAsync(new OccupancyReportRequest(new DateOnly(2026, 10, 27)), Ct));
 
         Assert.Equal((0, 0, 0m), (report.TotalSeats, report.SoldSeats, report.OccupancyPercentage));
         Assert.Empty(report.Showtimes);

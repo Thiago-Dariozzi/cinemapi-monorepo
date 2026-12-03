@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router';
 import { getSeatMap } from '../api/showtimeApi';
 import { getCurrentFee } from '../api/feeApi';
 import { createPurchase } from '../api/purchaseApi';

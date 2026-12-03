@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Cómo funciona brain/ (vault de Obsidian), cómo lo carga la IA y cómo se mantiene vivo.
-actualizado: 2026-11-30
+actualizado: 2026-12-01
 ---
 
 # Segundo cerebro
@@ -11,10 +11,13 @@ El modelo es el de VeladaPass (ver `_fuentes/veladapass-como-se-da-contexto.md`)
 ## Cadena de carga
 
 ```
-CLAUDE.md (@AGENTS.md) ──► AGENTS.md ──► brain/README.md ──► pasos 1–5 (visión, glosario, decisiones, preguntas, cómo trabajar)
-                                                         └─► paso 6: tarea + 05-catedra + arquitectura
+Claude Code carga solo:   CLAUDE.md (@AGENTS.md) ──► AGENTS.md
+Hook SessionStart:        orden de lectura y prioridad (README) + decisiones + preguntas abiertas + tareas activas (< 9.000 caracteres)
+Skill /tarea <ID>:        visión + glosario + cómo trabajar + tarea + dependencias + lo que cita (05-catedra, ADR) + arquitectura según sus archivos
 backend/CLAUDE.md, frontend/CLAUDE.md, mobile/AGENTS.md ──► apuntan a AGENTS.md y a su nota de arquitectura
 ```
+
+Las dos primeras líneas entran solas en cada sesión; la tercera, al tomar una tarea. Así el contexto no depende de que el agente siga los links ([[0024-contexto-de-sesion-con-hook-y-skill-tarea]]).
 
 No hay instrucciones duplicadas: los `CLAUDE.md` de cada carpeta solo dicen qué leer y cuál es su Definition of Done.
 

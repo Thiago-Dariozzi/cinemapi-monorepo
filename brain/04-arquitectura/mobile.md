@@ -29,6 +29,7 @@ Todas las rutas de esta nota son relativas a `mobile/` (antes se llamaba `Cinema
 | Navegación | **React Navigation** (`@react-navigation/native` + `@react-navigation/bottom-tabs`), con `createBottomTabNavigator` **fuera** del componente e íconos con `tabBarIcon` (Ionicons). **No** Expo Router ([[0021-mobile-react-navigation]]) |
 | UI | `react-native-paper` (Card, TextInput) e íconos de `@expo/vector-icons` |
 | Estructura | `screens/` para las pantallas, componentes separados como en la web |
+| Pantallas | Tres pestañas: **Cartelera**, **Mis entradas** y **Perfil**, como el ejemplo de la cátedra (P-06, decidido el 2026-12-01; [[MOB-02]]) |
 | API | La URL va por configuración, no escrita en el código. El login real usa `POST /api/auth/login` ([[contrato-api]]) |
 
 ## Al instalar dependencias

@@ -21,7 +21,7 @@ description: Cómo escribir y organizar tests en CinemAPI (xUnit, servicios con 
 
 ## Convenciones
 
-- Nombre: `Metodo_Escenario_ResultadoEsperado` → `CreateAsync_WhenShowtimeOverlapsExisting_ThrowsShowtimeConflictException`.
+- Nombre: `Metodo_Escenario_ResultadoEsperado` → `CreateAsync_WhenShowtimeOverlapsExisting_ReturnsConflict`.
 - Estructura Arrange / Act / Assert, un comportamiento por test.
 - `[Theory]` + `[InlineData]` para casos de borde (tocarse justo en el borde NO es solapamiento).
 - Fechas fijas con `FakeTimeProvider` (`Microsoft.Extensions.TimeProvider.Testing`) o `DateTime` literales; nunca `DateTime.Now`.
@@ -44,15 +44,15 @@ public sealed class ShowtimeServiceTests
         // Arrange: función existente 20:00; ambas películas de 120 min
         ...
         // Act
-        var act = () => _sut.CreateAsync(request, CancellationToken.None);
-        // Assert
+        var result = await _sut.CreateAsync(request, CancellationToken.None);
+        // Assert: ResultAssert comprueba el estado y devuelve el mensaje (ADR-0029, sin excepciones propias)
         if (shouldConflict)
         {
-            await Assert.ThrowsAsync<ShowtimeConflictException>(act);
+            ResultAssert.Fails(result, 409);
         }
         else
         {
-            await act();
+            ResultAssert.Succeeds(result);
         }
     }
 }

@@ -34,6 +34,10 @@ Qué hay que hacer y por qué (qué regla de la cátedra o ADR lo pide).
 
 - [[EPI-00]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: "Notas leídas", "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

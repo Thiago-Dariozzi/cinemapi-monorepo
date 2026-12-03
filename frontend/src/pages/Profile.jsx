@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import EntityForm from '../components/common/EntityForm';
+import EntityForm from '../components/ui/entityForm/EntityForm';
 import { changePassword, updateProfile } from '../api/authApi';
 import { changePasswordFields, profileFields } from '../auth/authFields';
 import { ROLE_LABELS } from '../auth/roles';

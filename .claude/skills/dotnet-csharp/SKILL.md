@@ -46,7 +46,7 @@ public async Task<IReadOnlyList<ShowtimeResponse>> GetAllAsync(CancellationToken
 
 - `Nullable` está activado: respetar las advertencias, no silenciarlas.
 - No usar `!` (null-forgiving) salvo con un comentario que explique por qué es seguro (ej. hoy `created!.Id` en `UserController` es innecesario si `Add` no devuelve nullable).
-- Métodos que pueden no encontrar algo: `Task<T?>` en repositorio; en servicio, convertir a `NotFoundException`.
+- Métodos que pueden no encontrar algo: `Task<T?>` en repositorio; en servicio, devolver `ServiceResult.NotFound(...)`.
 - `string.Empty` para defaults de strings requeridos; `string?` solo si de verdad es opcional (ej. `Synopsis`).
 
 ## Colecciones y LINQ
@@ -63,9 +63,9 @@ public async Task<IReadOnlyList<ShowtimeResponse>> GetAllAsync(CancellationToken
 
 ## Excepciones
 
-- Excepciones de dominio para reglas de negocio, heredando de una base `DomainException`; una por concepto (`ShowtimeConflictException`, `GenreConflictException`, `NotFoundException`).
-- No capturar `Exception` genérica para "seguir de largo". No usar excepciones para control de flujo normal.
-- No tirar `ShowtimeConflictException` cuando el problema es otro (ej. "película no encontrada" es `NotFoundException`, no conflicto).
+- Errores de negocio sin excepciones propias (ADR-0029): el servicio devuelve `ServiceResult` / `ServiceResult<T>` (`NotFound` 404, `Conflict` 409, `BadRequest` / `InvalidReference` 400, `Forbidden` 403, `Unauthorized` 401) y el controller responde `Problem(detail: result.Error, statusCode: result.Status)`.
+- Usar el código que corresponde: "película no encontrada" en el body es `InvalidReference` (400), no conflicto; "no existe" en la ruta es `NotFound` (404).
+- No capturar `Exception` genérica para "seguir de largo". Las excepciones quedan para errores de programación (terminan en 500).
 - Mensajes en español, claros para el usuario final, sin datos sensibles.
 
 ## Inyección de dependencias
@@ -84,7 +84,7 @@ public async Task<IReadOnlyList<ShowtimeResponse>> GetAllAsync(CancellationToken
 ## Logging
 
 - Inyectar `ILogger<T>`; plantillas estructuradas, no interpolación: `logger.LogWarning("Showtime {ShowtimeId} overlaps", id)`.
-- Loguear errores inesperados una sola vez (en el `GlobalExceptionHandler`), no en cada capa.
+- Loguear errores inesperados una sola vez (lo hace `UseExceptionHandler`), no en cada capa.
 - Nunca loguear contraseñas ni datos personales completos.
 
 ## Controllers (ASP.NET Core)

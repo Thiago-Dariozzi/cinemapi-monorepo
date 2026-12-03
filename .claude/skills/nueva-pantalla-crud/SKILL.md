@@ -29,7 +29,7 @@ Reglas: skill `react-catedra`, `brain/05-catedra/catedra-frontend.md` y `brain/0
 5. **UI**: react-bootstrap y utilidades; nada de `style={{...}}`; CSS propio solo si no hay alternativa.
 6. **Tests**: validaciones de los campos y alta y baja del dashboard con funciones falsas (skill `testing-react`).
 7. **Verificar**: `npm run lint`, `npm run build` y `npm run test` desde `frontend/`, y la ruta probada a mano.
-8. **Cerrar la tarea** según `brain/como-trabajar.md`.
+8. **Cerrar la tarea** según `brain/como-trabajar.md`, con "Ya verificado" y "Revisión rápida" en el PR y en la tarea (`brain/como-revisar.md`), y la revisión rápida mostrada en el chat antes del merge (ADR-0023).
 
 ## Reporte
 

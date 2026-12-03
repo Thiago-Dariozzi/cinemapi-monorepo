@@ -1,6 +1,5 @@
-import { useState } from 'react';
-import { Link, Navigate, useLocation } from 'react-router-dom';
-import EntityForm from '../components/common/EntityForm';
+import { Link, Navigate, useLocation } from 'react-router';
+import EntityForm from '../components/ui/entityForm/EntityForm';
 import { useSession } from '../hooks/useSession';
 import { loginFields } from './authFields';
 import { pathAfterLogin } from './roles';
@@ -11,7 +10,7 @@ const initialForm = { email: "", password: "" };
 const Login = () => {
     const session = useSession();
     const location = useLocation();
-    const [showExpiredNotice] = useState(isSessionExpiredNotice);
+    const showExpiredNotice = isSessionExpiredNotice();
 
     if (session) return <Navigate to={pathAfterLogin(session.role, location.state?.from)} replace />;
 

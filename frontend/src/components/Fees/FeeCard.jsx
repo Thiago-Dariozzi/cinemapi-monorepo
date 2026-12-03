@@ -1,4 +1,4 @@
-import EntityCard from '../common/EntityCard';
+import EntityCard from '../ui/entityCard/EntityCard';
 import { feeFields, feeConfirmDeleteMessage, renderFeeView } from './feeFields';
 
 const FeeCard = ({ id, name, percentage, fixedAmount, isCurrent, onDelete, onEdit }) => (

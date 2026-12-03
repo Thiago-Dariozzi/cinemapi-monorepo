@@ -1,32 +1,36 @@
 using Application.DTOs.Reports;
 using Application.Interfaces;
-using Domain.Exceptions;
 using Domain.Interfaces;
 
 namespace Application.Services;
 
-// Reportes del staff. Las sumas y los conteos los hace la base (IReportRepository); acá solo se arman los
-// totales con las filas ya agrupadas (una por película o por función) y se calculan los porcentajes.
+// Staff reports. The database does the sums and counts (IReportRepository); here the totals are built from
+// the already grouped rows (one per movie or per showtime) and the percentages are calculated.
 public sealed class ReportService(IReportRepository reportRepository) : IReportService
 {
-    // Un rango más largo sigue funcionando, pero deja de ser un reporte útil y pesa en la base.
+    // A longer range would still work, but it stops being a useful report and loads the database.
     public const int MaxSalesRangeDays = 366;
 
-    public async Task<SalesReportResponse> GetSalesAsync(SalesReportRequest request, CancellationToken ct)
+    public async Task<ServiceResult<SalesReportResponse>> GetSalesAsync(SalesReportRequest request, CancellationToken ct)
     {
         var from = request.From.GetValueOrDefault();
-        var to = DateRules.EnsureHasNextDay(request.To.GetValueOrDefault());
+        var to = request.To.GetValueOrDefault();
+        if (!DateRules.HasNextDay(to))
+        {
+            return ServiceResult.BadRequest(DateRules.OutOfRangeMessage);
+        }
+
         if (from > to)
         {
-            throw new BusinessRuleException("La fecha 'desde' no puede ser posterior a la fecha 'hasta'.");
+            return ServiceResult.BadRequest("La fecha 'desde' no puede ser posterior a la fecha 'hasta'.");
         }
 
         if (to.DayNumber - from.DayNumber >= MaxSalesRangeDays)
         {
-            throw new BusinessRuleException($"El rango del reporte no puede superar los {MaxSalesRangeDays} días.");
+            return ServiceResult.BadRequest($"El rango del reporte no puede superar los {MaxSalesRangeDays} días.");
         }
 
-        // Días completos: [from 00:00, to + 1 día 00:00).
+        // Whole days: [from 00:00, to + 1 day 00:00).
         var start = from.ToDateTime(TimeOnly.MinValue);
         var end = to.AddDays(1).ToDateTime(TimeOnly.MinValue);
         var byMovie = (await reportRepository.GetSalesByMovieAsync(start, end, ct))
@@ -48,11 +52,16 @@ public sealed class ReportService(IReportRepository reportRepository) : IReportS
             byMovie);
     }
 
-    // La capacidad es la de la sala hoy: si se achicó después de una función pasada, su porcentaje puede
-    // pasar el 100 % (se informa tal cual, no se recorta).
-    public async Task<OccupancyReportResponse> GetOccupancyAsync(OccupancyReportRequest request, CancellationToken ct)
+    // Capacity is the screen's current one: if it shrank after a past showtime, its percentage can go over
+    // 100 % (reported as is, not capped).
+    public async Task<ServiceResult<OccupancyReportResponse>> GetOccupancyAsync(OccupancyReportRequest request, CancellationToken ct)
     {
-        var date = DateRules.EnsureHasNextDay(request.Date.GetValueOrDefault());
+        var date = request.Date.GetValueOrDefault();
+        if (!DateRules.HasNextDay(date))
+        {
+            return ServiceResult.BadRequest(DateRules.OutOfRangeMessage);
+        }
+
         var start = date.ToDateTime(TimeOnly.MinValue);
         var showtimes = (await reportRepository.GetShowtimeSeatsAsync(start, start.AddDays(1), ct))
             .Select(s => new ShowtimeOccupancyResponse(

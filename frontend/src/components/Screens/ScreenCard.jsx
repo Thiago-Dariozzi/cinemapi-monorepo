@@ -1,4 +1,4 @@
-import EntityCard from '../common/EntityCard';
+import EntityCard from '../ui/entityCard/EntityCard';
 import { screenFields, screenConfirmDeleteMessage, renderScreenView } from './screenFields';
 
 const ScreenCard = ({ id, name, rows, seatsPerRow, isActive, onDelete, onEdit }) => (

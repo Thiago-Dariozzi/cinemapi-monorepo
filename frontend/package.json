@@ -18,7 +18,8 @@
     "react-bootstrap": "^2.10.10",
     "react-datepicker": "^9.1.0",
     "react-dom": "^19.2.7",
-    "react-router-dom": "^7.18.2"
+    "react-router": "^7.18.7",
+    "react-toastify": "^11.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

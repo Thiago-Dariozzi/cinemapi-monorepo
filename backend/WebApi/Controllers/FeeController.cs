@@ -6,14 +6,13 @@ using WebApi.Security;
 
 namespace WebApi.Controllers;
 
-// [Authorize] de clase: el cargo vigente lo ve cualquier usuario logueado. El ABM es solo del SuperAdmin.
+// Class-level [Authorize]: any signed-in user sees the current fee. The CRUD is SuperAdmin only.
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
 public sealed class FeeController(IFeeService feeService) : ControllerBase
 {
-    // El cargo que se va a sumar a una compra nueva (el cliente lo ve antes de confirmar).
-    // 204 si no hay ninguno vigente.
+    // The fee a new purchase will add (the client sees it before confirming). 204 if none is current.
     [HttpGet("current")]
     [ProducesResponseType<FeeResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
@@ -35,10 +34,13 @@ public sealed class FeeController(IFeeService feeService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
-    public async Task<ActionResult<FeeResponse>> GetFee(Guid id, CancellationToken ct) =>
-        Ok(await feeService.GetByIdAsync(id, ct));
+    public async Task<ActionResult<FeeResponse>> GetFee(Guid id, CancellationToken ct)
+    {
+        var result = await feeService.GetByIdAsync(id, ct);
+        return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
+    }
 
-    // isCurrent = true lo deja vigente y desmarca al anterior.
+    // isCurrent = true makes it the current fee and unmarks the previous one.
     [HttpPost]
     [Authorize(Policy = Policies.SuperAdminOnly)]
     [ProducesResponseType<FeeResponse>(StatusCodes.Status201Created)]
@@ -48,8 +50,10 @@ public sealed class FeeController(IFeeService feeService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<FeeResponse>> CreateFee(CreateFeeRequest request, CancellationToken ct)
     {
-        var created = await feeService.CreateAsync(request, ct);
-        return CreatedAtAction(nameof(GetFee), new { id = created.Id }, created);
+        var result = await feeService.CreateAsync(request, ct);
+        return result.Value is { } created
+            ? CreatedAtAction(nameof(GetFee), new { id = created.Id }, created)
+            : Problem(detail: result.Error, statusCode: result.Status);
     }
 
     [HttpPut("{id:guid}")]
@@ -62,8 +66,8 @@ public sealed class FeeController(IFeeService feeService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> UpdateFee(Guid id, UpdateFeeRequest request, CancellationToken ct)
     {
-        await feeService.UpdateAsync(id, request, ct);
-        return NoContent();
+        var result = await feeService.UpdateAsync(id, request, ct);
+        return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 
     [HttpDelete("{id:guid}")]
@@ -74,7 +78,7 @@ public sealed class FeeController(IFeeService feeService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> DeleteFee(Guid id, CancellationToken ct)
     {
-        await feeService.DeleteAsync(id, ct);
-        return NoContent();
+        var result = await feeService.DeleteAsync(id, ct);
+        return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 }

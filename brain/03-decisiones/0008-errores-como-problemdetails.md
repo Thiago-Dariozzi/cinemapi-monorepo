@@ -1,12 +1,12 @@
 ---
 tipo: adr
 id: "0008"
-estado: aceptada
+estado: reemplazada
 area: stack
 fecha: 2026-10-26
 reemplaza:
-reemplazada_por:
-actualizado: 2026-11-30
+reemplazada_por: "0029"
+actualizado: 2026-12-02
 ---
 
 # ADR-0008 — Errores de la API como ProblemDetails

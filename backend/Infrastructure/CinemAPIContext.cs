@@ -1,6 +1,5 @@
 using Application.Interfaces;
 using Domain.Entities;
-using Domain.Exceptions;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
@@ -23,25 +22,30 @@ public sealed class CinemAPIContext(DbContextOptions<CinemAPIContext> options) :
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(CinemAPIContext).Assembly);
     }
 
-    // 2601/2627: violación de índice único o de UNIQUE. Application no conoce EF ni SQL Server,
-    // así que se traduce acá a una excepción de dominio.
-    public override async Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+    // 2601/2627: unique index or UNIQUE constraint violation.
+    public async Task<bool> TrySaveChangesAsync(CancellationToken cancellationToken)
     {
         try
         {
-            return await base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+            await SaveChangesAsync(cancellationToken);
+            return true;
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
         {
-            throw new UniqueConstraintConflictException(ex);
+            return false;
         }
     }
 
-    // Si work falla, el Dispose sin Commit deshace lo que ya se había guardado.
-    public async Task ExecuteInTransactionAsync(Func<CancellationToken, Task> work, CancellationToken cancellationToken)
+    // Disposing without Commit rolls back what work already saved.
+    public async Task<bool> ExecuteInTransactionAsync(Func<CancellationToken, Task<bool>> work, CancellationToken cancellationToken)
     {
         await using var transaction = await Database.BeginTransactionAsync(cancellationToken);
-        await work(cancellationToken);
+        if (!await work(cancellationToken))
+        {
+            return false;
+        }
+
         await transaction.CommitAsync(cancellationToken);
+        return true;
     }
 }

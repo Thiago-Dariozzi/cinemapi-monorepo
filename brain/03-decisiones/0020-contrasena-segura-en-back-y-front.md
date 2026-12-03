@@ -6,7 +6,7 @@ area: producto
 fecha: 2026-11-30
 reemplaza:
 reemplazada_por:
-actualizado: 2026-11-30
+actualizado: 2026-12-01
 ---
 
 # ADR-0020 — Contraseña segura validada en back y front
@@ -26,3 +26,7 @@ La contraseña tiene entre 8 y 100 caracteres, con al menos una mayúscula y una
 ## Consecuencias
 
 Tarea vertical [[AUT-05]]: back + front + tests. Las contraseñas existentes no se invalidan: la regla se aplica al registrarse, al crear un usuario y al cambiar la contraseña.
+
+## Actualización (2026-12-01)
+
+P-01 resuelta por Thiago: la contraseña **no** exige un número. La regla queda en 8 a 100 caracteres con al menos una mayúscula y una minúscula ([[AUT-05]]).

@@ -1,0 +1,92 @@
+---
+id: REV-09
+titulo: "Revisar archivo por archivo: frontend: componentes de las entidades"
+epica: REV
+tipo: chore
+estado: bloqueada
+depende_de: [FIN-06]
+orden: 77
+archivos: ["frontend/src/components/Movies", "frontend/src/components/Genres", "frontend/src/components/Screens", "frontend/src/components/Fees", "frontend/src/components/Users", "frontend/src/components/Showtimes"]
+actualizado: 2026-12-02
+---
+
+# REV-09 — Revisar archivo por archivo: frontend: componentes de las entidades
+
+Épica: [[REV]]
+
+## Descripción
+
+Revisión de cada archivo de `frontend/src/components/Movies, frontend/src/components/Genres, frontend/src/components/Screens, frontend/src/components/Fees, frontend/src/components/Users, frontend/src/components/Showtimes` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
+- **Código de más:** estado de React que nadie actualiza, validaciones que ya hace el framework o el back, manejadores propios de algo que ya viene (errores, 404), abstracciones con un solo uso, código muerto.
+- **Errores:** casos borde, `null`, async sin `await`, errores tragados (`console.error` sin aviso al usuario), fechas y zonas horarias.
+- **Malas prácticas de la cátedra:** [[catedra-frontend]] §13 y [[catedra-backend]] §14 (qué evitar).
+- **Estilo:** nombres, comentarios ([[0026-back-comentarios-puntuales-en-ingles]], [[0012-front-sin-estilos-inline-ni-comentarios-en-espanol]]), duplicación.
+- **Tests:** que el comportamiento del archivo esté cubierto.
+
+## Criterios de aceptación
+
+- [ ] Cada archivo de la lista revisado y tildado.
+- [ ] Hallazgos corregidos o anotados como tareas `fix`.
+- [ ] DoD de la carpeta en verde.
+
+### Archivos a revisar
+
+- [ ] `frontend/src/components/Fees/FeeCard.jsx`
+- [ ] `frontend/src/components/Fees/FeeContainer.jsx`
+- [ ] `frontend/src/components/Fees/FeeDashboard.jsx`
+- [ ] `frontend/src/components/Fees/NewFee.jsx`
+- [ ] `frontend/src/components/Fees/feeFields.jsx`
+- [ ] `frontend/src/components/Genres/GenreCard.jsx`
+- [ ] `frontend/src/components/Genres/GenreContainer.jsx`
+- [ ] `frontend/src/components/Genres/GenreDashboard.jsx`
+- [ ] `frontend/src/components/Genres/NewGenre.jsx`
+- [ ] `frontend/src/components/Genres/genreFields.jsx`
+- [ ] `frontend/src/components/Movies/Dashboard.jsx`
+- [ ] `frontend/src/components/Movies/MovieCard.jsx`
+- [ ] `frontend/src/components/Movies/MovieCard.test.jsx`
+- [ ] `frontend/src/components/Movies/MovieContainer.jsx`
+- [ ] `frontend/src/components/Movies/NewMovie.jsx`
+- [ ] `frontend/src/components/Movies/NewMovieData.js`
+- [ ] `frontend/src/components/Movies/movieFields.js`
+- [ ] `frontend/src/components/Screens/NewScreen.jsx`
+- [ ] `frontend/src/components/Screens/ScreenCard.jsx`
+- [ ] `frontend/src/components/Screens/ScreenContainer.jsx`
+- [ ] `frontend/src/components/Screens/ScreenDashboard.jsx`
+- [ ] `frontend/src/components/Screens/screenFields.jsx`
+- [ ] `frontend/src/components/Showtimes/MovieFunctionsPanel.jsx`
+- [ ] `frontend/src/components/Users/NewUser.jsx`
+- [ ] `frontend/src/components/Users/UserCard.jsx`
+- [ ] `frontend/src/components/Users/UserContainer.jsx`
+- [ ] `frontend/src/components/Users/UserDashboard.jsx`
+- [ ] `frontend/src/components/Users/UserSearch.jsx`
+- [ ] `frontend/src/components/Users/userFields.jsx`
+
+## Archivos
+
+- `frontend/src/components/Movies`
+- `frontend/src/components/Genres`
+- `frontend/src/components/Screens`
+- `frontend/src/components/Fees`
+- `frontend/src/components/Users`
+- `frontend/src/components/Showtimes`
+
+## Reglas
+
+- [[catedra-frontend]]
+- [[catedra-backend]]
+- [[react-oficial]]
+- [[dotnet-oficial]]
+
+## Depende de
+
+- [[FIN-06]]
+
+## Cómo revisar
+
+(Se completa al abrir el PR: "Notas leídas", "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
+
+## Notas
+
+- La lista se generó el 2026-12-02 con `git ls-files`. Antes de empezar, regenerarla: la épica [[FIN]] cambia archivos.
+- Bloqueada hasta cerrar la entrega final ([[FIN-06]]).
+- PR:

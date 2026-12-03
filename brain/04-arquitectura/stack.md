@@ -15,10 +15,11 @@ actualizado: 2026-11-30
 | | xUnit + `Microsoft.AspNetCore.Mvc.Testing` | 2.9.3 / 10.0.13 | `backend/CinemAPI.Tests` |
 | Frontend | React + Vite | 19.2 / 8.1 | `frontend/package.json` |
 | | react-bootstrap + Bootstrap | 2.10 / 5.3 | |
-| | react-router-dom → pasa a `react-router` ([[BAS-01]]) | 7.x | |
+| | react-router (se usa la v7; la v8 no se adopta sin un ADR) | 7.18 | |
 | | date-fns, react-datepicker | 4.4 / 9.1 | |
+| | react-toastify (sus estilos se cargan solos, sin importar CSS) | 11.2 | [[BAS-02]] |
 | | Vitest + Testing Library + jsdom | 5.0 | |
-| | **A sumar** (lo pide la cátedra): `react-toastify`, `jwt-decode`, `react-bootstrap-icons` | — | [[BAS-02]], [[AUT-01]], [[PAG-07]] |
+| | **A sumar** (lo pide la cátedra): `jwt-decode`, `react-bootstrap-icons` | — | [[AUT-01]], [[PAG-07]] |
 | Mobile | Expo + React Native | SDK 57 / 0.86 | `mobile/package.json` |
 | | **A sumar** (lo pide la cátedra): `@react-navigation/native`, `@react-navigation/bottom-tabs`, `react-native-paper` | — | [[MOB-02]] |
 

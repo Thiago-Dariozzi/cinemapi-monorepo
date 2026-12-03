@@ -46,6 +46,10 @@ Reemplazar el store externo por el Context que enseña la cátedra ([[0014-front
 
 - [[BAS-01]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: "Notas leídas", "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

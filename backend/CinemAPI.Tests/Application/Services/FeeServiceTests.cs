@@ -2,7 +2,6 @@ using Application.DTOs.Fees;
 using Application.Services;
 using CinemAPI.Tests.Fakes;
 using Domain.Entities;
-using Domain.Exceptions;
 
 namespace CinemAPI.Tests.Application.Services;
 
@@ -26,7 +25,7 @@ public sealed class FeeServiceTests
     [Fact]
     public async Task Create_AsCurrent_UnmarksThePreviousOne()
     {
-        var created = await _sut.CreateAsync(new CreateFeeRequest("  Nuevo  ", 12.5m, 50m, IsCurrent: true), Ct);
+        var created = ResultAssert.Succeeds(await _sut.CreateAsync(new CreateFeeRequest("  Nuevo  ", 12.5m, 50m, IsCurrent: true), Ct));
 
         Assert.Equal(("Nuevo", 12.5m, 50m, true), (created.Name, created.Percentage, created.FixedAmount, created.IsCurrent));
         Assert.False(_current.IsCurrent);
@@ -37,7 +36,7 @@ public sealed class FeeServiceTests
     [Fact]
     public async Task Create_NotCurrent_KeepsThePreviousOne()
     {
-        var created = await _sut.CreateAsync(new CreateFeeRequest("Nuevo", 0m, 0m, IsCurrent: false), Ct);
+        var created = ResultAssert.Succeeds(await _sut.CreateAsync(new CreateFeeRequest("Nuevo", 0m, 0m, IsCurrent: false), Ct));
 
         Assert.False(created.IsCurrent);
         Assert.True(_current.IsCurrent);
@@ -46,7 +45,7 @@ public sealed class FeeServiceTests
     [Fact]
     public async Task Update_MarkingAnotherAsCurrent_UnmarksThePreviousOne()
     {
-        await _sut.UpdateAsync(_other.Id, new UpdateFeeRequest("Promo", 5m, 100m, IsCurrent: true), Ct);
+        ResultAssert.Succeeds(await _sut.UpdateAsync(_other.Id, new UpdateFeeRequest("Promo", 5m, 100m, IsCurrent: true), Ct));
 
         Assert.True(_other.IsCurrent);
         Assert.False(_current.IsCurrent);
@@ -55,7 +54,7 @@ public sealed class FeeServiceTests
     [Fact]
     public async Task Update_TheCurrentOne_KeepingItCurrent_ChangesItsValues()
     {
-        await _sut.UpdateAsync(_current.Id, new UpdateFeeRequest("Cargo", 15m, 20m, IsCurrent: true), Ct);
+        ResultAssert.Succeeds(await _sut.UpdateAsync(_current.Id, new UpdateFeeRequest("Cargo", 15m, 20m, IsCurrent: true), Ct));
 
         Assert.Equal(("Cargo", 15m, 20m, true), (_current.Name, _current.Percentage, _current.FixedAmount, _current.IsCurrent));
     }
@@ -63,7 +62,7 @@ public sealed class FeeServiceTests
     [Fact]
     public async Task Update_UnmarkingTheCurrentOne_LeavesNoFee()
     {
-        await _sut.UpdateAsync(_current.Id, new UpdateFeeRequest("Cargo por servicio", 10m, 0m, IsCurrent: false), Ct);
+        ResultAssert.Succeeds(await _sut.UpdateAsync(_current.Id, new UpdateFeeRequest("Cargo por servicio", 10m, 0m, IsCurrent: false), Ct));
 
         Assert.Null(await _sut.GetCurrentAsync(Ct));
     }
@@ -71,7 +70,7 @@ public sealed class FeeServiceTests
     [Fact]
     public async Task Delete_TheCurrentOne_SoftDeletesItAndLeavesNoFee()
     {
-        await _sut.DeleteAsync(_current.Id, Ct);
+        ResultAssert.Succeeds(await _sut.DeleteAsync(_current.Id, Ct));
 
         Assert.False(_current.IsActive);
         Assert.False(_current.IsCurrent);
@@ -91,10 +90,9 @@ public sealed class FeeServiceTests
     [Theory]
     [InlineData(10.555, 0)]
     [InlineData(10, 0.001)]
-    public async Task Create_WithMoreThanTwoDecimals_ThrowsBusinessRuleException(double percentage, double fixedAmount)
+    public async Task Create_WithMoreThanTwoDecimals_ReturnsBadRequest(double percentage, double fixedAmount)
     {
-        await Assert.ThrowsAsync<BusinessRuleException>(
-            () => _sut.CreateAsync(new CreateFeeRequest("Nuevo", (decimal)percentage, (decimal)fixedAmount, IsCurrent: true), Ct));
+        ResultAssert.Fails(await _sut.CreateAsync(new CreateFeeRequest("Nuevo", (decimal)percentage, (decimal)fixedAmount, IsCurrent: true), Ct), 400);
 
         Assert.True(_current.IsCurrent);
         Assert.Equal(0, _unitOfWork.SaveCount);
@@ -102,21 +100,19 @@ public sealed class FeeServiceTests
 
     // Dos pedidos simultáneos marcan cada uno su cargo: el índice único filtrado rechaza al segundo.
     [Fact]
-    public async Task Create_WhenAnotherFeeBecameCurrentAtTheSameTime_ThrowsFeeConflictException()
+    public async Task Create_WhenAnotherFeeBecameCurrentAtTheSameTime_ReturnsConflict()
     {
-        _unitOfWork.OnSave = () => throw new UniqueConstraintConflictException(new InvalidOperationException());
+        _unitOfWork.RejectByUniqueIndex = true;
 
-        var ex = await Assert.ThrowsAsync<FeeConflictException>(
-            () => _sut.CreateAsync(new CreateFeeRequest("Nuevo", 1m, 0m, IsCurrent: true), Ct));
+        var error = ResultAssert.Fails(await _sut.CreateAsync(new CreateFeeRequest("Nuevo", 1m, 0m, IsCurrent: true), Ct), 409);
 
-        Assert.Contains("al mismo tiempo", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("al mismo tiempo", error, StringComparison.Ordinal);
     }
 
     [Fact]
-    public async Task UpdateOrDelete_AFeeThatDoesNotExist_ThrowsNotFoundException()
+    public async Task UpdateOrDelete_AFeeThatDoesNotExist_ReturnsNotFound()
     {
-        await Assert.ThrowsAsync<NotFoundException>(
-            () => _sut.UpdateAsync(Guid.NewGuid(), new UpdateFeeRequest("X", 1m, 0m, IsCurrent: false), Ct));
-        await Assert.ThrowsAsync<NotFoundException>(() => _sut.DeleteAsync(Guid.NewGuid(), Ct));
+        ResultAssert.Fails(await _sut.UpdateAsync(Guid.NewGuid(), new UpdateFeeRequest("X", 1m, 0m, IsCurrent: false), Ct), 404);
+        ResultAssert.Fails(await _sut.DeleteAsync(Guid.NewGuid(), Ct), 404);
     }
 }

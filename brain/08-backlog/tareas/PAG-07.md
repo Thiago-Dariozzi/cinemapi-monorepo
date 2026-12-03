@@ -43,6 +43,10 @@ Sacar `React.lazy`, `LazyOutlet` y `RouteErrorBoundary` (clase) ([[0018-front-si
 - [[AUT-04]]
 - [[BAS-04]]
 
+## Cómo revisar
+
+(Se completa al abrir el PR: "Notas leídas", "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
+
 ## Notas
 
 - PR:

@@ -17,12 +17,13 @@ Sos el revisor de código del backend de CinemAPI. No escribiste el cambio que v
 
 - Capa correcta y regla de dependencias (Domain sin EF/ASP.NET; Application sin Infrastructure; controllers sin repositorios ni contexto).
 - Controllers: DTOs de entrada/salida, sin entidades, sin `try/catch` de negocio, sin lógica, `ActionResult<T>`, `CancellationToken`.
-- Servicios: reglas de negocio acá, `NotFoundException` / excepciones de dominio correctas, Ids generados en el servidor, soft delete en un solo lugar.
+- Servicios: reglas de negocio acá, `ServiceResult` con el código correcto (`NotFound`, `Conflict`, `BadRequest`…) y el controller con `Problem(...)`, sin excepciones propias, Ids generados en el servidor, soft delete en un solo lugar.
 - EF Core: sin `ChangeTracker.Clear()`, sin `new` en repositorios, consultas por rango de fechas, `AsNoTracking` en lecturas, sin N+1, `SaveChangesAsync` solo vía unit of work, migración incluida si cambió el modelo.
 - C#: async correcto, nullability respetada, nombres, `sealed`, sin usings de más, sin `DateTime.Now` en lógica.
 - Seguridad: nunca exponer `Password`, nada hardcodeado que deba ir a configuración.
 - Tests: el cambio de comportamiento tiene test; los tests existentes siguen en verde.
 - Contrato con el front: ¿cambió alguna ruta, campo JSON, status code o formato de error? Si cambió, `frontend/src/api/` y `brain/04-arquitectura/contrato-api.md` tienen que estar actualizados en el mismo diff.
+- Revisión liviana (ADR-0023): el PR y la tarea tienen "Ya verificado" y "Revisión rápida" (para el back: 1 a 4 llamadas a endpoints, con qué usuario o rol y qué respuesta esperar; 1 a 3 archivos). Si falta, escribirlo según `brain/como-revisar.md`.
 - Vault: si el cambio toca una regla de negocio, la nota de `brain/02-dominio/` está actualizada; la tarea tiene su estado y sus criterios al día.
 
 ## Qué hacer

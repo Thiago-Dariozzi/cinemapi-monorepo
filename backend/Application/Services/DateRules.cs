@@ -1,11 +1,10 @@
-using Domain.Exceptions;
-
 namespace Application.Services;
 
-// Los filtros por día usan el período [día 00:00, día siguiente 00:00). Con 31/12/9999 no hay "día
-// siguiente": AddDays tiraría ArgumentOutOfRangeException y la API respondería 500 en vez de 400.
+// Day filters use the period [day 00:00, next day 00:00). 31/12/9999 has no next day: AddDays would throw
+// and the API would answer 500 instead of 400.
 internal static class DateRules
 {
-    public static DateOnly EnsureHasNextDay(DateOnly day) =>
-        day < DateOnly.MaxValue ? day : throw new BusinessRuleException("La fecha está fuera del rango permitido.");
+    public const string OutOfRangeMessage = "La fecha está fuera del rango permitido.";
+
+    public static bool HasNextDay(DateOnly day) => day < DateOnly.MaxValue;
 }

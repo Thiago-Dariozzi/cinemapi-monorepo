@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Cómo tiene que quedar frontend/ según la cátedra y los ADR, qué hay hoy y cómo se migra sin mezclar patrones.
-actualizado: 2026-11-30
+actualizado: 2026-12-01
 ---
 
 # Frontend
@@ -22,7 +22,7 @@ Todas las rutas de esta nota son relativas a `frontend/`. La regla base es [[cat
 | Build | Vite (`npm run dev` en `localhost:5173`) | §2 |
 | UI | `react-bootstrap` + Bootstrap 5 y clases utilitarias; CSS propio solo si no hay alternativa | §2, §4, [[0016-front-ui-con-react-bootstrap]] |
 | Íconos | `react-bootstrap-icons` (no emojis como íconos) | §2, [[0016-front-ui-con-react-bootstrap]] |
-| Ruteo | `react-router` (`BrowserRouter` en `main.jsx`, rutas en `App.jsx`) | §2, §7 |
+| Ruteo | `react-router` v7 (`BrowserRouter` en `main.jsx`, rutas en `App.jsx`) | §2, §7 |
 | Notificaciones | `react-toastify` con `ToastContainer` en la raíz y helpers en `notifications.js` | §2, §6, [[0015-front-notificaciones-toastify-y-confirm-modal]] |
 | Auth | JWT en `localStorage` + `jwt-decode` para la expiración + `AuthContext` | §2, §8, §9, [[0014-front-auth-con-context-y-jwt-decode]] |
 | HTTP | `fetch` nativo, **solo** en `src/api/` | §2, [[0010-front-capa-api-separada]] |
@@ -32,7 +32,7 @@ Todas las rutas de esta nota son relativas a `frontend/`. La regla base es [[cat
 
 ```
 src/
-├── main.jsx                 StrictMode + providers (Auth, Theme si se hace) + BrowserRouter + ToastContainer
+├── main.jsx                 StrictMode + AuthContextProvider + BrowserRouter + ToastContainer
 ├── App.jsx                  solo rutas
 ├── index.css                lo mínimo que react-bootstrap no resuelve
 ├── api/                     una función por endpoint, por entidad (<entidad>Api.js) + httpClient.js
@@ -48,7 +48,7 @@ src/
     ├── layout/              appLayout/, publicLayout/, sidebar/
     └── services/
         ├── auth/            auth.context.jsx + AuthContextProvider.jsx
-        └── theme/           theme.context.jsx + ThemeContextProvider.jsx (opcional, [[AUT-06]])
+        └── (sin theme/: tema oscuro fijo, [[0027-front-tema-oscuro-fijo-con-bootstrap]])
 ```
 
 - **Cada componente va en su carpeta camelCase y el archivo en PascalCase**: `components/ui/confirmModal/ConfirmModal.jsx` ([[0017-front-un-componente-por-carpeta-camelcase]]).
@@ -72,10 +72,10 @@ src/
 |---|---|---|
 | `auth/session.js` + `useSyncExternalStore` (`hooks/useSession.js`) | `AuthContext` en `components/services/auth/` con `handleUserLogin` / `handleUserLogout` y `jwt-decode` | [[AUT-01]] |
 | `ProtectedRoute` envuelve `children` | `Protected` devuelve `<Outlet />` dentro de un `<Route>` sin path | [[AUT-02]] |
-| `BrowserRouter` en `App.jsx`, sin `StrictMode`, imports de `react-router-dom` | `main.jsx` con `StrictMode` y `BrowserRouter`; imports de `react-router` | [[BAS-01]] |
-| Mensajes con `.msg-success` / `.msg-error` sueltos | Toasts | [[BAS-02]], [[GEN-05]] |
-| `window.confirm` (4 lugares) | `ConfirmModal` | [[BAS-03]] |
+| Mensajes con `.msg-success` / `.msg-error` sueltos | Toasts con `successToast` / `errorToast` de `components/ui/notifications.js` (ya existen desde BAS-02) | [[GEN-05]] y cada pantalla |
+| `window.confirm` (3 lugares: `MovieCard`, `PurchaseCard`, `MovieFunctionsPanel`) | `ConfirmModal` de `components/ui/confirmModal/` (ya lo usa `EntityCard` desde GEN-03) | [[ENT-05]], [[ENT-06]] y [[PAG-04]] |
 | `*` redirige sin avisar | `PageNotFound` | [[BAS-04]] |
+| `data-bs-theme="dark"` en cada componente | Una sola vez en `<html>` ([[0027-front-tema-oscuro-fijo-con-bootstrap]]) | [[GEN-06]] |
 | Inputs, botones y cards a mano + 1665 líneas de `index.css` | Componentes de react-bootstrap | GEN, ENT, PAG |
 | `React.lazy` + `RouteErrorBoundary` (clase) | Imports normales | [[PAG-07]] |
 | Carpetas PascalCase por entidad, varios componentes por archivo | Un componente por carpeta camelCase | ENT, PAG |
