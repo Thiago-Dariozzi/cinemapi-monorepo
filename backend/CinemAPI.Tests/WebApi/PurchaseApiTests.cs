@@ -6,6 +6,7 @@ namespace CinemAPI.Tests.WebApi;
 
 // The purchase end to end: model binding, policies, service rules, unique index and ProblemDetails.
 [Collection(ApiTestGroup.Name)]
+[Trait("Category", "E2E")]
 public sealed class PurchaseApiTests(ApiFixture api)
 {
     private static readonly DateTime Tomorrow = DateTime.Now.Date.AddDays(1).AddHours(20);
@@ -82,7 +83,7 @@ public sealed class PurchaseApiTests(ApiFixture api)
     // The race: several clients ask for the same seat at once. Whether or not they pass the service check
     // together, the unique index allows one sale and the rest get 409 (never 500).
     [Fact]
-    public async Task ConcurrentPurchasesOfTheSameSeat_OnlyOneSucceeds()
+    public async Task Create_WithConcurrentBuyersOfTheSameSeat_OnlyOneSucceeds()
     {
         const int Buyers = 8;
         var showtimeId = await api.CreateShowtimeAsync(Tomorrow);
@@ -101,7 +102,7 @@ public sealed class PurchaseApiTests(ApiFixture api)
     }
 
     [Fact]
-    public async Task Cancel_APurchaseOfAnotherClient_Returns403_ButStaffCancelsItWithItsOwnRoute()
+    public async Task CancelMine_APurchaseOfAnotherClient_Returns403ButStaffCancelsItWithItsOwnRoute()
     {
         var showtimeId = await api.CreateShowtimeAsync(Tomorrow);
         using var owner = api.CreateClient(api.ClientToken);

@@ -9,6 +9,7 @@ using Microsoft.Extensions.Http;
 namespace CinemAPI.Tests.Infrastructure;
 
 // The handler as AddExternalServices registers it (named client + Polly), with TMDB replaced by canned answers.
+[Trait("Category", "Unit")]
 public sealed class TmdbHandlerTests : IDisposable
 {
     private const string SearchJson = """
@@ -32,7 +33,7 @@ public sealed class TmdbHandlerTests : IDisposable
     }
 
     [Fact]
-    public async Task Search_MapsTheResultsAndSendsTheEscapedTitle()
+    public async Task Search_WithSpecialCharacters_MapsTheResultsAndSendsTheEscapedTitle()
     {
         _tmdb.Enqueue(HttpStatusCode.OK, SearchJson);
 
@@ -57,7 +58,7 @@ public sealed class TmdbHandlerTests : IDisposable
     }
 
     [Fact]
-    public async Task GetById_BringsTheDuration()
+    public async Task GetById_WhenTmdbAnswers_ReturnsTheDuration()
     {
         _tmdb.Enqueue(HttpStatusCode.OK, DetailJson);
 
@@ -79,7 +80,7 @@ public sealed class TmdbHandlerTests : IDisposable
     }
 
     [Fact]
-    public async Task Search_RetriesTransientErrorsAndThenSucceeds()
+    public async Task Search_AfterTransientErrors_RetriesAndSucceeds()
     {
         _tmdb.Enqueue(HttpStatusCode.ServiceUnavailable, "{}");
         _tmdb.Enqueue(HttpStatusCode.InternalServerError, "{}");
@@ -118,7 +119,7 @@ public sealed class TmdbHandlerTests : IDisposable
     }
 
     [Fact]
-    public async Task Search_SendsTheConfiguredTokenAsBearer()
+    public async Task Search_WithAConfiguredToken_SendsItAsBearer()
     {
         _tmdb.Enqueue(HttpStatusCode.OK, SearchJson);
 

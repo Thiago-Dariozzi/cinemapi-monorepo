@@ -10,6 +10,7 @@ namespace CinemAPI.Tests.Infrastructure;
 
 // Each test builds its own data with new Ids, so they share the database without clashing.
 [Collection(SqlServerTestGroup.Name)]
+[Trait("Category", "Integration")]
 public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database)
 {
     private static readonly DateTime Day = new(2026, 11, 1);
@@ -31,7 +32,7 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
     }
 
     [Fact]
-    public async Task ShowtimeRepository_GetOccupancy_UsesTimeWindow_AndKeepsDurationOfDeletedMovies()
+    public async Task ShowtimeRepository_GetOccupancy_UsesTimeWindowAndKeepsDurationOfDeletedMovies()
     {
         var (_, movie, screen) = await SeedCatalogAsync(durationMinutes: 95);
         var (_, deletedMovie, _) = await SeedCatalogAsync(durationMinutes: 150);
@@ -150,7 +151,7 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
     }
 
     [Fact]
-    public async Task UserRepository_GetByRoles_SearchesByNameOrEmail_AndIncludesDeletedUsers()
+    public async Task UserRepository_GetByRoles_SearchesByNameOrEmailAndIncludesDeletedUsers()
     {
         // Lowercase letters to search in uppercase: the database collation doesn't tell them apart.
         var tag = string.Concat(Guid.NewGuid().ToString("N").Select(c => (char)('a' + c % 26)))[..10];
@@ -167,7 +168,7 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
     }
 
     [Fact]
-    public async Task UserRepository_EmailExists_CountsDeletedUsers_AndCanExcludeOne()
+    public async Task UserRepository_EmailExists_CountsDeletedUsersAndCanExcludeOne()
     {
         var deleted = new User { Id = Guid.NewGuid(), Name = "Baja", Email = $"baja.{Guid.NewGuid():N}@cine.com", PasswordHash = "x", IsActive = false };
         await SaveAsync(deleted);
@@ -278,7 +279,7 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
     }
 
     [Fact]
-    public async Task TicketRepository_CountSoldByShowtime_GroupsInOneQuery_AndSkipsCancelledAndPast()
+    public async Task TicketRepository_CountSoldByShowtime_GroupsInOneQueryAndSkipsCancelledAndPast()
     {
         var (_, movie, screen) = await SeedCatalogAsync(durationMinutes: 100);
         var withSales = NewShowtime(movie, screen, Day.AddHours(10));

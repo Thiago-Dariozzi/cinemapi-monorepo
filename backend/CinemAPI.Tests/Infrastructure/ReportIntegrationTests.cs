@@ -6,6 +6,7 @@ namespace CinemAPI.Tests.Infrastructure;
 // Reports against a real SQL Server: the groupings translate to SQL and add up correctly.
 // They use 2033 dates, which no other test on this database touches.
 [Collection(SqlServerTestGroup.Name)]
+[Trait("Category", "Integration")]
 public sealed class ReportIntegrationTests(SqlServerDatabaseFixture database)
 {
     private static readonly CancellationToken Ct = CancellationToken.None;
@@ -45,7 +46,7 @@ public sealed class ReportIntegrationTests(SqlServerDatabaseFixture database)
     }
 
     [Fact]
-    public async Task GetShowtimeSeats_CountsSoldSeatsPerShowtimeOfTheDay()
+    public async Task GetShowtimeSeats_ForADay_CountsSoldSeatsPerShowtime()
     {
         var day = new DateTime(2033, 5, 10);
         var (genre, screen, user) = await SeedBaseAsync();  // 4 × 5 = 20 seats

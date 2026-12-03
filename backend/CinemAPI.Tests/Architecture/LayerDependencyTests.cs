@@ -4,6 +4,7 @@ namespace CinemAPI.Tests.Architecture;
 
 // GetReferencedAssemblies only lists what the compiled code really uses, so these tests catch a real
 // violation, not a forgotten reference in the .csproj.
+[Trait("Category", "Unit")]
 public sealed class LayerDependencyTests
 {
     private static List<string> ReferencesOf(Type typeInAssembly) =>
@@ -14,7 +15,7 @@ public sealed class LayerDependencyTests
         || name.StartsWith("Microsoft.AspNetCore", StringComparison.Ordinal);
 
     [Fact]
-    public void Domain_DoesNotDependOnOtherLayersOrFrameworks()
+    public void DomainAssembly_References_ExcludeOtherLayersAndFrameworks()
     {
         var references = ReferencesOf(typeof(global::Domain.Entities.Movie));
 
@@ -22,7 +23,7 @@ public sealed class LayerDependencyTests
     }
 
     [Fact]
-    public void Application_DependsOnlyOnDomain()
+    public void ApplicationAssembly_References_ExcludeInfrastructureWebApiAndFrameworks()
     {
         var references = ReferencesOf(typeof(global::Application.Services.ShowtimeService));
 
@@ -30,7 +31,7 @@ public sealed class LayerDependencyTests
     }
 
     [Fact]
-    public void Controllers_DoNotDependOnRepositoriesOrDbContext()
+    public void ControllerConstructors_Parameters_ExcludeRepositoriesAndDbContext()
     {
         var constructorParameters = typeof(global::WebApi.Controllers.MovieController).Assembly.GetTypes()
             .Where(t => t.Name.EndsWith("Controller", StringComparison.Ordinal))

@@ -4,6 +4,7 @@ using CinemAPI.Tests.Fakes;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class ExternalMovieServiceTests
 {
     private readonly FakeExternalMovieHandler _handler = new();
@@ -12,7 +13,7 @@ public sealed class ExternalMovieServiceTests
     public ExternalMovieServiceTests() => _sut = new ExternalMovieService(_handler);
 
     [Fact]
-    public async Task Search_ReturnsTheProviderMoviesWithoutDuration()
+    public async Task Search_WhenTheProviderFindsMovies_ReturnsThemWithoutDuration()
     {
         var movies = ResultAssert.Succeeds(await _sut.SearchAsync("matr", CancellationToken.None));
 
@@ -25,7 +26,7 @@ public sealed class ExternalMovieServiceTests
     }
 
     [Fact]
-    public async Task Search_TrimsTheTitleBeforeAsking()
+    public async Task Search_WithSurroundingSpaces_TrimsTheTitleBeforeAsking()
     {
         ResultAssert.Succeeds(await _sut.SearchAsync("  matrix  ", CancellationToken.None));
 
@@ -57,7 +58,7 @@ public sealed class ExternalMovieServiceTests
     }
 
     [Fact]
-    public async Task GetById_ReturnsTheMovieWithItsDuration()
+    public async Task GetById_WhenTheProviderHasIt_ReturnsTheMovieWithItsDuration()
     {
         var movie = ResultAssert.Succeeds(await _sut.GetByIdAsync(603, CancellationToken.None));
 

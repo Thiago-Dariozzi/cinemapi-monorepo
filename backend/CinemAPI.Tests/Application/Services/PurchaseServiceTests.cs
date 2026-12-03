@@ -5,6 +5,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class PurchaseServiceTests
 {
     private static readonly DateTime Now = new(2026, 11, 1, 12, 0, 0);
@@ -241,7 +242,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task Cancel_FreesTheSeats()
+    public async Task CancelMine_AnActivePurchase_FreesTheSeats()
     {
         var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (3, 3), (3, 4)), Ct));
 
@@ -276,7 +277,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task CancelMine_OnAnotherClientsCancelledPurchase_FailsForbidden_NotConflict()
+    public async Task CancelMine_OnAnotherClientsCancelledPurchase_FailsForbiddenNotConflict()
     {
         var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
         ResultAssert.Succeeds(await _sut.CancelMineAsync(purchase.Id, Ct));
@@ -286,7 +287,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task CancelAny_ByAClient_FailsForbidden_EvenForTheirOwnPurchase()
+    public async Task CancelAny_ByAClientEvenForTheirOwnPurchase_FailsForbidden()
     {
         var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
 
@@ -295,7 +296,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task CancelMine_ByStaff_FailsForbidden_ForAPurchaseOfAClient()
+    public async Task CancelMine_ByStaffForAPurchaseOfAClient_FailsForbidden()
     {
         var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
         _currentUser.As(_admin);
@@ -319,7 +320,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task GetById_OfAnotherClient_FailsForbidden_ButStaffCanSeeIt()
+    public async Task GetById_OfAnotherClient_FailsForbiddenButStaffCanSeeIt()
     {
         var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
 
@@ -331,7 +332,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task GetMine_ReturnsOnlyThePurchasesOfTheTokenUser()
+    public async Task GetMine_WithPurchasesOfSeveralClients_ReturnsOnlyThoseOfTheTokenUser()
     {
         var mine = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
         _currentUser.As(_otherClient);
@@ -353,7 +354,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task Search_FiltersByMovieShowtimeDayAndStatus()
+    public async Task Search_ByMovieShowtimeDayAndStatus_ReturnsOnlyTheMatchingPurchases()
     {
         var otherMovie = new Movie { Id = Guid.NewGuid(), Title = "Otra", DurationMinutes = 90, IsShowing = true };
         _movies.Seed(otherMovie);

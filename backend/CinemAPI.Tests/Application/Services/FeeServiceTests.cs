@@ -5,6 +5,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class FeeServiceTests
 {
     private static readonly CancellationToken Ct = CancellationToken.None;
@@ -52,7 +53,7 @@ public sealed class FeeServiceTests
     }
 
     [Fact]
-    public async Task Update_TheCurrentOne_KeepingItCurrent_ChangesItsValues()
+    public async Task Update_TheCurrentOneKeepingItCurrent_ChangesItsValues()
     {
         ResultAssert.Succeeds(await _sut.UpdateAsync(_current.Id, new UpdateFeeRequest("Cargo", 15m, 20m, IsCurrent: true), Ct));
 
@@ -79,7 +80,7 @@ public sealed class FeeServiceTests
     }
 
     [Fact]
-    public async Task GetAll_ListsTheCurrentOneFirst()
+    public async Task GetAll_WithSeveralFees_ListsTheCurrentOneFirst()
     {
         var aFirst = new Fee { Id = Guid.NewGuid(), Name = "A primero", Percentage = 1m };
         _fees.Seed(aFirst);

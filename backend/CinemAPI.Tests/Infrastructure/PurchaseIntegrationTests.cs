@@ -11,6 +11,7 @@ namespace CinemAPI.Tests.Infrastructure;
 
 // Purchases against a real SQL Server: the filtered unique seat index and the query translation.
 [Collection(SqlServerTestGroup.Name)]
+[Trait("Category", "Integration")]
 public sealed class PurchaseIntegrationTests(SqlServerDatabaseFixture database)
 {
     private static readonly CancellationToken Ct = CancellationToken.None;
@@ -40,7 +41,7 @@ public sealed class PurchaseIntegrationTests(SqlServerDatabaseFixture database)
     }
 
     [Fact]
-    public async Task UniqueSeatIndex_LetsACancelledSeatBeSoldAgain()
+    public async Task UniqueSeatIndex_WithACancelledSeat_LetsItBeSoldAgain()
     {
         var (showtime, buyer, rival) = await SeedShowtimeAndClientsAsync();
         var cancelled = NewPurchase(showtime, buyer, (1, 1));

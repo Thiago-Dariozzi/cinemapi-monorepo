@@ -5,6 +5,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class UserServiceTests
 {
     private static readonly CancellationToken Ct = CancellationToken.None;
@@ -44,7 +45,7 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task Create_HashesThePasswordAndDefaultsRoleToClient()
+    public async Task Create_WithoutRole_HashesThePasswordAndDefaultsToClient()
     {
         var created = ResultAssert.Succeeds(await _sut.CreateAsync(new CreateUserRequest("Beto", "beto@cine.com", "12345678", null), Ct));
 
@@ -57,14 +58,14 @@ public sealed class UserServiceTests
     [Theory]
     [InlineData(Roles.Admin)]
     [InlineData(Roles.SuperAdmin)]
-    public async Task Create_AsAdmin_WithAStaffRole_ReturnsForbidden(string role)
+    public async Task Create_AsAdminWithAStaffRole_ReturnsForbidden(string role)
     {
         ResultAssert.Fails(await _sut.CreateAsync(new CreateUserRequest("Nuevo", "nuevo@cine.com", "12345678", role), Ct), 403);
         Assert.Equal(0, _unitOfWork.SaveCount);
     }
 
     [Fact]
-    public async Task Create_AsSuperAdmin_CanCreateAdmins_ButNotSuperAdmins()
+    public async Task Create_AsSuperAdmin_CreatesAdminsButNotSuperAdmins()
     {
         _currentUser.As(_superAdmin);
 
@@ -126,7 +127,7 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task Reactivate_AsAdmin_AClient_TurnsItActiveAgain()
+    public async Task Reactivate_AsAdminAClient_TurnsItActiveAgain()
     {
         _ana.IsActive = false;
 
@@ -137,7 +138,7 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task Reactivate_AsAdmin_AnAdmin_ReturnsForbidden()
+    public async Task Reactivate_AsAdminAnAdmin_ReturnsForbidden()
     {
         var otherAdmin = NewUser("Otro", Roles.Admin);
         otherAdmin.IsActive = false;
@@ -148,7 +149,7 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task Reactivate_AsSuperAdmin_AnAdminOrASuperAdmin_Works()
+    public async Task Reactivate_AsSuperAdminAnAdminOrASuperAdmin_Works()
     {
         _currentUser.As(_superAdmin);
         var formerAdmin = NewUser("Otro", Roles.Admin);
@@ -163,7 +164,7 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task Reactivate_AsAdmin_ASuperAdmin_ReturnsForbidden()
+    public async Task Reactivate_AsAdminASuperAdmin_ReturnsForbidden()
     {
         var formerSuperAdmin = NewUser("Ex", Roles.SuperAdmin);
         formerSuperAdmin.IsActive = false;
@@ -174,7 +175,7 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task GetAll_AsSuperAdmin_WithoutRole_SearchesAcrossEveryVisibleRole()
+    public async Task GetAll_AsSuperAdminWithoutRole_SearchesAcrossEveryVisibleRole()
     {
         _currentUser.As(_superAdmin);
 
@@ -200,7 +201,7 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task Delete_AsSuperAdmin_AnotherSuperAdmin_WorksWhileAnotherOneRemains()
+    public async Task Delete_AsSuperAdminAnotherSuperAdmin_WorksWhileAnotherOneRemains()
     {
         var other = NewUser("Otra", Roles.SuperAdmin);
         _users.Seed(other);
@@ -212,7 +213,7 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task Delete_AsSuperAdmin_AnAdmin_SoftDeletes()
+    public async Task Delete_AsSuperAdminAnAdmin_SoftDeletes()
     {
         _currentUser.As(_superAdmin);
 
@@ -222,7 +223,7 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task Update_AsSuperAdmin_AnotherSuperAdmin_ReturnsForbidden()
+    public async Task Update_AsSuperAdminAnotherSuperAdmin_ReturnsForbidden()
     {
         var other = NewUser("Otra", Roles.SuperAdmin);
         _users.Seed(other);
@@ -233,7 +234,7 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task GetById_AsAdmin_AnotherAdmin_ReturnsForbidden()
+    public async Task GetById_AsAdminAnotherAdmin_ReturnsForbidden()
     {
         ResultAssert.Fails(await _sut.GetByIdAsync(_superAdmin.Id, Ct), 403);
     }
@@ -249,7 +250,7 @@ public sealed class UserServiceTests
 
     // The PUT used to take the whole entity and overwrite the password.
     [Fact]
-    public async Task Update_ChangesProfileButKeepsPasswordRoleAndActiveState()
+    public async Task Update_WithNewNameAndEmail_ChangesProfileButKeepsPasswordRoleAndActiveState()
     {
         ResultAssert.Succeeds(await _sut.UpdateAsync(_ana.Id, new UpdateUserRequest("Ana María", "anam@cine.com", null), Ct));
 
@@ -259,14 +260,14 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task Update_AsAdmin_PromotingAClientToAdmin_ReturnsForbidden()
+    public async Task Update_AsAdminPromotingAClientToAdmin_ReturnsForbidden()
     {
         ResultAssert.Fails(await _sut.UpdateAsync(_ana.Id, new UpdateUserRequest("Ana", _ana.Email, Roles.Admin), Ct), 403);
         Assert.Equal(Roles.Client, _ana.Role);
     }
 
     [Fact]
-    public async Task Delete_AsAdmin_ADifferentAdmin_ReturnsForbidden()
+    public async Task Delete_AsAdminADifferentAdmin_ReturnsForbidden()
     {
         var otherAdmin = NewUser("Otro", Roles.Admin);
         _users.Seed(otherAdmin);
@@ -301,7 +302,7 @@ public sealed class UserServiceTests
     }
 
     [Fact]
-    public async Task Delete_AsAdmin_AClient_SoftDeletes()
+    public async Task Delete_AsAdminAClient_SoftDeletes()
     {
         ResultAssert.Succeeds(await _sut.DeleteAsync(_ana.Id, Ct));
 

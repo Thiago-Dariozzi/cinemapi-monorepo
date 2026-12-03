@@ -5,6 +5,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class ShowtimeServiceTests
 {
     private static readonly DateTime Day = new(2026, 11, 1);
@@ -99,7 +100,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task Create_GeneratesIdActivatesAndSavesOnce()
+    public async Task Create_InAFreeSlot_GeneratesIdActivatesAndSavesOnce()
     {
         var created = ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(Day.AddHours(10)), Ct));
 
@@ -213,7 +214,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task Delete_SetsInactiveWithoutRemovingTheRow()
+    public async Task Delete_AnActiveShowtime_SetsInactiveWithoutRemovingTheRow()
     {
         ResultAssert.Succeeds(await _sut.DeleteAsync(_existing.Id, Ct));
 
@@ -229,7 +230,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task Delete_WithSoldTickets_FailsConflict_ButCancelledOnesDoNotCount()
+    public async Task Delete_WithSoldTickets_FailsConflictButCancelledOnesDoNotCount()
     {
         var purchase = SeedPurchase(_existing, (1, 1));
 
@@ -241,7 +242,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task Update_ToAnotherScreen_WithSoldTickets_FailsConflict()
+    public async Task Update_ToAnotherScreenWithSoldTickets_FailsConflict()
     {
         var otherScreen = new Screen { Id = Guid.NewGuid(), Name = "Sala 2", Rows = 5, SeatsPerRow = 10 };
         _screens.Seed(otherScreen);
@@ -263,7 +264,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task Update_WithSoldTickets_CannotBeRescheduled_ButCancelledOnesDoNotCount()
+    public async Task Update_WithSoldTickets_CannotBeRescheduledButCancelledOnesDoNotCount()
     {
         var purchase = SeedPurchase(_existing, (1, 1));
 
@@ -287,7 +288,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task GetSeatMap_ReturnsTheLayoutAndOnlyTheSoldSeats()
+    public async Task GetSeatMap_WithSoldAndCancelledTickets_ReturnsTheLayoutAndOnlyTheSoldSeats()
     {
         SeedPurchase(_existing, (2, 3), (2, 4));
         SeedPurchase(_existing, (5, 5)).Tickets.ForEach(t => t.IsCancelled = true);
@@ -307,7 +308,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task GetUpcoming_ReturnsOnlyShowtimesThatHaveNotStarted()
+    public async Task GetUpcoming_WithPastShowtimes_ReturnsOnlyThoseThatHaveNotStarted()
     {
         var past = SeedShowtime(Day.AddDays(-2));
 
@@ -338,7 +339,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task GetSchedule_SkipsShowtimesOfADeletedScreen()
+    public async Task GetSchedule_WithADeletedScreen_SkipsItsShowtimes()
     {
         var otherScreen = new Screen { Id = Guid.NewGuid(), Name = "Sala 2", Rows = 5, SeatsPerRow = 5, IsActive = false };
         _screens.Seed(otherScreen);
@@ -350,11 +351,16 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task GetSchedule_OfAMovieNotShowing_IsEmpty_AndOfAMissingMovie_FailsNotFound()
+    public async Task GetSchedule_OfAMovieNotShowing_IsEmpty()
     {
         _movie.IsShowing = false;
 
         Assert.Empty(ResultAssert.Succeeds(await _sut.GetScheduleByMovieAsync(_movie.Id, Ct)));
+    }
+
+    [Fact]
+    public async Task GetSchedule_OfAMissingMovie_FailsNotFound()
+    {
         ResultAssert.Fails(await _sut.GetScheduleByMovieAsync(Guid.NewGuid(), Ct), 404);
     }
 

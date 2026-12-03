@@ -5,6 +5,7 @@ using Domain.Models;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class ReportServiceTests
 {
     private static readonly CancellationToken Ct = CancellationToken.None;
@@ -41,7 +42,7 @@ public sealed class ReportServiceTests
     }
 
     [Fact]
-    public async Task Sales_AllowsUpTo366DaysCountingBoth()
+    public async Task Sales_With366DaysCountingBothEnds_Succeeds()
     {
         ResultAssert.Succeeds(await _sut.GetSalesAsync(new SalesReportRequest(new DateOnly(2025, 10, 1), new DateOnly(2026, 10, 1)), Ct));
 

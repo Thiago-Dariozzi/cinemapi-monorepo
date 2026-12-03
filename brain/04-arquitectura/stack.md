@@ -15,6 +15,7 @@ actualizado: 2026-12-03
 | | Bogus (datos de prueba, solo en Development) | 35.6.5 | `backend/Infrastructure` |
 | | `Microsoft.Extensions.Http.Polly` (`IHttpClientFactory` + reintentos y circuit breaker para TMDB) | 10.0.13 | `backend/Infrastructure` ([[0031-api-externa-tmdb-con-polly]]) |
 | | xUnit + `Microsoft.AspNetCore.Mvc.Testing` | 2.9.3 / 10.0.13 | `backend/CinemAPI.Tests` |
+| | Cobertura: `coverlet.collector` + `reportgenerator` como herramienta local (cátedra §10, [[BCK-04]]) | 6.0.4 / 5.6.2 | `backend/CinemAPI.Tests` y `backend/.config/dotnet-tools.json` |
 | Frontend | React + Vite | 19.2 / 8.1 | `frontend/package.json` |
 | | react-bootstrap + Bootstrap | 2.10 / 5.3 | |
 | | react-router (se usa la v7; la v8 no se adopta sin un ADR) | 7.18 | |

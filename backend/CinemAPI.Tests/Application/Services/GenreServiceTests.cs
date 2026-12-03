@@ -5,6 +5,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class GenreServiceTests
 {
     private readonly FakeGenreRepository _genres = new();
@@ -65,7 +66,7 @@ public sealed class GenreServiceTests
     }
 
     [Fact]
-    public async Task Create_GeneratesIdAndActivates()
+    public async Task Create_WithANewName_GeneratesIdAndActivates()
     {
         var created = ResultAssert.Succeeds(await _sut.CreateAsync(new CreateGenreRequest("Terror"), CancellationToken.None));
 

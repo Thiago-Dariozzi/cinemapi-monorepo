@@ -241,6 +241,16 @@ dotnet format CinemAPI.slnx --verify-no-changes
 | API (`WebApi`) | `WebApplicationFactory`: matriz de autorización 401/403/200 por endpoint, validaciones 400, flujo de compra por HTTP y la carrera de 8 compradores |
 | Arquitectura | Regla de dependencias entre capas y contratos de DTOs |
 
+Cada clase de test tiene su categoría (`Unit`, `Integration` o `E2E`). Sin LocalDB se corren solo los unitarios, y la cobertura se mide con `reportgenerator`, herramienta local del manifiesto:
+
+```bash
+dotnet test CinemAPI.slnx --filter Category=Unit
+dotnet test CinemAPI.slnx --collect:"XPlat Code Coverage"
+dotnet reportgenerator -reports:"**/TestResults/**/coverage.cobertura.xml" -targetdir:CoverageReport
+```
+
+El detalle está en [`brain/04-arquitectura/testing-backend.md`](../brain/04-arquitectura/testing-backend.md).
+
 ## Documentación
 
 La documentación del proyecto vive en el vault [`../brain/`](../brain/README.md):

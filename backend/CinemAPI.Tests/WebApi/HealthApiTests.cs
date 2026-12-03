@@ -3,6 +3,7 @@ using System.Net;
 namespace CinemAPI.Tests.WebApi;
 
 [Collection(ApiTestGroup.Name)]
+[Trait("Category", "E2E")]
 public sealed class HealthApiTests(ApiFixture api)
 {
     [Fact]

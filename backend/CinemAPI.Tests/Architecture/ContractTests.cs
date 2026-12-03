@@ -3,13 +3,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CinemAPI.Tests.Architecture;
 
+[Trait("Category", "Unit")]
 public sealed class ContractTests
 {
     private static readonly Assembly ApplicationAssembly = typeof(global::Application.Services.UserService).Assembly;
     private static readonly Assembly DomainAssembly = typeof(global::Domain.Entities.User).Assembly;
 
     [Fact]
-    public void Responses_NeverExposePassword()
+    public void ResponseTypes_OfApplication_NeverExposePassword()
     {
         var responseTypes = ApplicationAssembly.GetTypes().Where(t => t.Name.EndsWith("Response", StringComparison.Ordinal)).ToList();
 
@@ -18,7 +19,7 @@ public sealed class ContractTests
     }
 
     [Fact]
-    public void Requests_NeverAcceptIdOrIsActive()
+    public void RequestTypes_OfApplication_NeverAcceptIdOrIsActive()
     {
         var requestTypes = ApplicationAssembly.GetTypes().Where(t => t.Name.EndsWith("Request", StringComparison.Ordinal)).ToList();
 
@@ -46,7 +47,7 @@ public sealed class ContractTests
     }
 
     [Fact]
-    public void Controllers_NeitherReceiveNorReturnDomainEntities()
+    public void ControllerActions_OfWebApi_NeitherReceiveNorReturnDomainEntities()
     {
         var actions = typeof(global::WebApi.Controllers.MovieController).Assembly.GetTypes()
             .Where(t => typeof(ControllerBase).IsAssignableFrom(t))
