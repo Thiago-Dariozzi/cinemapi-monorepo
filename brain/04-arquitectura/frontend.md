@@ -63,7 +63,7 @@ src/
 4. **Sin estilos inline** (`style={{...}}`) y **sin comentarios en español** en el código ([[0012-front-sin-estilos-inline-ni-comentarios-en-espanol]]).
 5. **Feedback siempre**: toast de éxito al crear, editar o eliminar; toast de error en cualquier falla; `ConfirmModal` antes de borrar o cancelar; estados de carga, vacío y error en cada pantalla. Nada de `alert`, `window.confirm` ni fallos silenciosos (§6).
 6. **Accesibilidad básica**: `Form.Group controlId` + `Form.Label` en cada input, botones con texto o `aria-label`, `alt` en imágenes.
-7. La URL del back **no** tiene valor por defecto en el código: sale de `.env.development` / `.env.local` (§3).
+7. La URL del back **no** tiene valor por defecto en el código: sale de `.env.development` / `.env.local` (§3). Si falta, `httpClient.js` falla al cargar con "Falta VITE_API_URL…" ([[CIE-01]]). Las funciones `updateX` de `api/` no arman el ítem actualizado: `useEntityCrud` mezcla lo enviado con el ítem de la lista.
 8. **Estilo de código**: 4 espacios, comillas dobles y `;` (§4).
 
 ## Hoy → Objetivo (qué está viejo)
@@ -81,5 +81,5 @@ src/
 
 ## Variables de entorno
 
-- `VITE_API_URL`: hoy vale `http://localhost:5288/api` en `.env.development`. Para apuntar a otro back se usa `.env.local`, que no se versiona.
+- `VITE_API_URL`: hoy vale `http://localhost:5288/api` en `.env.development`. Para apuntar a otro back se usa `.env.local`, que no se versiona. `npm run build` no lee `.env.development`: el build para publicar necesita `VITE_API_URL` en el entorno ([[CIE-05]]). Los tests usan `http://api.test` (`test.env` de `vite.config.js`).
 - Toda variable nueva empieza con `VITE_` y se lee con `import.meta.env` (§3).

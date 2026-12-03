@@ -1,6 +1,10 @@
 import { readApiError } from "./apiError";
 
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:5288/api";
+const API_URL = import.meta.env.VITE_API_URL;
+
+if (!API_URL) {
+    throw new Error("Falta VITE_API_URL: configurala en .env.development o en .env.local (ver .env.example)");
+}
 
 let getToken = () => null;
 let onUnauthorized = () => {};
