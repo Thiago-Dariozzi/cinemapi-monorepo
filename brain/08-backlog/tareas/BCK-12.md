@@ -100,4 +100,4 @@ Para mirar:
 - La atribución de TMDB va en texto con link debajo del buscador ("Este producto usa la API de TMDB, pero TMDB no lo avala ni lo certifica"). TMDB también pide su logo; no se agregó porque su sitio está bloqueado desde la sesión en la nube.
 - Sin `Tmdb:Token`, la API arranca igual y la búsqueda responde 503 con "No se pudo consultar TMDB…": cargar a mano sigue funcionando.
 - Los datos se piden a TMDB en `es-MX` (español latinoamericano).
-- PR:
+- PR: [#28](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/28)
