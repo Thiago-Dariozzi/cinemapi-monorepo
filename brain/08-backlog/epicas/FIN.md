@@ -36,7 +36,7 @@ Una auditoría del 2026-12-03 revisó cada tarea pendiente contra el código (bi
 | 4 | API de terceros (TMDB) | [[BCK-12]] | Hecho |
 | 5 | Mala práctica que queda: `window.confirm` al cancelar una compra | [[PAG-04]] | Hecho |
 | 6 | Back, tareas cortas | [[BCK-07]], [[BCK-14]], [[BCK-02]], [[BCK-03]], [[BCK-04]] | Hecho |
-| 7 | Front, en orden de dependencias | [[GEN-04]], [[AUT-02]], [[AUT-03]], [[AUT-05]], [[ENT-01]] a [[ENT-06]], [[PAG-01]] a [[PAG-06]], [[GEN-06]], [[CIE-02]], [[CIE-03]], [[CIE-04]] | GEN-04, AUT-02, AUT-03, AUT-05 y ENT-01 hechas; ENT-02 en revisión |
+| 7 | Front, en orden de dependencias | [[GEN-04]], [[AUT-02]], [[AUT-03]], [[AUT-05]], [[ENT-01]] a [[ENT-06]], [[PAG-01]] a [[PAG-06]], [[GEN-06]], [[CIE-02]], [[CIE-03]], [[CIE-04]] | GEN-04, AUT-02, AUT-03, AUT-05 y ENT-01 hechas; ENT-02 y ENT-03 en revisión |
 | 8 | Deploy, desde el 2026-12-10 | [[BCK-13]], [[CIE-05]] | Cuenta de Azure lista (P-18) |
 | 9 | Release y defensa | [[FIN-06]], [[FIN-05]] | 2026-12-11 al 13 |
 

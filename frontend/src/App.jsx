@@ -12,7 +12,7 @@ import Dashboard from "./components/Movies/Dashboard";
 import GenreDashboard from "./components/catalog/genreDashboard/GenreDashboard";
 import ScreenDashboard from "./components/catalog/screenDashboard/ScreenDashboard";
 import UserDashboard from "./components/Users/UserDashboard";
-import FeeDashboard from "./components/Fees/FeeDashboard";
+import FeeDashboard from "./components/catalog/feeDashboard/FeeDashboard";
 import BillboardPage from "./pages/BillboardPage";
 import MovieDetailPage from "./pages/MovieDetailPage";
 import SalesPage from "./pages/SalesPage";

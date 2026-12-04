@@ -66,11 +66,11 @@ components/catalog/
 └── newGenre/                      EntityForm + NewGenre.data.js (estado inicial del formulario)
 ```
 
-- El dashboard usa `useEntityCrud` y decide qué mostrar en una función arriba del `return` (`renderGenres`): `LoadingState` mientras carga o reintenta, `ErrorState` con `onRetry={reload}`, `EmptyState` si la lista está vacía y, si no, el contenedor.
+- El dashboard usa `useEntityCrud` y decide qué mostrar en una función arriba del `return` (`renderGenres`): `LoadingState` mientras carga o reintenta después de un error (con `reloadAfterMutation`, como en Cargos, la recarga después de guardar no tapa la lista), `ErrorState` con `onRetry={reload}`, `EmptyState` si la lista está vacía y, si no, el contenedor.
 - Título: `<h1 className="h2 text-warning mb-4">` con el mismo ícono de `react-bootstrap-icons` que el menú; sin emoji. La pantalla es un `<section>`, porque el `<main>` lo pone el layout.
 - La vista de la card no usa clases propias (`entity-card__*`) sino `Card.Title` y `Card.Text` de react-bootstrap.
 - El estado inicial del alta arranca en `""` en todos los inputs, también los numéricos (§5); la validación del campo avisa si falta. Si un texto de la card necesita lógica (plurales, totales), va en `<Entidad>Card.helpers.js` con su test ([[ENT-02]]).
-- No se muestra un dato que la API no puede variar: `GET` de las entidades del catálogo devuelve solo las activas, así que la card no lleva un badge de "Activa".
+- No se muestra un dato que la API no puede variar: `GET` de las entidades del catálogo devuelve solo las activas, así que la card no lleva un badge de "Activa". Un estado que sí cambia (por ejemplo, el cargo vigente) va en un `Badge` de react-bootstrap, y los avisos de la pantalla en un `Alert` ([[ENT-03]]).
 
 ## Reglas que suma el proyecto (además de la cátedra)
 
