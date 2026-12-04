@@ -91,5 +91,5 @@ Mirar en el código:
 - El alta arrancaba con el monto fijo en `"0"`; ahora arranca en `""` (§5) y hay que escribir el 0. La validación avisa: "El monto fijo es obligatorio (ingresá un número)".
 - El porcentaje se muestra con coma decimal ("12,5 %"); antes salía "12.5 %".
 - La card ya no convierte el porcentaje y el monto a texto (`String(...)`): `validateAmount` lo hace al validar.
-- Esta rama sale de la de [[ENT-02]] (las dos tocan las mismas notas): se mergea después de #41.
+- Esta rama sale de la de [[ENT-02]] (#41, ya mergeado); en la misma rama, [[ENT-02]] pasa a `hecha`.
 - PR:

@@ -3,7 +3,7 @@ id: ENT-02
 titulo: "Salas según la cátedra"
 epica: ENT
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [ENT-01]
 orden: 24
 archivos: ["frontend/src/components/catalog/screenDashboard/ScreenDashboard.jsx", "frontend/src/components/catalog/screenContainer/ScreenContainer.jsx", "frontend/src/components/catalog/screenCard/ScreenCard.jsx", "frontend/src/components/catalog/newScreen/NewScreen.jsx", "frontend/src/components/catalog/screenFields.js"]
