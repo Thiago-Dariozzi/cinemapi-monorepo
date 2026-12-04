@@ -86,4 +86,4 @@ Mirar en el código:
 - Quedan resueltos los pendientes que esperaban esta tarea: el modal claro de [[PAG-04]] y la barra de ocupación clara de [[PAG-06]].
 - `frontend.md` suma la regla 9 (tema oscuro una sola vez) y pierde la fila de "Hoy → Objetivo" y la mención del buscador de Usuarios.
 - Esta rama sale de la de [[PAG-06]] (#50), encadenada con #49, #48 y #47: varios de los componentes que se tocan acá los cambiaron esas tareas.
-- PR:
+- PR: [#51](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/51)
