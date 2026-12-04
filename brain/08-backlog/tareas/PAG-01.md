@@ -98,4 +98,4 @@ Mirar en el código:
 - El aviso "Ver horarios" que aparecía al pasar el mouse pasó al pie de la card, así también se ve en el celular.
 - Siguen en `index.css` `.chip-row`, `.filter-chip*` y `.genre-tag` porque los usan la ficha ([[PAG-02]]) y Reportes ([[PAG-06]]).
 - Esta rama salió de la de [[ENT-06]] (#45), que salió de la de [[ENT-05]] (#44), porque tocan las mismas notas del vault. Las dos ya se mergearon y pasan a `hecha` en esta rama.
-- PR:
+- PR: [#46](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/46)
