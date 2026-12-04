@@ -3,7 +3,7 @@ id: ENT-03
 titulo: "Cargos según la cátedra"
 epica: ENT
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [ENT-01]
 orden: 25
 archivos: ["frontend/src/components/catalog/feeDashboard/FeeDashboard.jsx", "frontend/src/components/catalog/feeContainer/FeeContainer.jsx", "frontend/src/components/catalog/feeCard/FeeCard.jsx", "frontend/src/components/catalog/newFee/NewFee.jsx", "frontend/src/components/catalog/feeFields.js"]

@@ -43,18 +43,8 @@ export const createUserFields = [nameField, emailField, passwordField];
 
 export const editUserFields = [nameField, emailField];
 
-export const userConfirmDeleteMessage = "¿Dar de baja a este usuario? No va a poder entrar hasta que lo reactives.";
+export const userConfirmDeleteMessage = (name) =>
+    `¿Dar de baja a "${name}"? No va a poder entrar hasta que lo reactives.`;
 
-export const userConfirmRestoreMessage = "Va a poder volver a ingresar con su email y contraseña.";
-
-export const renderUserView = ({ name, email, isActive }) => (
-    <>
-        <h2 className="entity-card__title">👤 {name}</h2>
-        <div className="entity-card__detail">
-            <span>{email}</span>
-        </div>
-        <div className={`status-pill ${isActive ? "status-pill--active" : "status-pill--inactive"}`}>
-            {isActive ? "✅ Activo" : "❌ Dado de baja"}
-        </div>
-    </>
-);
+export const userConfirmRestoreMessage = (name) =>
+    `¿Reactivar a "${name}"? Va a poder volver a ingresar con su email y contraseña.`;
