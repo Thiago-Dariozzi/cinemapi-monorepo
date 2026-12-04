@@ -75,15 +75,15 @@ La cátedra despliega el back en Azure App Service con Azure SQL, Key Vault y Ma
   - CORS acepta el origen configurado y rechaza `localhost:5173`;
   - `/openapi/v1.json` da 404 (OpenAPI solo en Development).
   La base de prueba se borró al terminar. Que no haya datos de prueba en producción sale del código: `Program.cs` corre el `DbSeeder` solo en Development.
-- **No verificado:** la corrida real en Azure. Hace falta que Thiago cree los recursos y cargue los secretos con la guía de [[deploy]], y que el workflow llegue a `main`.
+- **No verificado:** la corrida real en Azure. Thiago creó los recursos y cargó los secretos el 2026-12-04 (detalle en [[deploy]]), pero el workflow corre recién cuando llegue a `main`. Desde esta sesión no se pudo consultar la URL de la API ni el environment de GitHub: el proxy los bloquea.
 
 ### Revisión rápida
 
 | Paso | Dónde | Qué hacer | Qué tendría que pasar |
 |---|---|---|---|
-| 1 | `brain/04-arquitectura/deploy.md` | Leer la guía y crear los recursos en el portal de Azure | Cada paso se puede seguir; los nombres que pide coinciden con los `secrets` y `vars` del workflow |
-| 2 | GitHub → *Settings* → *Environments* → `production` | Cargar los 4 secrets y las 3 variables | Quedan los nombres exactos de la tabla del paso 5 |
-| 3 | Después del release a `main`: *Actions* → *Deploy backend* | Correrlo | Los dos jobs en verde y `https://<webapp>/api/health` responde `Healthy` |
+| 1 | `brain/04-arquitectura/deploy.md`, "Qué está creado" | Compararlo con el portal de Azure | Mismos nombres, regiones y referencias al Key Vault |
+| 2 | GitHub → *Settings* → *Environments* → `production` | Mirar los secrets y las variables | Los nombres coinciden con los `secrets.*` y `vars.*` del workflow |
+| 3 | Después del release a `main`: *Actions* → *Deploy backend* | Correrlo | Los dos jobs en verde y `/api/health` de la API responde `Healthy` |
 
 Mirar en el código:
 
@@ -91,7 +91,7 @@ Mirar en el código:
 
 ## Notas
 
-- P-18 se resolvió el 2026-12-04: Thiago confirmó Azure for Students y que la administra él solo. Thiago crea los recursos; acá quedan el workflow y la guía.
+- P-18 se resolvió el 2026-12-04: Thiago confirmó Azure for Students y que la administra él solo. Ese mismo día creó los recursos y el environment de GitHub, con la extensión de Claude en el navegador; lo que quedó (regiones distintas por falta de cuota, Key Vault, credencial federada con el formato nuevo de *subject*) está en [[deploy]].
 - Un solo environment, `production`, en lugar de `dev` / `prod` como el ejemplo de la cátedra: la suscripción de estudiante alcanza para un ambiente y el deploy sale solo de `main` ([[0004-ramas-main-y-dev]]).
 - El back no cambió: toda su configuración ya se podía sobrescribir por variable de entorno. Las migraciones no se aplican al arrancar: las aplica el workflow, como la cátedra.
 - Esta rama sale de la de [[CIE-04]] (#54) para no chocar en [[FIN]] y en `README.md`. El front va en [[CIE-05]].

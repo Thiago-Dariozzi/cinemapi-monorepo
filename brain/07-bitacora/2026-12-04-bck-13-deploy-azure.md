@@ -27,6 +27,7 @@ actualizado: 2026-12-04
 
 ## Pendientes
 
-- Thiago: crear los recursos con [[deploy]] y cargar los secrets y vars en GitHub.
+- ~~Thiago: crear los recursos y cargar los secrets y vars en GitHub~~: hecho el mismo día. La API y el Key Vault quedaron en Brazil South y la base en Central US, por falta de cuota ([[deploy]]).
+- La contraseña de SQL quedó a la vista en una captura de la extensión del navegador: conviene cambiarla (pasos en [[deploy]], "Cambiar un secreto").
 - El primer deploy real se hace con el release `dev` → `main` ([[FIN-06]]).
 - [[CIE-05]]: Static Web App para el front y la URL en `Cors__AllowedOrigins__0`.

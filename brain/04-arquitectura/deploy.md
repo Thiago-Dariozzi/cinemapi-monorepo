@@ -1,6 +1,6 @@
 ---
 tipo: arquitectura
-descripcion: Cómo se publica CinemAPI en Azure (back en App Service + Azure SQL, front en Static Web App) y la guía paso a paso para crear los recursos y cargar los secretos.
+descripcion: Cómo se publica CinemAPI en Azure (back en App Service + Azure SQL, front en Static Web App), qué recursos y secretos hay creados y cómo se rehacen.
 actualizado: 2026-12-04
 ---
 
@@ -14,7 +14,7 @@ Decisión: [[0028-deploy-en-azure]]. Suscripción: **Azure for Students de Thiag
 |---|---|---|---|
 | API (`backend/`) | Azure App Service (Linux, .NET 10) | `.github/workflows/deploy-backend.yml` | Push a `main` que toca `backend/`, o "Run workflow" a mano |
 | Base de datos | Azure SQL Database (oferta gratuita, se pausa sola) | Las migraciones las aplica el mismo workflow, antes de publicar | — |
-| Web (`frontend/`) | Azure Static Web App | [[CIE-05]] | — |
+| Web (`frontend/`) | Azure Static Web App | Workflow de [[CIE-05]] | — |
 
 El workflow del back tiene dos jobs, como enseña la cátedra ([[catedra-backend]] §11):
 
@@ -27,7 +27,7 @@ El workflow del back tiene dos jobs, como enseña la cátedra ([[catedra-backend
    5. Publica en el App Service.
    6. Espera a que `GET /api/health` responda `Healthy`.
 
-La API no cambia para Azure: lee todo de la configuración, y en Azure cada valor sale de una variable de entorno del App Service. Se verificó el 2026-12-04 publicando con `ASPNETCORE_ENVIRONMENT=Production` y solo variables de entorno:
+La API no cambia para Azure: lee todo de la configuración, y en Azure cada valor sale de una variable de entorno del App Service, que apunta a un secreto del Key Vault. Se verificó el 2026-12-04 publicando con `ASPNETCORE_ENVIRONMENT=Production` y solo variables de entorno:
 
 - crea el SuperAdmin y el login anda;
 - `/api/health` responde "Healthy";
@@ -37,80 +37,69 @@ La API no cambia para Azure: lee todo de la configuración, y en Azure cada valo
 
 **En producción no hay datos de prueba:** `DbSeeder` (Bogus y usuarios demo) solo corre en Development. Se entra con el SuperAdmin y se cargan películas (por ejemplo, desde TMDB), salas y funciones desde el panel.
 
-## Guía paso a paso (una sola vez)
+## Qué está creado
 
-Los nombres entre `<>` los elegís vos; anotalos, porque después van en GitHub. En el portal de Azure (portal.azure.com) con la cuenta de Azure for Students.
+Lo creó Thiago el 2026-12-04, en el grupo de recursos `cinemapi-rg`. Las URLs son públicas; los secretos no están acá.
 
-### 1. Grupo de recursos
+| Recurso | Nombre | Región | Plan / detalle |
+|---|---|---|---|
+| Grupo de recursos | `cinemapi-rg` | Brazil South | Solo guarda los metadatos |
+| Servidor Azure SQL | `cinemapi-sql` | Central US | Autenticación SQL; "Allow Azure services" en Sí |
+| Base de datos | `cinemapi` | Central US | Oferta gratuita; al agotar el límite se pausa hasta el mes siguiente |
+| App Service Plan | `cinemapi-plan` | Brazil South | Free F1 (Linux) |
+| Web App (API) | `cinemapi-api` | Brazil South | .NET 10; identidad *System assigned* activada |
+| Key Vault | `cinemapi-kv` | Brazil South | Standard, con permisos RBAC |
+| Identidad para GitHub | `cinemapi-github` | Brazil South | Credencial federada `github-production` y rol *Contributor* sobre `cinemapi-rg` |
+| Static Web App (front) | `cinemapi-web` | East US 2 (solo metadatos) | Free; *Deployment source: Other* |
 
-*Resource groups* → *Create*: `<grupo>` (por ejemplo, `cinemapi-rg`). Usá una región que la suscripción permita: Azure for Students no deja crear recursos en todas, y si una falla al crear, probá otra. Todo lo que sigue va en este grupo y en la misma región.
+Las URLs:
 
-### 2. Azure SQL
+- API: `https://cinemapi-api-h2g0cdaxdnazb7dd.brazilsouth-01.azurewebsites.net`. El sufijo es el "nombre de host único" que el portal activa por defecto; el recurso se llama `cinemapi-api`.
+- Front: `https://agreeable-meadow-03653fb0f.3.azurestaticapps.net`.
 
-*Azure SQL* → *SQL databases* → *Create*:
+Por qué no está todo en una región:
 
-- *Apply offer*: la oferta gratuita de Azure SQL Database, si aparece.
-- Base: `cinemapi`. Servidor nuevo: `<servidor-sql>`, con autenticación SQL (usuario y contraseña de administrador; guardalos en un lugar seguro, nunca en el repo).
-- *Networking*: *Public endpoint* y **"Allow Azure services and resources to access this server" en Sí**, para que el App Service llegue a la base.
+- Azure SQL no tenía capacidad para la suscripción en Brazil South, East US 2, East US ni West US 2, y quedó en Central US.
+- En Central US la cuota de App Service era 0, tanto para F1 como para B1, y por eso la API quedó en Brazil South.
+- Cada consulta cruza de Brazil South a Central US: alcanza para la demo, pero suma algo de latencia.
 
-Cuando termine, en la base → *Connection strings* → *ADO.NET*: esa cadena, con la contraseña puesta, es `<cadena-sql>`.
+### Secretos del Key Vault
 
-### 3. App Service
+| Secreto en `cinemapi-kv` | Configuración que lo usa en `cinemapi-api` |
+|---|---|
+| `SqlConnection` | *Connection strings* → `CinemaConnection` (tipo *SQLAzure*) |
+| `JwtKey` | `Jwt__Key` |
+| `SeedSuperAdminEmail`, `SeedSuperAdminName`, `SeedSuperAdminPassword` | `SeedSuperAdmin__Email`, `SeedSuperAdmin__Name`, `SeedSuperAdmin__Password` |
+| `TmdbToken` | `Tmdb__Token` |
 
-*App Services* → *Create* → *Web App*:
+Cada valor en la Web App es una referencia, por ejemplo `@Microsoft.KeyVault(VaultName=cinemapi-kv;SecretName=JwtKey)`. La Web App los lee con su identidad, que tiene el rol *Key Vault Secrets User* sobre el Key Vault. Thiago tiene *Key Vault Secrets Officer* para cargarlos.
 
-- Nombre `<webapp>`, *Publish*: *Code*, *Runtime stack*: **.NET 10**, sistema operativo **Linux**.
-- Plan: **Free F1** alcanza para la defensa (se duerme sin uso y la primera llamada tarda). Si hace falta, B1 consume crédito de los USD 100 de Azure for Students.
+Además, `Cors__AllowedOrigins__0` es un valor directo (la URL del front, sin `/` final), y `ASPNETCORE_ENVIRONMENT` no está, así que corre en `Production`.
 
-En la Web App → *Settings* → *Environment variables*:
+Costos:
 
-| Pestaña | Nombre | Valor |
+- El Key Vault Standard cobra unos USD 0,03 cada 10.000 operaciones y sale del crédito de Azure for Students.
+- Lo demás está en planes gratuitos.
+
+### GitHub: environment `production`
+
+Despliega solo desde `main` (*Deployment branches*: `main`).
+
+| Tipo | Nombre | Qué es |
 |---|---|---|
-| *Connection strings* | `CinemaConnection` (tipo *SQLAzure*) | `<cadena-sql>` |
-| *App settings* | `Jwt__Key` | Una clave nueva de al menos 32 caracteres, distinta de la de tu user-secrets |
-| *App settings* | `SeedSuperAdmin__Email`, `SeedSuperAdmin__Name`, `SeedSuperAdmin__Password` | El SuperAdmin de producción (contraseña según [[0020-contrasena-segura-en-back-y-front]]) |
-| *App settings* | `Tmdb__Token` | El token de lectura de TMDB ([[0031-api-externa-tmdb-con-polly]]) |
-| *App settings* | `Cors__AllowedOrigins__0` | La URL de la Static Web App, sin `/` al final (se completa en [[CIE-05]]) |
-
-`ASPNETCORE_ENVIRONMENT` no hace falta: sin esa variable, App Service corre en `Production`.
-
-**Key Vault (como la cátedra):** en lugar de pegar los secretos en *App settings*, se pueden guardar en un Key Vault y referenciarlos:
-
-1. En la Web App → *Identity*: activá *System assigned*.
-2. Creá el Key Vault `<keyvault>` (con *Azure role-based access control*).
-3. En el Key Vault → *Access control (IAM)*: dale a la Web App el rol **Key Vault Secrets User**.
-4. Cargá cada secreto en *Secrets* (por ejemplo, `Jwt--Key`).
-5. En *App settings*, poné como valor `@Microsoft.KeyVault(SecretUri=https://<keyvault>.vault.azure.net/secrets/Jwt--Key/)`.
-
-La API no cambia: sigue leyendo `Jwt:Key`.
-
-### 4. Identidad para GitHub Actions
-
-1. *Managed Identities* → *Create*: `<identidad>` (por ejemplo, `cinemapi-github`).
-2. En la identidad → *Federated credentials* → *Add credential* → *GitHub Actions deploying Azure resources*:
-   - organización `Thiago-Dariozzi`;
-   - repositorio `cinemapi-monorepo`;
-   - *Entity*: **Environment**;
-   - *Environment*: **`production`**.
-3. En el grupo de recursos → *Access control (IAM)* → *Add role assignment*: rol **Contributor** para `<identidad>`. Así el workflow puede abrir y cerrar el firewall de la base y publicar en la Web App.
-
-Del *Overview* de la identidad anotá el *Client ID*. Anotá también el *Tenant ID* (en *Microsoft Entra ID*) y el *Subscription ID* (en *Subscriptions*).
-
-### 5. GitHub
-
-En el repo → *Settings* → *Environments* → *New environment*: `production`. En *Deployment branches*, solo `main`.
-
-| Tipo | Nombre | Valor |
-|---|---|---|
-| Secret | `AZURE_CLIENT_ID` | *Client ID* de `<identidad>` |
+| Secret | `AZURE_CLIENT_ID` | *Client ID* de `cinemapi-github` |
 | Secret | `AZURE_TENANT_ID` | *Tenant ID* |
 | Secret | `AZURE_SUBSCRIPTION_ID` | *Subscription ID* |
-| Secret | `AZURE_SQL_CONNECTION_STRING` | `<cadena-sql>` |
-| Variable | `AZURE_WEBAPP_NAME` | `<webapp>` |
-| Variable | `AZURE_SQL_RESOURCE_GROUP` | `<grupo>` |
-| Variable | `AZURE_SQL_SERVER_NAME` | `<servidor-sql>`, solo el nombre, sin `.database.windows.net` |
+| Secret | `AZURE_SQL_CONNECTION_STRING` | La cadena ADO.NET de `cinemapi`, la misma que `SqlConnection` del Key Vault |
+| Secret | `AZURE_STATIC_WEB_APPS_API_TOKEN` | El *deployment token* de `cinemapi-web` (lo usa [[CIE-05]]) |
+| Variable | `AZURE_WEBAPP_NAME` | `cinemapi-api` |
+| Variable | `AZURE_SQL_RESOURCE_GROUP` | `cinemapi-rg` |
+| Variable | `AZURE_SQL_SERVER_NAME` | `cinemapi-sql` |
+| Variable | `VITE_API_URL` | La URL de la API + `/api` (la usa [[CIE-05]]) |
 
-### 6. Primer deploy
+La credencial federada de `cinemapi-github` usa el formato nuevo de *subject*, con los IDs del usuario y del repo, en lugar de `repo:Thiago-Dariozzi/cinemapi-monorepo:environment:production`. Según la configuración que hizo Thiago, GitHub les manda ese formato a los repos creados después del 15 de julio de 2026. Si `azure/login` falla, lo primero es comparar el *subject* del error con el de la credencial.
+
+## Primer deploy
 
 El workflow corre desde `main` ([[0004-ramas-main-y-dev]]):
 
@@ -119,15 +108,34 @@ El workflow corre desde `main` ([[0004-ramas-main-y-dev]]):
 
 Para comprobar que quedó publicado:
 
-- `https://<url-de-la-webapp>/api/health` responde `Healthy`. La URL está en el *Overview* de la Web App y al final del job "migraciones y deploy".
+- `https://cinemapi-api-h2g0cdaxdnazb7dd.brazilsouth-01.azurewebsites.net/api/health` responde `Healthy`.
 - El login con el SuperAdmin de producción anda.
+
+## Cambiar un secreto
+
+- **Contraseña de SQL:** se cambia en el servidor (`cinemapi-sql` → *Reset password*). Después se actualiza en dos lugares: el secreto `SqlConnection` del Key Vault y el secret `AZURE_SQL_CONNECTION_STRING` de GitHub. Por último se reinicia la Web App.
+- **Cualquier otro secreto:** nueva versión en el Key Vault y reiniciar la Web App.
+
+## Rehacerlo desde cero
+
+Si hay que crear todo de nuevo, se siguen las tablas de arriba en este orden:
+
+1. Grupo de recursos.
+2. Azure SQL con la oferta gratuita.
+3. Web App Linux .NET 10 F1, **sin** activar GitHub Actions en el asistente: crea un workflow propio en el repo.
+4. Identidad *System assigned* de la Web App.
+5. Key Vault con RBAC y sus roles, y los secretos.
+6. Static Web App con *Deployment source: Other*.
+7. Variables de entorno de la Web App.
+8. Identidad `cinemapi-github` con su credencial federada (*Entity: Environment*, `production`) y el rol *Contributor* sobre el grupo.
+9. Environment `production` en GitHub, con sus secrets y variables.
 
 ## Si algo falla
 
 | Síntoma | Causa probable |
 |---|---|
-| Falla `azure/login` | La credencial federada no coincide: tiene que ser *Environment* `production` del repo `Thiago-Dariozzi/cinemapi-monorepo` |
+| Falla `azure/login` | La credencial federada no coincide con el *subject* que manda GitHub (ver arriba) |
 | Falla "Abrir el firewall" | Falta el rol *Contributor* de la identidad sobre el grupo, o las variables `AZURE_SQL_*` no coinciden con el servidor |
 | Las migraciones fallan los 3 intentos | La cadena no tiene la contraseña o el usuario es otro; o la base sigue pausada (volvé a correr el workflow) |
-| `/api/health` no responde | Mirá *Log stream* de la Web App: casi siempre falta `Jwt__Key`, la cadena de conexión o `SeedSuperAdmin__*` |
+| `/api/health` no responde | Mirá *Log stream* de la Web App y que las referencias al Key Vault tengan el tilde verde: casi siempre falta `Jwt__Key`, la cadena de conexión o `SeedSuperAdmin__*` |
 | El front no puede llamar a la API | `Cors__AllowedOrigins__0` no es exactamente la URL del front (con `https://` y sin `/` final) |
