@@ -3,7 +3,7 @@ id: CIE-05
 titulo: "Deploy del front en Azure Static Web App"
 epica: CIE
 tipo: feature
-estado: en revision
+estado: hecha
 depende_de: [BCK-13]
 orden: 61
 archivos: [".github/workflows/deploy-frontend.yml", "frontend/public/staticwebapp.config.json"]
