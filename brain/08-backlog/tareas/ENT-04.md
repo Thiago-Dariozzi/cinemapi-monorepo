@@ -3,7 +3,7 @@ id: ENT-04
 titulo: "Usuarios (clientes y administradores) según la cátedra"
 epica: ENT
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [ENT-01]
 orden: 26
 archivos: ["frontend/src/components/catalog/userDashboard/UserDashboard.jsx", "frontend/src/components/catalog/userContainer/UserContainer.jsx", "frontend/src/components/catalog/userCard/UserCard.jsx", "frontend/src/components/catalog/newUser/NewUser.jsx", "frontend/src/components/catalog/userSearch/UserSearch.jsx", "frontend/src/components/catalog/userFields.js"]

@@ -17,7 +17,7 @@ Estado al 2026-11-30 (commit de la entrega + correcciones de noviembre). Los com
 | `/panel/funciones/:showtimeId/comprar` | Client | `pages/PurchasePage.jsx` (`SeatMap` + `PurchaseSummary`) | `PublicLayout` | [[PAG-03]] |
 | `/panel/mis-entradas` | Client | `pages/MyPurchases.jsx` | `PublicLayout` | [[PAG-04]] |
 | `/panel/perfil` | Client | `pages/Profile.jsx` | `PublicLayout` | [[AUT-04]] |
-| `/admin/peliculas` | Staff | `components/Movies/Dashboard.jsx` + `Showtimes/MovieFunctionsPanel.jsx` | `AppLayout` | [[ENT-05]], [[ENT-06]] |
+| `/admin/peliculas` | Staff | `components/catalog/movieDashboard/MovieDashboard.jsx` + `Showtimes/MovieFunctionsPanel.jsx` | `AppLayout` | [[ENT-05]], [[ENT-06]] |
 | `/admin/generos` | Staff | `components/catalog/genreDashboard/GenreDashboard.jsx` | `AppLayout` | [[ENT-01]] |
 | `/admin/salas` | Staff | `components/catalog/screenDashboard/ScreenDashboard.jsx` | `AppLayout` | [[ENT-02]] |
 | `/admin/ventas` | Staff | `pages/SalesPage.jsx` | `AppLayout` | [[PAG-05]] |

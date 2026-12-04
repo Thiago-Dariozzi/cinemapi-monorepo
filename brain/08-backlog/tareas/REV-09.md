@@ -6,7 +6,7 @@ tipo: chore
 estado: bloqueada
 depende_de: [FIN-06]
 orden: 77
-archivos: ["frontend/src/components/Movies", "frontend/src/components/catalog", "frontend/src/components/Showtimes"]
+archivos: ["frontend/src/components/catalog", "frontend/src/components/Showtimes"]
 actualizado: 2026-12-04
 ---
 
@@ -16,7 +16,7 @@ actualizado: 2026-12-04
 
 ## Descripción
 
-Revisión de cada archivo de `frontend/src/components/Movies, frontend/src/components/catalog, frontend/src/components/Showtimes` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
+Revisión de cada archivo de `frontend/src/components/catalog, frontend/src/components/Showtimes` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
 - **Código de más:** estado de React que nadie actualiza, validaciones que ya hace el framework o el back, manejadores propios de algo que ya viene (errores, 404), abstracciones con un solo uso, código muerto.
 - **Errores:** casos borde, `null`, async sin `await`, errores tragados (`console.error` sin aviso al usuario), fechas y zonas horarias.
 - **Malas prácticas de la cátedra:** [[catedra-frontend]] §13 y [[catedra-backend]] §14 (qué evitar).
@@ -45,13 +45,14 @@ Revisión de cada archivo de `frontend/src/components/Movies, frontend/src/compo
 - [ ] `frontend/src/components/catalog/newGenre/NewGenre.jsx`
 - [ ] `frontend/src/components/catalog/newGenre/NewGenre.data.js`
 - [ ] `frontend/src/components/catalog/genreFields.js`
-- [ ] `frontend/src/components/Movies/Dashboard.jsx`
-- [ ] `frontend/src/components/Movies/MovieCard.jsx`
-- [ ] `frontend/src/components/Movies/MovieCard.test.jsx`
-- [ ] `frontend/src/components/Movies/MovieContainer.jsx`
-- [ ] `frontend/src/components/Movies/NewMovie.jsx`
-- [ ] `frontend/src/components/Movies/NewMovieData.js`
-- [ ] `frontend/src/components/Movies/movieFields.js`
+- [ ] `frontend/src/components/catalog/externalMovieSearch/ExternalMovieSearch.jsx`
+- [ ] `frontend/src/components/catalog/movieCard/MovieCard.jsx`
+- [ ] `frontend/src/components/catalog/movieCard/MovieCard.helpers.js`
+- [ ] `frontend/src/components/catalog/movieContainer/MovieContainer.jsx`
+- [ ] `frontend/src/components/catalog/movieDashboard/MovieDashboard.jsx`
+- [ ] `frontend/src/components/catalog/newMovie/NewMovie.jsx`
+- [ ] `frontend/src/components/catalog/newMovie/NewMovie.data.js`
+- [ ] `frontend/src/components/catalog/movieFields.js`
 - [ ] `frontend/src/components/catalog/newScreen/NewScreen.jsx`
 - [ ] `frontend/src/components/catalog/newScreen/NewScreen.data.js`
 - [ ] `frontend/src/components/catalog/screenCard/ScreenCard.jsx`
@@ -71,7 +72,6 @@ Revisión de cada archivo de `frontend/src/components/Movies, frontend/src/compo
 
 ## Archivos
 
-- `frontend/src/components/Movies`
 - `frontend/src/components/catalog` (desde [[ENT-01]]; las demás entidades se suman acá al migrar)
 - `frontend/src/components/Showtimes`
 

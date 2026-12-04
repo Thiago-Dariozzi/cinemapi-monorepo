@@ -3,10 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { ToastContainer } from "react-toastify";
 import { describe, expect, it, vi } from "vitest";
 import NewMovie from "./NewMovie";
-import { getExternalMovie, searchExternalMovies } from "../../api/movieApi";
+import { getExternalMovie, searchExternalMovies } from "../../../api/movieApi";
 
-vi.mock("../../api/movieApi", () => ({ searchExternalMovies: vi.fn(), getExternalMovie: vi.fn() }));
-vi.mock("../../api/genreApi", () => ({ getAllGenres: vi.fn().mockResolvedValue([{ id: "g1", name: "Ciencia ficción" }]) }));
+vi.mock("../../../api/movieApi", () => ({ searchExternalMovies: vi.fn(), getExternalMovie: vi.fn() }));
+
+const genres = [{ id: "g1", name: "Ciencia ficción" }];
 
 describe("NewMovie", () => {
     it("al elegir una película de TMDB precarga el formulario con su detalle", async () => {
@@ -22,7 +23,7 @@ describe("NewMovie", () => {
         });
         render(
             <>
-                <NewMovie onAddMovie={vi.fn()} />
+                <NewMovie genres={genres} onAddMovie={vi.fn()} />
                 <ToastContainer />
             </>
         );
@@ -38,5 +39,12 @@ describe("NewMovie", () => {
         expect(screen.getByLabelText("Fecha de estreno")).toHaveValue("1999-03-30");
         expect(screen.getByLabelText("URL Imagen")).toHaveValue("https://image.tmdb.org/t/p/w500/matrix.jpg");
         expect(screen.getByText("Datos cargados desde TMDB: revisalos y elegí el género")).toBeInTheDocument();
+    });
+
+    it("el alta arranca con la duración vacía y ofrece los géneros recibidos", () => {
+        render(<NewMovie genres={genres} onAddMovie={vi.fn()} />);
+
+        expect(screen.getByLabelText("Minutos")).toHaveValue(null);
+        expect(screen.getByRole("option", { name: "Ciencia ficción" })).toBeInTheDocument();
     });
 });

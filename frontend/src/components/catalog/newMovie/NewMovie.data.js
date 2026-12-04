@@ -1,10 +1,10 @@
-export const initialForm = {
+export const initialMovieForm = {
     title: "",
     synopsis: "",
-    durationMinutes: 0,
+    durationMinutes: "",
     genreId: "",
     imageUrl: "",
     releaseDate: "",
     isShowing: true,
-    suggestedPrice: ""
+    suggestedPrice: "",
 };

@@ -1,24 +1,21 @@
 import { useState } from "react";
-import EntityForm from "../ui/entityForm/EntityForm";
-import ExternalMovieSearch from "./externalMovieSearch/ExternalMovieSearch";
-import { movieFormFields } from "./movieFields";
-import { initialForm } from "./NewMovieData";
-import { useEntityList } from "../../hooks/useEntityList";
-import { getAllGenres } from "../../api/genreApi";
-import { getExternalMovie } from "../../api/movieApi";
-import { errorToast, successToast } from "../ui/notifications";
+import { getExternalMovie } from "../../../api/movieApi";
+import EntityForm from "../../ui/entityForm/EntityForm";
+import { errorToast, successToast } from "../../ui/notifications";
+import ExternalMovieSearch from "../externalMovieSearch/ExternalMovieSearch";
+import { movieFields } from "../movieFields";
+import { initialMovieForm } from "./NewMovie.data";
 
 const toFormValues = (externalMovie) => ({
-    ...initialForm,
+    ...initialMovieForm,
     title: externalMovie.title,
     synopsis: externalMovie.synopsis ?? "",
-    durationMinutes: externalMovie.durationMinutes ?? initialForm.durationMinutes,
+    durationMinutes: externalMovie.durationMinutes ?? "",
     imageUrl: externalMovie.imageUrl ?? "",
     releaseDate: externalMovie.releaseDate ?? "",
 });
 
-const NewMovie = ({ onAddMovie }) => {
-    const { list: genres } = useEntityList(getAllGenres, "No se pudieron cargar los géneros.");
+const NewMovie = ({ genres, onAddMovie }) => {
     const [externalMovie, setExternalMovie] = useState(null);
 
     const handleSelectExternal = async (externalId) => {
@@ -40,14 +37,13 @@ const NewMovie = ({ onAddMovie }) => {
             <ExternalMovieSearch onSelect={handleSelectExternal} />
             <EntityForm
                 key={externalMovie?.externalId ?? "new"}
-                title="Agregar Nueva Película"
-                submitLabel="Guardar Película"
-                fields={movieFormFields}
-                initialValues={externalMovie ? toFormValues(externalMovie) : initialForm}
+                title="Agregar nueva película"
+                submitLabel="Guardar película"
+                fields={movieFields}
+                initialValues={externalMovie ? toFormValues(externalMovie) : initialMovieForm}
                 optionsSources={{ genres }}
                 showMissingFields
-                onSubmit={handleAddMovie}
-            />
+                onSubmit={handleAddMovie} />
         </>
     );
 };

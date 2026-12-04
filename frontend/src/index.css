@@ -41,77 +41,10 @@ body {
 }
 
 /* =========================================
-   MOVIE CARD
+   MOVIE CARD (poster height inside the Bootstrap card)
    ========================================= */
-.movie-card {
-  background-color: var(--bg-card);
-  height: 100%;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.2s ease;
-}
-
-/* Hover effect */
-.movie-card:hover {
-  transform: translateY(-5px); 
-}
-
-.movie-image {
-  width: 100%;
-  height: 400px;
-  object-fit: cover;
-}
-
-.movie-info {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.movie-title {
-  margin: 0 0 10px 0;
-  color: var(--accent-gold);
-  font-size: 1.4rem;
-}
-
-.movie-details {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-bottom: 15px;
-}
-
-.movie-synopsis {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin-bottom: 20px;
-}
-
-/* =========================================
-   STATUS BADGES
-   ========================================= */
-.status-badge {
-  padding: 8px 12px;
-  border-radius: 6px;
-  font-weight: bold;
-  text-align: center;
-  font-size: 0.9rem;
-  margin-top: auto;
-}
-
-.status-active {
-  background-color: rgba(76, 175, 80, 0.1);
-  color: var(--success);
-  border: 1px solid var(--success);
-}
-
-.status-inactive {
-  background-color: rgba(244, 67, 54, 0.1);
-  color: var(--danger);
-  border: 1px solid var(--danger);
+.movie-card__poster {
+  height: 360px;
 }
 
 /* =========================================
@@ -362,11 +295,6 @@ body {
   color: #000;
 }
 
-.btn--save {
-  background-color: #2ecc71;
-  color: #fff;
-}
-
 .btn--cancel {
   background-color: #7f8c8d;
   color: #fff;
@@ -436,11 +364,6 @@ body {
   font-size: 0.9rem;
 }
 
-.msg-inline-error--sm {
-  color: var(--danger);
-  font-size: 0.85rem;
-}
-
 /* =========================================
    DASHBOARDS — Layout
    ========================================= */
@@ -450,13 +373,6 @@ body {
 
 .section-title {
   color: var(--accent-gold);
-}
-
-/* =========================================
-   MOVIE CARD — extensions
-   ========================================= */
-.movie-card--highlighted {
-  box-shadow: 0 0 0 3px var(--accent-gold), 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
 /* =========================================

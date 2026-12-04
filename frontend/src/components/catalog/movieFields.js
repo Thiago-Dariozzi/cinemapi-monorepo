@@ -8,7 +8,7 @@ const MAX_SUGGESTED_PRICE = 1_000_000;
 const MIN_RELEASE_DATE = "1900-01-01";
 const IMAGE_URL_PATTERN = /^https?:\/\/\S+$/i;
 
-export const movieFormFields = [
+export const movieFields = [
     {
         key: "title",
         label: "Título",
@@ -91,3 +91,5 @@ export const movieFormFields = [
         type: "checkbox",
     },
 ];
+
+export const movieConfirmDeleteMessage = (title) => `¿Eliminar la película "${title}"?`;
