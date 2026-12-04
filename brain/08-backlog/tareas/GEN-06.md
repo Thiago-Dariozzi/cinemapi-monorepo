@@ -3,7 +3,7 @@ id: GEN-06
 titulo: "Tema oscuro de Bootstrap en toda la app"
 epica: GEN
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [GEN-01]
 orden: 60
 archivos: ["frontend/index.html", "frontend/src/components/"]

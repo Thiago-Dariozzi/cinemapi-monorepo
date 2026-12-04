@@ -3,7 +3,7 @@ id: PAG-06
 titulo: "Reportes según la cátedra"
 epica: PAG
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [GEN-04]
 orden: 34
 archivos: ["frontend/src/components/reports/*", "frontend/src/index.css"]
