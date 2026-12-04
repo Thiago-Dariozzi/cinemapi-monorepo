@@ -1,5 +1,5 @@
-import EntityGrid from "../ui/entityGrid/EntityGrid";
-import PurchaseCard from "./PurchaseCard";
+import EntityGrid from "../../ui/entityGrid/EntityGrid";
+import PurchaseCard from "../purchaseCard/PurchaseCard";
 
 const PurchaseList = ({ purchases, showCustomer, cancelHint, onCancel }) => (
     <EntityGrid

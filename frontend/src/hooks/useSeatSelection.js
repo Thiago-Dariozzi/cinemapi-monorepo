@@ -17,7 +17,5 @@ export const useSeatSelection = (unavailableKeys = NO_SEATS, maxSeats = MAX_SEAT
         return [...current, { row: seat.row, number: seat.number }].sort(compareSeats);
     });
 
-    const clear = () => setPicked([]);
-
-    return { selected, toggle, clear, maxSeats };
+    return { selected, toggle, maxSeats };
 };

@@ -48,13 +48,13 @@ src/
     auth/       login, register, authContainer (Card que comparten) y protected (rutas privadas con Outlet)
     ui/         EntityForm, EntityCard, EntityGrid, FieldInput, ConfirmModal, PageNotFound, LoadingState, ErrorState, EmptyState, notifications
     billboard/  Cartelera pública y ficha (billboardPage, billboardFilters, filterChip, posterCard, moviePoster, movieDetailPage, movieSchedule, showtimeSchedule, showtimeSlot)
-    Purchases/  Mapa de butacas, resumen, compras y filtros de ventas
+    purchases/  Compra (purchasePage, purchaseView, seatMap, seatButton, purchaseSummary, purchaseTotals) y listas de compras y ventas (purchaseList, purchaseCard, salesFilters)
     Reports/    Rango de fechas, tarjetas de totales y tablas
     catalog/    ABM migrados a la estructura de la cátedra (películas con el buscador de TMDB y sus funciones, géneros, salas, cargos, clientes y administradores: <entidad>Dashboard, <entidad>Container, <entidad>Card, new<Entidad>)
     Layout/     PublicLayout, AppLayout, Sidebar
     services/auth/  AuthContext (auth.context.jsx + AuthContextProvider.jsx)
   hooks/        useEntityCrud, useEntityList, useAsyncData, useMovieShowtimes, useScreenOccupancy, useSeatSelection, usePurchaseList
-  pages/        Pantallas compuestas todavía sin migrar (PurchasePage, MyPurchases, SalesPage, ReportsPage, Profile)
+  pages/        Pantallas compuestas todavía sin migrar (MyPurchases, SalesPage, ReportsPage, Profile)
   utils/        Fechas, dinero y butacas (sin estado)
 ```
 
@@ -81,7 +81,7 @@ Qué cubren los tests:
 |---|---|
 | `src/components/auth/login/Login.test.jsx` y `register/Register.test.jsx` | Credenciales incorrectas o email repetido muestran el mensaje del backend, no guardan sesión y conservan lo escrito; email inválido o contraseñas distintas no llaman a la API; servidor caído da un error claro; el registro inicia la sesión |
 | `src/components/auth/protected/Protected.test.jsx` | Sin sesión manda al login recordando la ruta; cada rol entra solo a lo suyo (cliente, Admin, SuperAdmin); una sesión vencida cuenta como sin sesión |
-| `src/components/Purchases/SeatMap.test.jsx` | Butacas ocupadas deshabilitadas, marcar y desmarcar, máximo 10 (bloquea el resto y deja desmarcar), una butaca que se vende mientras se elige deja de contar |
-| `src/components/Purchases/PurchaseSummary.test.jsx` | Cálculo de subtotal + cargo (porcentaje, monto fijo por compra, redondeo como el back, sin cargo) y lo que muestra el resumen |
+| `src/components/purchases/seatMap/SeatMap.test.jsx` | Butacas ocupadas deshabilitadas, marcar y desmarcar, máximo 10 (bloquea el resto y deja desmarcar), una butaca que se vende mientras se elige deja de contar |
+| `src/components/purchases/purchaseSummary/PurchaseSummary.test.jsx` | Cálculo de subtotal + cargo (porcentaje, monto fijo por compra, redondeo como el back, sin cargo) y lo que muestra el resumen |
 
 La app móvil está en [`../mobile/`](../mobile/).
