@@ -7,7 +7,7 @@ estado: pendiente
 depende_de: [GEN-04]
 orden: 34
 archivos: ["frontend/src/pages/ReportsPage.jsx", "frontend/src/components/Reports/*"]
-actualizado: 2026-11-30
+actualizado: 2026-12-04
 ---
 
 # PAG-06 — Reportes según la cátedra
@@ -45,4 +45,5 @@ actualizado: 2026-11-30
 
 ## Notas
 
+- Los chips de rangos rápidos de `ReportRangeForm` pueden usar `billboard/filterChip/FilterChip` ([[PAG-01]]); son los últimos que usan `.chip-row` y `.filter-chip*` de `index.css`.
 - PR:

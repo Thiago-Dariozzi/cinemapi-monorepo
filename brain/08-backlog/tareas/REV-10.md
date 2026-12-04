@@ -39,10 +39,16 @@ Revisión de cada archivo de `frontend/src/components/Billboard, frontend/src/co
 - [ ] `frontend/src/components/billboard/billboardPage/BillboardPage.jsx`
 - [ ] `frontend/src/components/billboard/billboardPage/BillboardPage.test.jsx`
 - [ ] `frontend/src/components/billboard/filterChip/FilterChip.jsx`
+- [ ] `frontend/src/components/billboard/movieDetailPage/MovieDetailPage.jsx`
+- [ ] `frontend/src/components/billboard/movieDetailPage/MovieDetailPage.test.jsx`
 - [ ] `frontend/src/components/billboard/moviePoster/MoviePoster.jsx`
 - [ ] `frontend/src/components/billboard/moviePoster/MoviePoster.test.jsx`
 - [ ] `frontend/src/components/billboard/posterCard/PosterCard.jsx`
+- [ ] `frontend/src/components/billboard/movieSchedule/MovieSchedule.jsx`
 - [ ] `frontend/src/components/billboard/showtimeSchedule/ShowtimeSchedule.jsx`
+- [ ] `frontend/src/components/billboard/showtimeSlot/ShowtimeSlot.jsx`
+- [ ] `frontend/src/components/billboard/showtimeSlot/ShowtimeSlot.helpers.js`
+- [ ] `frontend/src/components/billboard/showtimeSlot/ShowtimeSlot.helpers.test.js`
 - [ ] `frontend/src/components/Purchases/PurchaseCard.jsx`
 - [ ] `frontend/src/components/Purchases/PurchaseList.jsx`
 - [ ] `frontend/src/components/Purchases/PurchaseSummary.jsx`
@@ -59,7 +65,6 @@ Revisión de cada archivo de `frontend/src/components/Billboard, frontend/src/co
 - [ ] `frontend/src/components/Reports/reportRange.js`
 - [ ] `frontend/src/index.css`
 - [ ] `frontend/src/main.jsx`
-- [ ] `frontend/src/pages/MovieDetailPage.jsx`
 - [ ] `frontend/src/pages/MyPurchases.jsx`
 - [ ] `frontend/src/pages/Profile.jsx`
 - [ ] `frontend/src/pages/PurchasePage.jsx`

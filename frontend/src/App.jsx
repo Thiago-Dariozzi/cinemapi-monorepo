@@ -14,7 +14,7 @@ import ScreenDashboard from "./components/catalog/screenDashboard/ScreenDashboar
 import UserDashboard from "./components/catalog/userDashboard/UserDashboard";
 import FeeDashboard from "./components/catalog/feeDashboard/FeeDashboard";
 import BillboardPage from "./components/billboard/billboardPage/BillboardPage";
-import MovieDetailPage from "./pages/MovieDetailPage";
+import MovieDetailPage from "./components/billboard/movieDetailPage/MovieDetailPage";
 import SalesPage from "./pages/SalesPage";
 import ReportsPage from "./pages/ReportsPage";
 import Profile from "./pages/Profile";
