@@ -20,7 +20,7 @@ Estado al 2026-11-30 (commit de la entrega + correcciones de noviembre). Los com
 | `/admin/peliculas` | Staff | `components/catalog/movieDashboard/MovieDashboard.jsx` + `catalog/movieShowtimes/MovieShowtimes.jsx` | `AppLayout` | [[ENT-05]], [[ENT-06]] |
 | `/admin/generos` | Staff | `components/catalog/genreDashboard/GenreDashboard.jsx` | `AppLayout` | [[ENT-01]] |
 | `/admin/salas` | Staff | `components/catalog/screenDashboard/ScreenDashboard.jsx` | `AppLayout` | [[ENT-02]] |
-| `/admin/ventas` | Staff | `pages/SalesPage.jsx` | `AppLayout` | [[PAG-05]] |
+| `/admin/ventas` | Staff | `components/purchases/salesPage/SalesPage.jsx` | `AppLayout` | [[PAG-05]] |
 | `/admin/reportes` | Staff | `pages/ReportsPage.jsx` | `AppLayout` | [[PAG-06]] |
 | `/admin/clientes` | Staff | `components/catalog/userDashboard/UserDashboard.jsx` (`role=Client`) | `AppLayout` | [[ENT-04]] |
 | `/admin/administradores` | SuperAdmin | `components/catalog/userDashboard/UserDashboard.jsx` (`role=Admin`) | `AppLayout` | [[ENT-04]] |

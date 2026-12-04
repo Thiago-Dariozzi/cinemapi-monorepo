@@ -42,7 +42,7 @@ src/
     ├── auth/                login/, register/, authContainer/, protected/
     ├── catalog/             (negocio: staff) genreDashboard/, genreCard/, newGenre/, movieDashboard/, …
     ├── billboard/           (negocio: público) billboardPage/, billboardFilters/, filterChip/, posterCard/, moviePoster/, movieDetailPage/, movieSchedule/, showtimeSchedule/, showtimeSlot/
-    ├── purchases/           purchasePage/, purchaseView/, seatMap/, seatButton/, purchaseSummary/, purchaseTotals/, purchaseList/, purchaseCard/, salesFilters/, …
+    ├── purchases/           purchasePage/, purchaseView/, seatMap/, seatButton/, purchaseSummary/, purchaseTotals/, purchaseList/, purchaseCard/, salesPage/, salesFilters/
     ├── reports/             reportsPage/, summaryCards/, …
     ├── ui/                  confirmModal/, pageNotFound/, loadingState/, errorState/, emptyState/, entityForm/, entityCard/, entityGrid/, fieldInput/, notifications.js
     ├── layout/              appLayout/, publicLayout/, sidebar/
@@ -57,6 +57,7 @@ src/
 - La cartelera: los filtros se leen de la URL (`useSearchParams`) y cada chip es un `FilterChip` (`Button` con `aria-pressed`) que recibe `value` y `onSelect`. Cada película es una `PosterCard` (`Card` con `as={Link}`) en un `Row` / `Col`, y `MoviePoster` muestra el ícono `Film` y el título si no hay afiche ([[PAG-01]]).
 - La ficha: `MovieDetailPage` decide qué pasa al tocar "Comprar" (sin sesión, al login con `state.from` y `state.notice`; con sesión, a la compra). `MovieSchedule` elige entre fuera de cartelera, carga, error, vacío y los horarios; `ShowtimeSchedule` arma los chips de los días con `FilterChip` y cada función es un `ShowtimeSlot`: un `Button` si se puede comprar o una `Card` si está agotada o quien mira es staff. Una navegación es un `Link` con clases `btn`, no un `Button as={Link}`, que le pone `role="button"` ([[PAG-02]]).
 - La compra: `PurchasePage` solo lee `showtimeId` y monta `PurchaseView` con `key={showtimeId}`, así la selección arranca de cero si cambia la función. `PurchaseView` carga el mapa y el cargo, y confirma en `handleConfirm`: el éxito y los errores salen en toasts, y un 409 (butaca vendida) recarga el mapa. `SeatMap` arma las filas con un `SeatButton` por butaca; las butacas siguen con CSS propio (`.seat*`), porque Bootstrap no tiene nada parecido ([[PAG-03]]).
+- Las ventas: `SalesPage` guarda los filtros en un estado y cada cambio vuelve a pedir `GET /purchase` con ellos; cambiar de película limpia la función. `SalesFilters` es un `Form` con `Form.Select` y `Form.Control` en un `Row` / `Col` y un solo `handleChange` que usa el `name` de cada control. El resumen (compras, entradas vendidas y recaudado, solo de las confirmadas) sale de `describeSales` en `SalesPage.helpers.js` ([[PAG-05]]).
 
 ### Patrón de un ABM (modelo: Géneros, [[ENT-01]])
 
