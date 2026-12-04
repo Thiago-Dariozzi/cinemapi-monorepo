@@ -3,7 +3,7 @@ id: AUT-03
 titulo: "AuthContainer + Login y Register"
 epica: AUT
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [AUT-01, GEN-02]
 orden: 14
 archivos: ["frontend/src/components/auth/login/Login.jsx", "frontend/src/components/auth/register/Register.jsx", "frontend/src/components/auth/login/Login.test.jsx", "frontend/src/components/auth/authContainer/AuthContainer.jsx"]

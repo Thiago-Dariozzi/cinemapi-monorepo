@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Cómo se testea backend/ (xUnit, fakes en memoria, LocalDB, WebApplicationFactory).
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # Testing del backend
@@ -25,7 +25,7 @@ Cada clase de test lleva `[Trait("Category", "...")]`, como la cátedra (§10) (
 |---|---|---|
 | `Unit` | Nada de afuera: fakes en memoria, reflexión o un `HttpMessageHandler` falso | Todo `Application/` y `Architecture/`, más `PasswordHasherAdapterTests`, `TmdbHandlerTests` y `AppSettingsTests` |
 | `Integration` | SQL Server (LocalDB) con las migraciones | `MigrationTests` y los `*IntegrationTests` de `Infrastructure/` |
-| `E2E` | La API entera con `WebApplicationFactory` y la base | `AuthorizationTests`, `HealthApiTests`, `MovieApiTests` y `PurchaseApiTests` |
+| `E2E` | La API entera con `WebApplicationFactory` y la base | `AuthorizationTests`, `HealthApiTests`, `MovieApiTests`, `PasswordValidationApiTests` y `PurchaseApiTests` |
 
 Desde `backend/`:
 

@@ -3,7 +3,7 @@ id: AUT-02
 titulo: "Protected con Outlet y rutas privadas anidadas"
 epica: AUT
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [AUT-01]
 orden: 13
 archivos: ["frontend/src/components/auth/protected/Protected.jsx", "frontend/src/components/auth/protected/Protected.test.jsx", "frontend/src/App.jsx"]

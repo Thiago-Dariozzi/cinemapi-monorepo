@@ -22,11 +22,21 @@ describe("validations", () => {
     });
 
     it.each([
-        ["1234567", "La contraseña debe tener entre 8 y 100 caracteres"],
-        ["12345678", null],
-        ["a".repeat(100), null],
-        ["a".repeat(101), "La contraseña debe tener entre 8 y 100 caracteres"],
-    ])("validatePassword con %s caracteres", (value, expected) => {
+        ["Clave12", "La contraseña debe tener entre 8 y 100 caracteres"],
+        ["Clave123", null],
+        [`A${"a".repeat(99)}`, null],
+        [`A${"a".repeat(100)}`, "La contraseña debe tener entre 8 y 100 caracteres"],
+    ])("validatePassword(%j) cuenta el largo", (value, expected) => {
+        expect(validatePassword(value)).toBe(expected);
+    });
+
+    it.each([
+        ["clave-12345", "La contraseña debe tener al menos una mayúscula y una minúscula"],
+        ["CLAVE-12345", "La contraseña debe tener al menos una mayúscula y una minúscula"],
+        ["12345678", "La contraseña debe tener al menos una mayúscula y una minúscula"],
+        ["Clave-12345", null],
+        ["ñandúÁrbol", null],
+    ])("validatePassword(%j) pide mayúscula y minúscula", (value, expected) => {
         expect(validatePassword(value)).toBe(expected);
     });
 });
