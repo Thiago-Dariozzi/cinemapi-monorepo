@@ -14,7 +14,7 @@ actualizado: 2026-12-04
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (200 tests)
+## Qué cubren hoy (210 tests)
 
 | Archivo | Qué verifica |
 |---|---|
@@ -26,6 +26,7 @@ actualizado: 2026-12-04
 | `components/catalog/screenDashboard/ScreenDashboard.test.jsx`, `screenCard/ScreenCard.helpers.test.js` y `screenFields.test.js` | Salas: distribución de cada sala sin badge de estado, vacío, error con "Reintentar", alta que arranca vacía, valida filas y butacas y manda números, y baja rechazada por el back (409) que deja la card ([[ENT-02]]); plurales de `screenLayoutLabel` y rangos de filas (1 a 26) y butacas (1 a 40) |
 | `components/catalog/feeDashboard/FeeDashboard.test.jsx`, `feeCard/FeeCard.helpers.test.js` y `feeFields.test.js` | Cargos: `Badge` de vigente o no, aviso sin cargo vigente (y no con la lista vacía), vacío, error con "Reintentar", alta vigente que recarga la lista y desmarca al anterior, y baja con `ConfirmModal` con el nombre ([[ENT-03]]); descripción con porcentaje en formato es-AR y rangos y decimales de porcentaje y monto fijo |
 | `components/catalog/userDashboard/UserDashboard.test.jsx` | Clientes y administradores: email y `Badge` "Activo" / "Dado de baja", que pide solo los del rol, textos de cada rol, búsqueda que manda `search` sin espacios, aviso "Nadie coincide" y "Limpiar", alta con el rol de la pantalla, baja y reactivación con `ConfirmModal` con el nombre, y error con "Reintentar" ([[ENT-04]]) |
+| `components/billboard/billboardPage/BillboardPage.test.jsx` y `moviePoster/MoviePoster.test.jsx` | Cartelera contra un `fetch` falso: el género de la URL va al back sin validarlo, cards con género y duración que llevan a la ficha con `?dia=`, un día fuera de los próximos 7 se ignora, elegir un género lo marca y filtra, "Ver toda la cartelera" limpia los filtros, el error de géneros no tapa la cartelera y error con "Reintentar" ([[PAG-01]]); afiche con `alt`, respaldo sin emoji si no hay imagen o falla, y decorativo sin anunciarse |
 | `components/Purchases/SeatMap.test.jsx` | Selección de butacas, máximo 10 y butacas que se venden mientras se elige |
 | `components/Purchases/PurchaseCard.test.jsx` | Estado en un `Badge`; cancelar pide `ConfirmModal` (nunca `window.confirm`), "Volver" no cancela y un error sale en un toast; sin poder cancelar se ve el aviso; el staff ve al cliente ([[PAG-04]]) |
 | `components/catalog/externalMovieSearch/ExternalMovieSearch.test.jsx` y `catalog/newMovie/NewMovie.test.jsx` | Buscador de TMDB: no busca vacío, muestra la atribución, los resultados con año y póster, el aviso sin resultados y el error en un toast; al elegir una película se precarga el formulario con su detalle ([[BCK-12]]); el alta arranca con la duración vacía y usa los géneros que recibe ([[ENT-05]]) |

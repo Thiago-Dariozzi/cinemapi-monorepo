@@ -12,7 +12,7 @@ Estado al 2026-11-30 (commit de la entrega + correcciones de noviembre). Los com
 |---|---|---|---|---|
 | `/login` | Visitante | `components/auth/login/Login.jsx` | `AuthContainer` | [[AUT-03]] |
 | `/registro` | Visitante | `components/auth/register/Register.jsx` | `AuthContainer` | [[AUT-03]] |
-| `/cartelera` | Todos | `pages/BillboardPage.jsx` (filtros `?genero=&fecha=` en la URL) | `PublicLayout` | [[PAG-01]] |
+| `/cartelera` | Todos | `components/billboard/billboardPage/BillboardPage.jsx` (filtros `?genero=&fecha=` en la URL) | `PublicLayout` | [[PAG-01]] |
 | `/cartelera/:movieId` | Todos | `pages/MovieDetailPage.jsx` (horarios por día; `?dia=`) | `PublicLayout` | [[PAG-02]] |
 | `/panel/funciones/:showtimeId/comprar` | Client | `pages/PurchasePage.jsx` (`SeatMap` + `PurchaseSummary`) | `PublicLayout` | [[PAG-03]] |
 | `/panel/mis-entradas` | Client | `pages/MyPurchases.jsx` | `PublicLayout` | [[PAG-04]] |

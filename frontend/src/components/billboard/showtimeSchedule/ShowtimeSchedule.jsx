@@ -1,5 +1,5 @@
-import { formatMoney } from '../../utils/money';
-import { dayChipLabel, formatLongDate, formatTime } from '../../utils/dates';
+import { formatMoney } from '../../../utils/money';
+import { dayChipLabel, formatLongDate, formatTime } from '../../../utils/dates';
 
 const FEW_SEATS_RATIO = 0.1;
 

@@ -800,54 +800,24 @@ body {
 /* =========================================
    BILLBOARD (cartelera pública)
    ========================================= */
-.billboard__hero {
-  padding: 24px 0 8px;
+.movie-poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
 }
 
-.billboard__eyebrow {
-  color: var(--accent-gold);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 0.8rem;
-  margin-bottom: 4px;
+.poster-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.billboard__title {
-  font-size: clamp(1.8rem, 5vw, 2.8rem);
-  font-weight: 800;
-  margin-bottom: 8px;
+.poster-card:hover,
+.poster-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--bs-warning);
 }
 
-.billboard__subtitle {
-  color: var(--text-muted);
-  max-width: 560px;
-}
-
-.billboard-filters {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 16px 0 24px;
-  padding: 16px;
-  background-color: var(--bg-card);
-  border: 1px solid #2a2a3a;
-  border-radius: 12px;
-}
-
-.billboard-filters__group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.billboard-filters__label {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
+/* Still used by the movie detail and the reports range (PAG-02, PAG-06) */
 .chip-row {
   display: flex;
   gap: 8px;
@@ -899,73 +869,6 @@ body {
   opacity: 0.8;
 }
 
-.poster-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 20px 16px;
-}
-
-.poster-card {
-  display: flex;
-  flex-direction: column;
-  color: var(--text-main);
-  text-decoration: none;
-}
-
-.poster-card:hover,
-.poster-card:focus-visible {
-  color: var(--text-main);
-}
-
-.poster-card:focus-visible {
-  outline: 2px solid var(--accent-gold);
-  outline-offset: 4px;
-  border-radius: 10px;
-}
-
-.poster-card__frame {
-  position: relative;
-  aspect-ratio: 2 / 3;
-  border-radius: 10px;
-  overflow: hidden;
-  background-color: var(--bg-card);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
-}
-
-.poster-card__image {
-  transition: transform 0.3s ease;
-}
-
-.poster-card__cta {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 28px 12px 12px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
-  color: var(--accent-gold);
-  font-weight: bold;
-  text-align: center;
-}
-
-.poster-card__body {
-  padding-top: 10px;
-}
-
-.poster-card__title {
-  font-size: 1rem;
-  font-weight: bold;
-  margin: 0 0 6px;
-}
-
-.poster-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  margin: 0;
-}
-
 .genre-tag {
   display: inline-block;
   padding: 2px 10px;
@@ -975,62 +878,6 @@ body {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 1px;
-}
-
-.movie-poster {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.movie-poster--fallback {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 16px;
-  background: linear-gradient(160deg, #2a2a3a, #0a0a14);
-  text-align: center;
-}
-
-.movie-poster__icon {
-  font-size: 2.5rem;
-}
-
-.movie-poster__title {
-  color: var(--accent-gold);
-  font-weight: bold;
-}
-
-@media (hover: hover) {
-  .poster-card__cta {
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
-  .poster-card:hover .poster-card__cta,
-  .poster-card:focus-visible .poster-card__cta {
-    opacity: 1;
-  }
-
-  .poster-card:hover .poster-card__image {
-    transform: scale(1.04);
-  }
-}
-
-@media (min-width: 768px) {
-  .poster-grid {
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 28px 20px;
-  }
-
-  .billboard-filters {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 16px 32px;
-  }
 }
 
 /* =========================================
