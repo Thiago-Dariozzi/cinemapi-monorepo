@@ -6,7 +6,7 @@ tipo: chore
 estado: bloqueada
 depende_de: [FIN-06]
 orden: 78
-archivos: ["frontend/src/components/billboard", "frontend/src/components/purchases", "frontend/src/components/reports", "frontend/src/pages", "frontend/src/App.jsx", "frontend/src/main.jsx", "frontend/src/index.css", "frontend/src/test", "frontend/index.html", "frontend/vite.config.js", "frontend/eslint.config.js", "frontend/package.json"]
+archivos: ["frontend/src/components/billboard", "frontend/src/components/purchases", "frontend/src/components/reports", "frontend/src/App.jsx", "frontend/src/main.jsx", "frontend/src/index.css", "frontend/src/test", "frontend/index.html", "frontend/vite.config.js", "frontend/eslint.config.js", "frontend/package.json"]
 actualizado: 2026-12-04
 ---
 
@@ -16,7 +16,7 @@ actualizado: 2026-12-04
 
 ## Descripción
 
-Revisión de cada archivo de `frontend/src/components/billboard, frontend/src/components/purchases, frontend/src/components/reports, frontend/src/pages, frontend/src/App.jsx, frontend/src/main.jsx, frontend/src/index.css, frontend/src/test, frontend/index.html, frontend/vite.config.js, frontend/eslint.config.js, frontend/package.json` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
+Revisión de cada archivo de `frontend/src/components/billboard, frontend/src/components/purchases, frontend/src/components/reports, frontend/src/App.jsx, frontend/src/main.jsx, frontend/src/index.css, frontend/src/test, frontend/index.html, frontend/vite.config.js, frontend/eslint.config.js, frontend/package.json` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
 - **Código de más:** estado de React que nadie actualiza, validaciones que ya hace el framework o el back, manejadores propios de algo que ya viene (errores, 404), abstracciones con un solo uso, código muerto.
 - **Errores:** casos borde, `null`, async sin `await`, errores tragados (`console.error` sin aviso al usuario), fechas y zonas horarias.
 - **Malas prácticas de la cátedra:** [[catedra-frontend]] §13 y [[catedra-backend]] §14 (qué evitar).
@@ -85,8 +85,8 @@ Revisión de cada archivo de `frontend/src/components/billboard, frontend/src/co
 - [ ] `frontend/src/components/reports/summaryCards/SummaryCards.jsx`
 - [ ] `frontend/src/index.css`
 - [ ] `frontend/src/main.jsx`
-- [ ] `frontend/src/pages/MyPurchases.jsx`
-- [ ] `frontend/src/pages/Profile.jsx`
+- [ ] `frontend/src/components/purchases/myPurchases/MyPurchases.jsx`
+- [ ] `frontend/src/components/auth/profile/Profile.jsx`
 - [ ] `frontend/src/test/setup.js`
 - [ ] `frontend/vite.config.js`
 
@@ -95,7 +95,6 @@ Revisión de cada archivo de `frontend/src/components/billboard, frontend/src/co
 - `frontend/src/components/billboard`
 - `frontend/src/components/purchases`
 - `frontend/src/components/reports`
-- `frontend/src/pages`
 - `frontend/src/App.jsx`
 - `frontend/src/main.jsx`
 - `frontend/src/index.css`

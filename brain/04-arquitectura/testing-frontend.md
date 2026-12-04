@@ -14,7 +14,7 @@ actualizado: 2026-12-04
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (262 tests)
+## Qué cubren hoy (270 tests)
 
 | Archivo | Qué verifica |
 |---|---|
@@ -33,6 +33,7 @@ actualizado: 2026-12-04
 | `components/catalog/externalMovieSearch/ExternalMovieSearch.test.jsx` y `catalog/newMovie/NewMovie.test.jsx` | Buscador de TMDB: no busca vacío, muestra la atribución, los resultados con año y póster, el aviso sin resultados y el error en un toast; al elegir una película se precarga el formulario con su detalle ([[BCK-12]]); el alta arranca con la duración vacía y usa los géneros que recibe ([[ENT-05]]) |
 | `components/purchases/purchaseSummary/PurchaseSummary.test.jsx` y `PurchaseSummary.helpers.test.js` | Cálculo del subtotal, el cargo y el total (redondeo igual que el back); descripción del cargo con coma decimal y de las butacas elegidas |
 | `components/purchases/purchasePage/PurchasePage.test.jsx` | Compra contra un `fetch` falso: título sin emoji, butacas ocupadas deshabilitadas, cargo en el resumen, `POST` con las butacas ordenadas, toast y paso a Mis entradas; un 409 sale en un toast y recarga el mapa; otro error conserva la selección; función fuera de venta, cargo que no carga y error del mapa con "Reintentar" ([[PAG-03]]) |
+| `components/purchases/myPurchases/MyPurchases.test.jsx`, `MyPurchases.helpers.test.js` y `components/auth/profile/Profile.test.jsx` | Mis entradas contra un `fetch` falso: título sin emoji, próximas antes que pasadas, los dos vacíos con el link a la cartelera y error con "Reintentar"; `splitPurchases` (la más cercana primero, y una función que empieza ahora ya es pasada). Perfil con `AuthContextProvider`: título sin emoji, email, rol y nombre precargado, `PUT /auth/me` con el nombre sin espacios y toast, y el error del back al cambiar la contraseña en un toast ([[CIE-04]]) |
 | `components/purchases/salesPage/SalesPage.test.jsx` y `SalesPage.helpers.test.js` | Ventas contra un `fetch` falso: título sin emoji, resumen y cliente en cada compra; cada filtro manda su query a `GET /purchase` y cambiar de película limpia la función; vacío, "Limpiar filtros" y error con "Reintentar" ([[PAG-05]]); el resumen suma solo las confirmadas y usa el singular |
 | `components/reports/reportsPage/ReportsPage.test.jsx`, `salesReport/SalesReport.helpers.test.js` y `occupancyTable/OccupancyTable.helpers.test.js` | Reportes contra un `fetch` falso y con la fecha fija: arranca en este mes y hoy, tarjetas y tablas con lo que manda el back, sin emoji; un rango rápido y el formulario piden su período; un rango que rechaza el back (400) muestra su mensaje sin "Reintentar", otro error lo ofrece, y los vacíos de ventas y de ocupación ([[PAG-06]]); los rangos rápidos (también en enero) y el de arranque; el color y el formato del porcentaje de ocupación |
 | `components/ui/notifications.test.jsx` | `successToast` y `errorToast` muestran el mensaje (con un `ToastContainer` renderizado en el test) |

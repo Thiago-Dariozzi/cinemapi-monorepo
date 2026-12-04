@@ -1,12 +1,12 @@
 import { useContext } from "react";
-import { AuthContext } from "../components/services/auth/auth.context";
-import EntityForm from "../components/ui/entityForm/EntityForm";
-import { successToast } from "../components/ui/notifications";
-import { changePassword, updateProfile } from "../api/authApi";
-import { changePasswordFields, profileFields } from "../auth/authFields";
-import { ROLE_LABELS } from "../auth/roles";
-
-const emptyPasswordForm = { currentPassword: "", newPassword: "", confirmPassword: "" };
+import { PersonCircle } from "react-bootstrap-icons";
+import { changePassword, updateProfile } from "../../../api/authApi";
+import { changePasswordFields, profileFields } from "../../../auth/authFields";
+import { ROLE_LABELS } from "../../../auth/roles";
+import { AuthContext } from "../../services/auth/auth.context";
+import EntityForm from "../../ui/entityForm/EntityForm";
+import { successToast } from "../../ui/notifications";
+import { EMPTY_PASSWORD_FORM } from "./Profile.data";
 
 const Profile = () => {
     const { user, handleUserNameChange } = useContext(AuthContext);
@@ -23,11 +23,14 @@ const Profile = () => {
     };
 
     return (
-        <section className="dashboard">
-            <h1 className="section-title">👤 Mi perfil</h1>
+        <section className="px-3">
+            <h1 className="h2 text-warning mb-4">
+                <PersonCircle className="me-2" aria-hidden="true" />
+                Mi perfil
+            </h1>
 
-            <p className="profile-summary">
-                <strong>{user.email}</strong> · {ROLE_LABELS[user.role] ?? user.role}
+            <p className="text-center text-secondary mb-4">
+                <strong className="text-light">{user.email}</strong> · {ROLE_LABELS[user.role] ?? user.role}
             </p>
 
             <EntityForm
@@ -43,7 +46,7 @@ const Profile = () => {
                 title="Cambiar contraseña"
                 submitLabel="Cambiar contraseña"
                 fields={changePasswordFields}
-                initialValues={emptyPasswordForm}
+                initialValues={EMPTY_PASSWORD_FORM}
                 onSubmit={handleChangePassword}
             />
         </section>
