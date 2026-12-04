@@ -25,4 +25,4 @@ actualizado: 2026-12-04
 ## Pendientes
 
 - Siguen [[PAG-02]], [[PAG-03]], [[PAG-05]] y [[PAG-06]].
-- La rama sale de la de [[ENT-06]]: cuando se mergee #45, ENT-06 pasa a `hecha`.
+- La rama salió de la de [[ENT-06]]; con #44 y #45 ya mergeados, [[ENT-05]] y [[ENT-06]] pasan a `hecha` acá.

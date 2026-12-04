@@ -3,7 +3,7 @@ id: ENT-06
 titulo: "Funciones: dividir MovieFunctionsPanel y quitar el N+1"
 epica: ENT
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [ENT-05, BAS-03]
 orden: 28
 archivos: ["frontend/src/components/catalog/movieShowtimes/MovieShowtimes.jsx", "frontend/src/components/catalog/showtimeList/ShowtimeList.jsx", "frontend/src/components/catalog/showtimeForm/ShowtimeForm.jsx", "frontend/src/hooks/useMovieShowtimes.js", "frontend/src/hooks/useScreenOccupancy.js"]
