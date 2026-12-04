@@ -99,4 +99,4 @@ Mirar en el código:
 - Si la recarga del mapa después de un 409 falla, el mapa viejo queda a la vista con un `ErrorState` y "Reintentar" arriba.
 - `PurchaseTotals` sigue con su CSS (`.purchase-totals`), porque también lo usa `PurchaseCard`.
 - Esta rama sale de la de [[PAG-02]] (#47, todavía en revisión) porque tocan las mismas notas del vault.
-- PR:
+- PR: [#48](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/48)
