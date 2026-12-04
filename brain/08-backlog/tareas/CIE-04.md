@@ -3,7 +3,7 @@ id: CIE-04
 titulo: "README, tests y auditoría final contra la cátedra"
 epica: CIE
 tipo: docs
-estado: en revision
+estado: hecha
 depende_de: [CIE-01, CIE-02, CIE-03]
 orden: 39
 archivos: ["frontend/README.md", "brain/04-arquitectura/frontend.md", "frontend/src/components/purchases/myPurchases/MyPurchases.jsx", "frontend/src/components/auth/profile/Profile.jsx", "frontend/src/components/layout/appLayout/AppLayout.jsx", "frontend/src/components/layout/publicLayout/PublicLayout.jsx", "frontend/src/components/layout/sidebar/Sidebar.jsx", "frontend/src/index.css"]

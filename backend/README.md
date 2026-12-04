@@ -257,5 +257,6 @@ La documentación del proyecto vive en el vault [`../brain/`](../brain/README.md
 
 - [`brain/04-arquitectura/backend.md`](../brain/04-arquitectura/backend.md): capas, convenciones y reglas (antes `CLAUDE.md`).
 - [`brain/04-arquitectura/contrato-api.md`](../brain/04-arquitectura/contrato-api.md): endpoints y DTOs.
+- [`brain/04-arquitectura/deploy.md`](../brain/04-arquitectura/deploy.md): cómo se publica en Azure y qué recursos y secretos hacen falta.
 - [`brain/02-dominio/`](../brain/02-dominio/): reglas de compra, catálogo y usuarios.
 - Guía de la defensa, plan de la entrega y auditoría de octubre: en [`brain/_fuentes/`](../brain/_fuentes/fuentes.md) (solo lectura).
