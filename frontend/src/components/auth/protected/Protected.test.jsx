@@ -1,10 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { describe, expect, it } from "vitest";
-import AuthContextProvider from "../components/services/auth/AuthContextProvider";
-import { fakeToken } from "../test/fakeToken";
-import ProtectedRoute from "./ProtectedRoute";
-import { ROLES, STAFF_ROLES } from "./roles";
+import { ROLES, STAFF_ROLES } from "../../../auth/roles";
+import { fakeToken } from "../../../test/fakeToken";
+import AuthContextProvider from "../../services/auth/AuthContextProvider";
+import Protected from "./Protected";
 
 const signInAs = (role) => localStorage.setItem("cinemapi-token", fakeToken({ role }));
 
@@ -20,19 +20,28 @@ const renderAt = (path) => render(
                 <Route path="/login" element={<LoginProbe />} />
                 <Route path="/cartelera" element={<p>Cartelera</p>} />
                 <Route path="/admin/peliculas" element={<p>Panel del staff</p>} />
-                <Route path="/admin/ventas" element={<ProtectedRoute roles={STAFF_ROLES}><p>Ventas</p></ProtectedRoute>} />
-                <Route path="/admin/cargos" element={<ProtectedRoute roles={[ROLES.superAdmin]}><p>Cargos</p></ProtectedRoute>} />
-                <Route path="/panel/mis-entradas" element={<ProtectedRoute roles={[ROLES.client]}><p>Mis entradas</p></ProtectedRoute>} />
+                <Route element={<Protected roles={STAFF_ROLES} />}>
+                    <Route path="/admin/ventas" element={<p>Ventas</p>} />
+                    <Route element={<Protected roles={[ROLES.superAdmin]} />}>
+                        <Route path="/admin/cargos" element={<p>Cargos</p>} />
+                    </Route>
+                </Route>
+                <Route element={<Protected roles={[ROLES.client]} />}>
+                    <Route path="/panel/mis-entradas" element={<p>Mis entradas</p>} />
+                </Route>
+                <Route element={<Protected />}>
+                    <Route path="/perfil" element={<p>Perfil</p>} />
+                </Route>
             </Routes>
         </MemoryRouter>
     </AuthContextProvider>,
 );
 
-describe("ProtectedRoute", () => {
+describe("Protected", () => {
     it("sin sesión manda al login recordando a dónde se quería ir", () => {
-        renderAt("/panel/mis-entradas");
+        renderAt("/panel/mis-entradas?compra=1");
 
-        expect(screen.getByText("Login (volver a /panel/mis-entradas)")).toBeInTheDocument();
+        expect(screen.getByText("Login (volver a /panel/mis-entradas?compra=1)")).toBeInTheDocument();
         expect(screen.queryByText("Mis entradas")).not.toBeInTheDocument();
     });
 
@@ -51,7 +60,14 @@ describe("ProtectedRoute", () => {
         expect(screen.queryByText("Ventas")).not.toBeInTheDocument();
     });
 
-    it("deja pasar a un Admin a Ventas, pero no a Cargos (solo SuperAdmin)", () => {
+    it("deja pasar a un Admin a Ventas", () => {
+        signInAs(ROLES.admin);
+        renderAt("/admin/ventas");
+
+        expect(screen.getByText("Ventas")).toBeInTheDocument();
+    });
+
+    it("a un Admin que entra a Cargos (solo SuperAdmin) lo manda a su panel", () => {
         signInAs(ROLES.admin);
         renderAt("/admin/cargos");
 
@@ -59,7 +75,7 @@ describe("ProtectedRoute", () => {
         expect(screen.queryByText("Cargos")).not.toBeInTheDocument();
     });
 
-    it("deja pasar a un SuperAdmin a Cargos", () => {
+    it("deja pasar a un SuperAdmin a Cargos, anidada dentro de las rutas del staff", () => {
         signInAs(ROLES.superAdmin);
         renderAt("/admin/cargos");
 
@@ -71,6 +87,13 @@ describe("ProtectedRoute", () => {
         renderAt("/panel/mis-entradas");
 
         expect(screen.getByText("Panel del staff")).toBeInTheDocument();
+    });
+
+    it("sin roles deja pasar a cualquiera con sesión", () => {
+        signInAs(ROLES.client);
+        renderAt("/perfil");
+
+        expect(screen.getByText("Perfil")).toBeInTheDocument();
     });
 
     it("trata una sesión vencida como si no hubiera sesión", () => {

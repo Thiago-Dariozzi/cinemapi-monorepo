@@ -3,11 +3,11 @@ id: GEN-04
 titulo: "EntityGrid con Row/Col y estados de carga, vacío y error"
 epica: GEN
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [BAS-01]
 orden: 21
 archivos: ["frontend/src/components/common/EntityGrid.jsx", "frontend/src/components/common/LoadState.jsx"]
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # GEN-04 — EntityGrid con Row/Col y estados de carga, vacío y error

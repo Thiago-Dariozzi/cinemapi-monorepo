@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Cómo tiene que quedar frontend/ según la cátedra y los ADR, qué hay hoy y cómo se migra sin mezclar patrones.
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # Frontend
@@ -70,7 +70,6 @@ src/
 
 | Hoy | Objetivo | Tarea |
 |---|---|---|
-| `ProtectedRoute` envuelve `children` | `Protected` devuelve `<Outlet />` dentro de un `<Route>` sin path | [[AUT-02]] |
 | `window.confirm` (2 lugares: `MovieCard` y `MovieFunctionsPanel`; `PurchaseCard` ya usa `ConfirmModal` desde [[PAG-04]]) | `ConfirmModal` de `components/ui/confirmModal/` (ya lo usa `EntityCard` desde GEN-03) | [[ENT-05]] y [[ENT-06]] |
 | `data-bs-theme="dark"` en cada componente | Una sola vez en `<html>` ([[0027-front-tema-oscuro-fijo-con-bootstrap]]) | [[GEN-06]] |
 | Inputs, botones y cards a mano + 1665 líneas de `index.css` | Componentes de react-bootstrap | GEN, ENT, PAG |

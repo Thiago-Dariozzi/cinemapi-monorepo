@@ -3,11 +3,11 @@ id: BCK-03
 titulo: "Program.cs con #region y endpoint health"
 epica: BCK
 tipo: feature
-estado: en revision
+estado: hecha
 depende_de: [BCK-01]
 orden: 48
 archivos: ["backend/WebApi/Program.cs", "backend/CinemAPI.Tests/WebApi/", "backend/WebApi/WebApi.http", "brain/04-arquitectura/contrato-api.md"]
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # BCK-03 — Program.cs con #region y endpoint health

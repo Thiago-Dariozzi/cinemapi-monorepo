@@ -2,8 +2,8 @@ import { useContext } from "react";
 import { Routes, Route, Navigate } from "react-router";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
-import ProtectedRoute from "./auth/ProtectedRoute";
 import { ROLES, STAFF_ROLES, homePathFor } from "./auth/roles";
+import Protected from "./components/auth/protected/Protected";
 import AppLayout from "./components/Layout/AppLayout";
 import PublicLayout from "./components/Layout/PublicLayout";
 import { AuthContext } from "./components/services/auth/auth.context";
@@ -39,28 +39,31 @@ const App = () => {
                 <Route path="/cartelera/:movieId" element={<MovieDetailPage />} />
             </Route>
 
-            <Route path="/admin" element={<ProtectedRoute roles={STAFF_ROLES}><AppLayout /></ProtectedRoute>}>
-                <Route index element={<Navigate to="peliculas" replace />} />
-                <Route path="peliculas" element={<Dashboard />} />
-                <Route path="generos" element={<GenreDashboard />} />
-                <Route path="salas" element={<ScreenDashboard />} />
-                <Route path="ventas" element={<SalesPage />} />
-                <Route path="reportes" element={<ReportsPage />} />
-                <Route path="clientes" element={<UserDashboard key={ROLES.client} role={ROLES.client} />} />
-                <Route
-                    path="administradores"
-                    element={<ProtectedRoute roles={[ROLES.superAdmin]}><UserDashboard key={ROLES.admin} role={ROLES.admin} /></ProtectedRoute>}
-                />
-                <Route path="cargos" element={<ProtectedRoute roles={[ROLES.superAdmin]}><FeeDashboard /></ProtectedRoute>} />
-                <Route path="perfil" element={<Profile />} />
+            <Route element={<Protected roles={STAFF_ROLES} />}>
+                <Route path="/admin" element={<AppLayout />}>
+                    <Route index element={<Navigate to="peliculas" replace />} />
+                    <Route path="peliculas" element={<Dashboard />} />
+                    <Route path="generos" element={<GenreDashboard />} />
+                    <Route path="salas" element={<ScreenDashboard />} />
+                    <Route path="ventas" element={<SalesPage />} />
+                    <Route path="reportes" element={<ReportsPage />} />
+                    <Route path="clientes" element={<UserDashboard key={ROLES.client} role={ROLES.client} />} />
+                    <Route element={<Protected roles={[ROLES.superAdmin]} />}>
+                        <Route path="administradores" element={<UserDashboard key={ROLES.admin} role={ROLES.admin} />} />
+                        <Route path="cargos" element={<FeeDashboard />} />
+                    </Route>
+                    <Route path="perfil" element={<Profile />} />
+                </Route>
             </Route>
 
-            <Route path="/panel" element={<ProtectedRoute roles={[ROLES.client]}><PublicLayout /></ProtectedRoute>}>
-                <Route index element={<Navigate to="/cartelera" replace />} />
-                <Route path="cartelera" element={<Navigate to="/cartelera" replace />} />
-                <Route path="funciones/:showtimeId/comprar" element={<PurchasePage />} />
-                <Route path="mis-entradas" element={<MyPurchases />} />
-                <Route path="perfil" element={<Profile />} />
+            <Route element={<Protected roles={[ROLES.client]} />}>
+                <Route path="/panel" element={<PublicLayout />}>
+                    <Route index element={<Navigate to="/cartelera" replace />} />
+                    <Route path="cartelera" element={<Navigate to="/cartelera" replace />} />
+                    <Route path="funciones/:showtimeId/comprar" element={<PurchasePage />} />
+                    <Route path="mis-entradas" element={<MyPurchases />} />
+                    <Route path="perfil" element={<Profile />} />
+                </Route>
             </Route>
 
             <Route path="/" element={<HomeRedirect />} />

@@ -36,17 +36,17 @@ flowchart TD
 | `PublicLayout` | Cartelera y cliente (`/cartelera`, `/panel/*`) | Barra superior (Navbar de react-bootstrap) que se colapsa en celular |
 | `AppLayout` | Staff (`/admin/*`) | Barra lateral; en celular pasa arriba |
 
-`ProtectedRoute` decide por rol; sin sesión manda al login recordando a dónde se quería ir. El front solo esconde: quien autoriza de verdad es la API.
+`Protected` (`components/auth/protected/`) es un `<Route>` sin path que devuelve `<Outlet />`: decide por rol, y sin sesión manda al login recordando a dónde se quería ir. El front solo esconde: quien autoriza de verdad es la API.
 
 ## Estructura
 
 ```
 src/
   api/          Única capa que habla con el backend (request() agrega el token y traduce ProblemDetails)
-  auth/         Login, Register, ProtectedRoute, roles
+  auth/         Login, Register, roles
   components/
-    common/     EntityGrid, LoadState
-    ui/         EntityForm, EntityCard, FieldInput, ConfirmModal, PageNotFound, notifications
+    auth/       protected (rutas privadas con Outlet)
+    ui/         EntityForm, EntityCard, EntityGrid, FieldInput, ConfirmModal, PageNotFound, LoadingState, ErrorState, EmptyState, notifications
     Billboard/  Cartelera pública (afiches, filtros, horarios)
     Purchases/  Mapa de butacas, resumen, compras y filtros de ventas
     Reports/    Rango de fechas, tarjetas de totales y tablas
@@ -80,7 +80,7 @@ Qué cubren los tests:
 | Archivo | Qué verifica |
 |---|---|
 | `src/auth/Login.test.jsx` | Login con credenciales incorrectas muestra el mensaje del backend y no guarda sesión; email inválido no llama a la API; servidor caído da un error claro |
-| `src/auth/ProtectedRoute.test.jsx` | Sin sesión manda al login recordando la ruta; cada rol entra solo a lo suyo (cliente, Admin, SuperAdmin); una sesión vencida cuenta como sin sesión |
+| `src/components/auth/protected/Protected.test.jsx` | Sin sesión manda al login recordando la ruta; cada rol entra solo a lo suyo (cliente, Admin, SuperAdmin); una sesión vencida cuenta como sin sesión |
 | `src/components/Purchases/SeatMap.test.jsx` | Butacas ocupadas deshabilitadas, marcar y desmarcar, máximo 10 (bloquea el resto y deja desmarcar), una butaca que se vende mientras se elige deja de contar |
 | `src/components/Purchases/PurchaseSummary.test.jsx` | Cálculo de subtotal + cargo (porcentaje, monto fijo por compra, redondeo como el back, sin cargo) y lo que muestra el resumen |
 

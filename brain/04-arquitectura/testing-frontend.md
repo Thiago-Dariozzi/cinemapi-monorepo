@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Cómo se testea frontend/ (Vitest + Testing Library + jsdom).
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # Testing del frontend
@@ -14,12 +14,12 @@ actualizado: 2026-12-03
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (109 tests)
+## Qué cubren hoy (111 tests)
 
 | Archivo | Qué verifica |
 |---|---|
 | `auth/Login.test.jsx` | Ingresa, guarda el token y lleva a la cartelera; muestra en un toast el error del back y el mensaje cuando el servidor no responde, y valida el email antes de llamar a la API |
-| `auth/ProtectedRoute.test.jsx` | Redirección por rol y sesión vencida, con el `AuthContextProvider` y un token de prueba en `cinemapi-token` |
+| `components/auth/protected/Protected.test.jsx` | Rutas anidadas en `<Route element={<Protected roles={...} />}>`: sin sesión va al login con `state.from` (ruta y query), cada rol entra solo a lo suyo (también la anidada de SuperAdmin dentro del staff), sin `roles` alcanza con la sesión y una sesión vencida cuenta como sin sesión ([[AUT-02]]) |
 | `components/services/auth/AuthContextProvider.test.jsx` | Sesión desde el token guardado, token vencido, ingresar y salir, token en los pedidos y 401 que cierra la sesión avisando, vencimiento con timers falsos y cierre en otra pestaña (evento `storage`) |
 | `components/Purchases/SeatMap.test.jsx` | Selección de butacas, máximo 10 y butacas que se venden mientras se elige |
 | `components/Purchases/PurchaseCard.test.jsx` | Estado en un `Badge`; cancelar pide `ConfirmModal` (nunca `window.confirm`), "Volver" no cancela y un error sale en un toast; sin poder cancelar se ve el aviso; el staff ve al cliente ([[PAG-04]]) |
