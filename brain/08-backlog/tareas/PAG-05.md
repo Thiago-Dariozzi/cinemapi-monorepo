@@ -92,4 +92,4 @@ Mirar en el código:
 - Si fallan las ventas se ve el `ErrorState` con "Reintentar" en lugar del resumen en cero.
 - `.form-select` de `index.css` pisa el de Bootstrap y deja cada `Form.Select` más alto que un `Form.Control`. Lo siguen usando a mano los formularios de Reportes, así que no se borró acá: los selects van en la primera fila y las fechas en la segunda para que queden parejos, y el borrado queda anotado en [[PAG-06]].
 - Esta rama sale de la de [[PAG-03]] (#48, todavía en revisión), que a su vez sale de la de [[PAG-02]] (#47): tocan las mismas notas del vault y `SalesFilters`, que mudó PAG-03.
-- PR:
+- PR: [#49](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/49)
