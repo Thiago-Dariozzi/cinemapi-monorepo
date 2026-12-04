@@ -92,4 +92,4 @@ Mirar en el código:
 - El mensaje de butacas decía "Las butacas por fila debe ser…"; ahora concuerda ("deben").
 - La capacidad se calcula en el front (`rows × seatsPerRow`) porque después de editar la lista mezcla lo enviado, que no trae `capacity`.
 - Esta rama sale de la de [[ENT-01]] (#40, ya mergeado). En la misma rama, [[AUT-05]] y [[ENT-01]] pasan a `hecha`.
-- PR:
+- PR: [#41](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/41)
