@@ -96,4 +96,4 @@ Mirar en el código:
 - Las carpetas vacías que quedaban en el disco (`components/Genres`, `Movies`, `Reports`, `Screens`, `Users`) no estaban en git; se borraron igual.
 - `frontend.md` ya no dice que el código no cumple con la nota: la migración terminó.
 - Esta rama sale de la de [[CIE-03]] (#53), que sale de la de [[CIE-02]] (#52): las tres tocan `index.css` o las mismas notas del vault.
-- PR:
+- PR: [#54](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/54)
