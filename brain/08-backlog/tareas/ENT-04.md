@@ -98,4 +98,4 @@ Mirar en el código:
 - La carga se muestra igual que en [[ENT-03]]: solo la primera vez o al reintentar, porque con `reloadAfterMutation` la recarga después de guardar no tiene que tapar la lista. Al buscar, la lista anterior queda hasta que llega la nueva.
 - El buscador está fuera de una card, así que lleva `data-bs-theme="dark"` para que el input sea oscuro. "Limpiar" usa `variant="secondary"`, como los otros botones de cancelar.
 - Esta rama sale de `dev` después de mergear [[ENT-03]] (#42); en la misma rama, [[ENT-03]] pasa a `hecha`.
-- PR:
+- PR: [#43](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/43)
