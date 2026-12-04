@@ -43,7 +43,7 @@ src/
     ├── catalog/             (negocio: staff) genreDashboard/, genreCard/, newGenre/, movieDashboard/, …
     ├── billboard/           (negocio: público) billboardPage/, billboardFilters/, filterChip/, posterCard/, moviePoster/, movieDetailPage/, movieSchedule/, showtimeSchedule/, showtimeSlot/
     ├── purchases/           purchasePage/, purchaseView/, seatMap/, seatButton/, purchaseSummary/, purchaseTotals/, purchaseList/, purchaseCard/, salesPage/, salesFilters/
-    ├── reports/             reportsPage/, summaryCards/, …
+    ├── reports/             reportsPage/, salesReport/, occupancyReport/, reportRangeForm/, occupancyDateForm/, summaryCards/, movieSalesTable/, occupancyTable/
     ├── ui/                  confirmModal/, pageNotFound/, loadingState/, errorState/, emptyState/, entityForm/, entityCard/, entityGrid/, fieldInput/, notifications.js
     ├── layout/              appLayout/, publicLayout/, sidebar/
     └── services/
@@ -58,6 +58,7 @@ src/
 - La ficha: `MovieDetailPage` decide qué pasa al tocar "Comprar" (sin sesión, al login con `state.from` y `state.notice`; con sesión, a la compra). `MovieSchedule` elige entre fuera de cartelera, carga, error, vacío y los horarios; `ShowtimeSchedule` arma los chips de los días con `FilterChip` y cada función es un `ShowtimeSlot`: un `Button` si se puede comprar o una `Card` si está agotada o quien mira es staff. Una navegación es un `Link` con clases `btn`, no un `Button as={Link}`, que le pone `role="button"` ([[PAG-02]]).
 - La compra: `PurchasePage` solo lee `showtimeId` y monta `PurchaseView` con `key={showtimeId}`, así la selección arranca de cero si cambia la función. `PurchaseView` carga el mapa y el cargo, y confirma en `handleConfirm`: el éxito y los errores salen en toasts, y un 409 (butaca vendida) recarga el mapa. `SeatMap` arma las filas con un `SeatButton` por butaca; las butacas siguen con CSS propio (`.seat*`), porque Bootstrap no tiene nada parecido ([[PAG-03]]).
 - Las ventas: `SalesPage` guarda los filtros en un estado y cada cambio vuelve a pedir `GET /purchase` con ellos; cambiar de película limpia la función. `SalesFilters` es un `Form` con `Form.Select` y `Form.Control` en un `Row` / `Col` y un solo `handleChange` que usa el `name` de cada control. El resumen (compras, entradas vendidas y recaudado, solo de las confirmadas) sale de `describeSales` en `SalesPage.helpers.js` ([[PAG-05]]).
+- Los reportes: `ReportsPage` solo arma el título y las dos secciones. `SalesReport` y `OccupancyReport` guardan cada uno su rango o su día, piden el reporte con `useAsyncData` y eligen entre carga, error, vacío y el reporte; `SummaryCards` y las tablas muestran lo que suma el back, sin sumar nada en el front. Los formularios (`ReportRangeForm`, con los rangos rápidos en `FilterChip`, y `OccupancyDateForm`) son `Form` de react-bootstrap con las fechas `required`: el rango (desde posterior a hasta, más de 366 días) lo valida solo el back, y su mensaje sale en el `ErrorState`, sin "Reintentar" si es un 400 ([[PAG-06]]).
 
 ### Patrón de un ABM (modelo: Géneros, [[ENT-01]])
 

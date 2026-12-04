@@ -161,116 +161,6 @@ body {
 }
 
 /* =========================================
-   FORMS — Panel container
-   ========================================= */
-.form-panel {
-  background-color: var(--bg-card);
-  padding: 20px;
-  border-radius: 12px;
-  max-width: 600px;
-  margin: 0 auto 40px auto;
-  border: 1px solid #444;
-  font-family: sans-serif;
-}
-
-.form-panel__title {
-  color: var(--accent-gold);
-  margin-top: 0;
-  margin-bottom: 20px;
-}
-
-.form-body {
-  color: white;
-}
-
-/* =========================================
-   FORMS — Fields
-   ========================================= */
-.form-field {
-  margin-bottom: 15px;
-}
-
-.form-field--lg {
-  margin-bottom: 20px;
-}
-
-.form-label {
-  display: block;
-  margin-bottom: 5px;
-}
-
-.form-input {
-  width: 100%;
-  padding: 10px;
-  border-radius: 5px;
-  border: 1px solid #555;
-  background-color: #333;
-  color: white;
-  box-sizing: border-box;
-}
-
-.form-select {
-  width: 100%;
-  padding: 10px;
-  border-radius: 5px;
-  border: 1px solid #555;
-  background-color: #333;
-  color: white;
-  box-sizing: border-box;
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ffbd59' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 12px;
-  padding-right: 32px;
-  cursor: pointer;
-}
-
-.form-select--error {
-  border-color: var(--danger);
-}
-
-.form-select option {
-  background-color: #333;
-  color: white;
-}
-
-.form-error-text {
-  color: var(--danger);
-  font-size: 0.85rem;
-  margin: 4px 0 0;
-}
-
-.form-row {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 15px;
-}
-
-.form-row__grow {
-  flex: 1;
-}
-
-.form-row__fixed {
-  width: 120px;
-}
-
-.form-checkbox-row {
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.form-checkbox {
-  width: 20px;
-  height: 20px;
-  cursor: pointer;
-}
-
-/* =========================================
    BUTTONS
    ========================================= */
 .btn {
@@ -285,21 +175,6 @@ body {
   background-color: transparent;
   color: var(--accent-gold);
   border: 1px solid var(--accent-gold);
-}
-
-.btn--submit {
-  padding: 12px 20px;
-  width: 100%;
-  font-size: 1.1rem;
-  background-color: var(--accent-gold);
-  color: #000;
-}
-
-.btn--disabled {
-  background-color: #555;
-  color: #888;
-  cursor: not-allowed;
-  opacity: 0.6;
 }
 
 .btn + .btn {
@@ -322,11 +197,6 @@ body {
 .msg-empty {
   color: white;
   text-align: center;
-}
-
-.msg-inline-error {
-  color: #e74c3c;
-  font-size: 0.9rem;
 }
 
 /* =========================================
@@ -676,56 +546,6 @@ body {
 }
 
 /* Still used by the reports range (PAG-06) */
-.chip-row {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 2px 2px 6px;
-  scrollbar-width: thin;
-}
-
-.filter-chip {
-  flex: 0 0 auto;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 40px;
-  padding: 6px 14px;
-  border: 1px solid #444;
-  border-radius: 999px;
-  background-color: transparent;
-  color: var(--text-main);
-  font-size: 0.9rem;
-  line-height: 1.1;
-  cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s;
-}
-
-.filter-chip:hover {
-  border-color: var(--accent-gold);
-}
-
-.filter-chip:focus-visible {
-  outline: 2px solid var(--accent-gold);
-  outline-offset: 2px;
-}
-
-.filter-chip--selected {
-  background-color: var(--accent-gold);
-  border-color: var(--accent-gold);
-  color: #000;
-  font-weight: bold;
-}
-
-.filter-chip__name {
-  text-transform: capitalize;
-}
-
-.filter-chip__date {
-  font-size: 0.75rem;
-  opacity: 0.8;
-}
 
 /* =========================================
    MOVIE DETAIL (poster width)
@@ -772,132 +592,10 @@ body {
 }
 
 /* =========================================
-   REPORTS (sales and occupancy)
+   REPORTS
    ========================================= */
-.report-section {
-  margin-bottom: 40px;
-}
-
-.report-section__title {
-  font-size: 1.4rem;
-  color: var(--text-main);
-  margin-bottom: 4px;
-}
-
-.report-section__hint {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  margin: 0 0 12px;
-  text-transform: none;
-}
-
-.report-range {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.report-range__fields {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 12px 16px;
-}
-
-.report-range__fields > div {
-  flex: 1 1 160px;
-  max-width: 220px;
-}
-
-.report-range__submit {
-  width: auto;
-}
-
-.form-panel--wide {
-  max-width: none;
-  margin: 0 0 16px;
-}
-
-.summary-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 12px;
-  margin: 20px 0;
-}
-
-.summary-card {
-  background-color: var(--bg-card);
-  border: 1px solid #2a2a3a;
-  border-radius: 12px;
-  padding: 16px;
-}
-
-.summary-card--highlight {
-  border-color: var(--accent-gold);
-}
-
-.summary-card__label {
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  font-weight: normal;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.summary-card__value {
-  color: var(--text-main);
-  font-size: clamp(1.3rem, 4vw, 1.8rem);
-  font-weight: bold;
-  margin: 4px 0 2px;
-}
-
-.summary-card--highlight .summary-card__value {
-  color: var(--accent-gold);
-}
-
-.summary-card__detail {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  margin: 0;
-}
-
-.report-table {
-  --bs-table-bg: var(--bg-card);
-  margin-top: 8px;
-  caption-side: top;
-}
-
-.report-table__caption {
-  color: var(--text-muted);
-}
-
-.report-table tfoot th,
-.report-table tfoot td {
-  font-weight: bold;
-  color: var(--accent-gold);
-  border-top: 2px solid var(--accent-gold);
-}
-
-.report-table__bar-col {
+.occupancy-column {
   min-width: 180px;
-}
-
-.occupancy-cell {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.occupancy-cell__bar {
-  flex: 1;
-  height: 10px;
-  background-color: #333;
-}
-
-.occupancy-cell__value {
-  min-width: 56px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
 .entity-form {

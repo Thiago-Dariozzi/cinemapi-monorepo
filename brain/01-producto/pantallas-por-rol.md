@@ -21,7 +21,7 @@ Estado al 2026-11-30 (commit de la entrega + correcciones de noviembre). Los com
 | `/admin/generos` | Staff | `components/catalog/genreDashboard/GenreDashboard.jsx` | `AppLayout` | [[ENT-01]] |
 | `/admin/salas` | Staff | `components/catalog/screenDashboard/ScreenDashboard.jsx` | `AppLayout` | [[ENT-02]] |
 | `/admin/ventas` | Staff | `components/purchases/salesPage/SalesPage.jsx` | `AppLayout` | [[PAG-05]] |
-| `/admin/reportes` | Staff | `pages/ReportsPage.jsx` | `AppLayout` | [[PAG-06]] |
+| `/admin/reportes` | Staff | `components/reports/reportsPage/ReportsPage.jsx` | `AppLayout` | [[PAG-06]] |
 | `/admin/clientes` | Staff | `components/catalog/userDashboard/UserDashboard.jsx` (`role=Client`) | `AppLayout` | [[ENT-04]] |
 | `/admin/administradores` | SuperAdmin | `components/catalog/userDashboard/UserDashboard.jsx` (`role=Admin`) | `AppLayout` | [[ENT-04]] |
 | `/admin/cargos` | SuperAdmin | `components/catalog/feeDashboard/FeeDashboard.jsx` | `AppLayout` | [[ENT-03]] |
