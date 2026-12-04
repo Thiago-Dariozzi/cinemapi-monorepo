@@ -63,7 +63,7 @@ Decisiones principales en la versión entregada (las vigentes están en [`../bra
 - **Genéricos para los ABM.** Géneros, salas, cargos, clientes y administradores son una configuración de campos sobre `EntityForm` + `EntityCard` + `EntityGrid` + `useEntityCrud`, no componentes copiados.
 - **La API está aislada.** Los componentes nunca llaman a `fetch`; la forma del JSON se adapta solo en `src/api/`.
 - **Los importes los decide el backend.** El resumen de compra calcula subtotal + cargo igual que la API para mostrarlo antes de confirmar, pero el total que vale es el que devuelve la compra.
-- **Sin estilos inline.** Todo está en `index.css` (variables en `:root`) o en utilidades de Bootstrap.
+- **Sin estilos inline.** Todo está en utilidades de Bootstrap o en `index.css`, con los colores de Bootstrap (`var(--bs-...)`).
 
 ## Scripts
 

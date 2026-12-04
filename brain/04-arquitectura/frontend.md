@@ -91,12 +91,13 @@ components/catalog/
 7. La URL del back **no** tiene valor por defecto en el código: sale de `.env.development` / `.env.local` (§3). Si falta, `httpClient.js` falla al cargar con "Falta VITE_API_URL…" ([[CIE-01]]). Las funciones `updateX` de `api/` no arman el ítem actualizado: `useEntityCrud` mezcla lo enviado con el ítem de la lista.
 8. **Estilo de código**: 4 espacios, comillas dobles y `;` (§4).
 9. **Tema oscuro una sola vez**: `data-bs-theme="dark"` va solo en `<html>` (`frontend/index.html`); ningún componente lo repite, y así también los `Modal` (que se abren fuera de la pantalla), los `Alert` y los `ProgressBar` salen oscuros ([[0027-front-tema-oscuro-fijo-con-bootstrap]], [[GEN-06]]).
+10. **`index.css` con los colores de Bootstrap**: sin variables propias en `:root` (`var(--bs-warning)`, `var(--bs-secondary-color)`, `var(--bs-border-color)`…) y sin pisar clases de Bootstrap como `.btn`. Cada clase que queda tiene al menos un uso ([[CIE-03]]).
 
 ## Hoy → Objetivo (qué está viejo)
 
 | Hoy | Objetivo | Tarea |
 |---|---|---|
-| Inputs, botones y cards a mano + 1665 líneas de `index.css` | Componentes de react-bootstrap | GEN, ENT, PAG |
+| Mis entradas, Perfil y los dos layouts todavía con clases propias de `index.css` (`.msg-*`, `.dashboard`, `.section-title`, `.sidebar*`, `.public-nav*`) | Componentes y utilidades de react-bootstrap | [[CIE-04]] (auditoría) |
 | Carpetas PascalCase por entidad, varios componentes por archivo | Un componente por carpeta camelCase | ENT, PAG |
 | Comillas simples y 2 espacios en varios archivos | 4 espacios, comillas dobles y `;` | En cada tarea (boy scout) |
 
