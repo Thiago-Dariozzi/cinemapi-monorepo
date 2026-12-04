@@ -1,7 +1,7 @@
 ---
 tipo: producto
 descripcion: Qué es CinemAPI, para quién es, qué entra y qué no.
-actualizado: 2026-11-30
+actualizado: 2026-12-04
 ---
 
 # Visión y alcance
@@ -35,9 +35,10 @@ Un sistema de gestión para **un** complejo de cines. Tiene tres partes:
 
 Corregir el front (y el mobile) para que siga la forma en que enseña la cátedra, sin perder funcionalidad. El plan está en [[backlog]] y los hallazgos que lo originaron, en `_fuentes/plan-v1-correccion-catedra.md`.
 
+Para la defensa, además, se publica en Azure: la API en App Service con Azure SQL, desde `main`, con la suscripción Azure for Students de Thiago ([[0028-deploy-en-azure]], [[deploy]], [[BCK-13]]), y el front en una Static Web App ([[CIE-05]]).
+
 ## Qué no entra (por ahora)
 
 - Pagos reales: la compra se confirma sin cobrar.
 - Varios complejos de cine o varias zonas horarias: la hora es la local del cine ([[reglas-de-catalogo]]).
 - Refresh token: el JWT vence a las 8 h y hay que volver a ingresar.
-- Deploy: [A DEFINIR] ([[preguntas-abiertas]]).

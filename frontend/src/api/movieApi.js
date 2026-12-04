@@ -29,9 +29,14 @@ export const getMovieSchedule = (id) =>
 export const addMovie = (movie) =>
     request("/movie", { method: "POST", body: mapMovieToBackend(movie), errorMessage: "Error al crear la película" });
 
-export const updateMovie = async (id, movie) => {
-    await request(`/movie/${id}`, { method: "PUT", body: mapMovieToBackend(movie), errorMessage: "Error al actualizar la película" });
-};
+export const updateMovie = (id, movie) =>
+    request(`/movie/${id}`, { method: "PUT", body: mapMovieToBackend(movie), errorMessage: "Error al actualizar la película" });
 
 export const deleteMovie = (id) =>
     request(`/movie/${id}`, { method: "DELETE", errorMessage: "Error al eliminar la película" });
+
+export const searchExternalMovies = (title) =>
+    request(`/movie/external?${new URLSearchParams({ title })}`, { errorMessage: "Error al buscar en TMDB" });
+
+export const getExternalMovie = (externalId) =>
+    request(`/movie/external/${externalId}`, { errorMessage: "Error al traer la película de TMDB" });

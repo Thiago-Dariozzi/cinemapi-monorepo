@@ -2,13 +2,13 @@ using Domain.Interfaces;
 
 namespace CinemAPI.Tests.Fakes;
 
-// Imita a los repositorios reales: las lecturas solo ven entidades activas (filtro global) y
-// GetByIdAsync devuelve la misma instancia guardada, como una entidad trackeada por EF.
+// Mimics the real repositories: reads only see active entities (global filter) and GetByIdAsync returns the
+// same stored instance, like an entity tracked by EF.
 public abstract class InMemoryRepository<T> : IBaseRepository<T> where T : class, IEntity
 {
     private readonly List<T> _items = [];
 
-    // Incluye las inactivas, para poder verificar el soft delete.
+    // Includes inactive entities, to check the soft delete.
     public IReadOnlyList<T> Stored => _items;
 
     public void Seed(params T[] entities) => _items.AddRange(entities);

@@ -1,16 +1,23 @@
 using Application.DTOs.Users;
 using Application.Interfaces;
+using Infrastructure.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WebApi.Security;
 
 namespace WebApi.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
 [Authorize(Policy = Policies.Staff)]
-public sealed class UserController(IUserService userService) : ControllerBase
+public sealed class UserController : ControllerBase
 {
+    private readonly IUserService _userService;
+
+    public UserController(IUserService userService)
+    {
+        _userService = userService;
+    }
+
     // GET api/user?role=Client&search=ana: includes deactivated users (isActive = false).
     [HttpGet]
     [ProducesResponseType<IReadOnlyList<UserResponse>>(StatusCodes.Status200OK)]
@@ -20,7 +27,7 @@ public sealed class UserController(IUserService userService) : ControllerBase
     public async Task<ActionResult<IReadOnlyList<UserResponse>>> GetUsers(
         [FromQuery] string? role, [FromQuery] string? search, CancellationToken ct)
     {
-        var result = await userService.GetAllAsync(role, search, ct);
+        var result = await _userService.GetAllAsync(role, search, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -31,7 +38,7 @@ public sealed class UserController(IUserService userService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<UserResponse>> GetUser(Guid id, CancellationToken ct)
     {
-        var result = await userService.GetByIdAsync(id, ct);
+        var result = await _userService.GetByIdAsync(id, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -43,7 +50,7 @@ public sealed class UserController(IUserService userService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<UserResponse>> CreateUser(CreateUserRequest request, CancellationToken ct)
     {
-        var result = await userService.CreateAsync(request, ct);
+        var result = await _userService.CreateAsync(request, ct);
         return result.Value is { } created
             ? CreatedAtAction(nameof(GetUser), new { id = created.Id }, created)
             : Problem(detail: result.Error, statusCode: result.Status);
@@ -58,7 +65,7 @@ public sealed class UserController(IUserService userService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> UpdateUser(Guid id, UpdateUserRequest request, CancellationToken ct)
     {
-        var result = await userService.UpdateAsync(id, request, ct);
+        var result = await _userService.UpdateAsync(id, request, ct);
         return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -69,7 +76,7 @@ public sealed class UserController(IUserService userService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> DeleteUser(Guid id, CancellationToken ct)
     {
-        var result = await userService.DeleteAsync(id, ct);
+        var result = await _userService.DeleteAsync(id, ct);
         return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -82,7 +89,7 @@ public sealed class UserController(IUserService userService) : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<IActionResult> ReactivateUser(Guid id, CancellationToken ct)
     {
-        var result = await userService.ReactivateAsync(id, ct);
+        var result = await _userService.ReactivateAsync(id, ct);
         return result.IsSuccess ? NoContent() : Problem(detail: result.Error, statusCode: result.Status);
     }
 }

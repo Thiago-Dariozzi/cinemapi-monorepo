@@ -6,11 +6,12 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace CinemAPI.Tests.Infrastructure;
 
-// Base propia (no la compartida del fixture): necesita estar en una migración anterior.
+// Its own database (not the fixture's shared one): it has to sit at an earlier migration.
+[Trait("Category", "Integration")]
 public sealed class MigrationTests
 {
     [Fact]
-    public async Task AddMovieIsShowing_LeavesExistingMoviesShowing()
+    public async Task AddMovieIsShowing_WithExistingMovies_LeavesThemShowing()
     {
         var connectionString =
             $@"Server=(localdb)\MSSQLLocalDB;Database=CinemAPI_MigrationTests_{Guid.NewGuid():N};Trusted_Connection=True;TrustServerCertificate=True;";
@@ -41,10 +42,10 @@ public sealed class MigrationTests
         }
     }
 
-    // Editada a mano: EF proponía borrar Password y crear PasswordHash vacía. El valor viejo tiene que
-    // llegar intacto para que DataInitializer lo hashee.
+    // Edited by hand: EF proposed dropping Password and creating an empty PasswordHash. The old value has to
+    // arrive intact.
     [Fact]
-    public async Task RenameUserPasswordToPasswordHash_KeepsExistingPasswords()
+    public async Task RenameUserPasswordToPasswordHash_WithExistingUsers_KeepsTheirPasswords()
     {
         var connectionString =
             $@"Server=(localdb)\MSSQLLocalDB;Database=CinemAPI_MigrationTests_{Guid.NewGuid():N};Trusted_Connection=True;TrustServerCertificate=True;";
@@ -72,9 +73,9 @@ public sealed class MigrationTests
         }
     }
 
-    // Los tickets viejos (película + sala + usuario, sin función ni butaca) pasan a compras con butaca.
+    // Old tickets (movie + screen + user, no showtime or seat) become purchases with a seat.
     [Fact]
-    public async Task AddSeatLayoutFeesAndPurchases_MigratesScreensAndExistingTickets()
+    public async Task AddSeatLayoutFeesAndPurchases_WithExistingScreensAndTickets_MigratesThem()
     {
         var connectionString =
             $@"Server=(localdb)\MSSQLLocalDB;Database=CinemAPI_MigrationTests_{Guid.NewGuid():N};Trusted_Connection=True;TrustServerCertificate=True;";
@@ -87,9 +88,9 @@ public sealed class MigrationTests
             await migrator.MigrateAsync("RenameUserPasswordToPasswordHash");
             var genreId = Guid.NewGuid();
             var movieId = Guid.NewGuid();
-            var tinyScreen = Guid.NewGuid();   // 2 lugares → 1 fila × 10 butacas
-            var bigScreen = Guid.NewGuid();    // 25 lugares → 3 filas × 10
-            var emptyScreen = Guid.NewGuid();  // sin funciones de esa película
+            var tinyScreen = Guid.NewGuid();  // 2 places → 1 row × 10 seats
+            var bigScreen = Guid.NewGuid();  // 25 places → 3 rows × 10
+            var emptyScreen = Guid.NewGuid();  // no showtimes of that movie
             var userId = Guid.NewGuid();
             var earlyShowtime = Guid.NewGuid();
             var laterShowtime = Guid.NewGuid();
@@ -109,19 +110,19 @@ public sealed class MigrationTests
             await context.Database.ExecuteSqlAsync(
                 $"INSERT INTO Showtimes (Id, MovieId, ScreenId, StartTime, Price, IsActive) VALUES ({bigShowtime}, {movieId}, {bigScreen}, '2026-10-05T18:00:00', 10, 1)");
 
-            // Comprados el 03/10 en la sala chica: la primera función desde esa fecha es la del 05/10.
+            // Bought on 03/10 in the small screen: the first showtime from that date is the 05/10 one.
             var first = await InsertLegacyTicketAsync(context, movieId, tinyScreen, userId, "2026-10-03T10:00", 9.5m);
             var second = await InsertLegacyTicketAsync(context, movieId, tinyScreen, userId, "2026-10-03T11:00", 9.5m);
-            // Con 8 más se llenan las 10 butacas de la sala chica; el undécimo ya no entra: se borra.
+            // 8 more fill the small screen's 10 seats; the eleventh doesn't fit and is deleted.
             for (var i = 0; i < 8; i++)
             {
                 await InsertLegacyTicketAsync(context, movieId, tinyScreen, userId, "2026-10-03T12:00", 9.5m);
             }
 
             var overflow = await InsertLegacyTicketAsync(context, movieId, tinyScreen, userId, "2026-10-04T12:00", 9.5m);
-            // Comprado después de todas las funciones: la más cercana.
+            // Bought after every showtime: the closest one.
             var late = await InsertLegacyTicketAsync(context, movieId, bigScreen, userId, "2026-10-20T10:00", 12m);
-            // Sin ninguna función de esa película en esa sala: se borra.
+            // No showtime of that movie on that screen: deleted.
             var orphan = await InsertLegacyTicketAsync(context, movieId, emptyScreen, userId, "2026-10-03T10:00", 8m);
 
             await migrator.MigrateAsync();

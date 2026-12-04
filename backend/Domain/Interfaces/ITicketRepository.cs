@@ -3,18 +3,18 @@ using Domain.Models;
 
 namespace Domain.Interfaces;
 
-// "Vendida" = entrada activa y no cancelada.
+// Sold = active and not cancelled.
 public interface ITicketRepository : IBaseRepository<Ticket>
 {
     Task<IReadOnlyList<Seat>> GetTakenSeatsAsync(Guid showtimeId, CancellationToken ct);
 
     Task<bool> HasSoldTicketsAsync(Guid showtimeId, CancellationToken ct);
 
-    // Entradas vendidas por función, de las funciones de la película que empiezan después de 'after', en una
-    // sola consulta. Las funciones sin ventas no aparecen.
+    // Tickets sold per showtime, for the movie's showtimes starting after 'after', in one query.
+    // Showtimes with no sales are left out.
     Task<IReadOnlyDictionary<Guid, int>> CountSoldByShowtimeAsync(Guid movieId, DateTime after, CancellationToken ct);
 
-    // ¿Hay entradas vendidas para funciones de la sala que empiezan después de 'after' en butacas fuera
-    // de Rows × SeatsPerRow? (no se puede achicar la sala).
+    // Whether tickets were sold for seats outside Rows × SeatsPerRow in showtimes starting after 'after'
+    // (then the screen can't be made smaller).
     Task<bool> HasSoldSeatsOutsideAsync(Guid screenId, int rows, int seatsPerRow, DateTime after, CancellationToken ct);
 }

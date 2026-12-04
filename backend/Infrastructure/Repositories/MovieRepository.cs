@@ -4,9 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public sealed class MovieRepository(CinemAPIContext context) : BaseRepository<Movie>(context), IMovieRepository
+public sealed class MovieRepository : BaseRepository<Movie>, IMovieRepository
 {
-    // Cartelera: activas (filtro global) y en cartelera.
+    public MovieRepository(CinemAPIContext context)
+        : base(context)
+    {
+    }
+
     public async Task<IReadOnlyList<Movie>> GetShowingMoviesAsync(Guid? genreId, CancellationToken ct) =>
         await Context.Movies.AsNoTracking()
             .Where(m => m.IsShowing && (genreId == null || m.GenreId == genreId))
@@ -28,8 +32,8 @@ public sealed class MovieRepository(CinemAPIContext context) : BaseRepository<Mo
             .Select(m => (int?)m.DurationMinutes)
             .FirstOrDefaultAsync(ct);
 
-    // Sin ToLower(): la columna usa la collation por defecto de la base (case-insensitive),
-    // así que la comparación ya ignora mayúsculas y puede usar índices.
+    // No ToLower(): the column uses the database's default collation (case-insensitive), so the comparison
+    // already ignores case and can use indexes.
     public async Task<IReadOnlyList<Movie>> GetByTitleAsync(string title, CancellationToken ct) =>
         await Context.Movies.AsNoTracking()
             .Where(m => m.Title == title)

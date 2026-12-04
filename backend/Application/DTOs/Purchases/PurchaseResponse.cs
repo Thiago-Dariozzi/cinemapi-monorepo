@@ -1,7 +1,7 @@
 namespace Application.DTOs.Purchases;
 
-// Total = Subtotal + FeeAmount, guardados al comprar. CanCancel dice si el usuario de la request puede
-// cancelarla ahora (el cliente, hasta 2 horas antes de la función; el staff, siempre).
+// Total = Subtotal + FeeAmount, stored when buying. CanCancel: whether the current user can cancel it now
+// (a client, up to 2 hours before the showtime; staff, always).
 public sealed record PurchaseResponse(
     Guid Id,
     Guid UserId,

@@ -1,14 +1,14 @@
 ---
 tipo: indice
 descripcion: Tabla de todos los ADR con su estado. Lo aceptado es vinculante y no se reabre sin pedido explícito.
-actualizado: 2026-12-01
+actualizado: 2026-12-03
 ---
 
 # Índice de decisiones
 
 - Los ADR con `estado: aceptada` **son vinculantes**. Si una tarea choca con uno, se avisa nombrando el ADR antes de seguir.
 - Un ADR no se edita para cambiarlo: se crea uno nuevo que lo reemplaza ([[como-trabajar]]).
-- Siguiente número libre: **0030**.
+- Siguiente número libre: **0032**.
 - Las fechas anteriores a 2026-11-30 corresponden a decisiones que ya estaban vigentes en la entrega y se registraron como ADR al armar el vault.
 
 | ADR | Decisión | Área | Estado | Fecha |
@@ -42,3 +42,5 @@ actualizado: 2026-12-01
 | [[0027-front-tema-oscuro-fijo-con-bootstrap\|0027]] | Front: tema oscuro fijo con Bootstrap, sin ThemeContext | stack | aceptada | 2026-12-01 |
 | [[0028-deploy-en-azure\|0028]] | Deploy en Azure, como la cátedra | infra | aceptada | 2026-12-01 |
 | [[0029-errores-con-resultados-y-problem\|0029]] | Errores: el servicio devuelve un resultado y el controller responde con Problem | stack | aceptada | 2026-12-02 |
+| [[0030-back-seguridad-en-infrastructure\|0030]] | Back: toda la seguridad en Infrastructure/Security | stack | aceptada | 2026-12-03 |
+| [[0031-api-externa-tmdb-con-polly\|0031]] | API externa: TMDB con IHttpClientFactory y Polly | stack | aceptada | 2026-12-03 |

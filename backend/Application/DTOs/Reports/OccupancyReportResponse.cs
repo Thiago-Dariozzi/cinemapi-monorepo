@@ -1,6 +1,6 @@
 namespace Application.DTOs.Reports;
 
-// La ocupación del día es la de todas las butacas del día juntas (no el promedio de los porcentajes).
+// The day's occupancy counts all the day's seats together (not the average of the percentages).
 public sealed record OccupancyReportResponse(
     DateOnly Date,
     int TotalSeats,

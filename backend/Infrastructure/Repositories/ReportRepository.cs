@@ -5,19 +5,25 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-// IgnoreQueryFilters vale para toda la consulta: las compras, las entradas y las funciones se filtran a
-// mano por IsActive, y la película y la sala cuentan aunque después se hayan dado de baja (lo vendido
-// sigue siendo vendido).
-public sealed class ReportRepository(CinemAPIContext context) : IReportRepository
+// IgnoreQueryFilters applies to the whole query: purchases, tickets and showtimes are filtered by IsActive by
+// hand, and the movie and screen count even if they were deleted later (what was sold stays sold).
+public sealed class ReportRepository : IReportRepository
 {
+    private readonly CinemAPIContext _context;
+
+    public ReportRepository(CinemAPIContext context)
+    {
+        _context = context;
+    }
+
     public async Task<IReadOnlyList<MovieSalesStat>> GetSalesByMovieAsync(DateTime start, DateTime end, CancellationToken ct)
     {
-        // Dos agrupaciones: los importes son de la compra (el cargo no se reparte por entrada) y la
-        // cantidad de entradas sale de la tabla de entradas.
+        // Two groupings: the amounts belong to the purchase (the fee isn't split per ticket) and the ticket count
+        // comes from the tickets table.
         var amounts = await (
             from p in Confirmed(start, end)
-            join s in context.Showtimes on p.ShowtimeId equals s.Id
-            join m in context.Movies on s.MovieId equals m.Id
+            join s in _context.Showtimes on p.ShowtimeId equals s.Id
+            join m in _context.Movies on s.MovieId equals m.Id
             group p by new { m.Id, m.Title } into g
             select new
             {
@@ -30,10 +36,10 @@ public sealed class ReportRepository(CinemAPIContext context) : IReportRepositor
             }).ToListAsync(ct);
 
         var tickets = await (
-            from t in context.Tickets.IgnoreQueryFilters().AsNoTracking()
+            from t in _context.Tickets.IgnoreQueryFilters().AsNoTracking()
             where t.IsActive && !t.IsCancelled
             join p in Confirmed(start, end) on t.PurchaseId equals p.Id
-            join s in context.Showtimes on t.ShowtimeId equals s.Id
+            join s in _context.Showtimes on t.ShowtimeId equals s.Id
             group t by s.MovieId into g
             select new { MovieId = g.Key, Count = g.Count() }).ToDictionaryAsync(x => x.MovieId, x => x.Count, ct);
 
@@ -43,18 +49,18 @@ public sealed class ReportRepository(CinemAPIContext context) : IReportRepositor
     }
 
     public Task<int> CountCancelledTicketsAsync(DateTime start, DateTime end, CancellationToken ct) =>
-        (from t in context.Tickets.IgnoreQueryFilters().AsNoTracking()
+        (from t in _context.Tickets.IgnoreQueryFilters().AsNoTracking()
          where t.IsActive && t.IsCancelled
-         join p in context.Purchases on t.PurchaseId equals p.Id
+         join p in _context.Purchases on t.PurchaseId equals p.Id
          where p.IsActive && p.CreatedAt >= start && p.CreatedAt < end
          select t.Id).CountAsync(ct);
 
     public async Task<IReadOnlyList<ShowtimeSeatsStat>> GetShowtimeSeatsAsync(DateTime start, DateTime end, CancellationToken ct) =>
         await (
-            from s in context.Showtimes.IgnoreQueryFilters().AsNoTracking()
+            from s in _context.Showtimes.IgnoreQueryFilters().AsNoTracking()
             where s.IsActive && s.StartTime >= start && s.StartTime < end
-            join m in context.Movies on s.MovieId equals m.Id
-            join sc in context.Screens on s.ScreenId equals sc.Id
+            join m in _context.Movies on s.MovieId equals m.Id
+            join sc in _context.Screens on s.ScreenId equals sc.Id
             orderby s.StartTime, sc.Name
             select new ShowtimeSeatsStat(
                 s.Id,
@@ -64,9 +70,9 @@ public sealed class ReportRepository(CinemAPIContext context) : IReportRepositor
                 sc.Id,
                 sc.Name,
                 sc.Rows * sc.SeatsPerRow,
-                context.Tickets.Count(t => t.ShowtimeId == s.Id && t.IsActive && !t.IsCancelled))).ToListAsync(ct);
+                _context.Tickets.Count(t => t.ShowtimeId == s.Id && t.IsActive && !t.IsCancelled))).ToListAsync(ct);
 
     private IQueryable<Purchase> Confirmed(DateTime start, DateTime end) =>
-        context.Purchases.IgnoreQueryFilters().AsNoTracking()
+        _context.Purchases.IgnoreQueryFilters().AsNoTracking()
             .Where(p => p.IsActive && p.Status == PurchaseStatus.Confirmed && p.CreatedAt >= start && p.CreatedAt < end);
 }

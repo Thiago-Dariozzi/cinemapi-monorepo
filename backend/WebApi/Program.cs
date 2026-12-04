@@ -1,16 +1,24 @@
 using Application;
 using Infrastructure;
 using Infrastructure.Data;
-using WebApi.Security;
+using WebApi.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+#region Layers
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
+#endregion
+
+#region OpenAPI
 builder.Services.AddOpenApi(options =>
 {
     options.AddDocumentTransformer<BearerSecurityTransformer>();
     options.AddOperationTransformer<BearerSecurityTransformer>();
 });
+#endregion
+
+#region Controllers and errors
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails(options =>
     options.CustomizeProblemDetails = context =>
@@ -33,7 +41,9 @@ builder.Services.AddProblemDetails(options =>
                 break;
         }
     });
+#endregion
 
+#region CORS
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options =>
 {
@@ -42,20 +52,21 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
+#endregion
 
-builder.Services.AddApplication();
-builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddApiSecurity(builder.Configuration);
+#region Health checks
+builder.Services.AddHealthChecks();
+#endregion
 
 var app = builder.Build();
 
+#region Pipeline
 // Unhandled exceptions are logged and answered with a generic 500. With AddProblemDetails, error responses
 // without a body (unknown route, 405) also come out as ProblemDetails: the front end always gets the same shape.
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
-// Rehash de contraseñas viejas y SuperAdmin inicial en todos los ambientes; datos de prueba (Bogus y
-// usuarios demo) nunca fuera de Development.
+// Initial SuperAdmin in every environment; demo data (Bogus and demo users) never outside Development.
 await DataInitializer.InitializeAsync(app.Services, seedDemoData: app.Environment.IsDevelopment());
 
 if (app.Environment.IsDevelopment())
@@ -63,11 +74,15 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-// CORS antes de la autenticación (el preflight no lleva token) y todo antes de MapControllers.
+// CORS before authentication (the preflight has no token), and everything before MapControllers.
 app.UseCors("AllowReactApp");
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+// For the deploy: answers 200 "Healthy" while the API is up. Anonymous, like any endpoint without [Authorize].
+app.MapHealthChecks("/api/health");
+#endregion
 
 await app.RunAsync();

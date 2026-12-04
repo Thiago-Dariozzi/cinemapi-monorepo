@@ -41,9 +41,15 @@ modelBuilder.ApplyConfigurationsFromAssembly(typeof(CinemAPIContext).Assembly);
 ## Repositorio base sin `new`
 
 ```csharp
-public abstract class BaseRepository<T>(CinemAPIContext context) : IBaseRepository<T> where T : class, IEntity
+public abstract class BaseRepository<T> : IBaseRepository<T> where T : class, IEntity
 {
-    protected CinemAPIContext Context { get; } = context;
+    protected BaseRepository(CinemAPIContext context)
+    {
+        Context = context;
+    }
+
+    // A property, not a protected _context field like the cátedra: CA1051 fails the build (BCK-07).
+    protected CinemAPIContext Context { get; }
 
     public virtual async Task<IReadOnlyList<T>> GetAllAsync(CancellationToken ct) =>
         await Context.Set<T>().AsNoTracking().ToListAsync(ct);
@@ -55,6 +61,7 @@ public abstract class BaseRepository<T>(CinemAPIContext context) : IBaseReposito
 }
 ```
 
+- Los repositorios hijos tienen un constructor explícito que llama a `: base(context)`, como la cátedra (§6).
 - Si un repositorio necesita otro orden u otro filtro, `override` (no `new`).
 - `IEntity` (en Domain) expone `Guid Id` e `IsActive` para poder escribir código genérico.
 
@@ -63,7 +70,7 @@ public abstract class BaseRepository<T>(CinemAPIContext context) : IBaseReposito
 El patrón correcto para Update:
 
 ```csharp
-// Servicio
+// Service
 var showtime = await _showtimes.GetByIdAsync(id, ct);
 if (showtime is null) return ServiceResult.NotFound("la función", id);
 showtime.Reschedule(request.StartTime!.Value, request.Price);   // o asignar propiedades si aún no hay métodos
@@ -113,7 +120,7 @@ Duplicados de `Genre`: la columna ya tiene collation accent/case-insensitive, as
 ## Migraciones
 
 - Nombre descriptivo en PascalCase: `AddShowtimeScreenStartTimeIndex`.
-- `dotnet ef migrations add <Nombre> -p Infrastructure -s WebApi`.
+- `dotnet ef migrations add <Nombre> -p Infrastructure -s WebApi`, desde `backend/`. `dotnet-ef` es una herramienta local (`backend/.config/dotnet-tools.json`, misma versión que EF Core): `dotnet tool restore` la baja; no se instala global (BCK-02). Si se sube EF Core, se sube también la versión del manifiesto.
 - Revisar el código generado antes de aplicar; nunca editar ni borrar migraciones ya aplicadas/compartidas.
 - Un cambio de modelo = una migración en el mismo commit.
 - Cambiar tipos/columnas existentes (ej. pasar `Ticket` a referenciar `ShowtimeId`) es un cambio de esquema: preguntar antes.

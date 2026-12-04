@@ -44,14 +44,12 @@ export const addUser = async (user) => {
     return mapUserFromBackend(data);
 };
 
-export const updateUser = async (id, user) => {
-    await request(`/user/${id}`, {
+export const updateUser = (id, user) =>
+    request(`/user/${id}`, {
         method: "PUT",
         body: mapUserToBackendForUpdate(user),
         errorMessage: "Error al actualizar el usuario",
     });
-    return { id, name: user.name, email: user.email, role: user.role, isActive: true };
-};
 
 export const deleteUser = (id) =>
     request(`/user/${id}`, { method: "DELETE", errorMessage: "Error al dar de baja el usuario" });

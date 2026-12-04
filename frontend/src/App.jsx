@@ -1,29 +1,29 @@
-import { lazy } from "react";
+import { useContext } from "react";
 import { Routes, Route, Navigate } from "react-router";
-import Login from "./auth/Login";
-import Register from "./auth/Register";
-import ProtectedRoute from "./auth/ProtectedRoute";
+import Login from "./components/auth/login/Login";
+import Register from "./components/auth/register/Register";
 import { ROLES, STAFF_ROLES, homePathFor } from "./auth/roles";
-import { useSession } from "./hooks/useSession";
-import AppLayout from "./components/Layout/AppLayout";
-import PublicLayout from "./components/Layout/PublicLayout";
-import BillboardPage from "./pages/BillboardPage";
-import MovieDetailPage from "./pages/MovieDetailPage";
-
-const Dashboard = lazy(() => import("./components/Movies/Dashboard"));
-const GenreDashboard = lazy(() => import("./components/Genres/GenreDashboard"));
-const ScreenDashboard = lazy(() => import("./components/Screens/ScreenDashboard"));
-const UserDashboard = lazy(() => import("./components/Users/UserDashboard"));
-const FeeDashboard = lazy(() => import("./components/Fees/FeeDashboard"));
-const SalesPage = lazy(() => import("./pages/SalesPage"));
-const ReportsPage = lazy(() => import("./pages/ReportsPage"));
-const Profile = lazy(() => import("./pages/Profile"));
-const PurchasePage = lazy(() => import("./pages/PurchasePage"));
-const MyPurchases = lazy(() => import("./pages/MyPurchases"));
+import Protected from "./components/auth/protected/Protected";
+import AppLayout from "./components/layout/appLayout/AppLayout";
+import PublicLayout from "./components/layout/publicLayout/PublicLayout";
+import { AuthContext } from "./components/services/auth/auth.context";
+import PageNotFound from "./components/ui/pageNotFound/PageNotFound";
+import MovieDashboard from "./components/catalog/movieDashboard/MovieDashboard";
+import GenreDashboard from "./components/catalog/genreDashboard/GenreDashboard";
+import ScreenDashboard from "./components/catalog/screenDashboard/ScreenDashboard";
+import UserDashboard from "./components/catalog/userDashboard/UserDashboard";
+import FeeDashboard from "./components/catalog/feeDashboard/FeeDashboard";
+import BillboardPage from "./components/billboard/billboardPage/BillboardPage";
+import MovieDetailPage from "./components/billboard/movieDetailPage/MovieDetailPage";
+import SalesPage from "./components/purchases/salesPage/SalesPage";
+import ReportsPage from "./components/reports/reportsPage/ReportsPage";
+import Profile from "./components/auth/profile/Profile";
+import PurchasePage from "./components/purchases/purchasePage/PurchasePage";
+import MyPurchases from "./components/purchases/myPurchases/MyPurchases";
 
 const HomeRedirect = () => {
-    const session = useSession();
-    const homePath = session ? homePathFor(session.role) : "/cartelera";
+    const { user } = useContext(AuthContext);
+    const homePath = user ? homePathFor(user.role) : "/cartelera";
 
     return <Navigate to={homePath} replace />;
 };
@@ -39,32 +39,35 @@ const App = () => {
                 <Route path="/cartelera/:movieId" element={<MovieDetailPage />} />
             </Route>
 
-            <Route path="/admin" element={<ProtectedRoute roles={STAFF_ROLES}><AppLayout /></ProtectedRoute>}>
-                <Route index element={<Navigate to="peliculas" replace />} />
-                <Route path="peliculas" element={<Dashboard />} />
-                <Route path="generos" element={<GenreDashboard />} />
-                <Route path="salas" element={<ScreenDashboard />} />
-                <Route path="ventas" element={<SalesPage />} />
-                <Route path="reportes" element={<ReportsPage />} />
-                <Route path="clientes" element={<UserDashboard key={ROLES.client} role={ROLES.client} />} />
-                <Route
-                    path="administradores"
-                    element={<ProtectedRoute roles={[ROLES.superAdmin]}><UserDashboard key={ROLES.admin} role={ROLES.admin} /></ProtectedRoute>}
-                />
-                <Route path="cargos" element={<ProtectedRoute roles={[ROLES.superAdmin]}><FeeDashboard /></ProtectedRoute>} />
-                <Route path="perfil" element={<Profile />} />
+            <Route element={<Protected roles={STAFF_ROLES} />}>
+                <Route path="/admin" element={<AppLayout />}>
+                    <Route index element={<Navigate to="peliculas" replace />} />
+                    <Route path="peliculas" element={<MovieDashboard />} />
+                    <Route path="generos" element={<GenreDashboard />} />
+                    <Route path="salas" element={<ScreenDashboard />} />
+                    <Route path="ventas" element={<SalesPage />} />
+                    <Route path="reportes" element={<ReportsPage />} />
+                    <Route path="clientes" element={<UserDashboard key={ROLES.client} role={ROLES.client} />} />
+                    <Route element={<Protected roles={[ROLES.superAdmin]} />}>
+                        <Route path="administradores" element={<UserDashboard key={ROLES.admin} role={ROLES.admin} />} />
+                        <Route path="cargos" element={<FeeDashboard />} />
+                    </Route>
+                    <Route path="perfil" element={<Profile />} />
+                </Route>
             </Route>
 
-            <Route path="/panel" element={<ProtectedRoute roles={[ROLES.client]}><PublicLayout /></ProtectedRoute>}>
-                <Route index element={<Navigate to="/cartelera" replace />} />
-                <Route path="cartelera" element={<Navigate to="/cartelera" replace />} />
-                <Route path="funciones/:showtimeId/comprar" element={<PurchasePage />} />
-                <Route path="mis-entradas" element={<MyPurchases />} />
-                <Route path="perfil" element={<Profile />} />
+            <Route element={<Protected roles={[ROLES.client]} />}>
+                <Route path="/panel" element={<PublicLayout />}>
+                    <Route index element={<Navigate to="/cartelera" replace />} />
+                    <Route path="cartelera" element={<Navigate to="/cartelera" replace />} />
+                    <Route path="funciones/:showtimeId/comprar" element={<PurchasePage />} />
+                    <Route path="mis-entradas" element={<MyPurchases />} />
+                    <Route path="perfil" element={<Profile />} />
+                </Route>
             </Route>
 
             <Route path="/" element={<HomeRedirect />} />
-            <Route path="*" element={<HomeRedirect />} />
+            <Route path="*" element={<PageNotFound />} />
         </Routes>
     );
 };

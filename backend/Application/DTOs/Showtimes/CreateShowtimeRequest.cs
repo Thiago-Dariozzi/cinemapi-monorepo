@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTOs.Showtimes;
 
-// Guid?/DateTime? + [Required]: con el tipo a secas, [Required] no detecta que falte.
+// Guid?/DateTime? with [Required]: on the plain type, [Required] can't tell that the value is missing.
 public sealed record CreateShowtimeRequest(
     [Required(ErrorMessage = "La película es obligatoria.")]
     Guid? MovieId,

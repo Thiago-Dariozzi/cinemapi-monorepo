@@ -1,8 +1,8 @@
 using Application.DTOs.Purchases;
 using Application.Interfaces;
+using Infrastructure.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WebApi.Security;
 
 namespace WebApi.Controllers;
 
@@ -11,8 +11,15 @@ namespace WebApi.Controllers;
 [ApiController]
 [Route("api/[controller]")]
 [Authorize]
-public sealed class PurchaseController(IPurchaseService purchaseService) : ControllerBase
+public sealed class PurchaseController : ControllerBase
 {
+    private readonly IPurchaseService _purchaseService;
+
+    public PurchaseController(IPurchaseService purchaseService)
+    {
+        _purchaseService = purchaseService;
+    }
+
     // GET api/purchase?movieId=&showtimeId=&from=2026-10-01&to=2026-10-31&status=Confirmed
     [HttpGet]
     [Authorize(Policy = Policies.Staff)]
@@ -23,7 +30,7 @@ public sealed class PurchaseController(IPurchaseService purchaseService) : Contr
     public async Task<ActionResult<IReadOnlyList<PurchaseResponse>>> GetPurchases(
         [FromQuery] PurchaseSearchRequest filter, CancellationToken ct)
     {
-        var result = await purchaseService.SearchAsync(filter, ct);
+        var result = await _purchaseService.SearchAsync(filter, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -33,7 +40,7 @@ public sealed class PurchaseController(IPurchaseService purchaseService) : Contr
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<IReadOnlyList<PurchaseResponse>>> GetMine(CancellationToken ct) =>
-        Ok(await purchaseService.GetMineAsync(ct));
+        Ok(await _purchaseService.GetMineAsync(ct));
 
     [HttpGet("{id:guid}")]
     [ProducesResponseType<PurchaseResponse>(StatusCodes.Status200OK)]
@@ -42,7 +49,7 @@ public sealed class PurchaseController(IPurchaseService purchaseService) : Contr
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<PurchaseResponse>> GetPurchase(Guid id, CancellationToken ct)
     {
-        var result = await purchaseService.GetByIdAsync(id, ct);
+        var result = await _purchaseService.GetByIdAsync(id, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -56,7 +63,7 @@ public sealed class PurchaseController(IPurchaseService purchaseService) : Contr
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<PurchaseResponse>> CreatePurchase(CreatePurchaseRequest request, CancellationToken ct)
     {
-        var result = await purchaseService.CreateAsync(request, ct);
+        var result = await _purchaseService.CreateAsync(request, ct);
         return result.Value is { } created
             ? CreatedAtAction(nameof(GetPurchase), new { id = created.Id }, created)
             : Problem(detail: result.Error, statusCode: result.Status);
@@ -74,7 +81,7 @@ public sealed class PurchaseController(IPurchaseService purchaseService) : Contr
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<PurchaseResponse>> CancelMyPurchase(Guid id, CancellationToken ct)
     {
-        var result = await purchaseService.CancelMineAsync(id, ct);
+        var result = await _purchaseService.CancelMineAsync(id, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 
@@ -88,7 +95,7 @@ public sealed class PurchaseController(IPurchaseService purchaseService) : Contr
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<PurchaseResponse>> CancelPurchase(Guid id, CancellationToken ct)
     {
-        var result = await purchaseService.CancelAnyAsync(id, ct);
+        var result = await _purchaseService.CancelAnyAsync(id, ct);
         return result.IsSuccess ? Ok(result.Value) : Problem(detail: result.Error, statusCode: result.Status);
     }
 }

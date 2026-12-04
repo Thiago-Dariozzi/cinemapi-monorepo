@@ -2,24 +2,23 @@ using Domain.Interfaces;
 
 namespace Domain.Entities;
 
-// Cargo por servicio que se suma a cada compra (la "comisión"). A lo sumo uno vigente a la vez.
+// Service fee added to every purchase. At most one fee is current at a time.
 public class Fee : IEntity
 {
     public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
 
-    // 10 = 10 % del subtotal de la compra.
+    // 10 = 10 % of the purchase subtotal.
     public decimal Percentage { get; set; }
 
-    // Monto fijo por compra (no por entrada).
+    // Per purchase, not per ticket.
     public decimal FixedAmount { get; set; }
 
-    // "Vigente": es el que se aplica a las compras nuevas. No confundir con IsActive (baja lógica).
+    // Current: the one applied to new purchases. Not the same as IsActive (soft delete).
     public bool IsCurrent { get; set; }
 
     public bool IsActive { get; set; } = true;
 
-    // Redondeo comercial a centavos: 0,005 sube.
     public decimal CalculateFor(decimal subtotal) =>
         Math.Round(subtotal * Percentage / 100m + FixedAmount, 2, MidpointRounding.AwayFromZero);
 }

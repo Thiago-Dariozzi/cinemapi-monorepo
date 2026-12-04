@@ -3,7 +3,7 @@ using Domain.Entities;
 
 namespace Application.Mappings;
 
-// Sin ToEntity: el alta arma el usuario en el servicio porque necesita el hash y el rol validado.
+// No ToEntity: the service builds the user because it needs the hash and the validated role.
 public static class UserMappings
 {
     public static UserResponse ToResponse(this User user) => new(user.Id, user.Name, user.Email, user.Role, user.IsActive);

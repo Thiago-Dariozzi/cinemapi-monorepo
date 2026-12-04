@@ -1,7 +1,7 @@
 ---
 tipo: producto
 descripcion: Términos del dominio en español y cómo se llaman en el código (backend, frontend y API).
-actualizado: 2026-11-30
+actualizado: 2026-12-03
 ---
 
 # Glosario
@@ -29,11 +29,11 @@ En la UI y en la documentación se usa el término en español; en el código, e
 | Usuario | `User` | Cuenta con nombre, email único y rol | — |
 | Cliente | rol `Client` | Se registra solo, compra y ve lo suyo | — |
 | Administrador | rol `Admin` | Staff: catálogo, ventas, reportes y clientes | — |
-| Superadministrador | rol `SuperAdmin` | Todo lo del Admin + administradores + cargos | En la UI se muestra "SuperAdmin" (ver BAS/PAG) |
+| Superadministrador | rol `SuperAdmin` | Todo lo del Admin + administradores + cargos | En la UI se muestra "Superadministrador" (`ROLE_LABELS`) |
 | Staff | `STAFF_ROLES` / política `Staff` | Admin + SuperAdmin | — |
 | Cartelera | `Billboard` (`/cartelera`) | Pantalla pública con las películas en cartelera | — |
 | Mis entradas | `MyPurchases` (`/panel/mis-entradas`) | Compras del cliente: próximas y pasadas | — |
 | Ventas | `SalesPage` (`/admin/ventas`) | Todas las compras, con filtros, para el staff | — |
 | Reporte de ventas | `SalesReport` (`GET /api/reports/sales`) | Totales por período y por película | Lo calcula el back |
 | Reporte de ocupación | `OccupancyReport` (`GET /api/reports/occupancy`) | Vendidas / capacidad por función de un día | — |
-| Sesión | hoy `session.js`; objetivo `AuthContext` | Token + datos del usuario logueado | Ver [[0014-front-auth-con-context-y-jwt-decode]] |
+| Sesión | `AuthContext` (`components/services/auth/`) | Token (key `cinemapi-token`) + datos del usuario logueado, que salen del token | Ver [[0014-front-auth-con-context-y-jwt-decode]] |

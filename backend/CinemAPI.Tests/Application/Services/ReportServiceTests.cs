@@ -5,6 +5,7 @@ using Domain.Models;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class ReportServiceTests
 {
     private static readonly CancellationToken Ct = CancellationToken.None;
@@ -31,7 +32,7 @@ public sealed class ReportServiceTests
         Assert.Equal((new DateOnly(2026, 10, 1), new DateOnly(2026, 10, 31)), (report.From, report.To));
     }
 
-    // Igual que el filtro de Ventas: los dos días incluidos, completos.
+    // Same as the sales filter: both days included, whole.
     [Fact]
     public async Task Sales_AsksTheDatabaseForWholeDays_BothIncluded()
     {
@@ -41,7 +42,7 @@ public sealed class ReportServiceTests
     }
 
     [Fact]
-    public async Task Sales_AllowsUpTo366DaysCountingBoth()
+    public async Task Sales_With366DaysCountingBothEnds_Succeeds()
     {
         ResultAssert.Succeeds(await _sut.GetSalesAsync(new SalesReportRequest(new DateOnly(2025, 10, 1), new DateOnly(2026, 10, 1)), Ct));
 
@@ -58,8 +59,8 @@ public sealed class ReportServiceTests
     }
 
     [Theory]
-    [InlineData("2026-10-10", "2026-10-09")]  // desde después de hasta
-    [InlineData("2025-09-30", "2026-10-01")]  // 367 días contando los dos
+    [InlineData("2026-10-10", "2026-10-09")]  // from after to
+    [InlineData("2025-09-30", "2026-10-01")]  // 367 days counting both
     public async Task Sales_WithAnInvalidRange_ReturnsBadRequest(string from, string to)
     {
         ResultAssert.Fails(await _sut.GetSalesAsync(new SalesReportRequest(DateOnly.Parse(from, System.Globalization.CultureInfo.InvariantCulture), DateOnly.Parse(to, System.Globalization.CultureInfo.InvariantCulture)), Ct), 400);
@@ -71,13 +72,13 @@ public sealed class ReportServiceTests
     {
         var date = new DateOnly(2026, 10, 27);
         _reports.Seats.Add(Seats(capacity: 100, sold: 25));
-        _reports.Seats.Add(Seats(capacity: 30, sold: 10));  // 33,333… → 33,3
-        _reports.Seats.Add(Seats(capacity: 0, sold: 0));    // sin butacas: 0 %, no división por cero
+        _reports.Seats.Add(Seats(capacity: 30, sold: 10));  // 33.333… → 33.3
+        _reports.Seats.Add(Seats(capacity: 0, sold: 0));  // no seats: 0 %, no division by zero
 
         var report = ResultAssert.Succeeds(await _sut.GetOccupancyAsync(new OccupancyReportRequest(date), Ct));
 
         Assert.Equal([25m, 33.3m, 0m], report.Showtimes.Select(s => s.OccupancyPercentage));
-        // 35 de 130 butacas, no el promedio de los porcentajes.
+        // 35 of 130 seats, not the average of the percentages.
         Assert.Equal((130, 35, 26.9m), (report.TotalSeats, report.SoldSeats, report.OccupancyPercentage));
         Assert.Equal((new DateTime(2026, 10, 27), new DateTime(2026, 10, 28)), _reports.LastPeriod);
     }

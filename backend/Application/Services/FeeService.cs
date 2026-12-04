@@ -6,21 +6,30 @@ using Domain.Interfaces;
 
 namespace Application.Services;
 
-// ABM de cargos (solo SuperAdmin). A lo sumo uno vigente: marcar uno desmarca al anterior, y el índice
-// único filtrado de Fees.IsCurrent decide si dos pedidos lo hacen al mismo tiempo.
-// Cambiar o borrar un cargo no toca las compras hechas: cada una guarda el importe que cobró.
-public sealed class FeeService(IFeeRepository feeRepository, IUnitOfWork unitOfWork) : IFeeService
+// Fee CRUD (SuperAdmin only). At most one fee is current: marking one unsets the previous one, and the
+// filtered unique index on Fees.IsCurrent decides when two requests do it at the same time.
+// Changing or deleting a fee doesn't touch past purchases: each one stores the amount it charged.
+public sealed class FeeService : IFeeService
 {
+    private readonly IFeeRepository _feeRepository;
+    private readonly IUnitOfWork _unitOfWork;
+
     private const string EntityName = "el cargo";
     private const string ConcurrentCurrentMessage = "Otro cargo se marcó como vigente al mismo tiempo. Recargá la lista y volvé a intentar.";
     private const string CentsMessage = "El porcentaje y el monto fijo admiten hasta 2 decimales.";
 
+    public FeeService(IFeeRepository feeRepository, IUnitOfWork unitOfWork)
+    {
+        _feeRepository = feeRepository;
+        _unitOfWork = unitOfWork;
+    }
+
     public async Task<FeeResponse?> GetCurrentAsync(CancellationToken ct) =>
-        (await feeRepository.GetCurrentAsync(ct))?.ToResponse();
+        (await _feeRepository.GetCurrentAsync(ct))?.ToResponse();
 
     // The current one first.
     public async Task<IReadOnlyList<FeeResponse>> GetAllAsync(CancellationToken ct) =>
-        (await feeRepository.GetAllAsync(ct))
+        (await _feeRepository.GetAllAsync(ct))
             .OrderByDescending(f => f.IsCurrent)
             .ThenBy(f => f.Name)
             .Select(f => f.ToResponse())
@@ -28,7 +37,7 @@ public sealed class FeeService(IFeeRepository feeRepository, IUnitOfWork unitOfW
 
     public async Task<ServiceResult<FeeResponse>> GetByIdAsync(Guid id, CancellationToken ct)
     {
-        var fee = await feeRepository.GetByIdAsync(id, ct);
+        var fee = await _feeRepository.GetByIdAsync(id, ct);
         return fee is null ? ServiceResult.NotFound(EntityName, id) : fee.ToResponse();
     }
 
@@ -42,14 +51,14 @@ public sealed class FeeService(IFeeRepository feeRepository, IUnitOfWork unitOfW
 
         fee.Id = Guid.NewGuid();
         fee.IsActive = true;
-        feeRepository.Add(fee);
+        _feeRepository.Add(fee);
         var saved = await SaveAsync(fee, request.IsCurrent.GetValueOrDefault(), ct);
         return saved.IsSuccess ? fee.ToResponse() : saved;
     }
 
     public async Task<ServiceResult> UpdateAsync(Guid id, UpdateFeeRequest request, CancellationToken ct)
     {
-        var fee = await feeRepository.GetByIdAsync(id, ct);
+        var fee = await _feeRepository.GetByIdAsync(id, ct);
         if (fee is null)
         {
             return ServiceResult.NotFound(EntityName, id);
@@ -67,7 +76,7 @@ public sealed class FeeService(IFeeRepository feeRepository, IUnitOfWork unitOfW
     // Deleting the current fee leaves the API without one until another is marked.
     public async Task<ServiceResult> DeleteAsync(Guid id, CancellationToken ct)
     {
-        var fee = await feeRepository.GetByIdAsync(id, ct);
+        var fee = await _feeRepository.GetByIdAsync(id, ct);
         if (fee is null)
         {
             return ServiceResult.NotFound(EntityName, id);
@@ -75,7 +84,7 @@ public sealed class FeeService(IFeeRepository feeRepository, IUnitOfWork unitOfW
 
         fee.IsActive = false;
         fee.IsCurrent = false;
-        await unitOfWork.SaveChangesAsync(ct);
+        await _unitOfWork.SaveChangesAsync(ct);
         return ServiceResult.Ok();
     }
 
@@ -83,15 +92,15 @@ public sealed class FeeService(IFeeRepository feeRepository, IUnitOfWork unitOfW
     // so the previous current fee is unmarked and saved first, then the rest, in one transaction.
     private async Task<ServiceResult> SaveAsync(Fee fee, bool isCurrent, CancellationToken ct)
     {
-        var saved = await unitOfWork.ExecuteInTransactionAsync(async token =>
+        var saved = await _unitOfWork.ExecuteInTransactionAsync(async token =>
         {
             if (isCurrent && !fee.IsCurrent)
             {
-                var previous = await feeRepository.GetCurrentForUpdateAsync(token);
+                var previous = await _feeRepository.GetCurrentForUpdateAsync(token);
                 if (previous is not null)
                 {
                     previous.IsCurrent = false;
-                    if (!await unitOfWork.TrySaveChangesAsync(token))
+                    if (!await _unitOfWork.TrySaveChangesAsync(token))
                     {
                         return false;
                     }
@@ -99,7 +108,7 @@ public sealed class FeeService(IFeeRepository feeRepository, IUnitOfWork unitOfW
             }
 
             fee.IsCurrent = isCurrent;
-            return await unitOfWork.TrySaveChangesAsync(token);
+            return await _unitOfWork.TrySaveChangesAsync(token);
         }, ct);
 
         return saved ? ServiceResult.Ok() : ServiceResult.Conflict(ConcurrentCurrentMessage);

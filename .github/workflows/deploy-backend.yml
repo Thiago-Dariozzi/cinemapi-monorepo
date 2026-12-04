@@ -1,0 +1,117 @@
+name: Deploy backend
+
+# Publica la API en Azure App Service desde main (ADR-0028). Guía de los recursos y secretos: brain/04-arquitectura/deploy.md.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/deploy-backend.yml"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build y publish
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish
+        run: dotnet publish WebApi/WebApi.csproj --configuration Release --output "${{ runner.temp }}/webapi"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webapi
+          path: ${{ runner.temp }}/webapi
+
+  deploy:
+    name: migraciones y deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      AZURE_SQL_RESOURCE_GROUP: ${{ vars.AZURE_SQL_RESOURCE_GROUP }}
+      AZURE_SQL_SERVER_NAME: ${{ vars.AZURE_SQL_SERVER_NAME }}
+      FIREWALL_RULE: github-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: webapi
+          path: ${{ runner.temp }}/webapi
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Restaurar dotnet-ef
+        run: dotnet tool restore
+
+      - name: Abrir el firewall de Azure SQL para este runner
+        id: firewall
+        run: |
+          ip=$(curl --fail --silent --show-error https://api.ipify.org)
+          az sql server firewall-rule create \
+            --resource-group "$AZURE_SQL_RESOURCE_GROUP" \
+            --server "$AZURE_SQL_SERVER_NAME" \
+            --name "$FIREWALL_RULE" \
+            --start-ip-address "$ip" \
+            --end-ip-address "$ip" \
+            --output none
+
+      - name: Migraciones
+        env:
+          SQL_CONNECTION: ${{ secrets.AZURE_SQL_CONNECTION_STRING }}
+        run: |
+          # La base gratuita se pausa sola: el primer intento puede fallar mientras se despierta.
+          for attempt in 1 2 3; do
+            if dotnet ef database update --project Infrastructure --startup-project WebApi --configuration Release --connection "$SQL_CONNECTION"; then
+              exit 0
+            fi
+            echo "La base no respondió (intento $attempt de 3); reintento en 30 segundos."
+            sleep 30
+          done
+          exit 1
+
+      - name: Cerrar el firewall
+        if: always() && steps.firewall.outcome == 'success'
+        run: |
+          az sql server firewall-rule delete \
+            --resource-group "$AZURE_SQL_RESOURCE_GROUP" \
+            --server "$AZURE_SQL_SERVER_NAME" \
+            --name "$FIREWALL_RULE"
+
+      - name: Deploy al App Service
+        id: webapp
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          package: ${{ runner.temp }}/webapi
+
+      - name: Health check
+        run: curl --fail --silent --show-error --retry 10 --retry-delay 15 --retry-all-errors "${{ steps.webapp.outputs.webapp-url }}/api/health"

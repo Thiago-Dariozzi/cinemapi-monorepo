@@ -2,35 +2,34 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
-using Application.Interfaces;
-using Domain.Entities;
-using Infrastructure.Data;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace CinemAPI.Tests.WebApi;
 
-// Autorización de punta a punta: token real, políticas por rol y la forma de los errores. Al menos un
-// endpoint protegido (401 / 403 / permitido) y uno público por controller.
+// Authorization end to end: real token, role policies and the error shape. At least one protected endpoint
+// (401 / 403 / allowed) and one public endpoint per controller.
 [Collection(ApiTestGroup.Name)]
+[Trait("Category", "E2E")]
 public sealed class AuthorizationTests(ApiFixture api)
 {
     private const string Anonymous = "Anonymous";
     private static readonly string NoSuchId = Guid.NewGuid().ToString();
 
-    // Función inexistente: el cliente pasa la autorización y el servicio responde 400 (referencia inválida).
+    // Showtime that doesn't exist: the client passes authorization and the service answers 400 (invalid reference).
     private static readonly string PurchaseBody = $$"""{"showtimeId":"{{NoSuchId}}","seats":[{"row":1,"number":1}]}""";
 
     private const string FeeBody = """{"name":"{unique}","percentage":5,"fixedAmount":0,"isCurrent":false}""";
 
     public static TheoryData<string, string, string, string?, HttpStatusCode> Cases => new()
     {
+        // Health: public, for the deploy
+        { Anonymous, "GET", "/api/health", null, HttpStatusCode.OK },
+
         // Auth
         { Anonymous, "GET", "/api/auth/me", null, HttpStatusCode.Unauthorized },
         { "Client", "GET", "/api/auth/me", null, HttpStatusCode.OK },
         { "Admin", "GET", "/api/auth/me", null, HttpStatusCode.OK },
 
-        // User: solo staff; Admin no ve Admins
+        // User: staff only; Admin doesn't see Admins
         { Anonymous, "GET", "/api/user", null, HttpStatusCode.Unauthorized },
         { "Client", "GET", "/api/user", null, HttpStatusCode.Forbidden },
         { "Admin", "GET", "/api/user", null, HttpStatusCode.OK },
@@ -41,14 +40,25 @@ public sealed class AuthorizationTests(ApiFixture api)
         { "Client", "POST", $"/api/user/{NoSuchId}/reactivate", null, HttpStatusCode.Forbidden },
         { "Admin", "POST", $"/api/user/{NoSuchId}/reactivate", null, HttpStatusCode.NotFound },
 
-        // Cartelera: pública, con filtros
+        // Billboard: public, with filters
         { Anonymous, "GET", $"/api/movie/active?genreId={NoSuchId}&date=2026-11-02", null, HttpStatusCode.OK },
         { Anonymous, "GET", "/api/movie/active?date=no-es-fecha", null, HttpStatusCode.BadRequest },
         { Anonymous, "GET", "/api/movie/active?genreId=abc", null, HttpStatusCode.BadRequest },
         { Anonymous, "GET", "/api/movie/active?date=9999-12-31", null, HttpStatusCode.BadRequest },
         { Anonymous, "GET", $"/api/movie/{NoSuchId}/showtimes", null, HttpStatusCode.NotFound },
 
-        // Reports: solo staff; las fechas son obligatorias y el rango tiene que ser válido
+        // TMDB: staff only (the API uses a fake TMDB, see ApiFixture)
+        { Anonymous, "GET", "/api/movie/external?title=matrix", null, HttpStatusCode.Unauthorized },
+        { "Client", "GET", "/api/movie/external?title=matrix", null, HttpStatusCode.Forbidden },
+        { "Admin", "GET", "/api/movie/external?title=matrix", null, HttpStatusCode.OK },
+        { "SuperAdmin", "GET", "/api/movie/external?title=matrix", null, HttpStatusCode.OK },
+        { "Admin", "GET", "/api/movie/external", null, HttpStatusCode.BadRequest },
+        { Anonymous, "GET", "/api/movie/external/603", null, HttpStatusCode.Unauthorized },
+        { "Client", "GET", "/api/movie/external/603", null, HttpStatusCode.Forbidden },
+        { "Admin", "GET", "/api/movie/external/603", null, HttpStatusCode.OK },
+        { "Admin", "GET", "/api/movie/external/999", null, HttpStatusCode.NotFound },
+
+        // Reports: staff only; dates are required and the range has to be valid
         { Anonymous, "GET", "/api/reports/sales?from=2026-10-01&to=2026-10-31", null, HttpStatusCode.Unauthorized },
         { "Client", "GET", "/api/reports/sales?from=2026-10-01&to=2026-10-31", null, HttpStatusCode.Forbidden },
         { "Admin", "GET", "/api/reports/sales?from=2026-10-01&to=2026-10-31", null, HttpStatusCode.OK },
@@ -64,13 +74,13 @@ public sealed class AuthorizationTests(ApiFixture api)
         { "Admin", "GET", "/api/reports/occupancy?date=ayer", null, HttpStatusCode.BadRequest },
         { "Admin", "GET", "/api/reports/occupancy?date=9999-12-31", null, HttpStatusCode.BadRequest },
 
-        // Genre: lectura pública, escritura staff
+        // Genre: public reads, staff writes
         { Anonymous, "GET", "/api/genre", null, HttpStatusCode.OK },
         { Anonymous, "POST", "/api/genre", """{"name":"{unique}"}""", HttpStatusCode.Unauthorized },
         { "Client", "POST", "/api/genre", """{"name":"{unique}"}""", HttpStatusCode.Forbidden },
         { "Admin", "POST", "/api/genre", """{"name":"{unique}"}""", HttpStatusCode.Created },
 
-        // Movie (404 = pasó la autorización y llegó al servicio)
+        // Movie (404 = passed authorization and reached the service)
         { Anonymous, "GET", "/api/movie/active", null, HttpStatusCode.OK },
         { Anonymous, "DELETE", $"/api/movie/{NoSuchId}", null, HttpStatusCode.Unauthorized },
         { "Client", "DELETE", $"/api/movie/{NoSuchId}", null, HttpStatusCode.Forbidden },
@@ -88,15 +98,15 @@ public sealed class AuthorizationTests(ApiFixture api)
         { "Client", "DELETE", $"/api/showtime/{NoSuchId}", null, HttpStatusCode.Forbidden },
         { "Admin", "DELETE", $"/api/showtime/{NoSuchId}", null, HttpStatusCode.NotFound },
 
-        // Mapa de butacas y próximas funciones: públicos
+        // Seat map and upcoming showtimes: public
         { Anonymous, "GET", "/api/showtime/upcoming", null, HttpStatusCode.OK },
         { Anonymous, "GET", $"/api/showtime/{NoSuchId}/seats", null, HttpStatusCode.NotFound },
 
-        // Fee: el cargo vigente lo ve cualquier usuario logueado (204: no hay ninguno en la base de prueba)
+        // Fee: any signed-in user sees the current fee (204: the test database has none)
         { Anonymous, "GET", "/api/fee/current", null, HttpStatusCode.Unauthorized },
         { "Client", "GET", "/api/fee/current", null, HttpStatusCode.NoContent },
 
-        // Fee: el ABM es solo del SuperAdmin (los altas de prueba no quedan vigentes)
+        // Fee: the CRUD is SuperAdmin only (the test fees aren't left current)
         { Anonymous, "GET", "/api/fee", null, HttpStatusCode.Unauthorized },
         { "Client", "GET", "/api/fee", null, HttpStatusCode.Forbidden },
         { "Admin", "GET", "/api/fee", null, HttpStatusCode.Forbidden },
@@ -122,8 +132,8 @@ public sealed class AuthorizationTests(ApiFixture api)
         { "Admin", "DELETE", $"/api/fee/{NoSuchId}", null, HttpStatusCode.Forbidden },
         { "SuperAdmin", "DELETE", $"/api/fee/{NoSuchId}", null, HttpStatusCode.NotFound },
 
-        // Purchase: compra, "mis compras" y cancelar las propias solo clientes; el listado de ventas y
-        // cancelar cualquier compra solo staff
+        // Purchase: buying, "my purchases" and cancelling one's own are client only; the sales list and cancelling
+        // any purchase are staff only
         { Anonymous, "POST", "/api/purchase", PurchaseBody, HttpStatusCode.Unauthorized },
         { "Admin", "POST", "/api/purchase", PurchaseBody, HttpStatusCode.Forbidden },
         { "Client", "POST", "/api/purchase", PurchaseBody, HttpStatusCode.BadRequest },
@@ -146,7 +156,7 @@ public sealed class AuthorizationTests(ApiFixture api)
 
     [Theory]
     [MemberData(nameof(Cases))]
-    public async Task Endpoint_RespondsAccordingToTheRole(string role, string method, string url, string? body, HttpStatusCode expected)
+    public async Task Endpoint_WithEachRole_RespondsAccordingToItsPolicy(string role, string method, string url, string? body, HttpStatusCode expected)
     {
         using var client = api.CreateClient(role == Anonymous ? null : api.TokenFor(role));
         using var request = new HttpRequestMessage(new HttpMethod(method), url);
@@ -163,7 +173,7 @@ public sealed class AuthorizationTests(ApiFixture api)
     [Theory]
     [InlineData(Anonymous, HttpStatusCode.Unauthorized, "No autenticado")]
     [InlineData("Client", HttpStatusCode.Forbidden, "Acceso denegado")]
-    public async Task UnauthorizedAndForbidden_AreProblemDetailsInSpanish(string role, HttpStatusCode status, string title)
+    public async Task GetUsers_WithoutTokenOrPermission_ReturnsProblemDetailsInSpanish(string role, HttpStatusCode status, string title)
     {
         using var client = api.CreateClient(role == Anonymous ? null : api.TokenFor(role));
 
@@ -189,7 +199,7 @@ public sealed class AuthorizationTests(ApiFixture api)
     }
 
     [Fact]
-    public async Task Responses_NeverIncludeThePasswordOrItsHash()
+    public async Task UserResponses_AsSuperAdmin_NeverIncludeThePasswordOrItsHash()
     {
         using var asAnonymous = api.CreateClient();
         using var asSuperAdmin = api.CreateClient(api.SuperAdminToken);
@@ -230,10 +240,10 @@ public sealed class AuthorizationTests(ApiFixture api)
         Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
     }
 
-    // Alta de un Admin por el SuperAdmin, baja (no puede entrar) y reactivación (vuelve a entrar). El Admin
-    // no puede reactivarse ni darse de baja entre pares, y el SuperAdmin no puede darse de baja a sí mismo.
+    // A SuperAdmin creates an Admin, deactivates them (can't log in) and reactivates them (can log in again). An
+    // Admin can't reactivate or deactivate a peer, and the SuperAdmin can't deactivate themselves.
     [Fact]
-    public async Task Admin_CreatedDeletedAndReactivatedBySuperAdmin()
+    public async Task AdminLifecycle_BySuperAdmin_CreatesDeletesAndReactivates()
     {
         var email = ApiFixture.UniqueEmail("admin");
         using var asSuperAdmin = api.CreateClient(api.SuperAdminToken);
@@ -261,7 +271,7 @@ public sealed class AuthorizationTests(ApiFixture api)
         Assert.Equal(HttpStatusCode.Forbidden, (await asSuperAdmin.DeleteAsync($"/api/user/{superAdminId}")).StatusCode);
     }
 
-    // Dar de baja a un cliente corta su acceso en el momento, aunque su token siga vigente.
+    // Deactivating a client cuts their access right away, even if their token is still valid.
     [Fact]
     public async Task Token_OfADeletedUser_IsRejected()
     {
@@ -275,9 +285,9 @@ public sealed class AuthorizationTests(ApiFixture api)
         Assert.Equal(HttpStatusCode.Unauthorized, (await asClient.GetAsync("/api/auth/me")).StatusCode);
     }
 
-    // Un Admin pasado a Client no conserva los permisos de staff hasta que venza su token.
+    // An Admin changed to Client doesn't keep staff permissions until their token expires.
     [Fact]
-    public async Task Token_IsRejectedAfterARoleChange()
+    public async Task Token_AfterARoleChange_IsRejected()
     {
         var email = ApiFixture.UniqueEmail("degradado");
         using var asSuperAdmin = api.CreateClient(api.SuperAdminToken);
@@ -293,29 +303,5 @@ public sealed class AuthorizationTests(ApiFixture api)
         Assert.Equal(HttpStatusCode.Unauthorized, (await asFormerAdmin.GetAsync("/api/user")).StatusCode);
         using var asClient = api.CreateClient(await api.LoginAsync(email, ApiFixture.DefaultPassword));
         Assert.Equal(HttpStatusCode.Forbidden, (await asClient.GetAsync("/api/user")).StatusCode);
-    }
-
-    // Las contraseñas de antes de la autenticación estaban en texto plano: al arrancar se reemplazan por
-    // su hash y se puede seguir entrando con la misma contraseña.
-    [Fact]
-    public async Task DataInitializer_HashesLegacyPlainTextPasswords()
-    {
-        var email = ApiFixture.UniqueEmail("legacy");
-        await using (var context = api.Database.CreateContext())
-        {
-            context.Users.Add(new User { Id = Guid.NewGuid(), Name = "Legacy", Email = email, PasswordHash = "vieja-clave", Role = Roles.Client });
-            await context.SaveChangesAsync();
-        }
-
-        await DataInitializer.InitializeAsync(api.Services, seedDemoData: false);
-
-        await using (var context = api.Database.CreateContext())
-        {
-            var stored = await context.Users.SingleAsync(u => u.Email == email);
-            Assert.NotEqual("vieja-clave", stored.PasswordHash);
-            Assert.True(api.Services.GetRequiredService<IPasswordHasher>().Verify(stored.PasswordHash, "vieja-clave"));
-        }
-
-        Assert.False(string.IsNullOrEmpty(await api.LoginAsync(email, "vieja-clave")));
     }
 }

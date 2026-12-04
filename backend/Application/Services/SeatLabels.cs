@@ -2,7 +2,7 @@ using Domain.Models;
 
 namespace Application.Services;
 
-// Cómo se nombran las butacas en los mensajes: fila en letra (1 = "A") + número, igual que en el front.
+// How seats are named in messages: row letter (1 = "A") plus number, like the front end.
 internal static class SeatLabels
 {
     public static string Of(int row, int number) => $"{(char)('A' + row - 1)}{number}";

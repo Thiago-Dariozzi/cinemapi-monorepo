@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTOs.Auth;
 
-// Sin Role: el registro público siempre crea un cliente.
+// No Role: public sign-up always creates a client.
 public sealed record RegisterRequest(
     [Required(ErrorMessage = "El nombre es obligatorio.")]
     [StringLength(100, ErrorMessage = "El nombre no puede superar los 100 caracteres.")]
@@ -13,4 +13,5 @@ public sealed record RegisterRequest(
     string Email,
     [Required(ErrorMessage = "La contraseña es obligatoria.")]
     [StringLength(100, MinimumLength = 8, ErrorMessage = "La contraseña debe tener entre 8 y 100 caracteres.")]
+    [RegularExpression(PasswordRules.CasePattern, ErrorMessage = PasswordRules.CaseMessage)]
     string Password);

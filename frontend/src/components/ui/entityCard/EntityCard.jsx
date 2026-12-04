@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Button, Card, Form } from "react-bootstrap";
 import ConfirmModal from "../confirmModal/ConfirmModal";
 import FieldInput from "../fieldInput/FieldInput";
+import { errorToast } from "../notifications";
 import { computeErrors, firstInvalidField } from "../fieldInput/FieldInput.helpers";
 
 const EntityCard = ({
@@ -19,6 +20,8 @@ const EntityCard = ({
     restoreConfirmTitle = "¿Desea reactivarlo?",
     restoreConfirmMessage,
     restoreConfirmLabel = "Sí, reactivar",
+    optionsSources = {},
+    children,
     onEdit,
     onDelete,
     onRestore
@@ -26,9 +29,7 @@ const EntityCard = ({
     const [isEditing, setIsEditing] = useState(false);
     const [form, setForm] = useState(values);
     const [touched, setTouched] = useState({});
-    const [saveError, setSaveError] = useState(null);
     const [isSaving, setIsSaving] = useState(false);
-    const [actionError, setActionError] = useState(null);
     const [pendingAction, setPendingAction] = useState("delete");
     const [showConfirm, setShowConfirm] = useState(false);
     const [isProcessing, setIsProcessing] = useState(false);
@@ -69,18 +70,15 @@ const EntityCard = ({
     const handleStartEdit = () => {
         setForm(values);
         setTouched({});
-        setSaveError(null);
         setIsEditing(true);
     };
 
     const handleCancelEdit = () => {
         setIsEditing(false);
-        setSaveError(null);
     };
 
     const handleSave = async (event) => {
         event.preventDefault();
-        setSaveError(null);
 
         const invalidField = firstInvalidField(fields, errors);
         if (invalidField) {
@@ -94,7 +92,7 @@ const EntityCard = ({
             await onEdit(id, { ...form, ...payloadExtra, id });
             setIsEditing(false);
         } catch (error) {
-            setSaveError(error?.message || "Error al actualizar");
+            errorToast(error?.message || "Error al actualizar");
         } finally {
             setIsSaving(false);
         }
@@ -105,13 +103,11 @@ const EntityCard = ({
     };
 
     const handleDeleteClick = () => {
-        setActionError(null);
         setPendingAction("delete");
         setShowConfirm(true);
     };
 
     const handleRestoreClick = () => {
-        setActionError(null);
         setPendingAction("restore");
         setShowConfirm(true);
     };
@@ -125,7 +121,7 @@ const EntityCard = ({
         try {
             await confirmation.action(id);
         } catch (error) {
-            setActionError(error?.message || confirmation.errorMessage);
+            errorToast(error?.message || confirmation.errorMessage);
         } finally {
             setIsProcessing(false);
             setShowConfirm(false);
@@ -134,7 +130,6 @@ const EntityCard = ({
 
     const editContent = (
         <Form noValidate onSubmit={handleSave}>
-            {saveError && <p className="text-danger small">{saveError}</p>}
             {fields.map((field) => (
                 <FieldInput
                     key={field.key}
@@ -145,6 +140,7 @@ const EntityCard = ({
                     error={errors[field.key]}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    optionsSources={optionsSources}
                     compact />
             ))}
             <div className="d-flex gap-2 mt-2">
@@ -161,7 +157,6 @@ const EntityCard = ({
     const viewContent = (
         <>
             {renderView({ ...values, ...viewExtra })}
-            {actionError && <p className="text-danger small">{actionError}</p>}
             <div className="d-flex flex-wrap gap-2 mt-2">
                 {onEdit && (
                     <Button variant="warning" size="sm" onClick={handleStartEdit}>
@@ -179,11 +174,12 @@ const EntityCard = ({
                     </Button>
                 )}
             </div>
+            {children}
         </>
     );
 
     return (
-        <Card className="h-100 shadow-sm" data-bs-theme="dark">
+        <Card className="h-100 shadow-sm">
             <Card.Body>
                 {isEditing ? editContent : viewContent}
             </Card.Body>

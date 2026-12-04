@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { MAX_SEATS_PER_PURCHASE, compareSeats, seatKey } from '../utils/seats';
+import { useState } from "react";
+import { MAX_SEATS_PER_PURCHASE, compareSeats, seatKey } from "../utils/seats";
 
 const NO_SEATS = new Set();
 
@@ -17,7 +17,5 @@ export const useSeatSelection = (unavailableKeys = NO_SEATS, maxSeats = MAX_SEAT
         return [...current, { row: seat.row, number: seat.number }].sort(compareSeats);
     });
 
-    const clear = () => setPicked([]);
-
-    return { selected, toggle, clear, maxSeats };
+    return { selected, toggle, maxSeats };
 };

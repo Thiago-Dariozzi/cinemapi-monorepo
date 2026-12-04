@@ -6,9 +6,9 @@ Sistema de gestión para un complejo de cines: cartelera pública, compra de ent
 
 | Carpeta | Qué es | Cómo se levanta |
 |---|---|---|
-| [`backend/`](backend/) | API REST en .NET 10 (Clean Architecture, EF Core, SQL Server LocalDB, JWT) | Ver [`backend/README.md`](backend/README.md): user-secrets, `dotnet ef database update -p Infrastructure -s WebApi` y `dotnet run --project WebApi --launch-profile http` (queda en `http://localhost:5288`) |
+| [`backend/`](backend/) | API REST en .NET 10 (Clean Architecture, EF Core, SQL Server LocalDB, JWT) | Ver [`backend/README.md`](backend/README.md): user-secrets, `dotnet tool restore`, `dotnet ef database update -p Infrastructure -s WebApi` y `dotnet run --project WebApi --launch-profile http` (queda en `http://localhost:5288`) |
 | [`frontend/`](frontend/) | Web en React 19 + Vite + react-bootstrap | `npm install` y `npm run dev` (queda en `http://localhost:5173`, usa `VITE_API_URL` de `.env.development`) |
-| [`mobile/`](mobile/) | App Expo / React Native | `npm install` y `npx expo start` (con Expo Go en el celular) |
+| [`mobile/`](mobile/) | App Expo / React Native | Copiar `.env.example` a `.env.local` con la IP de la computadora, levantar el back con `--urls http://0.0.0.0:5288`, y `npm install` y `npx expo start` (con Expo Go en el celular) |
 | [`brain/`](brain/) | Vault de Obsidian: producto, reglas, decisiones, cátedra y backlog | Abrir la carpeta `brain/` como vault en Obsidian (o leerla como Markdown) |
 
 ## Cómo se trabaja
@@ -17,6 +17,7 @@ Sistema de gestión para un complejo de cines: cartelera pública, compra de ent
 - Antes de mergear un PR: CI en verde y la "Revisión rápida" del PR (unos 5 minutos). Ver [`brain/como-revisar.md`](brain/como-revisar.md).
 - Las tareas están en [`brain/08-backlog/`](brain/08-backlog/backlog.md), con su estado en el frontmatter.
 - Las decisiones están en [`brain/03-decisiones/`](brain/03-decisiones/indice-decisiones.md).
+- El deploy a Azure (API en App Service y web en Static Web App) corre desde `main` con GitHub Actions. Recursos y secretos: [`brain/04-arquitectura/deploy.md`](brain/04-arquitectura/deploy.md).
 
 ## Origen
 

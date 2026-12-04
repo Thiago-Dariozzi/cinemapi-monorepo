@@ -7,7 +7,7 @@ estado: bloqueada
 depende_de: [FIN-06]
 orden: 75
 archivos: ["frontend/src/api", "frontend/src/auth", "frontend/src/hooks", "frontend/src/utils", "frontend/src/helpers"]
-actualizado: 2026-12-02
+actualizado: 2026-12-03
 ---
 
 # REV-07 — Revisar archivo por archivo: frontend: api, auth, hooks, utils y helpers
@@ -42,22 +42,24 @@ Revisión de cada archivo de `frontend/src/api, frontend/src/auth, frontend/src/
 - [ ] `frontend/src/api/screenApi.js`
 - [ ] `frontend/src/api/showtimeApi.js`
 - [ ] `frontend/src/api/userApi.js`
-- [ ] `frontend/src/auth/Login.jsx`
-- [ ] `frontend/src/auth/Login.test.jsx`
-- [ ] `frontend/src/auth/ProtectedRoute.jsx`
-- [ ] `frontend/src/auth/ProtectedRoute.test.jsx`
-- [ ] `frontend/src/auth/Register.jsx`
+- [ ] `frontend/src/components/auth/login/Login.jsx`
+- [ ] `frontend/src/components/auth/login/Login.test.jsx`
+- [ ] `frontend/src/components/auth/protected/Protected.jsx`
+- [ ] `frontend/src/components/auth/protected/Protected.test.jsx`
+- [ ] `frontend/src/components/auth/register/Register.jsx`
+- [ ] `frontend/src/components/auth/register/Register.test.jsx`
+- [ ] `frontend/src/components/auth/authContainer/AuthContainer.jsx`
+- [ ] `frontend/src/components/auth/authContainer/AuthContainer.test.jsx`
 - [ ] `frontend/src/auth/authFields.js`
 - [ ] `frontend/src/auth/roles.js`
-- [ ] `frontend/src/auth/session.js`
 - [ ] `frontend/src/hooks/useAsyncData.js`
 - [ ] `frontend/src/hooks/useEntityCrud.js`
 - [ ] `frontend/src/hooks/useEntityList.js`
+- [ ] `frontend/src/hooks/useMovieShowtimes.js`
 - [ ] `frontend/src/hooks/usePurchaseList.js`
+- [ ] `frontend/src/hooks/useScreenOccupancy.js`
 - [ ] `frontend/src/hooks/useSeatSelection.js`
-- [ ] `frontend/src/hooks/useSession.js`
 - [ ] `frontend/src/utils/dates.js`
-- [ ] `frontend/src/utils/formatShowtime.js`
 - [ ] `frontend/src/utils/money.js`
 - [ ] `frontend/src/utils/seats.js`
 

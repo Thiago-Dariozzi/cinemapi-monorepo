@@ -6,8 +6,8 @@ tipo: chore
 estado: bloqueada
 depende_de: [FIN-06]
 orden: 78
-archivos: ["frontend/src/components/Billboard", "frontend/src/components/Purchases", "frontend/src/components/Reports", "frontend/src/pages", "frontend/src/App.jsx", "frontend/src/main.jsx", "frontend/src/index.css", "frontend/src/test", "frontend/index.html", "frontend/vite.config.js", "frontend/eslint.config.js", "frontend/package.json"]
-actualizado: 2026-12-02
+archivos: ["frontend/src/components/billboard", "frontend/src/components/purchases", "frontend/src/components/reports", "frontend/src/App.jsx", "frontend/src/main.jsx", "frontend/src/index.css", "frontend/src/test", "frontend/index.html", "frontend/vite.config.js", "frontend/eslint.config.js", "frontend/package.json"]
+actualizado: 2026-12-04
 ---
 
 # REV-10 — Revisar archivo por archivo: frontend: pantallas públicas, compras, reportes y raíz
@@ -16,7 +16,7 @@ actualizado: 2026-12-02
 
 ## Descripción
 
-Revisión de cada archivo de `frontend/src/components/Billboard, frontend/src/components/Purchases, frontend/src/components/Reports, frontend/src/pages, frontend/src/App.jsx, frontend/src/main.jsx, frontend/src/index.css, frontend/src/test, frontend/index.html, frontend/vite.config.js, frontend/eslint.config.js, frontend/package.json` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
+Revisión de cada archivo de `frontend/src/components/billboard, frontend/src/components/purchases, frontend/src/components/reports, frontend/src/App.jsx, frontend/src/main.jsx, frontend/src/index.css, frontend/src/test, frontend/index.html, frontend/vite.config.js, frontend/eslint.config.js, frontend/package.json` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
 - **Código de más:** estado de React que nadie actualiza, validaciones que ya hace el framework o el back, manejadores propios de algo que ya viene (errores, 404), abstracciones con un solo uso, código muerto.
 - **Errores:** casos borde, `null`, async sin `await`, errores tragados (`console.error` sin aviso al usuario), fechas y zonas horarias.
 - **Malas prácticas de la cátedra:** [[catedra-frontend]] §13 y [[catedra-backend]] §14 (qué evitar).
@@ -35,42 +35,66 @@ Revisión de cada archivo de `frontend/src/components/Billboard, frontend/src/co
 - [ ] `frontend/index.html`
 - [ ] `frontend/package.json`
 - [ ] `frontend/src/App.jsx`
-- [ ] `frontend/src/components/Billboard/BillboardFilters.jsx`
-- [ ] `frontend/src/components/Billboard/MoviePoster.jsx`
-- [ ] `frontend/src/components/Billboard/PosterCard.jsx`
-- [ ] `frontend/src/components/Billboard/ShowtimeSchedule.jsx`
-- [ ] `frontend/src/components/Purchases/PurchaseCard.jsx`
-- [ ] `frontend/src/components/Purchases/PurchaseList.jsx`
-- [ ] `frontend/src/components/Purchases/PurchaseSummary.jsx`
-- [ ] `frontend/src/components/Purchases/PurchaseSummary.test.jsx`
-- [ ] `frontend/src/components/Purchases/PurchaseTotals.jsx`
-- [ ] `frontend/src/components/Purchases/SalesFilters.jsx`
-- [ ] `frontend/src/components/Purchases/SeatMap.jsx`
-- [ ] `frontend/src/components/Purchases/SeatMap.test.jsx`
-- [ ] `frontend/src/components/Reports/MovieSalesTable.jsx`
-- [ ] `frontend/src/components/Reports/OccupancyDateForm.jsx`
-- [ ] `frontend/src/components/Reports/OccupancyTable.jsx`
-- [ ] `frontend/src/components/Reports/ReportRangeForm.jsx`
-- [ ] `frontend/src/components/Reports/SummaryCards.jsx`
-- [ ] `frontend/src/components/Reports/reportRange.js`
+- [ ] `frontend/src/components/billboard/billboardFilters/BillboardFilters.jsx`
+- [ ] `frontend/src/components/billboard/billboardPage/BillboardPage.jsx`
+- [ ] `frontend/src/components/billboard/billboardPage/BillboardPage.test.jsx`
+- [ ] `frontend/src/components/billboard/filterChip/FilterChip.jsx`
+- [ ] `frontend/src/components/billboard/movieDetailPage/MovieDetailPage.jsx`
+- [ ] `frontend/src/components/billboard/movieDetailPage/MovieDetailPage.test.jsx`
+- [ ] `frontend/src/components/billboard/moviePoster/MoviePoster.jsx`
+- [ ] `frontend/src/components/billboard/moviePoster/MoviePoster.test.jsx`
+- [ ] `frontend/src/components/billboard/posterCard/PosterCard.jsx`
+- [ ] `frontend/src/components/billboard/movieSchedule/MovieSchedule.jsx`
+- [ ] `frontend/src/components/billboard/showtimeSchedule/ShowtimeSchedule.jsx`
+- [ ] `frontend/src/components/billboard/showtimeSlot/ShowtimeSlot.jsx`
+- [ ] `frontend/src/components/billboard/showtimeSlot/ShowtimeSlot.helpers.js`
+- [ ] `frontend/src/components/billboard/showtimeSlot/ShowtimeSlot.helpers.test.js`
+- [ ] `frontend/src/components/purchases/purchaseCard/PurchaseCard.jsx`
+- [ ] `frontend/src/components/purchases/purchaseCard/PurchaseCard.test.jsx`
+- [ ] `frontend/src/components/purchases/purchaseList/PurchaseList.jsx`
+- [ ] `frontend/src/components/purchases/purchasePage/PurchasePage.jsx`
+- [ ] `frontend/src/components/purchases/purchasePage/PurchasePage.test.jsx`
+- [ ] `frontend/src/components/purchases/purchaseSummary/PurchaseSummary.jsx`
+- [ ] `frontend/src/components/purchases/purchaseSummary/PurchaseSummary.helpers.js`
+- [ ] `frontend/src/components/purchases/purchaseSummary/PurchaseSummary.helpers.test.js`
+- [ ] `frontend/src/components/purchases/purchaseSummary/PurchaseSummary.test.jsx`
+- [ ] `frontend/src/components/purchases/purchaseTotals/PurchaseTotals.jsx`
+- [ ] `frontend/src/components/purchases/purchaseView/PurchaseView.jsx`
+- [ ] `frontend/src/components/purchases/salesFilters/SalesFilters.jsx`
+- [ ] `frontend/src/components/purchases/salesFilters/SalesFilters.data.js`
+- [ ] `frontend/src/components/purchases/salesPage/SalesPage.jsx`
+- [ ] `frontend/src/components/purchases/salesPage/SalesPage.data.js`
+- [ ] `frontend/src/components/purchases/salesPage/SalesPage.helpers.js`
+- [ ] `frontend/src/components/purchases/salesPage/SalesPage.helpers.test.js`
+- [ ] `frontend/src/components/purchases/salesPage/SalesPage.test.jsx`
+- [ ] `frontend/src/components/purchases/seatButton/SeatButton.jsx`
+- [ ] `frontend/src/components/purchases/seatMap/SeatMap.jsx`
+- [ ] `frontend/src/components/purchases/seatMap/SeatMap.test.jsx`
+- [ ] `frontend/src/components/reports/movieSalesTable/MovieSalesTable.jsx`
+- [ ] `frontend/src/components/reports/occupancyDateForm/OccupancyDateForm.jsx`
+- [ ] `frontend/src/components/reports/occupancyReport/OccupancyReport.jsx`
+- [ ] `frontend/src/components/reports/occupancyTable/OccupancyTable.jsx`
+- [ ] `frontend/src/components/reports/occupancyTable/OccupancyTable.helpers.js`
+- [ ] `frontend/src/components/reports/occupancyTable/OccupancyTable.helpers.test.js`
+- [ ] `frontend/src/components/reports/reportRangeForm/ReportRangeForm.jsx`
+- [ ] `frontend/src/components/reports/reportsPage/ReportsPage.jsx`
+- [ ] `frontend/src/components/reports/reportsPage/ReportsPage.test.jsx`
+- [ ] `frontend/src/components/reports/salesReport/SalesReport.jsx`
+- [ ] `frontend/src/components/reports/salesReport/SalesReport.helpers.js`
+- [ ] `frontend/src/components/reports/salesReport/SalesReport.helpers.test.js`
+- [ ] `frontend/src/components/reports/summaryCards/SummaryCards.jsx`
 - [ ] `frontend/src/index.css`
 - [ ] `frontend/src/main.jsx`
-- [ ] `frontend/src/pages/BillboardPage.jsx`
-- [ ] `frontend/src/pages/MovieDetailPage.jsx`
-- [ ] `frontend/src/pages/MyPurchases.jsx`
-- [ ] `frontend/src/pages/Profile.jsx`
-- [ ] `frontend/src/pages/PurchasePage.jsx`
-- [ ] `frontend/src/pages/ReportsPage.jsx`
-- [ ] `frontend/src/pages/SalesPage.jsx`
+- [ ] `frontend/src/components/purchases/myPurchases/MyPurchases.jsx`
+- [ ] `frontend/src/components/auth/profile/Profile.jsx`
 - [ ] `frontend/src/test/setup.js`
 - [ ] `frontend/vite.config.js`
 
 ## Archivos
 
-- `frontend/src/components/Billboard`
-- `frontend/src/components/Purchases`
-- `frontend/src/components/Reports`
-- `frontend/src/pages`
+- `frontend/src/components/billboard`
+- `frontend/src/components/purchases`
+- `frontend/src/components/reports`
 - `frontend/src/App.jsx`
 - `frontend/src/main.jsx`
 - `frontend/src/index.css`

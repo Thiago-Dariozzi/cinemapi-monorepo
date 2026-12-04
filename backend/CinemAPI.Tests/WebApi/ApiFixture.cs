@@ -1,16 +1,20 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using CinemAPI.Tests.Fakes;
 using CinemAPI.Tests.Infrastructure;
 using Domain.Entities;
+using Domain.Interfaces;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 using WebApi.Controllers;
 
 namespace CinemAPI.Tests.WebApi;
 
-// La API completa en memoria (pipeline real: autenticación, políticas, ProblemDetails) contra una base
-// LocalDB propia. Ambiente "Testing": corre el rehash y el SuperAdmin inicial, pero no los datos de Bogus.
+// The whole API in memory (real pipeline: authentication, policies, ProblemDetails) against its own LocalDB
+// database. "Testing" environment: creates the initial SuperAdmin, but not the Bogus data.
 public sealed class ApiFixture : IAsyncLifetime
 {
     public const string SuperAdminEmail = "root@cine.test";
@@ -31,13 +35,14 @@ public sealed class ApiFixture : IAsyncLifetime
     {
         await _database.InitializeAsync();
 
-        // UseSetting (y no ConfigureAppConfiguration): Program lee la configuración antes de Build().
+        // UseSetting (not ConfigureAppConfiguration): Program reads the configuration before Build().
         _factory = new WebApplicationFactory<AuthController>().WithWebHostBuilder(builder => builder
             .UseEnvironment("Testing")
             .UseSetting("ConnectionStrings:CinemaConnection", _database.ConnectionString)
             .UseSetting("Jwt:Key", "clave-de-pruebas-de-al-menos-32-bytes!!")
             .UseSetting("SeedSuperAdmin:Email", SuperAdminEmail)
-            .UseSetting("SeedSuperAdmin:Password", SuperAdminPassword));
+            .UseSetting("SeedSuperAdmin:Password", SuperAdminPassword)
+            .ConfigureTestServices(services => services.AddScoped<IExternalMovieHandler, FakeExternalMovieHandler>()));
 
         SuperAdminToken = await LoginAsync(SuperAdminEmail, SuperAdminPassword);
 
@@ -86,8 +91,8 @@ public sealed class ApiFixture : IAsyncLifetime
         return (body.RootElement.GetProperty("token").GetString()!, body.RootElement.GetProperty("user").GetProperty("id").GetGuid());
     }
 
-    // Una función lista para vender (película en cartelera, sala de rows × seatsPerRow), cargada directo
-    // en la base para no depender de los endpoints del catálogo.
+    // A showtime ready to sell (movie showing, screen of rows × seatsPerRow), inserted straight into the database
+    // so it doesn't depend on the catalog endpoints.
     public async Task<Guid> CreateShowtimeAsync(DateTime startTime, int rows = 5, int seatsPerRow = 10, decimal price = 10m)
     {
         var suffix = Guid.NewGuid().ToString("N")[..8];

@@ -122,7 +122,7 @@ La validación del servicio da el mensaje amable; el índice único decide la ca
 
 - .NET SDK 10
 - SQL Server LocalDB (`(localdb)\MSSQLLocalDB`)
-- Herramienta de EF: `dotnet tool install --global dotnet-ef`
+- Herramienta de EF (`dotnet-ef`): no se instala aparte. Está en el manifiesto del repo (`backend/.config/dotnet-tools.json`, versión 10.0.13, la misma que EF Core) y se baja con `dotnet tool restore` (ver "Base de datos y arranque").
 
 ## Configuración (una sola vez)
 
@@ -139,7 +139,12 @@ dotnet user-secrets set "SeedSuperAdmin:Password" "<mínimo 8 caracteres>" --pro
 
 # Contraseña de los usuarios demo (solo Development)
 dotnet user-secrets set "DemoUsers:Password" "<mínimo 8 caracteres>" --project WebApi
+
+# Opcional: búsqueda de películas en TMDB desde el alta de película
+dotnet user-secrets set "Tmdb:Token" "<API Read Access Token de themoviedb.org>" --project WebApi
 ```
+
+El token de TMDB se saca de themoviedb.org → Settings → API (cuenta gratuita). Hay que usar el **API Read Access Token**, el largo que empieza con `eyJ`; la "API Key" corta no sirve. Sin token, la API arranca igual y la búsqueda responde 503.
 
 Para generar una clave: `node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"`.
 
@@ -148,11 +153,14 @@ Si falta `Jwt:Key` (o es corta) o no hay SuperAdmin y faltan `SeedSuperAdmin:*`,
 ## Base de datos y arranque
 
 ```bash
+dotnet tool restore                                    # dotnet-ef del manifiesto, una vez por máquina
 dotnet ef database update -p Infrastructure -s WebApi
 dotnet run --project WebApi --launch-profile http     # http://localhost:5288
 ```
 
-Al arrancar, en todos los ambientes, se hashean las contraseñas que hubieran quedado en texto plano de versiones anteriores y se crea el SuperAdmin inicial si hace falta. En **Development** además se cargan datos de prueba (Bogus) y los usuarios demo.
+Para una migración nueva, desde `backend/`: `dotnet ef migrations add <Nombre> -p Infrastructure -s WebApi`. Si tenías `dotnet-ef` instalado como herramienta global, no molesta: desde `backend/` se usa la del manifiesto.
+
+Al arrancar, en todos los ambientes, se crea el SuperAdmin inicial si hace falta. En **Development** además se cargan datos de prueba (Bogus) y los usuarios demo.
 
 OpenAPI (solo Development): `http://localhost:5288/openapi/v1.json`. Las operaciones protegidas declaran el esquema `Bearer`.
 
@@ -233,11 +241,22 @@ dotnet format CinemAPI.slnx --verify-no-changes
 | API (`WebApi`) | `WebApplicationFactory`: matriz de autorización 401/403/200 por endpoint, validaciones 400, flujo de compra por HTTP y la carrera de 8 compradores |
 | Arquitectura | Regla de dependencias entre capas y contratos de DTOs |
 
+Cada clase de test tiene su categoría (`Unit`, `Integration` o `E2E`). Sin LocalDB se corren solo los unitarios, y la cobertura se mide con `reportgenerator`, herramienta local del manifiesto:
+
+```bash
+dotnet test CinemAPI.slnx --filter Category=Unit
+dotnet test CinemAPI.slnx --collect:"XPlat Code Coverage"
+dotnet reportgenerator -reports:"**/TestResults/**/coverage.cobertura.xml" -targetdir:CoverageReport
+```
+
+El detalle está en [`brain/04-arquitectura/testing-backend.md`](../brain/04-arquitectura/testing-backend.md).
+
 ## Documentación
 
 La documentación del proyecto vive en el vault [`../brain/`](../brain/README.md):
 
 - [`brain/04-arquitectura/backend.md`](../brain/04-arquitectura/backend.md): capas, convenciones y reglas (antes `CLAUDE.md`).
 - [`brain/04-arquitectura/contrato-api.md`](../brain/04-arquitectura/contrato-api.md): endpoints y DTOs.
+- [`brain/04-arquitectura/deploy.md`](../brain/04-arquitectura/deploy.md): cómo se publica en Azure y qué recursos y secretos hacen falta.
 - [`brain/02-dominio/`](../brain/02-dominio/): reglas de compra, catálogo y usuarios.
 - Guía de la defensa, plan de la entrega y auditoría de octubre: en [`brain/_fuentes/`](../brain/_fuentes/fuentes.md) (solo lectura).

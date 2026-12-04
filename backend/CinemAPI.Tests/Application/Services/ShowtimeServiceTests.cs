@@ -5,6 +5,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class ShowtimeServiceTests
 {
     private static readonly DateTime Day = new(2026, 11, 1);
@@ -22,7 +23,7 @@ public sealed class ShowtimeServiceTests
     private readonly Guid _screenId = Guid.NewGuid();
     private readonly Movie _movie = new() { Id = Guid.NewGuid(), Title = "Película de 120", DurationMinutes = 120 };
 
-    // Función existente 20:00; con 120 min + 15 de limpieza ocupa la sala hasta las 22:15.
+    // Existing showtime at 20:00; 120 min + 15 of cleaning take the screen until 22:15.
     private readonly Showtime _existing;
 
     public ShowtimeServiceTests()
@@ -36,12 +37,12 @@ public sealed class ShowtimeServiceTests
     }
 
     [Theory]
-    [InlineData(20, 0, true)]   // mismo horario
-    [InlineData(21, 0, true)]   // empieza en el medio de la otra
-    [InlineData(18, 0, true)]   // termina 20:15, pisa el comienzo de la otra
-    [InlineData(17, 46, true)]  // termina 20:01
-    [InlineData(17, 45, false)] // termina justo 20:00: tocarse en el borde no choca
-    [InlineData(22, 15, false)] // empieza justo cuando la otra libera la sala
+    [InlineData(20, 0, true)]  // same start time
+    [InlineData(21, 0, true)]  // starts in the middle of the other one
+    [InlineData(18, 0, true)]  // ends at 20:15, over the start of the other one
+    [InlineData(17, 46, true)]  // ends at 20:01
+    [InlineData(17, 45, false)]  // ends exactly at 20:00: touching at the edge doesn't clash
+    [InlineData(22, 15, false)]  // starts right when the other one frees the screen
     public async Task Create_DetectsOverlapOnSameScreenAndDay(int hour, int minute, bool shouldConflict)
     {
         var request = NewRequest(Day.AddHours(hour).AddMinutes(minute));
@@ -59,8 +60,8 @@ public sealed class ShowtimeServiceTests
     }
 
     [Theory]
-    [InlineData(0)]  // 22:00: la película terminó, pero la sala está en limpieza
-    [InlineData(14)] // 22:14: último minuto del buffer
+    [InlineData(0)]  // 22:00: the movie ended, but the screen is being cleaned
+    [InlineData(14)]  // 22:14: last minute of the buffer
     public async Task Create_WhenStartsDuringCleaningBuffer_ReturnsConflict(int minutesAfterTen)
     {
         var request = NewRequest(Day.AddHours(22).AddMinutes(minutesAfterTen));
@@ -99,7 +100,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task Create_GeneratesIdActivatesAndSavesOnce()
+    public async Task Create_InAFreeSlot_GeneratesIdActivatesAndSavesOnce()
     {
         var created = ResultAssert.Succeeds(await _sut.CreateAsync(NewRequest(Day.AddHours(10)), Ct));
 
@@ -108,7 +109,7 @@ public sealed class ShowtimeServiceTests
         Assert.Equal(1, _unitOfWork.SaveCount);
     }
 
-    // Antes se informaba como conflicto (409); es un error del pedido (#11 de la auditoría).
+    // It used to be reported as a conflict (409); it's a request error.
     [Fact]
     public async Task Create_WhenMovieDoesNotExist_ReturnsBadRequest()
     {
@@ -126,14 +127,14 @@ public sealed class ShowtimeServiceTests
         Assert.Equal(0, _unitOfWork.SaveCount);
     }
 
-    // Bug #4: antes solo se comparaban funciones del mismo día calendario.
+    // Only showtimes of the same calendar day used to be compared.
     [Theory]
-    [InlineData(0, 30, true)]   // la de las 23:00 del día anterior ocupa la sala hasta la 01:15
+    [InlineData(0, 30, true)]  // the 23:00 one of the day before takes the screen until 01:15
     [InlineData(1, 14, true)]
-    [InlineData(1, 15, false)]  // empieza justo cuando se libera
+    [InlineData(1, 15, false)]  // starts right when the screen is free
     public async Task Create_DetectsOverlapWithShowtimeCrossingMidnight(int hour, int minute, bool shouldConflict)
     {
-        SeedShowtime(Day.AddHours(-1)); // 23:00 del día anterior, 120 + 15 min
+        SeedShowtime(Day.AddHours(-1));  // 23:00 of the day before, 120 + 15 min
 
         var act = () => _sut.CreateAsync(NewRequest(Day.AddHours(hour).AddMinutes(minute)), Ct);
 
@@ -150,12 +151,12 @@ public sealed class ShowtimeServiceTests
     [Fact]
     public async Task Create_WhenNewShowtimeCrossesMidnightIntoNextDayShowtime_ReturnsConflict()
     {
-        SeedShowtime(Day.AddDays(1).AddMinutes(30)); // 00:30 del día siguiente
+        SeedShowtime(Day.AddDays(1).AddMinutes(30));  // 00:30 of the next day
 
         ResultAssert.Fails(await _sut.CreateAsync(NewRequest(Day.AddHours(23)), Ct), 409);
     }
 
-    // Bug #5: antes una película dada de baja contaba como 0 minutos y la sala quedaba "libre".
+    // A deleted movie used to count as 0 minutes, leaving the screen "free".
     [Fact]
     public async Task Create_WhenExistingShowtimeMovieWasDeleted_StillBlocksItsWholeDuration()
     {
@@ -186,7 +187,7 @@ public sealed class ShowtimeServiceTests
         Assert.Equal(0, _unitOfWork.SaveCount);
     }
 
-    // Revisión final: antes respondía 400 aunque no se cambiara la película.
+    // It used to answer 400 even when the movie didn't change.
     [Fact]
     public async Task Update_WhenItsMovieWasDeleted_CanBeRescheduledWithoutChangingIt()
     {
@@ -213,7 +214,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task Delete_SetsInactiveWithoutRemovingTheRow()
+    public async Task Delete_AnActiveShowtime_SetsInactiveWithoutRemovingTheRow()
     {
         ResultAssert.Succeeds(await _sut.DeleteAsync(_existing.Id, Ct));
 
@@ -229,7 +230,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task Delete_WithSoldTickets_FailsConflict_ButCancelledOnesDoNotCount()
+    public async Task Delete_WithSoldTickets_FailsConflictButCancelledOnesDoNotCount()
     {
         var purchase = SeedPurchase(_existing, (1, 1));
 
@@ -241,7 +242,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task Update_ToAnotherScreen_WithSoldTickets_FailsConflict()
+    public async Task Update_ToAnotherScreenWithSoldTickets_FailsConflict()
     {
         var otherScreen = new Screen { Id = Guid.NewGuid(), Name = "Sala 2", Rows = 5, SeatsPerRow = 10 };
         _screens.Seed(otherScreen);
@@ -263,7 +264,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task Update_WithSoldTickets_CannotBeRescheduled_ButCancelledOnesDoNotCount()
+    public async Task Update_WithSoldTickets_CannotBeRescheduledButCancelledOnesDoNotCount()
     {
         var purchase = SeedPurchase(_existing, (1, 1));
 
@@ -287,7 +288,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task GetSeatMap_ReturnsTheLayoutAndOnlyTheSoldSeats()
+    public async Task GetSeatMap_WithSoldAndCancelledTickets_ReturnsTheLayoutAndOnlyTheSoldSeats()
     {
         SeedPurchase(_existing, (2, 3), (2, 4));
         SeedPurchase(_existing, (5, 5)).Tickets.ForEach(t => t.IsCancelled = true);
@@ -307,7 +308,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task GetUpcoming_ReturnsOnlyShowtimesThatHaveNotStarted()
+    public async Task GetUpcoming_WithPastShowtimes_ReturnsOnlyThoseThatHaveNotStarted()
     {
         var past = SeedShowtime(Day.AddDays(-2));
 
@@ -322,7 +323,7 @@ public sealed class ShowtimeServiceTests
     {
         var sameDayEarlier = SeedShowtime(Day.AddHours(16));
         var nextDay = SeedShowtime(Day.AddDays(1).AddHours(18));
-        SeedShowtime(Day.AddDays(-2)); // ya pasó
+        SeedShowtime(Day.AddDays(-2));  // already past
         SeedShowtime(Day.AddDays(2)).IsActive = false;
         SeedPurchase(_existing, (1, 1), (1, 2), (1, 3));
         SeedPurchase(_existing, (2, 1)).Tickets.ForEach(t => t.IsCancelled = true);
@@ -338,7 +339,7 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task GetSchedule_SkipsShowtimesOfADeletedScreen()
+    public async Task GetSchedule_WithADeletedScreen_SkipsItsShowtimes()
     {
         var otherScreen = new Screen { Id = Guid.NewGuid(), Name = "Sala 2", Rows = 5, SeatsPerRow = 5, IsActive = false };
         _screens.Seed(otherScreen);
@@ -350,11 +351,16 @@ public sealed class ShowtimeServiceTests
     }
 
     [Fact]
-    public async Task GetSchedule_OfAMovieNotShowing_IsEmpty_AndOfAMissingMovie_FailsNotFound()
+    public async Task GetSchedule_OfAMovieNotShowing_IsEmpty()
     {
         _movie.IsShowing = false;
 
         Assert.Empty(ResultAssert.Succeeds(await _sut.GetScheduleByMovieAsync(_movie.Id, Ct)));
+    }
+
+    [Fact]
+    public async Task GetSchedule_OfAMissingMovie_FailsNotFound()
+    {
         ResultAssert.Fails(await _sut.GetScheduleByMovieAsync(Guid.NewGuid(), Ct), 404);
     }
 

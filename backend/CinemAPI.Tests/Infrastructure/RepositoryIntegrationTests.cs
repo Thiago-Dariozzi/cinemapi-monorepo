@@ -8,8 +8,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CinemAPI.Tests.Infrastructure;
 
-// Cada test arma sus propios datos con Ids nuevos, así que comparten la base sin pisarse.
+// Each test builds its own data with new Ids, so they share the database without clashing.
 [Collection(SqlServerTestGroup.Name)]
+[Trait("Category", "Integration")]
 public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database)
 {
     private static readonly DateTime Day = new(2026, 11, 1);
@@ -31,7 +32,7 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
     }
 
     [Fact]
-    public async Task ShowtimeRepository_GetOccupancy_UsesTimeWindow_AndKeepsDurationOfDeletedMovies()
+    public async Task ShowtimeRepository_GetOccupancy_UsesTimeWindowAndKeepsDurationOfDeletedMovies()
     {
         var (_, movie, screen) = await SeedCatalogAsync(durationMinutes: 95);
         var (_, deletedMovie, _) = await SeedCatalogAsync(durationMinutes: 150);
@@ -50,8 +51,8 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
         Assert.Equal((150, deletedMovie.Title), (occupancy[1].DurationMinutes, occupancy[1].MovieTitle));
     }
 
-    // IgnoreQueryFilters (para las películas dadas de baja) apaga los filtros de toda la consulta: una
-    // función borrada no puede seguir ocupando la sala.
+    // IgnoreQueryFilters (for deleted movies) turns off the filters of the whole query: a deleted showtime must
+    // not keep taking up the screen.
     [Fact]
     public async Task ShowtimeRepository_GetOccupancy_IgnoresDeletedShowtimes()
     {
@@ -83,8 +84,8 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
         Assert.True(await repository.HasUpcomingByScreenAsync(screen.Id, Day.AddHours(9), CancellationToken.None));
     }
 
-    // El índice único filtrado de IsCurrent se verifica por sentencia y EF no ordena los UPDATE según él: en
-    // un solo SaveChanges este test fallaba con 409. El servicio desmarca primero al vigente anterior.
+    // The filtered unique index on IsCurrent is checked per statement and EF doesn't order the UPDATEs by it: in a
+    // single SaveChanges this test failed with 409. The service unsets the previous current fee first.
     [Fact]
     public async Task FeeService_SwitchingTheCurrentFee_UnmarksThePreviousOneFirst()
     {
@@ -110,14 +111,14 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
         }
         finally
         {
-            // Los otros tests de esta base compran sin cargo.
+            // The other tests on this database buy with no fee.
             await using var cleanup = database.CreateContext();
             await cleanup.Fees.IgnoreQueryFilters().ExecuteUpdateAsync(s => s.SetProperty(f => f.IsCurrent, false));
         }
     }
 
-    // Si falla el segundo guardado (el que marca al nuevo), la transacción deshace también el primero: el
-    // vigente anterior sigue vigente y el cargo nuevo no queda guardado.
+    // If the second save (the one marking the new fee) fails, the transaction also undoes the first one: the
+    // previous fee stays current and the new one isn't saved.
     [Fact]
     public async Task FeeService_WhenTheSecondSaveFails_RollsBackAndKeepsThePreviousFee()
     {
@@ -150,9 +151,9 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
     }
 
     [Fact]
-    public async Task UserRepository_GetByRoles_SearchesByNameOrEmail_AndIncludesDeletedUsers()
+    public async Task UserRepository_GetByRoles_SearchesByNameOrEmailAndIncludesDeletedUsers()
     {
-        // Letras en minúscula para buscar en mayúscula: la collation de la base no las distingue.
+        // Lowercase letters to search in uppercase: the database collation doesn't tell them apart.
         var tag = string.Concat(Guid.NewGuid().ToString("N").Select(c => (char)('a' + c % 26)))[..10];
         var byName = new User { Id = Guid.NewGuid(), Name = $"Ana {tag}", Email = $"ana.{Guid.NewGuid():N}@cine.com", PasswordHash = "x", Role = Roles.Client };
         var byEmail = new User { Id = Guid.NewGuid(), Name = "Beto", Email = $"{tag}@cine.com", PasswordHash = "x", Role = Roles.Client, IsActive = false };
@@ -162,12 +163,12 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
         await using var context = database.CreateContext();
         var found = await new UserRepository(context).GetByRolesAsync([Roles.Client], tag.ToUpperInvariant(), CancellationToken.None);
 
-        // Ordenados por nombre: "Ana …" antes que "Beto". El Admin no entra por el rol.
+        // Ordered by name: "Ana …" before "Beto". The Admin is left out by role.
         Assert.Equal([byName.Id, byEmail.Id], found.Select(u => u.Id));
     }
 
     [Fact]
-    public async Task UserRepository_EmailExists_CountsDeletedUsers_AndCanExcludeOne()
+    public async Task UserRepository_EmailExists_CountsDeletedUsersAndCanExcludeOne()
     {
         var deleted = new User { Id = Guid.NewGuid(), Name = "Baja", Email = $"baja.{Guid.NewGuid():N}@cine.com", PasswordHash = "x", IsActive = false };
         await SaveAsync(deleted);
@@ -225,7 +226,6 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
         Assert.Equal(1, await repository.CountByGenreAsync(genre.Id, CancellationToken.None));
     }
 
-    // GET /api/movie/active: solo las activas y en cartelera.
     [Fact]
     public async Task MovieRepository_GetShowingMovies_ExcludesNotShowingAndDeleted()
     {
@@ -279,7 +279,7 @@ public sealed class RepositoryIntegrationTests(SqlServerDatabaseFixture database
     }
 
     [Fact]
-    public async Task TicketRepository_CountSoldByShowtime_GroupsInOneQuery_AndSkipsCancelledAndPast()
+    public async Task TicketRepository_CountSoldByShowtime_GroupsInOneQueryAndSkipsCancelledAndPast()
     {
         var (_, movie, screen) = await SeedCatalogAsync(durationMinutes: 100);
         var withSales = NewShowtime(movie, screen, Day.AddHours(10));

@@ -16,10 +16,25 @@ description: Buenas prácticas de C# y ASP.NET Core (.NET 10) para CinemAPI. Usa
 | Métodos asíncronos | sufijo `Async` (excepto acciones de controllers, ver abajo) | `GetByIdAsync` |
 | Archivos | un tipo público por archivo, mismo nombre | `Showtime.cs` |
 
+- Comentarios solo cuando explican un **porqué** que el código no muestra (por ejemplo, un `IgnoreQueryFilters()`, una transacción o un índice filtrado), y **en inglés**. Los mensajes al usuario siguen en español (ADR-0026, BCK-14).
 - Namespaces file-scoped (`namespace Domain.Entities;`).
 - Sin `using System;` ni otros usings que ya cubre `ImplicitUsings`; sin usings sin uso.
 - Clases `sealed` por defecto (servicios, controllers, DTOs) salvo que se hereden.
-- Constructores primarios para inyección cuando el tipo solo guarda dependencias: `public sealed class GenreService(IGenreRepository genres) : IGenreService`. No reasignar parámetros capturados.
+- Inyección por constructor como la cátedra (§4, ADR-0025, BCK-07): campos `private readonly` con guion bajo y un constructor explícito que los asigna. **No constructores primarios.** Orden: campos, constantes, constructor y métodos. Única excepción: `BaseRepository` guarda el contexto en la propiedad `protected CinemAPIContext Context { get; }`, porque un campo protegido rompe el build (CA1051).
+
+```csharp
+public sealed class GenreService : IGenreService
+{
+    private readonly IGenreRepository _genreRepository;
+    private readonly IUnitOfWork _unitOfWork;
+
+    public GenreService(IGenreRepository genreRepository, IUnitOfWork unitOfWork)
+    {
+        _genreRepository = genreRepository;
+        _unitOfWork = unitOfWork;
+    }
+}
+```
 - Nombres corregidos si tienen errores de tipeo (ej. archivo `SeatCaregory.cs` → `SeatCategory.cs`).
 
 ## Async
@@ -98,4 +113,4 @@ public async Task<IReadOnlyList<ShowtimeResponse>> GetAllAsync(CancellationToken
 
 - Nunca devolver `Password` en una respuesta (ya existe `UserResponseDto`: usarlo siempre).
 - Nunca armar SQL concatenando strings; EF ya parametriza.
-- Contraseñas en texto plano: deuda conocida; no implementar auth sin pedido explícito, pero no empeorarlo (no loguearlas, no exponerlas, no aceptar `Password` en el PUT si no corresponde).
+- Contraseñas: siempre con `IPasswordHasher` (PBKDF2, `Infrastructure/Security`); nunca loguearlas, exponerlas ni aceptar `Password` en el PUT de usuario.

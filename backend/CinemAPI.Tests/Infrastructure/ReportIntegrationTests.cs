@@ -3,9 +3,10 @@ using Infrastructure.Repositories;
 
 namespace CinemAPI.Tests.Infrastructure;
 
-// Reportes contra SQL Server real: que las agrupaciones se traduzcan a SQL y sumen lo que corresponde.
-// Usan fechas de 2033, que ningún otro test de esta base toca.
+// Reports against a real SQL Server: the groupings translate to SQL and add up correctly.
+// They use 2033 dates, which no other test on this database touches.
 [Collection(SqlServerTestGroup.Name)]
+[Trait("Category", "Integration")]
 public sealed class ReportIntegrationTests(SqlServerDatabaseFixture database)
 {
     private static readonly CancellationToken Ct = CancellationToken.None;
@@ -21,14 +22,14 @@ public sealed class ReportIntegrationTests(SqlServerDatabaseFixture database)
         var secondShow = NewShowtime(second, screen, periodStart.AddDays(10).AddHours(3));
         await SaveAsync(first, second, firstShow, secondShow);
         await SaveAsync(
-            NewPurchase(user, firstShow, periodStart, fee: 2m, seats: 2),                                     // justo en el inicio: cuenta
+            NewPurchase(user, firstShow, periodStart, fee: 2m, seats: 2),  // right at the start: counts
             NewPurchase(user, firstShow, periodStart.AddDays(5), fee: 1m, seats: 1, firstSeat: 3),
             NewPurchase(user, secondShow, periodStart.AddDays(6), fee: 0m, seats: 3),
             NewPurchase(user, firstShow, periodStart.AddDays(6), fee: 1m, seats: 4, cancelled: true),
-            NewPurchase(user, firstShow, periodStart.AddTicks(-1), fee: 1m, seats: 5, firstSeat: 4),          // justo antes del período
-            NewPurchase(user, firstShow, periodStart.AddDays(7), fee: 1m, seats: 1, firstSeat: 15),           // justo en el fin: queda afuera
+            NewPurchase(user, firstShow, periodStart.AddTicks(-1), fee: 1m, seats: 5, firstSeat: 4),  // right before the period
+            NewPurchase(user, firstShow, periodStart.AddDays(7), fee: 1m, seats: 1, firstSeat: 15),  // right at the end: left out
             NewPurchase(user, firstShow, periodStart.AddDays(3), fee: 1m, seats: 6, deleted: true, firstSeat: 9));
-        await DeactivateAsync<Movie>(second.Id); // se dio de baja después de vender: sus ventas cuentan igual
+        await DeactivateAsync<Movie>(second.Id);  // deleted after selling: its sales still count
 
         await using var context = database.CreateContext();
         var repository = new ReportRepository(context);
@@ -45,10 +46,10 @@ public sealed class ReportIntegrationTests(SqlServerDatabaseFixture database)
     }
 
     [Fact]
-    public async Task GetShowtimeSeats_CountsSoldSeatsPerShowtimeOfTheDay()
+    public async Task GetShowtimeSeats_ForADay_CountsSoldSeatsPerShowtime()
     {
         var day = new DateTime(2033, 5, 10);
-        var (genre, screen, user) = await SeedBaseAsync(); // 4 × 5 = 20 butacas
+        var (genre, screen, user) = await SeedBaseAsync();  // 4 × 5 = 20 seats
         var movie = NewMovie(genre, "Ocupación");
         var full = NewShowtime(movie, screen, day.AddHours(15));
         var empty = NewShowtime(movie, screen, day.AddHours(19));
@@ -63,8 +64,8 @@ public sealed class ReportIntegrationTests(SqlServerDatabaseFixture database)
             NewPurchase(user, full, day.AddDays(-2), fee: 0m, seats: 4, deleted: true, firstSeat: 15),
             NewPurchase(user, ofDeletedMovie, day.AddDays(-1), fee: 0m, seats: 1));
         await DeactivateAsync<Showtime>(deleted.Id);
-        await DeactivateAsync<Movie>(deletedMovie.Id); // sus funciones del día siguen en el reporte
-        await DeactivateAsync<Screen>(screen.Id); // una función pasada de una sala dada de baja sigue en el reporte
+        await DeactivateAsync<Movie>(deletedMovie.Id);  // its showtimes that day stay in the report
+        await DeactivateAsync<Screen>(screen.Id);  // a past showtime of a deleted screen stays in the report
 
         await using var context = database.CreateContext();
         var rows = await new ReportRepository(context).GetShowtimeSeatsAsync(day, day.AddDays(1), Ct);
@@ -90,7 +91,7 @@ public sealed class ReportIntegrationTests(SqlServerDatabaseFixture database)
     private static Showtime NewShowtime(Movie movie, Screen screen, DateTime start) =>
         new() { Id = Guid.NewGuid(), MovieId = movie.Id, ScreenId = screen.Id, StartTime = start, Price = 10m };
 
-    // Entradas de $10 en la fila 1, desde la butaca firstSeat. El total es subtotal + cargo, como en una compra real.
+    // $10 tickets in row 1, from seat firstSeat. The total is subtotal + fee, like a real purchase.
     private static Purchase NewPurchase(
         User user, Showtime showtime, DateTime createdAt, decimal fee, int seats,
         bool cancelled = false, bool deleted = false, int firstSeat = 1)

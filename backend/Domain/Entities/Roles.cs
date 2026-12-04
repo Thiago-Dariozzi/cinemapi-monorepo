@@ -1,8 +1,6 @@
 namespace Domain.Entities;
 
-/// <summary>
-/// Roles del sistema. Se guardan como texto en Users.Role y viajan en el claim "role" del JWT.
-/// </summary>
+// Stored as text in Users.Role and sent in the "role" claim of the JWT.
 public static class Roles
 {
     public const string SuperAdmin = "SuperAdmin";

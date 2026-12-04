@@ -5,8 +5,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure;
 
-public sealed class CinemAPIContext(DbContextOptions<CinemAPIContext> options) : DbContext(options), IUnitOfWork
+public sealed class CinemAPIContext : DbContext, IUnitOfWork
 {
+    public CinemAPIContext(DbContextOptions<CinemAPIContext> options)
+        : base(options)
+    {
+    }
+
     public DbSet<Movie> Movies => Set<Movie>();
     public DbSet<Screen> Screens => Set<Screen>();
     public DbSet<Ticket> Tickets => Set<Ticket>();

@@ -6,8 +6,8 @@ tipo: chore
 estado: bloqueada
 depende_de: [FIN-06]
 orden: 76
-archivos: ["frontend/src/components/ui", "frontend/src/components/common", "frontend/src/components/routes", "frontend/src/components/Layout"]
-actualizado: 2026-12-02
+archivos: ["frontend/src/components/ui", "frontend/src/components/common", "frontend/src/components/routes", "frontend/src/components/layout"]
+actualizado: 2026-12-03
 ---
 
 # REV-08 — Revisar archivo por archivo: frontend: componentes genéricos y layout
@@ -16,7 +16,7 @@ actualizado: 2026-12-02
 
 ## Descripción
 
-Revisión de cada archivo de `frontend/src/components/ui, frontend/src/components/common, frontend/src/components/routes, frontend/src/components/Layout` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
+Revisión de cada archivo de `frontend/src/components/ui, frontend/src/components/common, frontend/src/components/routes, frontend/src/components/layout` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
 - **Código de más:** estado de React que nadie actualiza, validaciones que ya hace el framework o el back, manejadores propios de algo que ya viene (errores, 404), abstracciones con un solo uso, código muerto.
 - **Errores:** casos borde, `null`, async sin `await`, errores tragados (`console.error` sin aviso al usuario), fechas y zonas horarias.
 - **Malas prácticas de la cátedra:** [[catedra-frontend]] §13 y [[catedra-backend]] §14 (qué evitar).
@@ -31,16 +31,21 @@ Revisión de cada archivo de `frontend/src/components/ui, frontend/src/component
 
 ### Archivos a revisar
 
-- [ ] `frontend/src/components/Layout/AppLayout.jsx`
-- [ ] `frontend/src/components/Layout/LazyOutlet.jsx`
-- [ ] `frontend/src/components/Layout/PublicLayout.jsx`
-- [ ] `frontend/src/components/Layout/Sidebar.jsx`
-- [ ] `frontend/src/components/common/EntityGrid.jsx`
-- [ ] `frontend/src/components/common/LoadState.jsx`
-- [ ] `frontend/src/components/common/RouteErrorBoundary.jsx`
-- [ ] `frontend/src/components/routes/LegacyMovieRedirect.jsx`
+- [ ] `frontend/src/components/layout/appLayout/AppLayout.jsx`
+- [ ] `frontend/src/components/layout/publicLayout/PublicLayout.jsx`
+- [ ] `frontend/src/components/layout/sidebar/Sidebar.jsx`
+- [ ] `frontend/src/components/ui/entityGrid/EntityGrid.jsx`
+- [ ] `frontend/src/components/ui/entityGrid/EntityGrid.test.jsx`
+- [ ] `frontend/src/components/ui/loadingState/LoadingState.jsx`
+- [ ] `frontend/src/components/ui/loadingState/LoadingState.test.jsx`
+- [ ] `frontend/src/components/ui/errorState/ErrorState.jsx`
+- [ ] `frontend/src/components/ui/errorState/ErrorState.test.jsx`
+- [ ] `frontend/src/components/ui/emptyState/EmptyState.jsx`
+- [ ] `frontend/src/components/ui/emptyState/EmptyState.test.jsx`
 - [ ] `frontend/src/components/ui/confirmModal/ConfirmModal.jsx`
 - [ ] `frontend/src/components/ui/confirmModal/ConfirmModal.test.jsx`
+- [ ] `frontend/src/components/ui/pageNotFound/PageNotFound.jsx`
+- [ ] `frontend/src/components/ui/pageNotFound/PageNotFound.test.jsx`
 - [ ] `frontend/src/components/ui/entityCard/EntityCard.jsx`
 - [ ] `frontend/src/components/ui/entityCard/EntityCard.test.jsx`
 - [ ] `frontend/src/components/ui/entityForm/EntityForm.helpers.js`
@@ -59,7 +64,7 @@ Revisión de cada archivo de `frontend/src/components/ui, frontend/src/component
 - `frontend/src/components/ui`
 - `frontend/src/components/common`
 - `frontend/src/components/routes`
-- `frontend/src/components/Layout`
+- `frontend/src/components/layout`
 
 ## Reglas
 
@@ -80,4 +85,5 @@ Revisión de cada archivo de `frontend/src/components/ui, frontend/src/component
 
 - La lista se generó el 2026-12-02 con `git ls-files`. Antes de empezar, regenerarla: la épica [[FIN]] cambia archivos.
 - Bloqueada hasta cerrar la entrega final ([[FIN-06]]).
+- Hallazgo 9 de la auditoría de [[CIE-04]] (`auditoria-frontend-2026-12-04`): `Sidebar` empieza con `if (!user) return null;`, pero `AppLayout` solo se monta dentro de `Protected`. Ver si es código de más y borrarlo.
 - PR:

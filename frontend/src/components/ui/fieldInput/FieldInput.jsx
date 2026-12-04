@@ -3,6 +3,7 @@ import { Form } from "react-bootstrap";
 
 const FieldInput = ({ ref, field, value, touched, error, onChange, onBlur, optionsSources = {}, compact = false }) => {
     const id = useId();
+    const helpId = `${id}-help`;
     const isInvalid = Boolean(touched && error);
     const size = compact ? "sm" : undefined;
     const options = optionsSources[field.optionsFrom] ?? [];
@@ -28,7 +29,7 @@ const FieldInput = ({ ref, field, value, touched, error, onChange, onBlur, optio
                 type="checkbox"
                 id={id}
                 className="mb-3"
-                data-bs-theme="dark"
+               
                 label={field.label}
                 checked={value}
                 onChange={handleCheckedChange} />
@@ -36,7 +37,7 @@ const FieldInput = ({ ref, field, value, touched, error, onChange, onBlur, optio
     }
 
     return (
-        <Form.Group controlId={id} className={compact ? "mb-2" : undefined} data-bs-theme="dark">
+        <Form.Group controlId={id} className={compact ? "mb-2" : undefined}>
             <Form.Label>{field.label}</Form.Label>
             {field.type === "select" ? (
                 <Form.Select
@@ -62,12 +63,14 @@ const FieldInput = ({ ref, field, value, touched, error, onChange, onBlur, optio
                     step={field.step}
                     placeholder={field.placeholder}
                     autoComplete={field.autoComplete}
+                    aria-describedby={field.helpText ? helpId : undefined}
                     value={value}
                     isInvalid={isInvalid}
                     onChange={handleValueChange}
                     onBlur={handleBlur} />
             )}
             {isInvalid && <Form.Control.Feedback type="invalid">{error}</Form.Control.Feedback>}
+            {field.helpText && <Form.Text id={helpId} muted>{field.helpText}</Form.Text>}
         </Form.Group>
     );
 };

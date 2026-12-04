@@ -4,7 +4,7 @@ namespace Application.Interfaces;
 
 public sealed record AccessToken(string Token, DateTime ExpiresAt);
 
-// La implementación (JWT) vive en WebApi, que es quien conoce el esquema de autenticación.
+// The JWT implementation lives in Infrastructure/Security.
 public interface ITokenGenerator
 {
     AccessToken Create(User user);

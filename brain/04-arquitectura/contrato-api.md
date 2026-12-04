@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Endpoints reales de la API con su política, parámetros y DTOs. Verificado contra backend/WebApi/Controllers y backend/Application/DTOs.
-actualizado: 2026-12-02
+actualizado: 2026-12-04
 ---
 
 # Contrato de la API
@@ -23,6 +23,7 @@ Todos salen como **ProblemDetails** ([[0029-errores-con-resultados-y-problem]]):
 | 403 | Política del endpoint o `ServiceResult.Forbidden` (reglas que dependen del dato) |
 | 404 | `ServiceResult.NotFound`, o una ruta que no existe (sin `detail`) |
 | 409 | `ServiceResult.Conflict` (butaca vendida, superposición de funciones, email duplicado…) |
+| 503 | `ServiceResult.Unavailable`: TMDB falló, no respondió o el circuito está abierto ([[0031-api-externa-tmdb-con-polly]]) |
 
 ## Endpoints
 
@@ -31,15 +32,23 @@ Columna **Acceso**:
 - **Auth**: cualquier usuario con sesión.
 - **Staff**, **SuperAdmin** y **Client**: según la política del endpoint.
 
+### Salud — `/api/health`
+
+| Verbo y ruta | Acceso | Body → Respuesta |
+|---|---|---|
+| `GET /api/health` | Público | → 200 `Healthy` (`text/plain`) mientras la API está levantada. Es `MapHealthChecks` de ASP.NET Core, sin controller y sin chequear la base. Responde a cualquier verbo, pero se usa con GET ([[BCK-03]]) |
+
 ### Auth — `/api/auth`
 
 | Verbo y ruta | Acceso | Body → Respuesta |
 |---|---|---|
-| `POST /register` | Público | `{ name, email, password }` → `AuthResponse`. Crea siempre un `Client` |
+| `POST /register` | Público | `{ name, email, password }` → 201 `AuthResponse`. Crea siempre un `Client` |
 | `POST /login` | Público | `{ email, password }` → `AuthResponse` = `{ token, expiresAt, user: UserResponse }` |
 | `GET /me` | Auth | → `UserResponse` |
 | `PUT /me` | Auth | `{ name }` → 204 |
 | `PUT /password` | Auth | `{ currentPassword, newPassword }` → 204 |
+
+La contraseña de `register`, `PUT /password` y `POST /api/user` tiene entre 8 y 100 caracteres, con al menos una mayúscula y una minúscula; si no, 400 con el mensaje en `errors` ([[reglas-de-usuarios-y-roles]]).
 
 ### Películas — `/api/movie`
 
@@ -50,12 +59,15 @@ Columna **Acceso**:
 | `GET /{id}` | Público | → `MovieResponse` |
 | `GET /{id}/showtimes` | Público | Funciones futuras por día con butacas libres → `ShowtimeDayResponse[]` = `{ date, showtimes: [{ id, startTime, screenId, screenName, price, totalSeats, availableSeats }] }` |
 | `GET /genre/{genreId}` · `GET /title/{title}` | Público | Búsquedas → `MovieResponse[]` |
+| `GET /external?title=` | Staff | Búsqueda en TMDB, hasta 10 resultados → `ExternalMovieResponse[]` sin `durationMinutes`. Título con menos de 2 letras → 400; TMDB no responde → 503 ([[0031-api-externa-tmdb-con-polly]]) |
+| `GET /external/{externalId}` | Staff | Detalle de TMDB, con la duración → `ExternalMovieResponse`. TMDB no la tiene → 404; no responde → 503 |
 | `POST /` | Staff | `CreateMovieRequest` → 201 `MovieResponse` |
 | `PUT /{id}` | Staff | `UpdateMovieRequest` → 204 |
 | `DELETE /{id}` | Staff | Baja lógica → 204 |
 
 `MovieResponse` = `{ id, title, synopsis?, durationMinutes, genreId, imageUrl, releaseDate, suggestedPrice?, isShowing, isActive }`.
 `Create/UpdateMovieRequest` = `{ title, synopsis?, durationMinutes, genreId, imageUrl?, releaseDate, suggestedPrice?, isShowing }`.
+`ExternalMovieResponse` = `{ externalId, title, synopsis?, durationMinutes?, releaseDate? (yyyy-MM-dd), imageUrl? }`.
 
 ### Géneros — `/api/genre` · Salas — `/api/screen`
 

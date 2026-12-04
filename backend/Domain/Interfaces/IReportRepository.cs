@@ -2,16 +2,16 @@ using Domain.Models;
 
 namespace Domain.Interfaces;
 
-// Consultas de solo lectura para los reportes del staff. Todo se agrega en la base: nunca se traen las
-// compras o las entradas a memoria para sumarlas. Los períodos son [start, end) en hora local del cine.
+// Read-only queries for the staff reports. Everything is aggregated in the database: purchases and tickets
+// are never loaded into memory to be summed. Periods are [start, end) in cinema local time.
 public interface IReportRepository
 {
-    // Compras confirmadas hechas en el período, agrupadas por película.
+    // Confirmed purchases made in the period, grouped by movie.
     Task<IReadOnlyList<MovieSalesStat>> GetSalesByMovieAsync(DateTime start, DateTime end, CancellationToken ct);
 
-    // Entradas de compras hechas en el período que después se cancelaron.
+    // Tickets of purchases made in the period that were cancelled later.
     Task<int> CountCancelledTicketsAsync(DateTime start, DateTime end, CancellationToken ct);
 
-    // Funciones activas que empiezan en el período, con su capacidad y sus entradas vendidas.
+    // Active showtimes starting in the period, with their capacity and tickets sold.
     Task<IReadOnlyList<ShowtimeSeatsStat>> GetShowtimeSeatsAsync(DateTime start, DateTime end, CancellationToken ct);
 }

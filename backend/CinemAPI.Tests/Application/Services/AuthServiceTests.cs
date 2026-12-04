@@ -5,6 +5,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class AuthServiceTests
 {
     private static readonly CancellationToken Ct = CancellationToken.None;
@@ -58,7 +59,7 @@ public sealed class AuthServiceTests
     }
 
     [Fact]
-    public async Task Register_AlwaysCreatesAClientWithAHashedPassword()
+    public async Task Register_WithValidData_CreatesAClientWithAHashedPassword()
     {
         var response = ResultAssert.Succeeds(await _sut.RegisterAsync(new RegisterRequest(" Beto ", "beto@cine.com", "12345678"), Ct));
 
@@ -77,7 +78,7 @@ public sealed class AuthServiceTests
         Assert.Equal(0, _unitOfWork.SaveCount);
     }
 
-    // Dos registros simultáneos pasan el chequeo y el índice único decide: 409, no 500.
+    // Two concurrent sign-ups pass the check and the unique index decides: 409, not 500.
     [Fact]
     public async Task Register_WhenTheUniqueIndexRejectsTheEmail_ReturnsConflict()
     {
@@ -96,7 +97,7 @@ public sealed class AuthServiceTests
         Assert.Equal("hash:nueva-clave", _ana.PasswordHash);
     }
 
-    // 400 y no 401: un 401 haría que el front cierre la sesión de alguien que solo se equivocó.
+    // 400 and not 401: a 401 would make the front end close the session of someone who only mistyped.
     [Fact]
     public async Task ChangePassword_WithAWrongCurrentPassword_ReturnsBadRequest()
     {
@@ -107,7 +108,7 @@ public sealed class AuthServiceTests
     }
 
     [Fact]
-    public async Task UpdateProfile_ChangesOnlyTheNameOfTheCurrentUser()
+    public async Task UpdateProfile_OfTheCurrentUser_ChangesOnlyTheName()
     {
         _currentUser.As(_ana);
 

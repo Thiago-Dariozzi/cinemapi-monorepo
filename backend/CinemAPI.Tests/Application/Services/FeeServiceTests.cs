@@ -5,6 +5,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class FeeServiceTests
 {
     private static readonly CancellationToken Ct = CancellationToken.None;
@@ -30,7 +31,7 @@ public sealed class FeeServiceTests
         Assert.Equal(("Nuevo", 12.5m, 50m, true), (created.Name, created.Percentage, created.FixedAmount, created.IsCurrent));
         Assert.False(_current.IsCurrent);
         Assert.Equal(created.Id, (await _sut.GetCurrentAsync(Ct))!.Id);
-        Assert.Equal(2, _unitOfWork.SaveCount); // primero desmarca al anterior, después marca al nuevo
+        Assert.Equal(2, _unitOfWork.SaveCount);  // first unsets the previous one, then marks the new one
     }
 
     [Fact]
@@ -52,7 +53,7 @@ public sealed class FeeServiceTests
     }
 
     [Fact]
-    public async Task Update_TheCurrentOne_KeepingItCurrent_ChangesItsValues()
+    public async Task Update_TheCurrentOneKeepingItCurrent_ChangesItsValues()
     {
         ResultAssert.Succeeds(await _sut.UpdateAsync(_current.Id, new UpdateFeeRequest("Cargo", 15m, 20m, IsCurrent: true), Ct));
 
@@ -79,7 +80,7 @@ public sealed class FeeServiceTests
     }
 
     [Fact]
-    public async Task GetAll_ListsTheCurrentOneFirst()
+    public async Task GetAll_WithSeveralFees_ListsTheCurrentOneFirst()
     {
         var aFirst = new Fee { Id = Guid.NewGuid(), Name = "A primero", Percentage = 1m };
         _fees.Seed(aFirst);
@@ -98,7 +99,7 @@ public sealed class FeeServiceTests
         Assert.Equal(0, _unitOfWork.SaveCount);
     }
 
-    // Dos pedidos simultáneos marcan cada uno su cargo: el índice único filtrado rechaza al segundo.
+    // Two concurrent requests mark a fee each: the filtered unique index rejects the second one.
     [Fact]
     public async Task Create_WhenAnotherFeeBecameCurrentAtTheSameTime_ReturnsConflict()
     {

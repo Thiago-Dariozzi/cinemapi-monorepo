@@ -14,7 +14,7 @@ public sealed class ShowtimeConfiguration : IEntityTypeConfiguration<Showtime>
         builder.HasOne<Movie>().WithMany().HasForeignKey(e => e.MovieId).OnDelete(DeleteBehavior.Restrict);
         builder.HasOne<Screen>().WithMany().HasForeignKey(e => e.ScreenId).OnDelete(DeleteBehavior.Restrict);
 
-        // Lo usan la cartelera por sala y día y la validación de solapamiento.
+        // Used by the screen's showtimes per day and by the overlap check.
         builder.HasIndex(e => new { e.ScreenId, e.StartTime });
 
         builder.HasQueryFilter(e => e.IsActive);

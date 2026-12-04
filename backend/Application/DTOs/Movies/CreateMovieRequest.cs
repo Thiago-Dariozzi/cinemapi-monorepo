@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Application.DTOs.Movies;
 
-// Guid?/DateTime? + [Required]: con el tipo a secas, [Required] no detecta que falte.
+// Guid?/DateTime? with [Required]: on the plain type, [Required] can't tell that the value is missing.
 public sealed record CreateMovieRequest(
     [Required(ErrorMessage = "El título es obligatorio.")]
     [StringLength(150, ErrorMessage = "El título no puede superar los 150 caracteres.")]

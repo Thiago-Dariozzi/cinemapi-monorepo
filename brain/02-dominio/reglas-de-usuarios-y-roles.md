@@ -1,7 +1,7 @@
 ---
 tipo: dominio
 descripcion: Reglas de usuarios, autenticación, contraseñas y permisos por rol. Fuente, backend/Application/Services (UserRules, UserService, AuthService).
-actualizado: 2026-11-30
+actualizado: 2026-12-04
 ---
 
 # Reglas de usuarios y roles
@@ -16,12 +16,14 @@ actualizado: 2026-11-30
 
 ## Contraseña
 
-| Capa | Regla hoy | Regla objetivo |
-|---|---|---|
-| Back (`RegisterRequest`, `CreateUserRequest`, `ChangePasswordRequest`) | 8 a 100 caracteres | La de [[0020-contrasena-segura-en-back-y-front]] |
-| Front (`auth/authFields.js`, `Users/userFields.jsx`) | Al menos 8 caracteres | La misma que el back ([[catedra-frontend]] §8: "validá en ambas capas") |
+Entre 8 y 100 caracteres, con al menos una mayúscula y una minúscula; no exige un número ([[0020-contrasena-segura-en-back-y-front]], [[AUT-05]]). Cuentan las letras con tilde o ñ (`\p{Lu}` y `\p{Ll}`).
 
-Si la contraseña exige o no un número está [A DEFINIR] ([[preguntas-abiertas]]).
+| Capa | Dónde | Mensajes |
+|---|---|---|
+| Back | `StringLength` + `RegularExpression(PasswordRules.CasePattern)` en `RegisterRequest`, `CreateUserRequest` y `ChangePasswordRequest` (`Application/DTOs/PasswordRules.cs`) | 400 con `errors.Password` (o `errors.NewPassword`): "La contraseña debe tener entre 8 y 100 caracteres." y "La contraseña debe tener al menos una mayúscula y una minúscula." |
+| Front | `validatePassword` en `helpers/validations.js`, usada en el registro, el cambio de contraseña y el alta de usuarios | Los mismos, debajo del campo, más el texto de ayuda `PASSWORD_HELP_TEXT` ([[catedra-frontend]] §8: "validá en ambas capas") |
+
+Las contraseñas que ya existen no se invalidan: la regla se aplica al registrarse, al crear un usuario y al cambiar la contraseña. El login solo pide que no esté vacía.
 
 ## Email
 

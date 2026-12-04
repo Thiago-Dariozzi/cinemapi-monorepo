@@ -8,18 +8,31 @@ namespace Application.Services;
 
 // Staff CRUD of users. Admin sees and manages clients; SuperAdmin also manages Admins and sees the
 // SuperAdmins. Anything else answers 403.
-public sealed class UserService(
-    IUserRepository userRepository,
-    IPasswordHasher passwordHasher,
-    ICurrentUser currentUser,
-    IUnitOfWork unitOfWork) : IUserService
+public sealed class UserService : IUserService
 {
+    private readonly IUserRepository _userRepository;
+    private readonly IPasswordHasher _passwordHasher;
+    private readonly ICurrentUser _currentUser;
+    private readonly IUnitOfWork _unitOfWork;
+
     private const string EntityName = "el usuario";
+
+    public UserService(
+        IUserRepository userRepository,
+        IPasswordHasher passwordHasher,
+        ICurrentUser currentUser,
+        IUnitOfWork unitOfWork)
+    {
+        _userRepository = userRepository;
+        _passwordHasher = passwordHasher;
+        _currentUser = currentUser;
+        _unitOfWork = unitOfWork;
+    }
 
     // Includes deactivated users (IsActive = false) so they can be reactivated.
     public async Task<ServiceResult<IReadOnlyList<UserResponse>>> GetAllAsync(string? role, string? search, CancellationToken ct)
     {
-        var visible = UserRules.VisibleRoles(currentUser.Role);
+        var visible = UserRules.VisibleRoles(_currentUser.Role);
         if (role is not null)
         {
             if (CheckRoleExists(role) is { IsSuccess: false } unknown)
@@ -34,19 +47,19 @@ public sealed class UserService(
         }
 
         var term = string.IsNullOrWhiteSpace(search) ? null : search.Trim();
-        var users = await userRepository.GetByRolesAsync(role is null ? visible : [role], term, ct);
+        var users = await _userRepository.GetByRolesAsync(role is null ? visible : [role], term, ct);
         return users.Select(u => u.ToResponse()).ToList();
     }
 
     public async Task<ServiceResult<UserResponse>> GetByIdAsync(Guid id, CancellationToken ct)
     {
-        var user = await userRepository.GetByIdAsync(id, ct);
+        var user = await _userRepository.GetByIdAsync(id, ct);
         if (user is null)
         {
             return ServiceResult.NotFound(EntityName, id);
         }
 
-        if (!UserRules.VisibleRoles(currentUser.Role).Contains(user.Role))
+        if (!UserRules.VisibleRoles(_currentUser.Role).Contains(user.Role))
         {
             return ServiceResult.Forbidden("No tenés permiso para ver este usuario.");
         }
@@ -63,7 +76,7 @@ public sealed class UserService(
         }
 
         var email = request.Email.Trim();
-        if (await UserRules.CheckEmailIsFreeAsync(userRepository, email, excludeId: null, ct) is { IsSuccess: false } taken)
+        if (await UserRules.CheckEmailIsFreeAsync(_userRepository, email, excludeId: null, ct) is { IsSuccess: false } taken)
         {
             return taken;
         }
@@ -73,19 +86,19 @@ public sealed class UserService(
             Id = Guid.NewGuid(),
             Name = request.Name.Trim(),
             Email = email,
-            PasswordHash = passwordHasher.Hash(request.Password),
+            PasswordHash = _passwordHasher.Hash(request.Password),
             Role = role,
             IsActive = true,
         };
-        userRepository.Add(user);
-        var saved = await UserRules.SaveAsync(unitOfWork, ct);
+        _userRepository.Add(user);
+        var saved = await UserRules.SaveAsync(_unitOfWork, ct);
         return saved.IsSuccess ? user.ToResponse() : saved;
     }
 
     // The password isn't changed here: UpdateUserRequest doesn't carry it (each user changes their own).
     public async Task<ServiceResult> UpdateAsync(Guid id, UpdateUserRequest request, CancellationToken ct)
     {
-        var user = await userRepository.GetByIdAsync(id, ct);
+        var user = await _userRepository.GetByIdAsync(id, ct);
         if (user is null)
         {
             return ServiceResult.NotFound(EntityName, id);
@@ -103,7 +116,7 @@ public sealed class UserService(
         }
 
         var email = request.Email.Trim();
-        if (await UserRules.CheckEmailIsFreeAsync(userRepository, email, excludeId: id, ct) is { IsSuccess: false } taken)
+        if (await UserRules.CheckEmailIsFreeAsync(_userRepository, email, excludeId: id, ct) is { IsSuccess: false } taken)
         {
             return taken;
         }
@@ -111,30 +124,30 @@ public sealed class UserService(
         request.ApplyTo(user);
         user.Email = email;
         user.Role = role;
-        return await UserRules.SaveAsync(unitOfWork, ct);
+        return await UserRules.SaveAsync(_unitOfWork, ct);
     }
 
     public async Task<ServiceResult> DeleteAsync(Guid id, CancellationToken ct)
     {
-        var user = await userRepository.GetByIdAsync(id, ct);
+        var user = await _userRepository.GetByIdAsync(id, ct);
         if (user is null)
         {
             return ServiceResult.NotFound(EntityName, id);
         }
 
-        if (user.Id == currentUser.Id)
+        if (user.Id == _currentUser.Id)
         {
             return ServiceResult.Forbidden("No podés darte de baja a vos mismo.");
         }
 
         if (user.Role == Roles.SuperAdmin)
         {
-            if (currentUser.Role != Roles.SuperAdmin)
+            if (_currentUser.Role != Roles.SuperAdmin)
             {
                 return ServiceResult.Forbidden("Solo un SuperAdmin puede dar de baja a otro SuperAdmin.");
             }
 
-            if (await userRepository.CountByRoleAsync(Roles.SuperAdmin, ct) <= 1)
+            if (await _userRepository.CountByRoleAsync(Roles.SuperAdmin, ct) <= 1)
             {
                 return ServiceResult.Forbidden("No se puede dar de baja al último SuperAdmin activo.");
             }
@@ -145,14 +158,14 @@ public sealed class UserService(
         }
 
         user.IsActive = false;
-        await unitOfWork.SaveChangesAsync(ct);
+        await _unitOfWork.SaveChangesAsync(ct);
         return ServiceResult.Ok();
     }
 
     // Same rules as the deactivation: Admin reactivates clients; SuperAdmin, anyone.
     public async Task<ServiceResult> ReactivateAsync(Guid id, CancellationToken ct)
     {
-        var user = await userRepository.GetByIdIncludingInactiveAsync(id, ct);
+        var user = await _userRepository.GetByIdIncludingInactiveAsync(id, ct);
         if (user is null)
         {
             return ServiceResult.NotFound(EntityName, id);
@@ -160,7 +173,7 @@ public sealed class UserService(
 
         if (user.Role == Roles.SuperAdmin)
         {
-            if (currentUser.Role != Roles.SuperAdmin)
+            if (_currentUser.Role != Roles.SuperAdmin)
             {
                 return ServiceResult.Forbidden("Solo un SuperAdmin puede reactivar a otro SuperAdmin.");
             }
@@ -176,12 +189,12 @@ public sealed class UserService(
         }
 
         user.IsActive = true;
-        await unitOfWork.SaveChangesAsync(ct);
+        await _unitOfWork.SaveChangesAsync(ct);
         return ServiceResult.Ok();
     }
 
     private ServiceResult CheckCanManage(User user) =>
-        UserRules.ManageableRoles(currentUser.Role).Contains(user.Role)
+        UserRules.ManageableRoles(_currentUser.Role).Contains(user.Role)
             ? ServiceResult.Ok()
             : ServiceResult.Forbidden($"No tenés permiso para modificar usuarios con el rol {user.Role}.");
 
@@ -192,7 +205,7 @@ public sealed class UserService(
             return unknown;
         }
 
-        if (UserRules.ManageableRoles(currentUser.Role).Contains(role))
+        if (UserRules.ManageableRoles(_currentUser.Role).Contains(role))
         {
             return ServiceResult.Ok();
         }

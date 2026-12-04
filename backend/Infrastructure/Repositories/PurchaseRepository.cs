@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public sealed class PurchaseRepository(CinemAPIContext context) : BaseRepository<Purchase>(context), IPurchaseRepository
+public sealed class PurchaseRepository : BaseRepository<Purchase>, IPurchaseRepository
 {
     private static readonly Expression<Func<PurchaseRow, PurchaseDetails>> ToDetails = r => new PurchaseDetails(
         r.Purchase.Id,
@@ -31,7 +31,12 @@ public sealed class PurchaseRepository(CinemAPIContext context) : BaseRepository
             .Select(t => new PurchasedSeat(t.Id, t.SeatRow, t.SeatNumber, t.Price))
             .ToList());
 
-    // Con las entradas: cancelar la compra también las cancela.
+    public PurchaseRepository(CinemAPIContext context)
+        : base(context)
+    {
+    }
+
+    // With its tickets: cancelling the purchase cancels them too.
     public override Task<Purchase?> GetByIdAsync(Guid id, CancellationToken ct) =>
         Context.Purchases.Include(p => p.Tickets).FirstOrDefaultAsync(p => p.Id == id, ct);
 
@@ -76,8 +81,8 @@ public sealed class PurchaseRepository(CinemAPIContext context) : BaseRepository
         return await rows.OrderByDescending(r => r.Purchase.CreatedAt).Select(ToDetails).ToListAsync(ct);
     }
 
-    // IgnoreQueryFilters vale para toda la consulta: la compra y sus entradas se filtran a mano, y la
-    // película, la sala, la función y el cliente se muestran aunque después se hayan dado de baja.
+    // IgnoreQueryFilters applies to the whole query: the purchase and its tickets are filtered by hand, and the
+    // movie, screen, showtime and client are shown even if they were deleted later.
     private IQueryable<PurchaseRow> Rows() =>
         from p in Context.Purchases.IgnoreQueryFilters().AsNoTracking()
         where p.IsActive

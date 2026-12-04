@@ -2,7 +2,7 @@
 tipo: epica
 id: ENT
 descripcion: "Entidades del staff"
-actualizado: 2026-11-30
+actualizado: 2026-12-04
 ---
 
 # ENT — Entidades del staff
@@ -10,6 +10,8 @@ actualizado: 2026-11-30
 Llevar cada ABM a la estructura y los componentes de la cátedra, una entidad por tarea.
 
 El estado de cada tarea vive en su propia nota (no se repite acá).
+
+Cada entidad sigue el modelo de [[ENT-01]] (Géneros), descrito en "Patrón de un ABM" de [[frontend]].
 
 | Tarea | Título |
 |---|---|

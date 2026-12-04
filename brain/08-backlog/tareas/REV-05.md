@@ -41,15 +41,9 @@ Revisión de cada archivo de `backend/WebApi` después de la entrega final, con 
 - [ ] `backend/WebApi/Controllers/ScreenController.cs`
 - [ ] `backend/WebApi/Controllers/ShowtimeController.cs`
 - [ ] `backend/WebApi/Controllers/UserController.cs`
+- [ ] `backend/WebApi/OpenApi/BearerSecurityTransformer.cs`
 - [ ] `backend/WebApi/Program.cs`
 - [ ] `backend/WebApi/Properties/launchSettings.json`
-- [ ] `backend/WebApi/Security/BearerSecurityTransformer.cs`
-- [ ] `backend/WebApi/Security/ClaimNames.cs`
-- [ ] `backend/WebApi/Security/HttpCurrentUser.cs`
-- [ ] `backend/WebApi/Security/JwtOptions.cs`
-- [ ] `backend/WebApi/Security/JwtTokenGenerator.cs`
-- [ ] `backend/WebApi/Security/Policies.cs`
-- [ ] `backend/WebApi/Security/SecurityServiceCollectionExtensions.cs`
 - [ ] `backend/WebApi/WebApi.csproj`
 - [ ] `backend/WebApi/WebApi.http`
 - [ ] `backend/WebApi/appsettings.Development.json`

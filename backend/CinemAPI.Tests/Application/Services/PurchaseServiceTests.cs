@@ -5,6 +5,7 @@ using Domain.Entities;
 
 namespace CinemAPI.Tests.Application.Services;
 
+[Trait("Category", "Unit")]
 public sealed class PurchaseServiceTests
 {
     private static readonly DateTime Now = new(2026, 11, 1, 12, 0, 0);
@@ -24,7 +25,7 @@ public sealed class PurchaseServiceTests
 
     private readonly Movie _movie = new() { Id = Guid.NewGuid(), Title = "Película", DurationMinutes = 100, IsShowing = true };
 
-    // 5 filas (A–E) × 8 butacas.
+    // 5 rows (A–E) × 8 seats.
     private readonly Screen _screen = new() { Id = Guid.NewGuid(), Name = "Sala 1", Rows = 5, SeatsPerRow = 8 };
     private readonly User _client = new() { Id = Guid.NewGuid(), Name = "Ana", Email = "ana@cine.com", Role = Roles.Client };
     private readonly User _otherClient = new() { Id = Guid.NewGuid(), Name = "Beto", Email = "beto@cine.com", Role = Roles.Client };
@@ -71,16 +72,16 @@ public sealed class PurchaseServiceTests
 
         var result = ResultAssert.Succeeds(await _sut.CreateAsync(Request(showtime, (1, 1), (1, 2), (1, 3)), Ct));
 
-        // 3 × 10,50 = 31,50; 10 % = 3,15 + 1,50 fijo = 4,65.
+        // 3 × 10.50 = 31.50; 10 % = 3.15 + 1.50 fixed = 4.65.
         Assert.Equal((31.50m, 4.65m, 36.15m), (result.Subtotal, result.FeeAmount, result.Total));
         Assert.Equal(fee.Id, Assert.Single(_purchases.Stored).FeeId);
     }
 
     [Theory]
-    [InlineData(3.33, 15, 0, 0.50)]  // 0,4995 → 0,50 (redondeo comercial)
-    [InlineData(10.05, 10, 0, 1.01)] // 1,005 justo en el medio → sube (con redondeo bancario daría 1,00)
-    [InlineData(10, 0, 2.5, 2.50)]   // solo monto fijo
-    [InlineData(10, 12.5, 0, 1.25)]  // solo porcentaje
+    [InlineData(3.33, 15, 0, 0.50)]  // 0.4995 → 0.50 (commercial rounding)
+    [InlineData(10.05, 10, 0, 1.01)]  // 1.005 exactly halfway → rounds up (banker's rounding would give 1.00)
+    [InlineData(10, 0, 2.5, 2.50)]  // fixed amount only
+    [InlineData(10, 12.5, 0, 1.25)]  // percentage only
     public async Task Create_RoundsTheFeeToCents(decimal price, decimal percentage, decimal fixedAmount, decimal expectedFee)
     {
         var showtime = SeedShowtime(Now.AddDays(3), price);
@@ -93,8 +94,8 @@ public sealed class PurchaseServiceTests
     }
 
     [Theory]
-    [InlineData(0)]    // empieza justo ahora
-    [InlineData(-30)]  // empezó hace media hora
+    [InlineData(0)]  // starts right now
+    [InlineData(-30)]  // started half an hour ago
     public async Task Create_WhenTheShowtimeAlreadyStarted_Fails(int minutesFromNow)
     {
         var showtime = SeedShowtime(Now.AddMinutes(minutesFromNow), price: 10m);
@@ -176,7 +177,7 @@ public sealed class PurchaseServiceTests
         Assert.Equal(10, result.Tickets.Count);
     }
 
-    // [Required] no valida los elementos de la lista: antes daba un 500.
+    // [Required] doesn't validate the list items: this used to be a 500.
     [Fact]
     public async Task Create_WithANullSeat_Fails()
     {
@@ -195,8 +196,8 @@ public sealed class PurchaseServiceTests
     }
 
     [Theory]
-    [InlineData(6, 1)] // la sala tiene filas A–E
-    [InlineData(1, 9)] // y 8 butacas por fila
+    [InlineData(6, 1)]  // the screen has rows A–E
+    [InlineData(1, 9)]  // and 8 seats per row
     public async Task Create_WithASeatOutsideTheScreen_Fails(int row, int number)
     {
         var error = ResultAssert.Fails(await _sut.CreateAsync(Request(_showtime, (1, 1), (row, number)), Ct), 400);
@@ -205,7 +206,7 @@ public sealed class PurchaseServiceTests
         Assert.Empty(_purchases.Stored);
     }
 
-    // Dos compras simultáneas pasan juntas la validación: el índice único de la base rechaza la segunda.
+    // Two concurrent purchases pass the check together: the database unique index rejects the second one.
     [Fact]
     public async Task Create_WhenTheDatabaseRejectsTheSeat_FailsSeatConflict()
     {
@@ -217,8 +218,8 @@ public sealed class PurchaseServiceTests
     }
 
     [Theory]
-    [InlineData(121, true)]  // faltan más de 2 h
-    [InlineData(120, false)] // justo 2 h: ya no
+    [InlineData(121, true)]  // more than 2 h left
+    [InlineData(120, false)]  // exactly 2 h: too late
     [InlineData(30, false)]
     public async Task Cancel_ByTheOwner_OnlyMoreThanTwoHoursBefore(int minutesBeforeStart, bool allowed)
     {
@@ -241,7 +242,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task Cancel_FreesTheSeats()
+    public async Task CancelMine_AnActivePurchase_FreesTheSeats()
     {
         var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (3, 3), (3, 4)), Ct));
 
@@ -276,7 +277,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task CancelMine_OnAnotherClientsCancelledPurchase_FailsForbidden_NotConflict()
+    public async Task CancelMine_OnAnotherClientsCancelledPurchase_FailsForbiddenNotConflict()
     {
         var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
         ResultAssert.Succeeds(await _sut.CancelMineAsync(purchase.Id, Ct));
@@ -286,7 +287,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task CancelAny_ByAClient_FailsForbidden_EvenForTheirOwnPurchase()
+    public async Task CancelAny_ByAClientEvenForTheirOwnPurchase_FailsForbidden()
     {
         var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
 
@@ -295,7 +296,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task CancelMine_ByStaff_FailsForbidden_ForAPurchaseOfAClient()
+    public async Task CancelMine_ByStaffForAPurchaseOfAClient_FailsForbidden()
     {
         var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
         _currentUser.As(_admin);
@@ -319,7 +320,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task GetById_OfAnotherClient_FailsForbidden_ButStaffCanSeeIt()
+    public async Task GetById_OfAnotherClient_FailsForbiddenButStaffCanSeeIt()
     {
         var purchase = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
 
@@ -331,7 +332,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task GetMine_ReturnsOnlyThePurchasesOfTheTokenUser()
+    public async Task GetMine_WithPurchasesOfSeveralClients_ReturnsOnlyThoseOfTheTokenUser()
     {
         var mine = ResultAssert.Succeeds(await _sut.CreateAsync(Request(_showtime, (1, 1)), Ct));
         _currentUser.As(_otherClient);
@@ -343,7 +344,7 @@ public sealed class PurchaseServiceTests
         Assert.Equal([mine.Id], result.Select(p => p.Id));
     }
 
-    // Antes respondía 500: el filtro pide el día siguiente y 31/12/9999 no lo tiene.
+    // Used to answer 500: the filter asks for the next day and 31/12/9999 has none.
     [Fact]
     public async Task Search_UpToTheLastRepresentableDay_ReturnsBadRequest()
     {
@@ -353,7 +354,7 @@ public sealed class PurchaseServiceTests
     }
 
     [Fact]
-    public async Task Search_FiltersByMovieShowtimeDayAndStatus()
+    public async Task Search_ByMovieShowtimeDayAndStatus_ReturnsOnlyTheMatchingPurchases()
     {
         var otherMovie = new Movie { Id = Guid.NewGuid(), Title = "Otra", DurationMinutes = 90, IsShowing = true };
         _movies.Seed(otherMovie);

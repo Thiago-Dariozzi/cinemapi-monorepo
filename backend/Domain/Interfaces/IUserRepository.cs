@@ -6,15 +6,15 @@ public interface IUserRepository : IBaseRepository<User>
 {
     Task<User?> GetByEmailAsync(string email, CancellationToken ct);
 
-    // Incluye usuarios dados de baja: el índice único de Email también los cuenta.
+    // Includes deactivated users: the unique index on Email counts them too.
     Task<bool> EmailExistsAsync(string email, Guid? excludeId, CancellationToken ct);
 
-    // Incluye a los dados de baja, para poder reactivarlos. search: parte del nombre o del email (null = todos).
+    // Includes deactivated users so they can be reactivated. search: part of the name or email (null = all).
     Task<IReadOnlyList<User>> GetByRolesAsync(IReadOnlyCollection<string> roles, string? search, CancellationToken ct);
 
-    // Trackeado e incluyendo a los dados de baja: lo usa la reactivación.
+    // Tracked and including deactivated users: used to reactivate one.
     Task<User?> GetByIdIncludingInactiveAsync(Guid id, CancellationToken ct);
 
-    // Solo activos (filtro global).
+    // Active users only (global filter).
     Task<int> CountByRoleAsync(string role, CancellationToken ct);
 }

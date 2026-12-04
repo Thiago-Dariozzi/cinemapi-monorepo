@@ -1,6 +1,6 @@
 namespace Application.DTOs.Reports;
 
-// Solo compras confirmadas; TicketsCancelled cuenta las entradas de compras del período que se cancelaron.
+// Confirmed purchases only; TicketsCancelled counts the tickets of the period's purchases that were cancelled.
 public sealed record SalesReportResponse(
     DateOnly From,
     DateOnly To,
