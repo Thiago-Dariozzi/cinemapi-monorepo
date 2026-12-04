@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { useSeatSelection } from '../../hooks/useSeatSelection';
-import { MAX_SEATS_PER_PURCHASE, seatKey } from '../../utils/seats';
+import { useSeatSelection } from '../../../hooks/useSeatSelection';
+import { MAX_SEATS_PER_PURCHASE, seatKey } from '../../../utils/seats';
 import SeatMap from './SeatMap';
 
 // La misma combinación que PurchasePage: el hook decide la selección y el mapa la muestra.

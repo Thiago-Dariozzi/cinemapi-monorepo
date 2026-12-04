@@ -6,8 +6,8 @@ tipo: refactor
 estado: pendiente
 depende_de: [GEN-01, PAG-04]
 orden: 33
-archivos: ["frontend/src/pages/SalesPage.jsx", "frontend/src/components/Purchases/SalesFilters.jsx"]
-actualizado: 2026-11-30
+archivos: ["frontend/src/pages/SalesPage.jsx", "frontend/src/components/purchases/salesFilters/SalesFilters.jsx"]
+actualizado: 2026-12-04
 ---
 
 # PAG-05 — Ventas según la cátedra
@@ -27,7 +27,7 @@ actualizado: 2026-11-30
 ## Archivos
 
 - `frontend/src/pages/SalesPage.jsx`
-- `frontend/src/components/Purchases/SalesFilters.jsx`
+- `frontend/src/components/purchases/salesFilters/SalesFilters.jsx` (lo mudó [[PAG-03]] sin cambios)
 
 ## Reglas
 

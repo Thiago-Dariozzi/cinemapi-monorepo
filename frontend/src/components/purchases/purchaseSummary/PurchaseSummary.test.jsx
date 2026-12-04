@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { calculatePurchaseTotals, formatMoney } from '../../utils/money';
+import { calculatePurchaseTotals, formatMoney } from '../../../utils/money';
 import PurchaseSummary from './PurchaseSummary';
 
 const tenPercent = { name: "Cargo por servicio", percentage: 10, fixedAmount: 0 };

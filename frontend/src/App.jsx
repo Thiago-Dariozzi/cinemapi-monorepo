@@ -18,7 +18,7 @@ import MovieDetailPage from "./components/billboard/movieDetailPage/MovieDetailP
 import SalesPage from "./pages/SalesPage";
 import ReportsPage from "./pages/ReportsPage";
 import Profile from "./pages/Profile";
-import PurchasePage from "./pages/PurchasePage";
+import PurchasePage from "./components/purchases/purchasePage/PurchasePage";
 import MyPurchases from "./pages/MyPurchases";
 
 const HomeRedirect = () => {

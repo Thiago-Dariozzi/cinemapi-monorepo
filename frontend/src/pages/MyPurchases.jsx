@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { TicketPerforated } from "react-bootstrap-icons";
 import { cancelMyPurchase, getMyPurchases } from "../api/purchaseApi";
 import { usePurchaseList } from "../hooks/usePurchaseList";
-import PurchaseList from "../components/Purchases/PurchaseList";
+import PurchaseList from "../components/purchases/purchaseList/PurchaseList";
 
 const CANCEL_HINT = "Ya no se puede cancelar: faltan 2 horas o menos para la función.";
 

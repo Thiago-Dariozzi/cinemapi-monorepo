@@ -5,8 +5,8 @@ import { cancelPurchase, getPurchases } from "../api/purchaseApi";
 import { useEntityList } from "../hooks/useEntityList";
 import { usePurchaseList } from "../hooks/usePurchaseList";
 import { formatMoney } from "../utils/money";
-import SalesFilters from "../components/Purchases/SalesFilters";
-import PurchaseList from "../components/Purchases/PurchaseList";
+import SalesFilters from "../components/purchases/salesFilters/SalesFilters";
+import PurchaseList from "../components/purchases/purchaseList/PurchaseList";
 
 const EMPTY_FILTERS = { movieId: "", showtimeId: "", from: "", to: "", status: "" };
 

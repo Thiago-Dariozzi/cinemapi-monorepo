@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Badge, Button, Card } from "react-bootstrap";
 import { Calendar3, Display, Person, TicketPerforated } from "react-bootstrap-icons";
-import { formatShowtime } from "../../utils/formatShowtime";
-import { seatLabel } from "../../utils/seats";
-import ConfirmModal from "../ui/confirmModal/ConfirmModal";
-import { errorToast } from "../ui/notifications";
-import PurchaseTotals from "./PurchaseTotals";
+import { formatShowtime } from "../../../utils/formatShowtime";
+import { seatLabel } from "../../../utils/seats";
+import ConfirmModal from "../../ui/confirmModal/ConfirmModal";
+import { errorToast } from "../../ui/notifications";
+import PurchaseTotals from "../purchaseTotals/PurchaseTotals";
 
 const STATUSES = {
     Confirmed: { label: "Confirmada", bg: "success" },

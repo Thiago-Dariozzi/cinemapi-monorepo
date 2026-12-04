@@ -42,7 +42,7 @@ src/
     ├── auth/                login/, register/, authContainer/, protected/
     ├── catalog/             (negocio: staff) genreDashboard/, genreCard/, newGenre/, movieDashboard/, …
     ├── billboard/           (negocio: público) billboardPage/, billboardFilters/, filterChip/, posterCard/, moviePoster/, movieDetailPage/, movieSchedule/, showtimeSchedule/, showtimeSlot/
-    ├── purchases/           purchasePage/, seatMap/, purchaseSummary/, myPurchases/, sales/, …
+    ├── purchases/           purchasePage/, purchaseView/, seatMap/, seatButton/, purchaseSummary/, purchaseTotals/, purchaseList/, purchaseCard/, salesFilters/, …
     ├── reports/             reportsPage/, summaryCards/, …
     ├── ui/                  confirmModal/, pageNotFound/, loadingState/, errorState/, emptyState/, entityForm/, entityCard/, entityGrid/, fieldInput/, notifications.js
     ├── layout/              appLayout/, publicLayout/, sidebar/
@@ -56,6 +56,7 @@ src/
 - Las áreas exactas de `components/` (`catalog`, `billboard`…) se definen en cada tarea ENT/PAG. Si una tarea propone otra, se anota en la tarea. `catalog/` quedó confirmada en [[ENT-01]] para las entidades del staff y `billboard/` en [[PAG-01]] para la cartelera pública. Las pantallas se mudan de `pages/` a su área. Una carpeta vieja en PascalCase (`Billboard/`) se vacía entera en la misma tarea: con `billboard/` al lado, en Windows y macOS serían la misma carpeta.
 - La cartelera: los filtros se leen de la URL (`useSearchParams`) y cada chip es un `FilterChip` (`Button` con `aria-pressed`) que recibe `value` y `onSelect`. Cada película es una `PosterCard` (`Card` con `as={Link}`) en un `Row` / `Col`, y `MoviePoster` muestra el ícono `Film` y el título si no hay afiche ([[PAG-01]]).
 - La ficha: `MovieDetailPage` decide qué pasa al tocar "Comprar" (sin sesión, al login con `state.from` y `state.notice`; con sesión, a la compra). `MovieSchedule` elige entre fuera de cartelera, carga, error, vacío y los horarios; `ShowtimeSchedule` arma los chips de los días con `FilterChip` y cada función es un `ShowtimeSlot`: un `Button` si se puede comprar o una `Card` si está agotada o quien mira es staff. Una navegación es un `Link` con clases `btn`, no un `Button as={Link}`, que le pone `role="button"` ([[PAG-02]]).
+- La compra: `PurchasePage` solo lee `showtimeId` y monta `PurchaseView` con `key={showtimeId}`, así la selección arranca de cero si cambia la función. `PurchaseView` carga el mapa y el cargo, y confirma en `handleConfirm`: el éxito y los errores salen en toasts, y un 409 (butaca vendida) recarga el mapa. `SeatMap` arma las filas con un `SeatButton` por butaca; las butacas siguen con CSS propio (`.seat*`), porque Bootstrap no tiene nada parecido ([[PAG-03]]).
 
 ### Patrón de un ABM (modelo: Géneros, [[ENT-01]])
 
