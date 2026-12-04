@@ -5,8 +5,8 @@ import { getAllGenres } from "../api/genreApi";
 import { ROLES, isStaff } from "../auth/roles";
 import { useAsyncData } from "../hooks/useAsyncData";
 import { formatDuration, formatReleaseDate } from "../utils/dates";
-import MoviePoster from "../components/Billboard/MoviePoster";
-import ShowtimeSchedule from "../components/Billboard/ShowtimeSchedule";
+import MoviePoster from "../components/billboard/moviePoster/MoviePoster";
+import ShowtimeSchedule from "../components/billboard/showtimeSchedule/ShowtimeSchedule";
 import EmptyState from "../components/ui/emptyState/EmptyState";
 import ErrorState from "../components/ui/errorState/ErrorState";
 import LoadingState from "../components/ui/loadingState/LoadingState";
@@ -88,7 +88,7 @@ const MovieDetailPage = () => {
             <Link to="/cartelera" className="back-link">← Volver a la cartelera</Link>
 
             <div className="movie-detail__hero">
-                <MoviePoster key={data.imageUrl} src={data.imageUrl} title={data.title} className="movie-detail__poster" />
+                <MoviePoster src={data.imageUrl} title={data.title} className="movie-detail__poster" />
                 <div className="movie-detail__info">
                     <h1 className="movie-detail__title">{data.title}</h1>
                     <ul className="movie-detail__facts">

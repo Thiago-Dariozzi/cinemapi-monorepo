@@ -7,7 +7,7 @@ estado: bloqueada
 depende_de: [FIN-06]
 orden: 78
 archivos: ["frontend/src/components/Billboard", "frontend/src/components/Purchases", "frontend/src/components/Reports", "frontend/src/pages", "frontend/src/App.jsx", "frontend/src/main.jsx", "frontend/src/index.css", "frontend/src/test", "frontend/index.html", "frontend/vite.config.js", "frontend/eslint.config.js", "frontend/package.json"]
-actualizado: 2026-12-02
+actualizado: 2026-12-04
 ---
 
 # REV-10 — Revisar archivo por archivo: frontend: pantallas públicas, compras, reportes y raíz
@@ -35,10 +35,14 @@ Revisión de cada archivo de `frontend/src/components/Billboard, frontend/src/co
 - [ ] `frontend/index.html`
 - [ ] `frontend/package.json`
 - [ ] `frontend/src/App.jsx`
-- [ ] `frontend/src/components/Billboard/BillboardFilters.jsx`
-- [ ] `frontend/src/components/Billboard/MoviePoster.jsx`
-- [ ] `frontend/src/components/Billboard/PosterCard.jsx`
-- [ ] `frontend/src/components/Billboard/ShowtimeSchedule.jsx`
+- [ ] `frontend/src/components/billboard/billboardFilters/BillboardFilters.jsx`
+- [ ] `frontend/src/components/billboard/billboardPage/BillboardPage.jsx`
+- [ ] `frontend/src/components/billboard/billboardPage/BillboardPage.test.jsx`
+- [ ] `frontend/src/components/billboard/filterChip/FilterChip.jsx`
+- [ ] `frontend/src/components/billboard/moviePoster/MoviePoster.jsx`
+- [ ] `frontend/src/components/billboard/moviePoster/MoviePoster.test.jsx`
+- [ ] `frontend/src/components/billboard/posterCard/PosterCard.jsx`
+- [ ] `frontend/src/components/billboard/showtimeSchedule/ShowtimeSchedule.jsx`
 - [ ] `frontend/src/components/Purchases/PurchaseCard.jsx`
 - [ ] `frontend/src/components/Purchases/PurchaseList.jsx`
 - [ ] `frontend/src/components/Purchases/PurchaseSummary.jsx`
@@ -55,7 +59,6 @@ Revisión de cada archivo de `frontend/src/components/Billboard, frontend/src/co
 - [ ] `frontend/src/components/Reports/reportRange.js`
 - [ ] `frontend/src/index.css`
 - [ ] `frontend/src/main.jsx`
-- [ ] `frontend/src/pages/BillboardPage.jsx`
 - [ ] `frontend/src/pages/MovieDetailPage.jsx`
 - [ ] `frontend/src/pages/MyPurchases.jsx`
 - [ ] `frontend/src/pages/Profile.jsx`

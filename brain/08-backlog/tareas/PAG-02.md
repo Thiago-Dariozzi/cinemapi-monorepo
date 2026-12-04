@@ -6,8 +6,8 @@ tipo: refactor
 estado: pendiente
 depende_de: [PAG-01, AUT-04]
 orden: 30
-archivos: ["frontend/src/pages/MovieDetailPage.jsx", "frontend/src/components/Billboard/ShowtimeSchedule.jsx"]
-actualizado: 2026-11-30
+archivos: ["frontend/src/pages/MovieDetailPage.jsx", "frontend/src/components/billboard/showtimeSchedule/ShowtimeSchedule.jsx"]
+actualizado: 2026-12-04
 ---
 
 # PAG-02 — Ficha de película según la cátedra
@@ -27,7 +27,7 @@ actualizado: 2026-11-30
 ## Archivos
 
 - `frontend/src/pages/MovieDetailPage.jsx`
-- `frontend/src/components/Billboard/ShowtimeSchedule.jsx`
+- `frontend/src/components/billboard/showtimeSchedule/ShowtimeSchedule.jsx` (lo mudó [[PAG-01]] sin cambios; los chips de los días pueden usar `billboard/filterChip/FilterChip`)
 
 ## Reglas
 

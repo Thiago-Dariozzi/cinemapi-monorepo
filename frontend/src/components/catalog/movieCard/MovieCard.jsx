@@ -1,6 +1,6 @@
 import { Badge, Card } from "react-bootstrap";
 import { CashCoin, CheckCircleFill, Clock, Tags } from "react-bootstrap-icons";
-import MoviePoster from "../../Billboard/MoviePoster";
+import MoviePoster from "../../billboard/moviePoster/MoviePoster";
 import MovieShowtimes from "../movieShowtimes/MovieShowtimes";
 import EntityCard from "../../ui/entityCard/EntityCard";
 import { movieConfirmDeleteMessage, movieFields } from "../movieFields";
@@ -12,7 +12,7 @@ const renderMovieView = ({ title, synopsis, durationMinutes, genreName, imageUrl
     return (
         <>
             <div className="movie-card__poster mb-3 rounded overflow-hidden">
-                <MoviePoster key={imageUrl} src={imageUrl} title={title} />
+                <MoviePoster src={imageUrl} title={title} className="h-100" />
             </div>
             <Card.Title as="h2" className="h4 text-warning">{title}</Card.Title>
             <Card.Text className="text-secondary mb-1">
