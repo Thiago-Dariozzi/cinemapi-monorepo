@@ -104,4 +104,4 @@ Mirar en el código:
 - Los `DatePicker` usan `Form.Control` como `customInput`, así el `Form.Label` queda asociado por `controlId`.
 - "Ver funciones" lleva `border border-warning` como los otros botones outline: el `.btn` global de `index.css` les saca el borde; se va cuando se limpie ese `.btn`.
 - Esta rama sale de la de [[ENT-05]] (#44, todavía en revisión) porque toca los mismos archivos de `catalog/` y las mismas notas del vault.
-- PR:
+- PR: [#45](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/45)
