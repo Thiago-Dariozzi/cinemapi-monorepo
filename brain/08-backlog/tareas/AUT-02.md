@@ -84,4 +84,4 @@ Mirar en el código:
 - Administradores y Cargos quedan en un `<Route element={<Protected roles={[ROLES.superAdmin]} />}>` dentro de `/admin`, así no se repite el `Protected` en cada una.
 - `Login` y `Register` siguen en `src/auth/`; se mudan en [[AUT-03]].
 - También pasan a `hecha` [[BCK-03]], [[BCK-04]] y [[GEN-04]] (mergeadas el 2026-12-03), y se actualiza la tabla de [[FIN]].
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/37
