@@ -1,4 +1,3 @@
-import { formatMoney } from "../../utils/money";
 import { validateMaxLength, validateRequired } from "../../helpers/validations";
 
 const MAX_PERCENTAGE = 100;
@@ -7,10 +6,10 @@ const MAX_NAME_LENGTH = 100;
 
 const hasAtMostTwoDecimals = (value) => /^\d+(\.\d{1,2})?$/.test(String(value).trim());
 
-const validateAmount = (label, max) => (v) => {
-    if (String(v).trim() === "") return `${label} es obligatorio (ingresá un número)`;
-    const value = Number(v);
-    if (!hasAtMostTwoDecimals(v) || value < 0 || value > max) {
+const validateAmount = (label, max) => (rawValue) => {
+    if (String(rawValue).trim() === "") return `${label} es obligatorio (ingresá un número)`;
+    const value = Number(rawValue);
+    if (!hasAtMostTwoDecimals(rawValue) || value < 0 || value > max) {
         return `${label} debe ser un número entre 0 y ${max.toLocaleString("es-AR")}, con hasta 2 decimales`;
     }
     return null;
@@ -54,16 +53,4 @@ export const feeFields = [
     },
 ];
 
-export const feeConfirmDeleteMessage = "¿Eliminar este cargo? Si es el vigente, las compras nuevas quedan sin cargo.";
-
-export const renderFeeView = ({ name, percentage, fixedAmount, isCurrent }) => (
-    <>
-        <h2 className="entity-card__title">{name}</h2>
-        <div className="entity-card__detail">
-            <span>{Number(percentage)} % del subtotal + {formatMoney(fixedAmount)} por compra</span>
-        </div>
-        <div className={`status-pill ${isCurrent ? "status-pill--active" : "status-pill--inactive"}`}>
-            {isCurrent ? "✅ Vigente" : "No vigente"}
-        </div>
-    </>
-);
+export const feeConfirmDeleteMessage = (name) => `¿Eliminar el cargo "${name}"? Si es el vigente, las compras nuevas quedan sin cargo.`;

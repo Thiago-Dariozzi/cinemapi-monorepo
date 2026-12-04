@@ -24,7 +24,7 @@ Estado al 2026-11-30 (commit de la entrega + correcciones de noviembre). Los com
 | `/admin/reportes` | Staff | `pages/ReportsPage.jsx` | `AppLayout` | [[PAG-06]] |
 | `/admin/clientes` | Staff | `components/Users/UserDashboard.jsx` (`role=Client`) | `AppLayout` | [[ENT-04]] |
 | `/admin/administradores` | SuperAdmin | `components/Users/UserDashboard.jsx` (`role=Admin`) | `AppLayout` | [[ENT-04]] |
-| `/admin/cargos` | SuperAdmin | `components/Fees/FeeDashboard.jsx` | `AppLayout` | [[ENT-03]] |
+| `/admin/cargos` | SuperAdmin | `components/catalog/feeDashboard/FeeDashboard.jsx` | `AppLayout` | [[ENT-03]] |
 | `/admin/perfil` | Staff | `pages/Profile.jsx` | `AppLayout` | [[AUT-04]] |
 | `/` | Todos | `HomeRedirect` en `App.jsx` (cartelera, o el panel según el rol) | — | — |
 | `*` | Todos | `components/ui/pageNotFound/PageNotFound.jsx` (botón "Volver al inicio" según el rol) | — | [[BAS-04]] |

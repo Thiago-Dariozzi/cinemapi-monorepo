@@ -6,7 +6,7 @@ tipo: chore
 estado: bloqueada
 depende_de: [FIN-06]
 orden: 77
-archivos: ["frontend/src/components/Movies", "frontend/src/components/catalog", "frontend/src/components/Fees", "frontend/src/components/Users", "frontend/src/components/Showtimes"]
+archivos: ["frontend/src/components/Movies", "frontend/src/components/catalog", "frontend/src/components/Users", "frontend/src/components/Showtimes"]
 actualizado: 2026-12-04
 ---
 
@@ -16,7 +16,7 @@ actualizado: 2026-12-04
 
 ## Descripción
 
-Revisión de cada archivo de `frontend/src/components/Movies, frontend/src/components/catalog, frontend/src/components/Fees, frontend/src/components/Users, frontend/src/components/Showtimes` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
+Revisión de cada archivo de `frontend/src/components/Movies, frontend/src/components/catalog, frontend/src/components/Users, frontend/src/components/Showtimes` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
 - **Código de más:** estado de React que nadie actualiza, validaciones que ya hace el framework o el back, manejadores propios de algo que ya viene (errores, 404), abstracciones con un solo uso, código muerto.
 - **Errores:** casos borde, `null`, async sin `await`, errores tragados (`console.error` sin aviso al usuario), fechas y zonas horarias.
 - **Malas prácticas de la cátedra:** [[catedra-frontend]] §13 y [[catedra-backend]] §14 (qué evitar).
@@ -31,11 +31,13 @@ Revisión de cada archivo de `frontend/src/components/Movies, frontend/src/compo
 
 ### Archivos a revisar
 
-- [ ] `frontend/src/components/Fees/FeeCard.jsx`
-- [ ] `frontend/src/components/Fees/FeeContainer.jsx`
-- [ ] `frontend/src/components/Fees/FeeDashboard.jsx`
-- [ ] `frontend/src/components/Fees/NewFee.jsx`
-- [ ] `frontend/src/components/Fees/feeFields.jsx`
+- [ ] `frontend/src/components/catalog/feeCard/FeeCard.jsx`
+- [ ] `frontend/src/components/catalog/feeCard/FeeCard.helpers.js`
+- [ ] `frontend/src/components/catalog/feeContainer/FeeContainer.jsx`
+- [ ] `frontend/src/components/catalog/feeDashboard/FeeDashboard.jsx`
+- [ ] `frontend/src/components/catalog/newFee/NewFee.jsx`
+- [ ] `frontend/src/components/catalog/newFee/NewFee.data.js`
+- [ ] `frontend/src/components/catalog/feeFields.js`
 - [ ] `frontend/src/components/catalog/genreCard/GenreCard.jsx`
 - [ ] `frontend/src/components/catalog/genreContainer/GenreContainer.jsx`
 - [ ] `frontend/src/components/catalog/genreDashboard/GenreDashboard.jsx`
@@ -69,7 +71,6 @@ Revisión de cada archivo de `frontend/src/components/Movies, frontend/src/compo
 
 - `frontend/src/components/Movies`
 - `frontend/src/components/catalog` (desde [[ENT-01]]; las demás entidades se suman acá al migrar)
-- `frontend/src/components/Fees`
 - `frontend/src/components/Users`
 - `frontend/src/components/Showtimes`
 
