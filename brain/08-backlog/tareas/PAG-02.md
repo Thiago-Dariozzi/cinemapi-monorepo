@@ -94,4 +94,4 @@ Mirar en el código:
 - "Ver otras películas" es un `Link` con clases de botón: un `Button as={Link}` de react-bootstrap le pone `role="button"` y deja de anunciarse como link.
 - El título del día pone en mayúscula solo la primera letra ("Sábado, 12 de diciembre"); con `text-capitalize` salía "12 De Diciembre".
 - En la consola del navegador solo quedan los 404 de la prueba con una película que no existe: los registra el navegador, no la app.
-- PR:
+- PR: [#47](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/47)
