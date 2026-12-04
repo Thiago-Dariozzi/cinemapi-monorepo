@@ -101,5 +101,9 @@ Sin filas pendientes desde [[CIE-04]] (2026-12-04): ya no quedan `pages/` ni car
 
 ## Variables de entorno
 
-- `VITE_API_URL`: hoy vale `http://localhost:5288/api` en `.env.development`. Para apuntar a otro back se usa `.env.local`, que no se versiona. `npm run build` no lee `.env.development`: el build para publicar necesita `VITE_API_URL` en el entorno ([[CIE-05]]). Los tests usan `http://api.test` (`test.env` de `vite.config.js`).
+- `VITE_API_URL`: hoy vale `http://localhost:5288/api` en `.env.development`. Para apuntar a otro back se usa `.env.local`, que no se versiona. `npm run build` no lee `.env.development`: el build para publicar necesita `VITE_API_URL` en el entorno. En el deploy sale de la variable `VITE_API_URL` del environment `production` de GitHub ([[CIE-05]], [[deploy]]). Los tests usan `http://api.test` (`test.env` de `vite.config.js`).
 - Toda variable nueva empieza con `VITE_` y se lee con `import.meta.env` (§3).
+
+## Deploy
+
+Azure Static Web App, con `.github/workflows/deploy-frontend.yml` desde `main`. `public/staticwebapp.config.json` tiene el `navigationFallback` a `index.html` para que una ruta de react-router (por ejemplo `/cartelera/<id>`) no dé 404 al recargar. Detalle en [[deploy]].
