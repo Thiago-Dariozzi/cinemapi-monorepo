@@ -100,4 +100,4 @@ Mirar en el código:
 - El conteo de películas sale de `GET /movie` en un pedido aparte (`useEntityList`); hasta que llega, las cards muestran "0 películas" un instante. Si se quiere evitar, el back puede devolver el conteo con el género (tarea aparte).
 - Mientras "Reintentar" vuelve a pedir los géneros se muestra la carga (`refreshing` de `useEntityCrud`).
 - Esta rama sale de la de [[AUT-05]] (las dos tocan [[testing-frontend]] y [[FIN]]): se mergea después de #39.
-- PR:
+- PR: [#40](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/40)
