@@ -1,7 +1,7 @@
 import { Badge, Card } from "react-bootstrap";
 import { CashCoin, CheckCircleFill, Clock, Tags } from "react-bootstrap-icons";
 import MoviePoster from "../../Billboard/MoviePoster";
-import MovieFunctionsPanel from "../../Showtimes/MovieFunctionsPanel";
+import MovieShowtimes from "../movieShowtimes/MovieShowtimes";
 import EntityCard from "../../ui/entityCard/EntityCard";
 import { movieConfirmDeleteMessage, movieFields } from "../movieFields";
 import { genreNameOf, suggestedPriceLabel, toDateInputValue } from "./MovieCard.helpers";
@@ -79,7 +79,7 @@ const MovieCard = ({
         confirmDeleteMessage={movieConfirmDeleteMessage(title)}
         onEdit={onEdit}
         onDelete={onDelete}>
-        <MovieFunctionsPanel
+        <MovieShowtimes
             movieId={id}
             movieDurationMinutes={Number(durationMinutes)}
             movieSuggestedPrice={suggestedPrice}

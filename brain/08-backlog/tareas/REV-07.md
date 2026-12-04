@@ -55,7 +55,9 @@ Revisión de cada archivo de `frontend/src/api, frontend/src/auth, frontend/src/
 - [ ] `frontend/src/hooks/useAsyncData.js`
 - [ ] `frontend/src/hooks/useEntityCrud.js`
 - [ ] `frontend/src/hooks/useEntityList.js`
+- [ ] `frontend/src/hooks/useMovieShowtimes.js`
 - [ ] `frontend/src/hooks/usePurchaseList.js`
+- [ ] `frontend/src/hooks/useScreenOccupancy.js`
 - [ ] `frontend/src/hooks/useSeatSelection.js`
 - [ ] `frontend/src/utils/dates.js`
 - [ ] `frontend/src/utils/formatShowtime.js`

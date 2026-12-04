@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import MovieCard from "./MovieCard";
 
-vi.mock("../../Showtimes/MovieFunctionsPanel", () => ({
+vi.mock("../movieShowtimes/MovieShowtimes", () => ({
     default: ({ screens, movieDurationMinutes }) => (
         <p>Panel con {screens.length} salas y {movieDurationMinutes} min</p>
     ),

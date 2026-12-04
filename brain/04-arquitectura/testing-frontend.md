@@ -14,7 +14,7 @@ actualizado: 2026-12-04
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (186 tests)
+## Qué cubren hoy (200 tests)
 
 | Archivo | Qué verifica |
 |---|---|
@@ -32,6 +32,7 @@ actualizado: 2026-12-04
 | `components/Purchases/PurchaseSummary.test.jsx` | Cálculo del subtotal, el cargo y el total (redondeo igual que el back) |
 | `components/ui/notifications.test.jsx` | `successToast` y `errorToast` muestran el mensaje (con un `ToastContainer` renderizado en el test) |
 | `components/catalog/movieDashboard/MovieDashboard.test.jsx`, `movieCard/MovieCard.test.jsx`, `MovieCard.helpers.test.js` y `movieFields.test.js` | Películas: películas, géneros y salas se piden una sola vez y las funciones una vez por película; vacío y error con "Reintentar"; la card con género, duración, precio con `formatMoney`, `Badge` de cartelera y el panel de funciones como hijo; edición con la fecha y el género cargados, foco en el error y borrado con `ConfirmModal` con el título ([[ENT-05]]); validaciones de fecha, URL, duración y precio sugerido |
+| `components/catalog/movieShowtimes/MovieShowtimes.test.jsx` y `showtimeForm/ShowtimeForm.helpers.test.js` | Funciones de una película contra un `fetch` falso: 1 solo pedido, lista con sala, fecha y precio; alta tipeando en los `DatePicker` con el `POST` en hora local; aviso de superposición que frena el alta; campos marcados y foco en la sala; baja con `ConfirmModal`, también rechazada por el back (409); error con "Reintentar" ([[ENT-06]]). Validaciones, franja de 15 min de limpieza y bordes que se tocan sin chocar |
 | `components/ui/confirmModal/ConfirmModal.test.jsx` | Textos por defecto y propios, confirmar, cancelar, Escape y bloqueo mientras procesa |
 | `components/ui/fieldInput/FieldInput.test.jsx` y `FieldInput.helpers.test.js` | Label asociado, error solo si el campo se tocó, texto de ayuda (`helpText`) asociado con `aria-describedby`, select, checkbox; `computeErrors`, `invalidFieldLabels`, `firstInvalidField` |
 | `components/ui/entityForm/EntityForm.test.jsx` y `EntityForm.helpers.test.js` | Con `plain` no arma su propia `Card`; foco en el primer campo inválido, payload con `coerce` y `omitIfEmpty`, `resetOnSuccess`, error del back en un toast; filas de campos |
