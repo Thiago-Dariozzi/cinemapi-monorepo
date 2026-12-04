@@ -3,7 +3,7 @@ id: PAG-02
 titulo: "Ficha de película según la cátedra"
 epica: PAG
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [PAG-01, AUT-04]
 orden: 30
 archivos: ["frontend/src/components/billboard/movieDetailPage/MovieDetailPage.jsx", "frontend/src/components/billboard/movieSchedule/MovieSchedule.jsx", "frontend/src/components/billboard/showtimeSchedule/ShowtimeSchedule.jsx", "frontend/src/components/billboard/showtimeSlot/ShowtimeSlot.jsx"]
