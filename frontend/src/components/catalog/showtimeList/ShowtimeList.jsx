@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, ListGroup } from "react-bootstrap";
-import { formatShowtime } from "../../../utils/formatShowtime";
+import { formatShowtime } from "../../../utils/dates";
 import { formatMoney } from "../../../utils/money";
 import ConfirmModal from "../../ui/confirmModal/ConfirmModal";
 import { errorToast } from "../../ui/notifications";

@@ -1,4 +1,4 @@
-const formatter = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' });
+const formatter = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS" });
 
 export const formatMoney = (value) => formatter.format(Number(value) || 0);
 

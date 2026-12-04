@@ -60,7 +60,6 @@ Revisión de cada archivo de `frontend/src/api, frontend/src/auth, frontend/src/
 - [ ] `frontend/src/hooks/useScreenOccupancy.js`
 - [ ] `frontend/src/hooks/useSeatSelection.js`
 - [ ] `frontend/src/utils/dates.js`
-- [ ] `frontend/src/utils/formatShowtime.js`
 - [ ] `frontend/src/utils/money.js`
 - [ ] `frontend/src/utils/seats.js`
 

@@ -4,9 +4,9 @@ import {
     buildPendingRange,
     describeOccupancy,
     findConflict,
-    toLocalIsoString,
     validateShowtime,
 } from "./ShowtimeForm.helpers";
+import { toLocalIsoString } from "../../../utils/dates";
 
 const today = new Date(2030, 11, 20);
 const movies = [{ id: "m1", title: "Matrix", durationMinutes: 120 }];

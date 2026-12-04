@@ -1,8 +1,6 @@
-import { toDateKey } from "../../../utils/dates";
+import { addDays, toDateKey } from "../../../utils/dates";
 
 const DEFAULT_PRESET_LABEL = "Este mes";
-
-const addDays = (date, days) => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 
 export const rangePresets = (today) => [
     { label: "Hoy", from: toDateKey(today), to: toDateKey(today) },
