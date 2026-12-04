@@ -3,7 +3,7 @@ id: ENT-05
 titulo: "Películas según la cátedra (MovieCard sobre EntityCard)"
 epica: ENT
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [ENT-01]
 orden: 27
 archivos: ["frontend/src/components/catalog/movieDashboard/MovieDashboard.jsx", "frontend/src/components/catalog/movieContainer/MovieContainer.jsx", "frontend/src/components/catalog/movieCard/MovieCard.jsx", "frontend/src/components/catalog/newMovie/NewMovie.jsx", "frontend/src/components/catalog/movieFields.js", "frontend/src/components/ui/entityCard/EntityCard.jsx", "frontend/src/components/Showtimes/MovieFunctionsPanel.jsx"]
