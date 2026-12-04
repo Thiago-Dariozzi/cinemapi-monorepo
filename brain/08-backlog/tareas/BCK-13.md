@@ -94,5 +94,5 @@ Mirar en el código:
 - P-18 se resolvió el 2026-12-04: Thiago confirmó Azure for Students y que la administra él solo. Ese mismo día creó los recursos y el environment de GitHub, con la extensión de Claude en el navegador; lo que quedó (regiones distintas por falta de cuota, Key Vault, credencial federada con el formato nuevo de *subject*) está en [[deploy]].
 - Un solo environment, `production`, en lugar de `dev` / `prod` como el ejemplo de la cátedra: la suscripción de estudiante alcanza para un ambiente y el deploy sale solo de `main` ([[0004-ramas-main-y-dev]]).
 - El back no cambió: toda su configuración ya se podía sobrescribir por variable de entorno. Las migraciones no se aplican al arrancar: las aplica el workflow, como la cátedra.
-- Esta rama sale de la de [[CIE-04]] (#54) para no chocar en [[FIN]] y en `README.md`. El front va en [[CIE-05]].
-- PR:
+- Esta rama salió de la de [[CIE-04]] (#54) para no chocar en [[FIN]] y en `README.md`; trae también los commits que pasan CIE-02, CIE-03 y CIE-04 a `hecha`. El front va en [[CIE-05]].
+- PR: [#55](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/55)
