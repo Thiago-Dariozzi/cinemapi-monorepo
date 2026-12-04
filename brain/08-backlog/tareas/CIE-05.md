@@ -93,5 +93,5 @@ Mirar en el código:
 
 - Un solo job (build y deploy) en lugar de dos como el back: el build necesita `VITE_API_URL`, que es una variable del environment `production`, y separarlo en dos jobs registraría dos deploys del mismo environment.
 - La Static Web App la creó Thiago el 2026-12-04 con *Deployment source: Other*, para que Azure no agregue su propio workflow al repo.
-- Esta rama sale de la de [[BCK-13]] (#55): las dos tocan `deploy.md`, FIN y `README.md`.
-- PR:
+- Esta rama salió de la de [[BCK-13]] (#55): las dos tocan `deploy.md`, FIN y `README.md`.
+- PR: [#56](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/56)
