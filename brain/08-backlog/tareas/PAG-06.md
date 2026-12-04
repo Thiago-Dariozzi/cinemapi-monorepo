@@ -101,4 +101,4 @@ Mirar en el código:
 - La barra de ocupación se ve clara sobre la tabla oscura, porque el `ProgressBar` no está dentro de un `data-bs-theme="dark"`. Se arregla con el tema oscuro global de [[GEN-06]].
 - `components/Reports/` se vació entera, como `Billboard/` y `Purchases/`.
 - Esta rama sale de la de [[PAG-05]] (#49), que sale de [[PAG-03]] (#48) y de [[PAG-02]] (#47): tocan las mismas notas del vault y `index.css`.
-- PR:
+- PR: [#50](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/50)
