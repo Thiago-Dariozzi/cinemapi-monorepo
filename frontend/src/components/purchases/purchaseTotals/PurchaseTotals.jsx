@@ -1,4 +1,4 @@
-import { formatMoney } from '../../../utils/money';
+import { formatMoney } from "../../../utils/money";
 
 const PurchaseTotals = ({ subtotal, feeAmount, total, feeLabel = "Cargo por servicio" }) => (
     <dl className="purchase-totals">

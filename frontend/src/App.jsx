@@ -4,8 +4,8 @@ import Login from "./components/auth/login/Login";
 import Register from "./components/auth/register/Register";
 import { ROLES, STAFF_ROLES, homePathFor } from "./auth/roles";
 import Protected from "./components/auth/protected/Protected";
-import AppLayout from "./components/Layout/AppLayout";
-import PublicLayout from "./components/Layout/PublicLayout";
+import AppLayout from "./components/layout/appLayout/AppLayout";
+import PublicLayout from "./components/layout/publicLayout/PublicLayout";
 import { AuthContext } from "./components/services/auth/auth.context";
 import PageNotFound from "./components/ui/pageNotFound/PageNotFound";
 import MovieDashboard from "./components/catalog/movieDashboard/MovieDashboard";
@@ -17,9 +17,9 @@ import BillboardPage from "./components/billboard/billboardPage/BillboardPage";
 import MovieDetailPage from "./components/billboard/movieDetailPage/MovieDetailPage";
 import SalesPage from "./components/purchases/salesPage/SalesPage";
 import ReportsPage from "./components/reports/reportsPage/ReportsPage";
-import Profile from "./pages/Profile";
+import Profile from "./components/auth/profile/Profile";
 import PurchasePage from "./components/purchases/purchasePage/PurchasePage";
-import MyPurchases from "./pages/MyPurchases";
+import MyPurchases from "./components/purchases/myPurchases/MyPurchases";
 
 const HomeRedirect = () => {
     const { user } = useContext(AuthContext);

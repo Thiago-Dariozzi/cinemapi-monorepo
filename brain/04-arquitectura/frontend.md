@@ -8,10 +8,7 @@ actualizado: 2026-12-04
 
 Todas las rutas de esta nota son relativas a `frontend/`. La regla base es [[catedra-frontend]]. Esta nota solo agrega lo propio del proyecto y los ADR que lo modifican.
 
-> **Ojo: hoy el código todavía NO cumple con esta nota.** Se está migrando tarea por tarea ([[backlog]]).
-> - Al tocar un archivo, se lleva al **objetivo** solo dentro del alcance de la tarea.
-> - No se copia un patrón viejo a código nuevo "porque así está en otro archivo".
-> - La tabla "Hoy → Objetivo" de abajo dice qué está viejo.
+> **La migración a la forma de la cátedra terminó con [[CIE-04]] (2026-12-04).** La tabla "Hoy → Objetivo" de abajo quedó vacía. Si aparece algo viejo, se anota ahí con su tarea y no se copia a código nuevo.
 
 ## Stack
 
@@ -39,10 +36,10 @@ src/
 ├── helpers/                 validations.js (email, contraseña, etc.)
 ├── utils/                   formato y cálculos puros (dates, money, seats)
 └── components/
-    ├── auth/                login/, register/, authContainer/, protected/
+    ├── auth/                login/, register/, authContainer/, protected/, profile/
     ├── catalog/             (negocio: staff) genreDashboard/, genreCard/, newGenre/, movieDashboard/, …
     ├── billboard/           (negocio: público) billboardPage/, billboardFilters/, filterChip/, posterCard/, moviePoster/, movieDetailPage/, movieSchedule/, showtimeSchedule/, showtimeSlot/
-    ├── purchases/           purchasePage/, purchaseView/, seatMap/, seatButton/, purchaseSummary/, purchaseTotals/, purchaseList/, purchaseCard/, salesPage/, salesFilters/
+    ├── purchases/           purchasePage/, purchaseView/, seatMap/, seatButton/, purchaseSummary/, purchaseTotals/, myPurchases/, purchaseList/, purchaseCard/, salesPage/, salesFilters/
     ├── reports/             reportsPage/, salesReport/, occupancyReport/, reportRangeForm/, occupancyDateForm/, summaryCards/, movieSalesTable/, occupancyTable/
     ├── ui/                  confirmModal/, pageNotFound/, loadingState/, errorState/, emptyState/, entityForm/, entityCard/, entityGrid/, fieldInput/, notifications.js
     ├── layout/              appLayout/, publicLayout/, sidebar/
@@ -58,6 +55,8 @@ src/
 - La ficha: `MovieDetailPage` decide qué pasa al tocar "Comprar" (sin sesión, al login con `state.from` y `state.notice`; con sesión, a la compra). `MovieSchedule` elige entre fuera de cartelera, carga, error, vacío y los horarios; `ShowtimeSchedule` arma los chips de los días con `FilterChip` y cada función es un `ShowtimeSlot`: un `Button` si se puede comprar o una `Card` si está agotada o quien mira es staff. Una navegación es un `Link` con clases `btn`, no un `Button as={Link}`, que le pone `role="button"` ([[PAG-02]]).
 - La compra: `PurchasePage` solo lee `showtimeId` y monta `PurchaseView` con `key={showtimeId}`, así la selección arranca de cero si cambia la función. `PurchaseView` carga el mapa y el cargo, y confirma en `handleConfirm`: el éxito y los errores salen en toasts, y un 409 (butaca vendida) recarga el mapa. `SeatMap` arma las filas con un `SeatButton` por butaca; las butacas siguen con CSS propio (`.seat*`), porque Bootstrap no tiene nada parecido ([[PAG-03]]).
 - Las ventas: `SalesPage` guarda los filtros en un estado y cada cambio vuelve a pedir `GET /purchase` con ellos; cambiar de película limpia la función. `SalesFilters` es un `Form` con `Form.Select` y `Form.Control` en un `Row` / `Col` y un solo `handleChange` que usa el `name` de cada control. El resumen (compras, entradas vendidas y recaudado, solo de las confirmadas) sale de `describeSales` en `SalesPage.helpers.js` ([[PAG-05]]).
+- Mis entradas y Perfil: `MyPurchases` (`purchases/myPurchases/`) separa las compras en próximas y pasadas con `splitPurchases` (`MyPurchases.helpers.js`) y usa los mismos estados de carga, error y vacío que las demás pantallas. `Profile` (`auth/profile/`) son dos `EntityForm` (datos y contraseña) ([[CIE-04]]).
+- Los layouts (`layout/`): `PublicLayout` es un `Navbar` de react-bootstrap y `AppLayout` arma el menú lateral (`Sidebar`) y el contenido con utilidades de Bootstrap (`d-flex`, `flex-md-row`, `min-vh-100`). El menú lateral sigue con CSS propio (`.sidebar*`) porque es fijo en la compu y pasa arriba en el celular ([[CIE-04]]).
 - Los reportes: `ReportsPage` solo arma el título y las dos secciones. `SalesReport` y `OccupancyReport` guardan cada uno su rango o su día, piden el reporte con `useAsyncData` y eligen entre carga, error, vacío y el reporte; `SummaryCards` y las tablas muestran lo que suma el back, sin sumar nada en el front. Los formularios (`ReportRangeForm`, con los rangos rápidos en `FilterChip`, y `OccupancyDateForm`) son `Form` de react-bootstrap con las fechas `required`: el rango (desde posterior a hasta, más de 366 días) lo valida solo el back, y su mensaje sale en el `ErrorState`, sin "Reintentar" si es un 400 ([[PAG-06]]).
 
 ### Patrón de un ABM (modelo: Géneros, [[ENT-01]])
@@ -97,9 +96,8 @@ components/catalog/
 
 | Hoy | Objetivo | Tarea |
 |---|---|---|
-| Mis entradas, Perfil y los dos layouts todavía con clases propias de `index.css` (`.msg-*`, `.dashboard`, `.section-title`, `.sidebar*`, `.public-nav*`) | Componentes y utilidades de react-bootstrap | [[CIE-04]] (auditoría) |
-| Carpetas PascalCase por entidad, varios componentes por archivo | Un componente por carpeta camelCase | ENT, PAG |
-| Comillas simples y 2 espacios en varios archivos | 4 espacios, comillas dobles y `;` | En cada tarea (boy scout) |
+
+Sin filas pendientes desde [[CIE-04]] (2026-12-04): ya no quedan `pages/` ni carpetas en PascalCase, todo el código usa comillas dobles y 4 espacios, y lo que queda en `index.css` es lo que Bootstrap no resuelve (el mapa de butacas, el menú lateral fijo y los links activos en dorado). La auditoría está en `brain/00-inbox/auditoria-frontend-2026-12-04.md`.
 
 ## Variables de entorno
 

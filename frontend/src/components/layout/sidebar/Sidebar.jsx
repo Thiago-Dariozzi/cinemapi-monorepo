@@ -1,8 +1,9 @@
 import { useContext } from "react";
+import { Button } from "react-bootstrap";
 import { NavLink } from "react-router";
 import { BarChart, CashCoin, Display, Film, People, PersonCircle, Receipt, ShieldLock, Tags, TicketPerforated } from "react-bootstrap-icons";
-import { ROLES, ROLE_LABELS } from "../../auth/roles";
-import { AuthContext } from "../services/auth/auth.context";
+import { ROLES, ROLE_LABELS } from "../../../auth/roles";
+import { AuthContext } from "../../services/auth/auth.context";
 
 const staffItems = [
     { path: "/admin/peliculas", label: "Películas", Icon: Film },
@@ -32,10 +33,10 @@ const Sidebar = () => {
     if (!user) return null;
 
     return (
-        <aside className="sidebar">
-            <div className="sidebar__header">
-                <h2 className="sidebar__title"><Film className="me-2" aria-hidden="true" />CinemAPI</h2>
-                <span className="sidebar__role">{ROLE_LABELS[user.role] ?? user.role}</span>
+        <aside className="sidebar flex-shrink-0">
+            <div className="p-3 border-bottom text-center">
+                <h2 className="h4 text-warning mb-1"><Film className="me-2" aria-hidden="true" />CinemAPI</h2>
+                <span className="small text-secondary text-uppercase">{ROLE_LABELS[user.role] ?? user.role}</span>
             </div>
 
             <nav className="sidebar__nav">
@@ -53,12 +54,12 @@ const Sidebar = () => {
                 ))}
             </nav>
 
-            <div className="sidebar__footer">
-                <span className="sidebar__name">{user.name}</span>
-                <span className="sidebar__email">{user.email}</span>
-                <button className="sidebar__logout" onClick={handleUserLogout}>
+            <div className="p-3 border-top d-flex flex-column gap-2">
+                <span className="fw-bold text-truncate">{user.name}</span>
+                <span className="small text-secondary text-truncate">{user.email}</span>
+                <Button variant="outline-danger" size="sm" onClick={handleUserLogout}>
                     Cerrar sesión
-                </button>
+                </Button>
             </div>
         </aside>
     );

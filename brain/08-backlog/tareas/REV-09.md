@@ -96,4 +96,5 @@ Revisión de cada archivo de `frontend/src/components/catalog` después de la en
 
 - La lista se generó el 2026-12-02 con `git ls-files`. Antes de empezar, regenerarla: la épica [[FIN]] cambia archivos.
 - Bloqueada hasta cerrar la entrega final ([[FIN-06]]).
+- Hallazgo 8 de la auditoría de [[CIE-04]] (`auditoria-frontend-2026-12-04`): en `ExternalMovieSearch.jsx`, el botón "Usar" de cada resultado lleva `onClick={() => handleSelect(movie.externalId)}` dentro del `map`. Pasarlo a un componente por resultado con su `handleClick`, como `SeatButton`.
 - PR:

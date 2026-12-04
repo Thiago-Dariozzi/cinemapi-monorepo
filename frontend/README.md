@@ -45,16 +45,15 @@ src/
   api/          Única capa que habla con el backend (request() agrega el token y traduce ProblemDetails)
   auth/         roles y campos de los formularios de cuenta (authFields)
   components/
-    auth/       login, register, authContainer (Card que comparten) y protected (rutas privadas con Outlet)
+    auth/       login, register, authContainer (Card que comparten), protected (rutas privadas con Outlet) y profile (Mi perfil)
     ui/         EntityForm, EntityCard, EntityGrid, FieldInput, ConfirmModal, PageNotFound, LoadingState, ErrorState, EmptyState, notifications
     billboard/  Cartelera pública y ficha (billboardPage, billboardFilters, filterChip, posterCard, moviePoster, movieDetailPage, movieSchedule, showtimeSchedule, showtimeSlot)
-    purchases/  Compra (purchasePage, purchaseView, seatMap, seatButton, purchaseSummary, purchaseTotals) y listas de compras y ventas (purchaseList, purchaseCard, salesPage, salesFilters)
+    purchases/  Compra (purchasePage, purchaseView, seatMap, seatButton, purchaseSummary, purchaseTotals) y listas de compras y ventas (myPurchases, purchaseList, purchaseCard, salesPage, salesFilters)
     reports/    Reportes de ventas y de ocupación (reportsPage, salesReport, occupancyReport, reportRangeForm, occupancyDateForm, summaryCards, movieSalesTable, occupancyTable)
     catalog/    ABM migrados a la estructura de la cátedra (películas con el buscador de TMDB y sus funciones, géneros, salas, cargos, clientes y administradores: <entidad>Dashboard, <entidad>Container, <entidad>Card, new<Entidad>)
-    Layout/     PublicLayout, AppLayout, Sidebar
+    layout/     publicLayout (barra pública), appLayout y sidebar (panel del staff)
     services/auth/  AuthContext (auth.context.jsx + AuthContextProvider.jsx)
   hooks/        useEntityCrud, useEntityList, useAsyncData, useMovieShowtimes, useScreenOccupancy, useSeatSelection, usePurchaseList
-  pages/        Pantallas compuestas todavía sin migrar (MyPurchases, Profile)
   utils/        Fechas, dinero y butacas (sin estado)
 ```
 
@@ -83,5 +82,6 @@ Qué cubren los tests:
 | `src/components/auth/protected/Protected.test.jsx` | Sin sesión manda al login recordando la ruta; cada rol entra solo a lo suyo (cliente, Admin, SuperAdmin); una sesión vencida cuenta como sin sesión |
 | `src/components/purchases/seatMap/SeatMap.test.jsx` | Butacas ocupadas deshabilitadas, marcar y desmarcar, máximo 10 (bloquea el resto y deja desmarcar), una butaca que se vende mientras se elige deja de contar |
 | `src/components/purchases/purchaseSummary/PurchaseSummary.test.jsx` | Cálculo de subtotal + cargo (porcentaje, monto fijo por compra, redondeo como el back, sin cargo) y lo que muestra el resumen |
+| `src/components/purchases/myPurchases/MyPurchases.test.jsx` y `auth/profile/Profile.test.jsx` | Mis entradas separa próximas y pasadas, con vacíos y error con "Reintentar"; Perfil guarda el nombre y muestra en un toast el error al cambiar la contraseña |
 
 La app móvil está en [`../mobile/`](../mobile/).
