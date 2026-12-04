@@ -209,15 +209,6 @@ body {
   box-sizing: border-box;
 }
 
-.form-input--compact {
-  padding: 8px;
-  margin-bottom: 8px;
-}
-
-.form-input--error {
-  border-color: var(--danger);
-}
-
 .form-select {
   width: 100%;
   padding: 10px;
@@ -290,26 +281,9 @@ body {
   cursor: pointer;
 }
 
-.btn--primary {
-  background-color: var(--accent-gold);
-  color: #000;
-}
-
 .btn--cancel {
   background-color: #7f8c8d;
   color: #fff;
-}
-
-.btn--delete {
-  background-color: #e74c3c;
-  color: #fff;
-}
-
-.btn--delete-sm {
-  background-color: #e74c3c;
-  color: #fff;
-  border-radius: 4px;
-  padding: 4px 10px;
 }
 
 .btn--outline-gold {
@@ -376,84 +350,11 @@ body {
 }
 
 /* =========================================
-   SHOWTIMES PANEL
+   MUTED TEXT (purchase summary and page)
    ========================================= */
-.functions-panel {
-  margin-top: 15px;
-  padding-top: 15px;
-  border-top: 1px solid #444;
-}
-
-.functions-panel__title {
-  color: var(--accent-gold);
-  font-size: 1rem;
-  margin-bottom: 10px;
-}
-
-.functions-btn-group {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-
-.functions-list {
-  list-style: none;
-  padding: 0;
-  margin-bottom: 15px;
-}
-
-.functions-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #2a2a2a;
-  padding: 8px 12px;
-  border-radius: 6px;
-  margin-bottom: 6px;
-  font-size: 0.9rem;
-}
-
-.functions-form-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.functions-label {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 0.9rem;
-  color: #ccc;
-}
-
-.functions-field-error {
-  color: var(--danger);
-  font-size: 0.8rem;
-  margin: 0 0 10px;
-}
-
 .functions-muted {
   color: #aaa;
   font-size: 0.9rem;
-}
-
-.functions-status {
-  font-size: 0.85rem;
-  margin-top: -4px;
-  margin-bottom: 10px;
-}
-
-.functions-status--loading {
-  color: #aaa;
-}
-
-.functions-status--ok {
-  color: var(--success);
-}
-
-.functions-status--conflict {
-  color: #e74c3c;
 }
 
 /* =========================================

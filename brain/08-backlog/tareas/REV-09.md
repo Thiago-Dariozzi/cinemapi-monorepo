@@ -6,7 +6,7 @@ tipo: chore
 estado: bloqueada
 depende_de: [FIN-06]
 orden: 77
-archivos: ["frontend/src/components/catalog", "frontend/src/components/Showtimes"]
+archivos: ["frontend/src/components/catalog"]
 actualizado: 2026-12-04
 ---
 
@@ -16,7 +16,7 @@ actualizado: 2026-12-04
 
 ## Descripción
 
-Revisión de cada archivo de `frontend/src/components/catalog, frontend/src/components/Showtimes` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
+Revisión de cada archivo de `frontend/src/components/catalog` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
 - **Código de más:** estado de React que nadie actualiza, validaciones que ya hace el framework o el back, manejadores propios de algo que ya viene (errores, 404), abstracciones con un solo uso, código muerto.
 - **Errores:** casos borde, `null`, async sin `await`, errores tragados (`console.error` sin aviso al usuario), fechas y zonas horarias.
 - **Malas prácticas de la cátedra:** [[catedra-frontend]] §13 y [[catedra-backend]] §14 (qué evitar).
@@ -60,7 +60,10 @@ Revisión de cada archivo de `frontend/src/components/catalog, frontend/src/comp
 - [ ] `frontend/src/components/catalog/screenContainer/ScreenContainer.jsx`
 - [ ] `frontend/src/components/catalog/screenDashboard/ScreenDashboard.jsx`
 - [ ] `frontend/src/components/catalog/screenFields.js`
-- [ ] `frontend/src/components/Showtimes/MovieFunctionsPanel.jsx`
+- [ ] `frontend/src/components/catalog/movieShowtimes/MovieShowtimes.jsx`
+- [ ] `frontend/src/components/catalog/showtimeForm/ShowtimeForm.jsx`
+- [ ] `frontend/src/components/catalog/showtimeForm/ShowtimeForm.helpers.js`
+- [ ] `frontend/src/components/catalog/showtimeList/ShowtimeList.jsx`
 - [ ] `frontend/src/components/catalog/newUser/NewUser.jsx`
 - [ ] `frontend/src/components/catalog/newUser/NewUser.data.js`
 - [ ] `frontend/src/components/catalog/userCard/UserCard.jsx`
@@ -73,7 +76,6 @@ Revisión de cada archivo de `frontend/src/components/catalog, frontend/src/comp
 ## Archivos
 
 - `frontend/src/components/catalog` (desde [[ENT-01]]; las demás entidades se suman acá al migrar)
-- `frontend/src/components/Showtimes`
 
 ## Reglas
 
