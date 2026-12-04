@@ -24,4 +24,3 @@ actualizado: 2026-12-04
 ## Pendientes
 
 - Sigue [[ENT-06]] (el panel de funciones).
-- La rama sale de la de [[ENT-04]]; cuando se mergee #43, ENT-04 pasa a `hecha` en esta rama o en la de ENT-06.
