@@ -64,13 +64,17 @@ Decisiones principales en la versión entregada (las vigentes están en [`../bra
 - **Los importes los decide el backend.** El resumen de compra calcula subtotal + cargo igual que la API para mostrarlo antes de confirmar, pero el total que vale es el que devuelve la compra.
 - **Sin estilos inline.** Todo está en utilidades de Bootstrap o en `index.css`, con los colores de Bootstrap (`var(--bs-...)`).
 
+## Deploy
+
+Se publica en Azure Static Web App con `.github/workflows/deploy-frontend.yml`, en cada push a `main` que toca `frontend/`. El workflow hace el build con `VITE_API_URL` del environment `production` de GitHub y sube `dist/`. `public/staticwebapp.config.json` hace que las rutas de react-router respondan con `index.html` al recargar. Recursos y secretos: [`brain/04-arquitectura/deploy.md`](../brain/04-arquitectura/deploy.md).
+
 ## Scripts
 
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Servidor de desarrollo |
 | `npm run lint` | ESLint (reglas de hooks y de React Refresh) |
-| `npm run build` | Build de producción en `dist/` |
+| `npm run build` | Build de producción en `dist/`. No lee `.env.development`: necesita `VITE_API_URL` en el entorno |
 | `npm run test` | Tests con Vitest + Testing Library (jsdom), una corrida |
 | `npm run test:watch` | Los mismos tests, mirando cambios |
 

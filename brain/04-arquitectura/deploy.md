@@ -14,7 +14,7 @@ Decisión: [[0028-deploy-en-azure]]. Suscripción: **Azure for Students de Thiag
 |---|---|---|---|
 | API (`backend/`) | Azure App Service (Linux, .NET 10) | `.github/workflows/deploy-backend.yml` | Push a `main` que toca `backend/`, o "Run workflow" a mano |
 | Base de datos | Azure SQL Database (oferta gratuita, se pausa sola) | Las migraciones las aplica el mismo workflow, antes de publicar | — |
-| Web (`frontend/`) | Azure Static Web App | Workflow de [[CIE-05]] | — |
+| Web (`frontend/`) | Azure Static Web App | `.github/workflows/deploy-frontend.yml` | Push a `main` que toca `frontend/`, o "Run workflow" a mano |
 
 El workflow del back tiene dos jobs, como enseña la cátedra ([[catedra-backend]] §11):
 
@@ -26,6 +26,12 @@ El workflow del back tiene dos jobs, como enseña la cátedra ([[catedra-backend
    4. Cierra el firewall, aunque las migraciones hayan fallado.
    5. Publica en el App Service.
    6. Espera a que `GET /api/health` responda `Healthy`.
+
+El workflow del front tiene un solo job, **build y deploy**, en el mismo environment: la URL de la API es una variable del environment y el build la necesita. El job:
+
+1. Corre `npm ci` y `npm run build` con `VITE_API_URL`, que es la URL de la API + `/api`.
+2. Sube `frontend/dist` con `Azure/static-web-apps-deploy@v1` y el *deployment token* de la Static Web App. El action no vuelve a compilar.
+3. `frontend/public/staticwebapp.config.json` queda en la raíz de `dist/`. Su `navigationFallback` responde con `index.html` cualquier ruta que no sea un archivo, así react-router maneja `/cartelera/<id>`, `/admin/...` y las demás al recargar.
 
 La API no cambia para Azure: lee todo de la configuración, y en Azure cada valor sale de una variable de entorno del App Service, que apunta a un secreto del Key Vault. Se verificó el 2026-12-04 publicando con `ASPNETCORE_ENVIRONMENT=Production` y solo variables de entorno:
 
@@ -91,11 +97,11 @@ Despliega solo desde `main` (*Deployment branches*: `main`).
 | Secret | `AZURE_TENANT_ID` | *Tenant ID* |
 | Secret | `AZURE_SUBSCRIPTION_ID` | *Subscription ID* |
 | Secret | `AZURE_SQL_CONNECTION_STRING` | La cadena ADO.NET de `cinemapi`, la misma que `SqlConnection` del Key Vault |
-| Secret | `AZURE_STATIC_WEB_APPS_API_TOKEN` | El *deployment token* de `cinemapi-web` (lo usa [[CIE-05]]) |
+| Secret | `AZURE_STATIC_WEB_APPS_API_TOKEN` | El *deployment token* de `cinemapi-web` (workflow del front) |
 | Variable | `AZURE_WEBAPP_NAME` | `cinemapi-api` |
 | Variable | `AZURE_SQL_RESOURCE_GROUP` | `cinemapi-rg` |
 | Variable | `AZURE_SQL_SERVER_NAME` | `cinemapi-sql` |
-| Variable | `VITE_API_URL` | La URL de la API + `/api` (la usa [[CIE-05]]) |
+| Variable | `VITE_API_URL` | La URL de la API + `/api` (workflow del front) |
 
 La credencial federada de `cinemapi-github` usa el formato nuevo de *subject*, con los IDs del usuario y del repo, en lugar de `repo:Thiago-Dariozzi/cinemapi-monorepo:environment:production`. Según la configuración que hizo Thiago, GitHub les manda ese formato a los repos creados después del 15 de julio de 2026. Si `azure/login` falla, lo primero es comparar el *subject* del error con el de la credencial.
 
@@ -104,12 +110,13 @@ La credencial federada de `cinemapi-github` usa el formato nuevo de *subject*, c
 El workflow corre desde `main` ([[0004-ramas-main-y-dev]]):
 
 1. Abrí el PR `release: ...` de `dev` a `main` y mergealo.
-2. El push a `main` dispara "Deploy backend". También se puede correr a mano desde *Actions* → *Deploy backend* → *Run workflow*, una vez que el archivo está en `main`.
+2. El push a `main` dispara "Deploy backend" y "Deploy frontend" (cada uno si cambió su carpeta). La primera vez conviene correrlos a mano desde *Actions* → *Run workflow*, primero el back y después el front. Eso se puede una vez que los archivos están en `main`.
 
 Para comprobar que quedó publicado:
 
 - `https://cinemapi-api-h2g0cdaxdnazb7dd.brazilsouth-01.azurewebsites.net/api/health` responde `Healthy`.
-- El login con el SuperAdmin de producción anda.
+- `https://agreeable-meadow-03653fb0f.3.azurestaticapps.net` muestra la cartelera (vacía hasta cargar películas y funciones).
+- El login con el SuperAdmin de producción anda, y recargar en `/admin/peliculas` no da 404.
 
 ## Cambiar un secreto
 
@@ -139,3 +146,5 @@ Si hay que crear todo de nuevo, se siguen las tablas de arriba en este orden:
 | Las migraciones fallan los 3 intentos | La cadena no tiene la contraseña o el usuario es otro; o la base sigue pausada (volvé a correr el workflow) |
 | `/api/health` no responde | Mirá *Log stream* de la Web App y que las referencias al Key Vault tengan el tilde verde: casi siempre falta `Jwt__Key`, la cadena de conexión o `SeedSuperAdmin__*` |
 | El front no puede llamar a la API | `Cors__AllowedOrigins__0` no es exactamente la URL del front (con `https://` y sin `/` final) |
+| El front dice "Falta VITE_API_URL" | La variable `VITE_API_URL` no está en el environment `production` o está vacía |
+| Recargar una ruta da 404 | `staticwebapp.config.json` no llegó a la raíz de `dist/` (tiene que estar en `frontend/public/`) |
