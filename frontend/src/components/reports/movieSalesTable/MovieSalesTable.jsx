@@ -1,9 +1,9 @@
-import { Table } from 'react-bootstrap';
-import { formatMoney } from '../../utils/money';
+import { Table } from "react-bootstrap";
+import { formatMoney } from "../../../utils/money";
 
 const MovieSalesTable = ({ report }) => (
-    <Table responsive hover variant="dark" className="report-table">
-        <caption className="report-table__caption">Ventas por película (de mayor a menor recaudación)</caption>
+    <Table responsive hover variant="dark" className="caption-top">
+        <caption className="text-secondary">Ventas por película (de mayor a menor recaudación)</caption>
         <thead>
             <tr>
                 <th scope="col">Película</th>
@@ -26,14 +26,14 @@ const MovieSalesTable = ({ report }) => (
                 </tr>
             ))}
         </tbody>
-        <tfoot>
+        <tfoot className="table-group-divider fw-bold">
             <tr>
-                <th scope="row">Total</th>
-                <td className="text-end">{report.purchases}</td>
-                <td className="text-end">{report.ticketsSold}</td>
-                <td className="text-end">{formatMoney(report.ticketRevenue)}</td>
-                <td className="text-end">{formatMoney(report.feesCollected)}</td>
-                <td className="text-end">{formatMoney(report.totalRevenue)}</td>
+                <th scope="row" className="text-warning">Total</th>
+                <td className="text-end text-warning">{report.purchases}</td>
+                <td className="text-end text-warning">{report.ticketsSold}</td>
+                <td className="text-end text-warning">{formatMoney(report.ticketRevenue)}</td>
+                <td className="text-end text-warning">{formatMoney(report.feesCollected)}</td>
+                <td className="text-end text-warning">{formatMoney(report.totalRevenue)}</td>
             </tr>
         </tfoot>
     </Table>

@@ -16,7 +16,7 @@ import FeeDashboard from "./components/catalog/feeDashboard/FeeDashboard";
 import BillboardPage from "./components/billboard/billboardPage/BillboardPage";
 import MovieDetailPage from "./components/billboard/movieDetailPage/MovieDetailPage";
 import SalesPage from "./components/purchases/salesPage/SalesPage";
-import ReportsPage from "./pages/ReportsPage";
+import ReportsPage from "./components/reports/reportsPage/ReportsPage";
 import Profile from "./pages/Profile";
 import PurchasePage from "./components/purchases/purchasePage/PurchasePage";
 import MyPurchases from "./pages/MyPurchases";
