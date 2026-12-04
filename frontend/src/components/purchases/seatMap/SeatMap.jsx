@@ -28,7 +28,7 @@ const SeatMap = ({ rows, seatsPerRow, takenKeys, selectedKeys, isFull, disabled 
     ));
 
     return (
-        <Card className="shadow" data-bs-theme="dark">
+        <Card className="shadow">
             <Card.Body role="group" aria-label="Mapa de butacas">
                 <div className="seat-map__screen mx-auto mb-4 py-1 small fw-bold text-center text-uppercase" aria-hidden="true">Pantalla</div>
                 <div className="overflow-auto pb-2">{seatRows}</div>

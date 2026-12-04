@@ -98,7 +98,7 @@ const EntityForm = ({
     );
 
     return plain ? content : (
-        <Card className="entity-form mx-auto mb-4 shadow" data-bs-theme="dark">
+        <Card className="entity-form mx-auto mb-4 shadow">
             <Card.Body className="p-4">
                 {content}
             </Card.Body>

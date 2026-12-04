@@ -15,7 +15,7 @@ const SummaryCards = ({ report }) => {
         <Row xs={1} sm={2} xl={4} className="g-3 mb-4">
             {cards.map((card) => (
                 <Col key={card.label}>
-                    <Card className={`h-100 shadow ${card.highlight ? "border-warning" : ""}`} data-bs-theme="dark">
+                    <Card className={`h-100 shadow ${card.highlight ? "border-warning" : ""}`}>
                         <Card.Body>
                             <Card.Subtitle className="text-secondary small text-uppercase">{card.label}</Card.Subtitle>
                             <Card.Title as="p" className={`fs-3 fw-bold my-2 ${card.highlight ? "text-warning" : ""}`}>

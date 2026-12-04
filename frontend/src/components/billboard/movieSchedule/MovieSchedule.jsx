@@ -22,7 +22,7 @@ const MovieSchedule = ({ isShowing, schedule, today, selectedDate, canBuy, isSta
     return (
         <>
             {isStaffUser && (
-                <Alert variant="info" className="small py-2" data-bs-theme="dark">
+                <Alert variant="info" className="small py-2">
                     Entraste como staff: la compra de entradas es para clientes.
                 </Alert>
             )}

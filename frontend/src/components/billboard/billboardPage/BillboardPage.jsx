@@ -86,7 +86,7 @@ const BillboardPage = () => {
                 onGenreChange={handleGenreChange}
                 onDateChange={handleDateChange} />
             {genres.error && (
-                <Alert variant="warning" className="small py-2" data-bs-theme="dark">
+                <Alert variant="warning" className="small py-2">
                     {genres.error} Podés seguir viendo la cartelera sin filtrar por género.
                 </Alert>
             )}

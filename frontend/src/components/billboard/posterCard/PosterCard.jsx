@@ -5,7 +5,7 @@ import { formatDuration } from "../../../utils/dates";
 import MoviePoster from "../moviePoster/MoviePoster";
 
 const PosterCard = ({ movie, genreName, detailPath }) => (
-    <Card as={Link} to={detailPath} className="poster-card h-100 shadow text-decoration-none" data-bs-theme="dark">
+    <Card as={Link} to={detailPath} className="poster-card h-100 shadow text-decoration-none">
         <MoviePoster src={movie.imageUrl} title={movie.title} className="card-img-top" decorative />
         <Card.Body className="p-3">
             <Card.Title as="h2" className="h6 fw-bold">{movie.title}</Card.Title>

@@ -179,7 +179,7 @@ const EntityCard = ({
     );
 
     return (
-        <Card className="h-100 shadow-sm" data-bs-theme="dark">
+        <Card className="h-100 shadow-sm">
             <Card.Body>
                 {isEditing ? editContent : viewContent}
             </Card.Body>

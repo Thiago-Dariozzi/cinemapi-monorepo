@@ -9,7 +9,7 @@ const SalesFilters = ({ filters, movies, showtimes, onChange, onClear }) => {
     };
 
     return (
-        <Card className="mb-4 shadow" data-bs-theme="dark">
+        <Card className="mb-4 shadow">
             <Card.Body>
                 <Form role="search" aria-label="Filtrar ventas">
                     <Row className="g-3 align-items-end">

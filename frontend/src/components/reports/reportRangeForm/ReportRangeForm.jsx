@@ -32,7 +32,7 @@ const ReportRangeForm = ({ range, presets, onApply }) => {
     ));
 
     return (
-        <Card className="mb-4 shadow" data-bs-theme="dark">
+        <Card className="mb-4 shadow">
             <Card.Body>
                 <Form onSubmit={handleSubmit}>
                     <div className="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Rangos rápidos">

@@ -137,7 +137,7 @@ const ShowtimeForm = ({ movieId, movieDurationMinutes, movieSuggestedPrice, scre
             </Form.Group>
 
             {status && (
-                <Alert variant={status.variant} className="py-2 small" data-bs-theme="dark">
+                <Alert variant={status.variant} className="py-2 small">
                     {status.message}
                 </Alert>
             )}

@@ -29,7 +29,7 @@ const FieldInput = ({ ref, field, value, touched, error, onChange, onBlur, optio
                 type="checkbox"
                 id={id}
                 className="mb-3"
-                data-bs-theme="dark"
+               
                 label={field.label}
                 checked={value}
                 onChange={handleCheckedChange} />
@@ -37,7 +37,7 @@ const FieldInput = ({ ref, field, value, touched, error, onChange, onBlur, optio
     }
 
     return (
-        <Form.Group controlId={id} className={compact ? "mb-2" : undefined} data-bs-theme="dark">
+        <Form.Group controlId={id} className={compact ? "mb-2" : undefined}>
             <Form.Label>{field.label}</Form.Label>
             {field.type === "select" ? (
                 <Form.Select

@@ -23,7 +23,7 @@ const ShowtimeSlot = ({ showtime, canBuy, onBuy }) => {
 
     if (!isBuyable) {
         return (
-            <Card body className="h-100 border-secondary" data-bs-theme="dark">
+            <Card body className="h-100 border-secondary">
                 {details}
             </Card>
         );

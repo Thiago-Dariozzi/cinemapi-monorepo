@@ -7,7 +7,7 @@ const PurchaseSummary = ({ seats, price, fee, maxSeats, isSubmitting, canConfirm
     const totals = calculatePurchaseTotals(price, seats.length, fee);
 
     return (
-        <Card as="aside" className="shadow" data-bs-theme="dark">
+        <Card as="aside" className="shadow">
             <Card.Body>
                 <Card.Title as="h2" className="h5 text-warning">Resumen</Card.Title>
                 <p className="fw-bold mb-1">{describeSeats(seats)}</p>

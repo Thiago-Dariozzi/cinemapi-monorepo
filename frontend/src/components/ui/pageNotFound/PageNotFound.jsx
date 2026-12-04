@@ -9,7 +9,7 @@ const PageNotFound = () => {
     const homePath = user ? homePathFor(user.role) : "/cartelera";
 
     return (
-        <Card className="col-md-6 mt-5 mx-auto p-4 shadow text-center" data-bs-theme="dark">
+        <Card className="col-md-6 mt-5 mx-auto p-4 shadow text-center">
             <Card.Body>
                 <h2>¡Oops! La página solicitada no fue encontrada</h2>
                 <Button as={Link} to={homePath} variant="warning" className="mt-3">

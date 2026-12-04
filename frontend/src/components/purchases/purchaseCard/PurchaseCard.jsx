@@ -40,7 +40,7 @@ const PurchaseCard = ({ purchase, showCustomer = false, cancelHint, onCancel }) 
     };
 
     return (
-        <Card className={`h-100 shadow-sm ${isConfirmed ? "" : "opacity-75"}`} data-bs-theme="dark">
+        <Card className={`h-100 shadow-sm ${isConfirmed ? "" : "opacity-75"}`}>
             <Card.Body>
                 <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
                     <Card.Title as="h2" className="h5 mb-0">{purchase.movieTitle}</Card.Title>

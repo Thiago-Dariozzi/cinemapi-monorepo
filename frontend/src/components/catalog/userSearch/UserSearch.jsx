@@ -18,7 +18,7 @@ const UserSearch = ({ search, onSearch }) => {
     };
 
     return (
-        <Form role="search" className="mb-4" data-bs-theme="dark" onSubmit={handleSubmit}>
+        <Form role="search" className="mb-4" onSubmit={handleSubmit}>
             <Row className="g-2 align-items-end">
                 <Col xs={12} md>
                     <Form.Group controlId="user-search">
