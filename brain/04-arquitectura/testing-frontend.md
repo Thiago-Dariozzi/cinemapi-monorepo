@@ -14,7 +14,7 @@ actualizado: 2026-12-04
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (126 tests)
+## Qué cubren hoy (134 tests)
 
 | Archivo | Qué verifica |
 |---|---|
@@ -22,6 +22,7 @@ actualizado: 2026-12-04
 | `components/auth/register/Register.test.jsx` y `authContainer/AuthContainer.test.jsx` | Contraseñas distintas o sin mayúscula no llaman a la API (y el campo describe la regla); el registro inicia la sesión y lleva a la cartelera; un 409 sale en un toast sin borrar lo escrito. `AuthContainer` muestra la marca y los `children` dentro de una `Card` ([[AUT-03]]) |
 | `components/auth/protected/Protected.test.jsx` | Rutas anidadas en `<Route element={<Protected roles={...} />}>`: sin sesión va al login con `state.from` (ruta y query), cada rol entra solo a lo suyo (también la anidada de SuperAdmin dentro del staff), sin `roles` alcanza con la sesión y una sesión vencida cuenta como sin sesión ([[AUT-02]]) |
 | `components/services/auth/AuthContextProvider.test.jsx` | Sesión desde el token guardado, token vencido, ingresar y salir, token en los pedidos y 401 que cierra la sesión avisando, vencimiento con timers falsos y cierre en otra pestaña (evento `storage`) |
+| `components/catalog/genreDashboard/GenreDashboard.test.jsx` y `GenreDashboard.helpers.test.js` | La pantalla de Géneros contra un `fetch` falso por método y ruta: cantidad de películas por género, título sin emoji, carga, vacío, error con "Reintentar", alta con toast y formulario limpio, y baja con `ConfirmModal` ([[ENT-01]]); `countMoviesByGenre` |
 | `components/Purchases/SeatMap.test.jsx` | Selección de butacas, máximo 10 y butacas que se venden mientras se elige |
 | `components/Purchases/PurchaseCard.test.jsx` | Estado en un `Badge`; cancelar pide `ConfirmModal` (nunca `window.confirm`), "Volver" no cancela y un error sale en un toast; sin poder cancelar se ve el aviso; el staff ve al cliente ([[PAG-04]]) |
 | `components/Movies/externalMovieSearch/ExternalMovieSearch.test.jsx` y `components/Movies/NewMovie.test.jsx` | Buscador de TMDB: no busca vacío, muestra la atribución, los resultados con año y póster, el aviso sin resultados y el error en un toast; al elegir una película se precarga el formulario con su detalle ([[BCK-12]]) |
