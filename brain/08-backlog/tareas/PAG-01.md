@@ -3,7 +3,7 @@ id: PAG-01
 titulo: "Cartelera según la cátedra"
 epica: PAG
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [GEN-04, BAS-02]
 orden: 29
 archivos: ["frontend/src/components/billboard/billboardPage/BillboardPage.jsx", "frontend/src/components/billboard/billboardFilters/BillboardFilters.jsx", "frontend/src/components/billboard/filterChip/FilterChip.jsx", "frontend/src/components/billboard/posterCard/PosterCard.jsx", "frontend/src/components/billboard/moviePoster/MoviePoster.jsx"]

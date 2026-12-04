@@ -41,7 +41,7 @@ src/
 └── components/
     ├── auth/                login/, register/, authContainer/, protected/
     ├── catalog/             (negocio: staff) genreDashboard/, genreCard/, newGenre/, movieDashboard/, …
-    ├── billboard/           (negocio: público) billboardPage/, billboardFilters/, filterChip/, posterCard/, moviePoster/, …
+    ├── billboard/           (negocio: público) billboardPage/, billboardFilters/, filterChip/, posterCard/, moviePoster/, movieDetailPage/, movieSchedule/, showtimeSchedule/, showtimeSlot/
     ├── purchases/           purchasePage/, seatMap/, purchaseSummary/, myPurchases/, sales/, …
     ├── reports/             reportsPage/, summaryCards/, …
     ├── ui/                  confirmModal/, pageNotFound/, loadingState/, errorState/, emptyState/, entityForm/, entityCard/, entityGrid/, fieldInput/, notifications.js
@@ -55,6 +55,7 @@ src/
 - Si un componente crece se divide, como pide §3: `X.jsx` (React), `X.helpers.js` (JS puro), `X.data.js` (datos auxiliares) y `X.css` (solo si hace falta). Las llamadas al servidor **no** van en `X.services.js`: van en `src/api/` ([[0010-front-capa-api-separada]]).
 - Las áreas exactas de `components/` (`catalog`, `billboard`…) se definen en cada tarea ENT/PAG. Si una tarea propone otra, se anota en la tarea. `catalog/` quedó confirmada en [[ENT-01]] para las entidades del staff y `billboard/` en [[PAG-01]] para la cartelera pública. Las pantallas se mudan de `pages/` a su área. Una carpeta vieja en PascalCase (`Billboard/`) se vacía entera en la misma tarea: con `billboard/` al lado, en Windows y macOS serían la misma carpeta.
 - La cartelera: los filtros se leen de la URL (`useSearchParams`) y cada chip es un `FilterChip` (`Button` con `aria-pressed`) que recibe `value` y `onSelect`. Cada película es una `PosterCard` (`Card` con `as={Link}`) en un `Row` / `Col`, y `MoviePoster` muestra el ícono `Film` y el título si no hay afiche ([[PAG-01]]).
+- La ficha: `MovieDetailPage` decide qué pasa al tocar "Comprar" (sin sesión, al login con `state.from` y `state.notice`; con sesión, a la compra). `MovieSchedule` elige entre fuera de cartelera, carga, error, vacío y los horarios; `ShowtimeSchedule` arma los chips de los días con `FilterChip` y cada función es un `ShowtimeSlot`: un `Button` si se puede comprar o una `Card` si está agotada o quien mira es staff. Una navegación es un `Link` con clases `btn`, no un `Button as={Link}`, que le pone `role="button"` ([[PAG-02]]).
 
 ### Patrón de un ABM (modelo: Géneros, [[ENT-01]])
 

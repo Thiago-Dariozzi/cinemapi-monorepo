@@ -47,14 +47,14 @@ src/
   components/
     auth/       login, register, authContainer (Card que comparten) y protected (rutas privadas con Outlet)
     ui/         EntityForm, EntityCard, EntityGrid, FieldInput, ConfirmModal, PageNotFound, LoadingState, ErrorState, EmptyState, notifications
-    billboard/  Cartelera pública (billboardPage, billboardFilters, filterChip, posterCard, moviePoster, showtimeSchedule)
+    billboard/  Cartelera pública y ficha (billboardPage, billboardFilters, filterChip, posterCard, moviePoster, movieDetailPage, movieSchedule, showtimeSchedule, showtimeSlot)
     Purchases/  Mapa de butacas, resumen, compras y filtros de ventas
     Reports/    Rango de fechas, tarjetas de totales y tablas
     catalog/    ABM migrados a la estructura de la cátedra (películas con el buscador de TMDB y sus funciones, géneros, salas, cargos, clientes y administradores: <entidad>Dashboard, <entidad>Container, <entidad>Card, new<Entidad>)
     Layout/     PublicLayout, AppLayout, Sidebar
     services/auth/  AuthContext (auth.context.jsx + AuthContextProvider.jsx)
   hooks/        useEntityCrud, useEntityList, useAsyncData, useMovieShowtimes, useScreenOccupancy, useSeatSelection, usePurchaseList
-  pages/        Pantallas compuestas todavía sin migrar (MovieDetailPage, PurchasePage, MyPurchases, SalesPage, ReportsPage, Profile)
+  pages/        Pantallas compuestas todavía sin migrar (PurchasePage, MyPurchases, SalesPage, ReportsPage, Profile)
   utils/        Fechas, dinero y butacas (sin estado)
 ```
 
