@@ -6,7 +6,7 @@ tipo: chore
 estado: bloqueada
 depende_de: [FIN-06]
 orden: 77
-archivos: ["frontend/src/components/Movies", "frontend/src/components/catalog", "frontend/src/components/Screens", "frontend/src/components/Fees", "frontend/src/components/Users", "frontend/src/components/Showtimes"]
+archivos: ["frontend/src/components/Movies", "frontend/src/components/catalog", "frontend/src/components/Fees", "frontend/src/components/Users", "frontend/src/components/Showtimes"]
 actualizado: 2026-12-04
 ---
 
@@ -16,7 +16,7 @@ actualizado: 2026-12-04
 
 ## Descripción
 
-Revisión de cada archivo de `frontend/src/components/Movies, frontend/src/components/catalog, frontend/src/components/Screens, frontend/src/components/Fees, frontend/src/components/Users, frontend/src/components/Showtimes` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
+Revisión de cada archivo de `frontend/src/components/Movies, frontend/src/components/catalog, frontend/src/components/Fees, frontend/src/components/Users, frontend/src/components/Showtimes` después de la entrega final, con el criterio de la devolución de los profesores. Cada hallazgo se corrige en esta tarea si es chico, o se anota como tarea `fix` si es grande. Criterio:
 - **Código de más:** estado de React que nadie actualiza, validaciones que ya hace el framework o el back, manejadores propios de algo que ya viene (errores, 404), abstracciones con un solo uso, código muerto.
 - **Errores:** casos borde, `null`, async sin `await`, errores tragados (`console.error` sin aviso al usuario), fechas y zonas horarias.
 - **Malas prácticas de la cátedra:** [[catedra-frontend]] §13 y [[catedra-backend]] §14 (qué evitar).
@@ -50,11 +50,13 @@ Revisión de cada archivo de `frontend/src/components/Movies, frontend/src/compo
 - [ ] `frontend/src/components/Movies/NewMovie.jsx`
 - [ ] `frontend/src/components/Movies/NewMovieData.js`
 - [ ] `frontend/src/components/Movies/movieFields.js`
-- [ ] `frontend/src/components/Screens/NewScreen.jsx`
-- [ ] `frontend/src/components/Screens/ScreenCard.jsx`
-- [ ] `frontend/src/components/Screens/ScreenContainer.jsx`
-- [ ] `frontend/src/components/Screens/ScreenDashboard.jsx`
-- [ ] `frontend/src/components/Screens/screenFields.jsx`
+- [ ] `frontend/src/components/catalog/newScreen/NewScreen.jsx`
+- [ ] `frontend/src/components/catalog/newScreen/NewScreen.data.js`
+- [ ] `frontend/src/components/catalog/screenCard/ScreenCard.jsx`
+- [ ] `frontend/src/components/catalog/screenCard/ScreenCard.helpers.js`
+- [ ] `frontend/src/components/catalog/screenContainer/ScreenContainer.jsx`
+- [ ] `frontend/src/components/catalog/screenDashboard/ScreenDashboard.jsx`
+- [ ] `frontend/src/components/catalog/screenFields.js`
 - [ ] `frontend/src/components/Showtimes/MovieFunctionsPanel.jsx`
 - [ ] `frontend/src/components/Users/NewUser.jsx`
 - [ ] `frontend/src/components/Users/UserCard.jsx`
@@ -67,7 +69,6 @@ Revisión de cada archivo de `frontend/src/components/Movies, frontend/src/compo
 
 - `frontend/src/components/Movies`
 - `frontend/src/components/catalog` (desde [[ENT-01]]; las demás entidades se suman acá al migrar)
-- `frontend/src/components/Screens`
 - `frontend/src/components/Fees`
 - `frontend/src/components/Users`
 - `frontend/src/components/Showtimes`

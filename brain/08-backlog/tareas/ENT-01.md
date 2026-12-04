@@ -3,7 +3,7 @@ id: ENT-01
 titulo: "Géneros según la cátedra (entidad de referencia)"
 epica: ENT
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [GEN-02, GEN-03, GEN-04, GEN-05]
 orden: 23
 archivos: ["frontend/src/components/catalog/genreDashboard/GenreDashboard.jsx", "frontend/src/components/catalog/genreContainer/GenreContainer.jsx", "frontend/src/components/catalog/genreCard/GenreCard.jsx", "frontend/src/components/catalog/newGenre/NewGenre.jsx", "frontend/src/components/catalog/genreFields.js"]

@@ -3,7 +3,7 @@ id: AUT-05
 titulo: "Contraseña segura en back y front"
 epica: AUT
 tipo: feature
-estado: en revision
+estado: hecha
 depende_de: [BAS-05]
 orden: 16
 archivos: ["backend/Application/DTOs/PasswordRules.cs", "backend/Application/DTOs/Auth/RegisterRequest.cs", "backend/Application/DTOs/Auth/ChangePasswordRequest.cs", "backend/Application/DTOs/Users/CreateUserRequest.cs", "backend/CinemAPI.Tests/WebApi/PasswordValidationApiTests.cs", "frontend/src/helpers/validations.js", "frontend/src/components/ui/fieldInput/FieldInput.jsx", "frontend/src/auth/authFields.js", "frontend/src/components/Users/userFields.jsx"]
