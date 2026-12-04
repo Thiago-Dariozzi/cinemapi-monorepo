@@ -61,7 +61,6 @@ const MovieDetailPage = () => {
 
     const { title, imageUrl, genreId, durationMinutes, releaseDate, synopsis, isShowing } = movie.data;
     const genreName = (genres.data ?? []).find((genre) => genre.id === genreId)?.name;
-    const releaseDateLabel = formatReleaseDate(releaseDate);
 
     return (
         <article>
@@ -79,12 +78,10 @@ const MovieDetailPage = () => {
                             <Clock className="me-1" aria-hidden="true" />
                             {formatDuration(durationMinutes)}
                         </span>
-                        {releaseDateLabel && (
-                            <span>
-                                <CalendarEvent className="me-1" aria-hidden="true" />
-                                Estreno: {releaseDateLabel}
-                            </span>
-                        )}
+                        <span>
+                            <CalendarEvent className="me-1" aria-hidden="true" />
+                            Estreno: {formatReleaseDate(releaseDate)}
+                        </span>
                     </div>
                     <p className="lh-lg mb-0">{synopsis || "Sin sinopsis disponible."}</p>
                 </Col>

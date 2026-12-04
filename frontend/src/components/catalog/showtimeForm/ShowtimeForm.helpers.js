@@ -1,16 +1,10 @@
+import { startOfDay } from "../../../utils/dates";
+
 export const CLEANING_BUFFER_MINUTES = 15;
 
 const MAX_PRICE = 1_000_000;
 const MINUTE_MS = 60_000;
 const TIME_FORMAT = { hour: "2-digit", minute: "2-digit" };
-
-const pad = (number) => String(number).padStart(2, "0");
-
-const startOfDay = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
-
-export const startOfToday = () => startOfDay(new Date());
-
-export const toDateOnlyString = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
 export const combineDateAndTime = (date, time) => {
     if (!date || !time) return null;
@@ -18,8 +12,6 @@ export const combineDateAndTime = (date, time) => {
     combined.setHours(time.getHours(), time.getMinutes(), 0, 0);
     return combined;
 };
-
-export const toLocalIsoString = (date) => `${toDateOnlyString(date)}T${pad(date.getHours())}:${pad(date.getMinutes())}:00`;
 
 const addMinutes = (date, minutes) => new Date(date.getTime() + minutes * MINUTE_MS);
 

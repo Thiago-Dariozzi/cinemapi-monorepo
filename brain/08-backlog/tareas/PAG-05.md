@@ -3,7 +3,7 @@ id: PAG-05
 titulo: "Ventas según la cátedra"
 epica: PAG
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [GEN-01, PAG-04]
 orden: 33
 archivos: ["frontend/src/components/purchases/salesPage/SalesPage.jsx", "frontend/src/components/purchases/salesFilters/SalesFilters.jsx"]

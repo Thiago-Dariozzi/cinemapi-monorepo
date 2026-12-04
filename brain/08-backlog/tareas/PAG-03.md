@@ -3,7 +3,7 @@ id: PAG-03
 titulo: "Compra según la cátedra"
 epica: PAG
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [AUT-04, BAS-02]
 orden: 31
 archivos: ["frontend/src/components/purchases/purchasePage/PurchasePage.jsx", "frontend/src/components/purchases/purchaseView/PurchaseView.jsx", "frontend/src/components/purchases/seatMap/SeatMap.jsx", "frontend/src/components/purchases/seatButton/SeatButton.jsx", "frontend/src/components/purchases/purchaseSummary/PurchaseSummary.jsx", "frontend/src/hooks/useSeatSelection.js"]

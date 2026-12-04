@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Badge, Button, Card } from "react-bootstrap";
 import { Calendar3, Display, Person, TicketPerforated } from "react-bootstrap-icons";
-import { formatShowtime } from "../../../utils/formatShowtime";
+import { formatShowtime } from "../../../utils/dates";
 import { seatLabel } from "../../../utils/seats";
 import ConfirmModal from "../../ui/confirmModal/ConfirmModal";
 import { errorToast } from "../../ui/notifications";

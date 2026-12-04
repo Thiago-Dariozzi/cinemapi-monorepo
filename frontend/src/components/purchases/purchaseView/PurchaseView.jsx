@@ -7,7 +7,7 @@ import { createPurchase } from "../../../api/purchaseApi";
 import { getSeatMap } from "../../../api/showtimeApi";
 import { useAsyncData } from "../../../hooks/useAsyncData";
 import { useSeatSelection } from "../../../hooks/useSeatSelection";
-import { formatShowtime } from "../../../utils/formatShowtime";
+import { formatShowtime } from "../../../utils/dates";
 import { seatKey } from "../../../utils/seats";
 import ErrorState from "../../ui/errorState/ErrorState";
 import LoadingState from "../../ui/loadingState/LoadingState";

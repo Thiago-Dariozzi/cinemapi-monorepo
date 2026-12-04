@@ -1,6 +1,6 @@
 import { Button, Card, Col, Form, Row } from "react-bootstrap";
 import { XCircle } from "react-bootstrap-icons";
-import { formatShowtime } from "../../../utils/formatShowtime";
+import { formatShowtime } from "../../../utils/dates";
 import { STATUS_OPTIONS } from "./SalesFilters.data";
 
 const SalesFilters = ({ filters, movies, showtimes, onChange, onClear }) => {

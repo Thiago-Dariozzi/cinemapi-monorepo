@@ -4,6 +4,7 @@ import DatePicker, { registerLocale } from "react-datepicker";
 import { es } from "date-fns/locale/es";
 import "react-datepicker/dist/react-datepicker.css";
 import { useScreenOccupancy } from "../../../hooks/useScreenOccupancy";
+import { startOfDay, toDateKey, toLocalIsoString } from "../../../utils/dates";
 import { formatMoney } from "../../../utils/money";
 import { errorToast } from "../../ui/notifications";
 import {
@@ -13,9 +14,6 @@ import {
     describeOccupancy,
     findConflict,
     formatRange,
-    startOfToday,
-    toDateOnlyString,
-    toLocalIsoString,
     validateShowtime,
 } from "./ShowtimeForm.helpers";
 
@@ -33,8 +31,8 @@ const ShowtimeForm = ({ movieId, movieDurationMinutes, movieSuggestedPrice, scre
     const screenRef = useRef(null);
     const priceRef = useRef(null);
 
-    const today = startOfToday();
-    const occupancy = useScreenOccupancy(screenId, date ? toDateOnlyString(date) : null);
+    const today = startOfDay(new Date());
+    const occupancy = useScreenOccupancy(screenId, date ? toDateKey(date) : null);
     const errors = validateShowtime({ screenId, date, time, price }, today);
     const occupiedRanges = buildOccupiedRanges(occupancy.list, movies);
     const conflict = findConflict(buildPendingRange(date, time, movieDurationMinutes), occupiedRanges);
