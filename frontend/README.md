@@ -50,8 +50,8 @@ src/
     Billboard/  Cartelera pública (afiches, filtros, horarios)
     Purchases/  Mapa de butacas, resumen, compras y filtros de ventas
     Reports/    Rango de fechas, tarjetas de totales y tablas
-    catalog/    ABM migrados a la estructura de la cátedra (géneros, salas, cargos, clientes y administradores: <entidad>Dashboard, <entidad>Container, <entidad>Card, new<Entidad>)
-    Movies/     ABM de películas, que todavía no se migró
+    catalog/    ABM migrados a la estructura de la cátedra (películas con el buscador de TMDB, géneros, salas, cargos, clientes y administradores: <entidad>Dashboard, <entidad>Container, <entidad>Card, new<Entidad>)
+    Showtimes/  Panel de funciones de cada película (se migra en ENT-06)
     Layout/     PublicLayout, AppLayout, Sidebar
     services/auth/  AuthContext (auth.context.jsx + AuthContextProvider.jsx)
   hooks/        useEntityCrud, useEntityList, useAsyncData, useSeatSelection, usePurchaseList

@@ -20,6 +20,8 @@ const EntityCard = ({
     restoreConfirmTitle = "¿Desea reactivarlo?",
     restoreConfirmMessage,
     restoreConfirmLabel = "Sí, reactivar",
+    optionsSources = {},
+    children,
     onEdit,
     onDelete,
     onRestore
@@ -138,6 +140,7 @@ const EntityCard = ({
                     error={errors[field.key]}
                     onChange={handleChange}
                     onBlur={handleBlur}
+                    optionsSources={optionsSources}
                     compact />
             ))}
             <div className="d-flex gap-2 mt-2">
@@ -171,6 +174,7 @@ const EntityCard = ({
                     </Button>
                 )}
             </div>
+            {children}
         </>
     );
 

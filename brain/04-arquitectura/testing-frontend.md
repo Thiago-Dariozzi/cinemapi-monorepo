@@ -14,7 +14,7 @@ actualizado: 2026-12-04
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (175 tests)
+## Qué cubren hoy (186 tests)
 
 | Archivo | Qué verifica |
 |---|---|
@@ -28,10 +28,10 @@ actualizado: 2026-12-04
 | `components/catalog/userDashboard/UserDashboard.test.jsx` | Clientes y administradores: email y `Badge` "Activo" / "Dado de baja", que pide solo los del rol, textos de cada rol, búsqueda que manda `search` sin espacios, aviso "Nadie coincide" y "Limpiar", alta con el rol de la pantalla, baja y reactivación con `ConfirmModal` con el nombre, y error con "Reintentar" ([[ENT-04]]) |
 | `components/Purchases/SeatMap.test.jsx` | Selección de butacas, máximo 10 y butacas que se venden mientras se elige |
 | `components/Purchases/PurchaseCard.test.jsx` | Estado en un `Badge`; cancelar pide `ConfirmModal` (nunca `window.confirm`), "Volver" no cancela y un error sale en un toast; sin poder cancelar se ve el aviso; el staff ve al cliente ([[PAG-04]]) |
-| `components/Movies/externalMovieSearch/ExternalMovieSearch.test.jsx` y `components/Movies/NewMovie.test.jsx` | Buscador de TMDB: no busca vacío, muestra la atribución, los resultados con año y póster, el aviso sin resultados y el error en un toast; al elegir una película se precarga el formulario con su detalle ([[BCK-12]]) |
+| `components/catalog/externalMovieSearch/ExternalMovieSearch.test.jsx` y `catalog/newMovie/NewMovie.test.jsx` | Buscador de TMDB: no busca vacío, muestra la atribución, los resultados con año y póster, el aviso sin resultados y el error en un toast; al elegir una película se precarga el formulario con su detalle ([[BCK-12]]); el alta arranca con la duración vacía y usa los géneros que recibe ([[ENT-05]]) |
 | `components/Purchases/PurchaseSummary.test.jsx` | Cálculo del subtotal, el cargo y el total (redondeo igual que el back) |
 | `components/ui/notifications.test.jsx` | `successToast` y `errorToast` muestran el mensaje (con un `ToastContainer` renderizado en el test) |
-| `components/Movies/MovieCard.test.jsx` | Validaciones de `movieFormFields` (fecha de estreno, URL, precio sugerido) y edición en la card |
+| `components/catalog/movieDashboard/MovieDashboard.test.jsx`, `movieCard/MovieCard.test.jsx`, `MovieCard.helpers.test.js` y `movieFields.test.js` | Películas: películas, géneros y salas se piden una sola vez y las funciones una vez por película; vacío y error con "Reintentar"; la card con género, duración, precio con `formatMoney`, `Badge` de cartelera y el panel de funciones como hijo; edición con la fecha y el género cargados, foco en el error y borrado con `ConfirmModal` con el título ([[ENT-05]]); validaciones de fecha, URL, duración y precio sugerido |
 | `components/ui/confirmModal/ConfirmModal.test.jsx` | Textos por defecto y propios, confirmar, cancelar, Escape y bloqueo mientras procesa |
 | `components/ui/fieldInput/FieldInput.test.jsx` y `FieldInput.helpers.test.js` | Label asociado, error solo si el campo se tocó, texto de ayuda (`helpText`) asociado con `aria-describedby`, select, checkbox; `computeErrors`, `invalidFieldLabels`, `firstInvalidField` |
 | `components/ui/entityForm/EntityForm.test.jsx` y `EntityForm.helpers.test.js` | Con `plain` no arma su propia `Card`; foco en el primer campo inválido, payload con `coerce` y `omitIfEmpty`, `resetOnSuccess`, error del back en un toast; filas de campos |

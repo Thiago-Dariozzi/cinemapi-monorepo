@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import DatePicker, { registerLocale } from "react-datepicker";
 import { es } from "date-fns/locale/es";
 import "react-datepicker/dist/react-datepicker.css";
-import { getAllScreens } from "../../api/screenApi";
-import { getAllMovies } from "../../api/movieApi";
 import {
     getShowtimesByMovie,
     getOccupiedShowtimesByScreen,
@@ -11,7 +9,6 @@ import {
     deleteShowtime,
 } from "../../api/showtimeApi";
 import { formatShowtime } from "../../utils/formatShowtime";
-import { errorToast } from "../ui/notifications";
 
 const CLEANING_BUFFER_MINUTES = 15;
 const MAX_PRICE = 1_000_000;
@@ -101,10 +98,9 @@ const describeOccupancy = ({ isLoading, error, hasTime, conflict, occupiedRanges
     return busy ? `✅ Libre. Ocupados ese día: ${busy}` : "✅ Sala libre ese día";
 };
 
-const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPrice, isListOpen, onToggleList }) => {
+const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPrice, screens, movies }) => {
     const [functions, setFunctions] = useState([]);
-    const [screens, setScreens] = useState([]);
-    const [movies, setMovies] = useState([]);
+    const [isListOpen, setIsListOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -136,27 +132,7 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
             }
         };
 
-        const loadScreens = async () => {
-            try {
-                const data = await getAllScreens();
-                if (isMounted) setScreens(data);
-            } catch {
-                if (isMounted) errorToast("No se pudieron cargar las salas");
-            }
-        };
-
-        const loadMovies = async () => {
-            try {
-                const data = await getAllMovies();
-                if (isMounted) setMovies(data);
-            } catch {
-                if (isMounted) errorToast("No se pudieron cargar las películas");
-            }
-        };
-
         loadFunctions();
-        loadScreens();
-        loadMovies();
 
         return () => { isMounted = false; };
     }, [movieId]);
@@ -256,6 +232,8 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
         }
     };
 
+    const handleToggleList = () => setIsListOpen((prevIsListOpen) => !prevIsListOpen);
+
     const screenName = (id) => screens.find((s) => s.id === id)?.name || id;
 
     return (
@@ -267,7 +245,7 @@ const MovieFunctionsPanel = ({ movieId, movieDurationMinutes, movieSuggestedPric
             <div className="functions-btn-group">
                 <button
                     type="button"
-                    onClick={onToggleList}
+                    onClick={handleToggleList}
                     className="btn btn--outline-gold"
                 >
                     {isListOpen ? "▲ Ocultar funciones" : `▼ Ver funciones${!isLoading ? ` (${functions.length})` : ""}`}

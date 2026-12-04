@@ -8,7 +8,7 @@ import AppLayout from "./components/Layout/AppLayout";
 import PublicLayout from "./components/Layout/PublicLayout";
 import { AuthContext } from "./components/services/auth/auth.context";
 import PageNotFound from "./components/ui/pageNotFound/PageNotFound";
-import Dashboard from "./components/Movies/Dashboard";
+import MovieDashboard from "./components/catalog/movieDashboard/MovieDashboard";
 import GenreDashboard from "./components/catalog/genreDashboard/GenreDashboard";
 import ScreenDashboard from "./components/catalog/screenDashboard/ScreenDashboard";
 import UserDashboard from "./components/catalog/userDashboard/UserDashboard";
@@ -42,7 +42,7 @@ const App = () => {
             <Route element={<Protected roles={STAFF_ROLES} />}>
                 <Route path="/admin" element={<AppLayout />}>
                     <Route index element={<Navigate to="peliculas" replace />} />
-                    <Route path="peliculas" element={<Dashboard />} />
+                    <Route path="peliculas" element={<MovieDashboard />} />
                     <Route path="generos" element={<GenreDashboard />} />
                     <Route path="salas" element={<ScreenDashboard />} />
                     <Route path="ventas" element={<SalesPage />} />

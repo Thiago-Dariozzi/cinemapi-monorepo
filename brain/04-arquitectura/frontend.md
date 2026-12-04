@@ -72,6 +72,7 @@ components/catalog/
 - El estado inicial del alta arranca en `""` en todos los inputs, también los numéricos (§5); la validación del campo avisa si falta. Si un texto de la card necesita lógica (plurales, totales), va en `<Entidad>Card.helpers.js` con su test ([[ENT-02]]).
 - No se muestra un dato que la API no puede variar: `GET` de las entidades del catálogo devuelve solo las activas, así que la card no lleva un badge de "Activa". Un estado que sí cambia (por ejemplo, el cargo vigente) va en un `Badge` de react-bootstrap, y los avisos de la pantalla en un `Alert` ([[ENT-03]]).
 - Usuarios son la excepción a "solo activas": `GET /api/user` trae también los dados de baja, así que la card lleva un `Badge` "Activo" / "Dado de baja" y el botón "Reactivar". Una misma pantalla sirve para los dos roles: los textos y el ícono de cada uno salen de `UserDashboard.data.js`. El buscador es un `Form` de react-bootstrap con `role="search"`; fuera de una card lleva `data-bs-theme="dark"`, y si no hay resultados el `EmptyState` dice "Nadie coincide con …" ([[ENT-04]]).
+- Si la card necesita un `select` con opciones del back (el género de una película), `EntityCard` recibe `optionsSources`, igual que `EntityForm`. Lo que va debajo de los botones en la vista (el panel de funciones) se pasa como `children`. Los datos que comparten todas las cards (géneros, salas) los carga el dashboard una vez y los baja por props ([[ENT-05]]).
 
 ## Reglas que suma el proyecto (además de la cátedra)
 
@@ -88,11 +89,11 @@ components/catalog/
 
 | Hoy | Objetivo | Tarea |
 |---|---|---|
-| `window.confirm` (2 lugares: `MovieCard` y `MovieFunctionsPanel`; `PurchaseCard` ya usa `ConfirmModal` desde [[PAG-04]]) | `ConfirmModal` de `components/ui/confirmModal/` (ya lo usa `EntityCard` desde GEN-03) | [[ENT-05]] y [[ENT-06]] |
+| `window.confirm` (1 lugar: `MovieFunctionsPanel`; `MovieCard` usa `EntityCard` desde [[ENT-05]] y `PurchaseCard` usa `ConfirmModal` desde [[PAG-04]]) | `ConfirmModal` de `components/ui/confirmModal/` (ya lo usa `EntityCard` desde GEN-03) | [[ENT-06]] |
 | `data-bs-theme="dark"` en cada componente | Una sola vez en `<html>` ([[0027-front-tema-oscuro-fijo-con-bootstrap]]) | [[GEN-06]] |
 | Inputs, botones y cards a mano + 1665 líneas de `index.css` | Componentes de react-bootstrap | GEN, ENT, PAG |
 | Carpetas PascalCase por entidad, varios componentes por archivo | Un componente por carpeta camelCase | ENT, PAG |
-| `MovieFunctionsPanel` (401 líneas, 3 pedidos por película) | Hook `useMovieShowtimes` + `ShowtimeList` + `ShowtimeForm` | [[ENT-06]] |
+| `MovieFunctionsPanel` (397 líneas; desde [[ENT-05]] recibe salas y películas por props y hace 1 pedido por película) | Hook `useMovieShowtimes` + `ShowtimeList` + `ShowtimeForm` | [[ENT-06]] |
 | Comillas simples y 2 espacios en varios archivos | 4 espacios, comillas dobles y `;` | En cada tarea (boy scout) |
 
 ## Variables de entorno

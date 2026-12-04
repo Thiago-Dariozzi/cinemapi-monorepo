@@ -49,4 +49,5 @@ actualizado: 2026-11-30
 
 ## Notas
 
+- Desde [[ENT-05]], `MovieDashboard` carga salas y películas una vez y el panel las recibe por props (`screens`, `movies`): ya hay 1 pedido de funciones por película. Falta el resto de los criterios.
 - PR:
