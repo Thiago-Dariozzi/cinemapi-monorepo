@@ -37,7 +37,7 @@ Una auditoría del 2026-12-03 revisó cada tarea pendiente contra el código (bi
 | 5 | Mala práctica que queda: `window.confirm` al cancelar una compra | [[PAG-04]] | Hecho |
 | 6 | Back, tareas cortas | [[BCK-07]], [[BCK-14]], [[BCK-02]], [[BCK-03]], [[BCK-04]] | Hecho |
 | 7 | Front, en orden de dependencias | [[GEN-04]], [[AUT-02]], [[AUT-03]], [[AUT-05]], [[ENT-01]] a [[ENT-06]], [[PAG-01]] a [[PAG-06]], [[GEN-06]], [[CIE-02]], [[CIE-03]], [[CIE-04]] | Hecho |
-| 8 | Deploy | [[BCK-13]], [[CIE-05]] | P-18 resuelta (Azure for Students de Thiago). BCK-13 hecha y CIE-05 en revisión: workflows y [[deploy]]. Recursos de Azure y environment `production` de GitHub creados el 2026-12-04; falta el primer deploy (release a `main`) |
+| 8 | Deploy | [[BCK-13]], [[CIE-05]] | P-18 resuelta (Azure for Students de Thiago). BCK-13 y CIE-05 hechas: workflows y [[deploy]]. Recursos de Azure y environment `production` de GitHub creados el 2026-12-04; falta el primer deploy (release a `main`) |
 | 9 | Release y defensa | [[FIN-06]], [[FIN-05]] | 2026-12-11 al 13 |
 
 Después de la entrega: revisión archivo por archivo ([[REV]]).
