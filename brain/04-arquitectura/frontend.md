@@ -71,6 +71,7 @@ components/catalog/
 - La vista de la card no usa clases propias (`entity-card__*`) sino `Card.Title` y `Card.Text` de react-bootstrap.
 - El estado inicial del alta arranca en `""` en todos los inputs, también los numéricos (§5); la validación del campo avisa si falta. Si un texto de la card necesita lógica (plurales, totales), va en `<Entidad>Card.helpers.js` con su test ([[ENT-02]]).
 - No se muestra un dato que la API no puede variar: `GET` de las entidades del catálogo devuelve solo las activas, así que la card no lleva un badge de "Activa". Un estado que sí cambia (por ejemplo, el cargo vigente) va en un `Badge` de react-bootstrap, y los avisos de la pantalla en un `Alert` ([[ENT-03]]).
+- Usuarios son la excepción a "solo activas": `GET /api/user` trae también los dados de baja, así que la card lleva un `Badge` "Activo" / "Dado de baja" y el botón "Reactivar". Una misma pantalla sirve para los dos roles: los textos y el ícono de cada uno salen de `UserDashboard.data.js`. El buscador es un `Form` de react-bootstrap con `role="search"`; fuera de una card lleva `data-bs-theme="dark"`, y si no hay resultados el `EmptyState` dice "Nadie coincide con …" ([[ENT-04]]).
 
 ## Reglas que suma el proyecto (además de la cátedra)
 

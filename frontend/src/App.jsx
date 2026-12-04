@@ -11,7 +11,7 @@ import PageNotFound from "./components/ui/pageNotFound/PageNotFound";
 import Dashboard from "./components/Movies/Dashboard";
 import GenreDashboard from "./components/catalog/genreDashboard/GenreDashboard";
 import ScreenDashboard from "./components/catalog/screenDashboard/ScreenDashboard";
-import UserDashboard from "./components/Users/UserDashboard";
+import UserDashboard from "./components/catalog/userDashboard/UserDashboard";
 import FeeDashboard from "./components/catalog/feeDashboard/FeeDashboard";
 import BillboardPage from "./pages/BillboardPage";
 import MovieDetailPage from "./pages/MovieDetailPage";

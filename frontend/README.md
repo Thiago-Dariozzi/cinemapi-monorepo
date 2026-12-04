@@ -50,8 +50,8 @@ src/
     Billboard/  Cartelera pública (afiches, filtros, horarios)
     Purchases/  Mapa de butacas, resumen, compras y filtros de ventas
     Reports/    Rango de fechas, tarjetas de totales y tablas
-    catalog/    ABM migrados a la estructura de la cátedra (por ahora, géneros, salas y cargos: <entidad>Dashboard, <entidad>Container, <entidad>Card, new<Entidad>)
-    Movies/ Users/   ABM de las entidades que todavía no se migraron
+    catalog/    ABM migrados a la estructura de la cátedra (géneros, salas, cargos, clientes y administradores: <entidad>Dashboard, <entidad>Container, <entidad>Card, new<Entidad>)
+    Movies/     ABM de películas, que todavía no se migró
     Layout/     PublicLayout, AppLayout, Sidebar
     services/auth/  AuthContext (auth.context.jsx + AuthContextProvider.jsx)
   hooks/        useEntityCrud, useEntityList, useAsyncData, useSeatSelection, usePurchaseList

@@ -414,47 +414,6 @@ body {
 }
 
 /* =========================================
-   ENTITY CARDS (Screens, Genres)
-   ========================================= */
-.entity-card {
-  background-color: var(--bg-card);
-  padding: 20px;
-  border-radius: 12px;
-  border: 1px solid #444;
-  color: #fff;
-  font-family: sans-serif;
-}
-
-.entity-card__title {
-  color: var(--accent-gold);
-  margin-top: 0;
-}
-
-.entity-card__detail {
-  margin-bottom: 10px;
-}
-
-/* =========================================
-   STATUS PILLS (inline badges)
-   ========================================= */
-.status-pill {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 12px;
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: bold;
-}
-
-.status-pill--active {
-  background-color: #2ecc71;
-}
-
-.status-pill--inactive {
-  background-color: #e74c3c;
-}
-
-/* =========================================
    MESSAGES (error, success, loading, empty)
    ========================================= */
 .msg-error {
@@ -945,21 +904,6 @@ body {
 .sales-summary {
   margin-top: 16px;
   color: var(--text-muted);
-}
-
-/* =========================================
-   SEARCH BAR (Clientes, Administradores)
-   ========================================= */
-.search-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 10px;
-  margin: 20px 0;
-}
-
-.search-bar__field {
-  flex: 1 1 240px;
 }
 
 /* =========================================
