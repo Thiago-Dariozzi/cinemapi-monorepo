@@ -14,7 +14,7 @@ actualizado: 2026-12-04
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (231 tests)
+## Qué cubren hoy (237 tests)
 
 | Archivo | Qué verifica |
 |---|---|
@@ -33,6 +33,7 @@ actualizado: 2026-12-04
 | `components/catalog/externalMovieSearch/ExternalMovieSearch.test.jsx` y `catalog/newMovie/NewMovie.test.jsx` | Buscador de TMDB: no busca vacío, muestra la atribución, los resultados con año y póster, el aviso sin resultados y el error en un toast; al elegir una película se precarga el formulario con su detalle ([[BCK-12]]); el alta arranca con la duración vacía y usa los géneros que recibe ([[ENT-05]]) |
 | `components/purchases/purchaseSummary/PurchaseSummary.test.jsx` y `PurchaseSummary.helpers.test.js` | Cálculo del subtotal, el cargo y el total (redondeo igual que el back); descripción del cargo con coma decimal y de las butacas elegidas |
 | `components/purchases/purchasePage/PurchasePage.test.jsx` | Compra contra un `fetch` falso: título sin emoji, butacas ocupadas deshabilitadas, cargo en el resumen, `POST` con las butacas ordenadas, toast y paso a Mis entradas; un 409 sale en un toast y recarga el mapa; otro error conserva la selección; función fuera de venta, cargo que no carga y error del mapa con "Reintentar" ([[PAG-03]]) |
+| `components/purchases/salesPage/SalesPage.test.jsx` y `SalesPage.helpers.test.js` | Ventas contra un `fetch` falso: título sin emoji, resumen y cliente en cada compra; cada filtro manda su query a `GET /purchase` y cambiar de película limpia la función; vacío, "Limpiar filtros" y error con "Reintentar" ([[PAG-05]]); el resumen suma solo las confirmadas y usa el singular |
 | `components/ui/notifications.test.jsx` | `successToast` y `errorToast` muestran el mensaje (con un `ToastContainer` renderizado en el test) |
 | `components/catalog/movieDashboard/MovieDashboard.test.jsx`, `movieCard/MovieCard.test.jsx`, `MovieCard.helpers.test.js` y `movieFields.test.js` | Películas: películas, géneros y salas se piden una sola vez y las funciones una vez por película; vacío y error con "Reintentar"; la card con género, duración, precio con `formatMoney`, `Badge` de cartelera y el panel de funciones como hijo; edición con la fecha y el género cargados, foco en el error y borrado con `ConfirmModal` con el título ([[ENT-05]]); validaciones de fecha, URL, duración y precio sugerido |
 | `components/catalog/movieShowtimes/MovieShowtimes.test.jsx` y `showtimeForm/ShowtimeForm.helpers.test.js` | Funciones de una película contra un `fetch` falso: 1 solo pedido, lista con sala, fecha y precio; alta tipeando en los `DatePicker` con el `POST` en hora local; aviso de superposición que frena el alta; campos marcados y foco en la sala; baja con `ConfirmModal`, también rechazada por el back (409); error con "Reintentar" ([[ENT-06]]). Validaciones, franja de 15 min de limpieza y bordes que se tocan sin chocar |

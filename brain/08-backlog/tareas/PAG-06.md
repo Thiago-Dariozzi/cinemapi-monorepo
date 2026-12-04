@@ -46,4 +46,5 @@ actualizado: 2026-12-04
 ## Notas
 
 - Los chips de rangos rápidos de `ReportRangeForm` pueden usar `billboard/filterChip/FilterChip` ([[PAG-01]]); son los últimos que usan `.chip-row` y `.filter-chip*` de `index.css`.
+- Al pasar los formularios de rango a `Form`, borrar de `index.css` `.form-label`, `.form-input` y `.form-select` si ya nadie los usa a mano: `.form-select` tiene el mismo nombre que la clase de Bootstrap y le cambia el padding a cada `Form.Select`, así que no queda a la par de un `Form.Control` (se vio en [[PAG-05]], que por eso puso los selects y las fechas en filas distintas).
 - PR:

@@ -281,11 +281,6 @@ body {
   cursor: pointer;
 }
 
-.btn--cancel {
-  background-color: #7f8c8d;
-  color: #fff;
-}
-
 .btn--outline-gold {
   background-color: transparent;
   color: var(--accent-gold);
@@ -305,10 +300,6 @@ body {
   color: #888;
   cursor: not-allowed;
   opacity: 0.6;
-}
-
-.btn-group {
-  margin-top: 10px;
 }
 
 .btn + .btn {
@@ -594,22 +585,11 @@ body {
 }
 
 /* =========================================
-   PURCHASES & SALES LISTS
+   PURCHASES
    ========================================= */
 .purchase-section__title {
   margin-top: 24px;
   font-size: 1.3rem;
-}
-
-.sales-filters__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 12px;
-}
-
-.sales-summary {
-  margin-top: 16px;
-  color: var(--text-muted);
 }
 
 /* =========================================

@@ -61,6 +61,12 @@ Revisión de cada archivo de `frontend/src/components/billboard, frontend/src/co
 - [ ] `frontend/src/components/purchases/purchaseTotals/PurchaseTotals.jsx`
 - [ ] `frontend/src/components/purchases/purchaseView/PurchaseView.jsx`
 - [ ] `frontend/src/components/purchases/salesFilters/SalesFilters.jsx`
+- [ ] `frontend/src/components/purchases/salesFilters/SalesFilters.data.js`
+- [ ] `frontend/src/components/purchases/salesPage/SalesPage.jsx`
+- [ ] `frontend/src/components/purchases/salesPage/SalesPage.data.js`
+- [ ] `frontend/src/components/purchases/salesPage/SalesPage.helpers.js`
+- [ ] `frontend/src/components/purchases/salesPage/SalesPage.helpers.test.js`
+- [ ] `frontend/src/components/purchases/salesPage/SalesPage.test.jsx`
 - [ ] `frontend/src/components/purchases/seatButton/SeatButton.jsx`
 - [ ] `frontend/src/components/purchases/seatMap/SeatMap.jsx`
 - [ ] `frontend/src/components/purchases/seatMap/SeatMap.test.jsx`
@@ -75,7 +81,6 @@ Revisión de cada archivo de `frontend/src/components/billboard, frontend/src/co
 - [ ] `frontend/src/pages/MyPurchases.jsx`
 - [ ] `frontend/src/pages/Profile.jsx`
 - [ ] `frontend/src/pages/ReportsPage.jsx`
-- [ ] `frontend/src/pages/SalesPage.jsx`
 - [ ] `frontend/src/test/setup.js`
 - [ ] `frontend/vite.config.js`
 
