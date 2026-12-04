@@ -42,11 +42,14 @@ Revisión de cada archivo de `frontend/src/api, frontend/src/auth, frontend/src/
 - [ ] `frontend/src/api/screenApi.js`
 - [ ] `frontend/src/api/showtimeApi.js`
 - [ ] `frontend/src/api/userApi.js`
-- [ ] `frontend/src/auth/Login.jsx`
-- [ ] `frontend/src/auth/Login.test.jsx`
+- [ ] `frontend/src/components/auth/login/Login.jsx`
+- [ ] `frontend/src/components/auth/login/Login.test.jsx`
 - [ ] `frontend/src/components/auth/protected/Protected.jsx`
 - [ ] `frontend/src/components/auth/protected/Protected.test.jsx`
-- [ ] `frontend/src/auth/Register.jsx`
+- [ ] `frontend/src/components/auth/register/Register.jsx`
+- [ ] `frontend/src/components/auth/register/Register.test.jsx`
+- [ ] `frontend/src/components/auth/authContainer/AuthContainer.jsx`
+- [ ] `frontend/src/components/auth/authContainer/AuthContainer.test.jsx`
 - [ ] `frontend/src/auth/authFields.js`
 - [ ] `frontend/src/auth/roles.js`
 - [ ] `frontend/src/hooks/useAsyncData.js`

@@ -3,9 +3,9 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { ToastContainer } from "react-toastify";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import AuthContextProvider from "../components/services/auth/AuthContextProvider";
-import { ROLES } from "./roles";
-import { fakeToken } from "../test/fakeToken";
+import { ROLES } from "../../../auth/roles";
+import { fakeToken } from "../../../test/fakeToken";
+import AuthContextProvider from "../../services/auth/AuthContextProvider";
 import Login from "./Login";
 
 const problem = (status, detail) =>
@@ -29,6 +29,13 @@ const renderLogin = () => render(
 describe("Login", () => {
     afterEach(() => vi.restoreAllMocks());
 
+    it("muestra el título sin emoji y el link para registrarse", () => {
+        renderLogin();
+
+        expect(screen.getByRole("heading", { name: "Ingresar" })).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: "Registrate" })).toHaveAttribute("href", "/registro");
+    });
+
     it("muestra el mensaje del backend cuando las credenciales son incorrectas", async () => {
         const user = userEvent.setup();
         vi.spyOn(globalThis, "fetch").mockResolvedValue(problem(401, "Email o contraseña incorrectos."));
@@ -41,6 +48,7 @@ describe("Login", () => {
         expect(await screen.findByText("Email o contraseña incorrectos.")).toBeInTheDocument();
         expect(localStorage.getItem("cinemapi-token")).toBeNull();
         expect(screen.getByLabelText("Email")).toHaveValue("cliente@cinemapi.com");
+        expect(screen.getByLabelText("Contraseña")).toHaveValue("incorrecta");
     });
 
     it("ingresa, guarda el token y lleva a la cartelera", async () => {

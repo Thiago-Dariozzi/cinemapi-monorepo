@@ -14,11 +14,12 @@ actualizado: 2026-12-04
 - Para simular el back se mockea `fetch` con `vi.spyOn(globalThis, "fetch")`, que devuelve `Response` reales (incluidos ProblemDetails). No se mockea la capa `api/` salvo que el test sea de un componente puro.
 - Las búsquedas van por rol y texto visible (`getByRole`, `getByLabelText`), como las haría el usuario: así se testea también la accesibilidad.
 
-## Qué cubren hoy (111 tests)
+## Qué cubren hoy (118 tests)
 
 | Archivo | Qué verifica |
 |---|---|
-| `auth/Login.test.jsx` | Ingresa, guarda el token y lleva a la cartelera; muestra en un toast el error del back y el mensaje cuando el servidor no responde, y valida el email antes de llamar a la API |
+| `components/auth/login/Login.test.jsx` | Título sin emoji y link al registro; ingresa, guarda el token y lleva a la cartelera; muestra en un toast el error del back sin borrar lo escrito, el mensaje cuando el servidor no responde, y valida el email antes de llamar a la API |
+| `components/auth/register/Register.test.jsx` y `authContainer/AuthContainer.test.jsx` | Contraseñas distintas no llaman a la API; el registro inicia la sesión y lleva a la cartelera; un 409 sale en un toast sin borrar lo escrito. `AuthContainer` muestra la marca y los `children` dentro de una `Card` ([[AUT-03]]) |
 | `components/auth/protected/Protected.test.jsx` | Rutas anidadas en `<Route element={<Protected roles={...} />}>`: sin sesión va al login con `state.from` (ruta y query), cada rol entra solo a lo suyo (también la anidada de SuperAdmin dentro del staff), sin `roles` alcanza con la sesión y una sesión vencida cuenta como sin sesión ([[AUT-02]]) |
 | `components/services/auth/AuthContextProvider.test.jsx` | Sesión desde el token guardado, token vencido, ingresar y salir, token en los pedidos y 401 que cierra la sesión avisando, vencimiento con timers falsos y cierre en otra pestaña (evento `storage`) |
 | `components/Purchases/SeatMap.test.jsx` | Selección de butacas, máximo 10 y butacas que se venden mientras se elige |
@@ -29,7 +30,7 @@ actualizado: 2026-12-04
 | `components/Movies/MovieCard.test.jsx` | Validaciones de `movieFormFields` (fecha de estreno, URL, precio sugerido) y edición en la card |
 | `components/ui/confirmModal/ConfirmModal.test.jsx` | Textos por defecto y propios, confirmar, cancelar, Escape y bloqueo mientras procesa |
 | `components/ui/fieldInput/FieldInput.test.jsx` y `FieldInput.helpers.test.js` | Label asociado, error solo si el campo se tocó, select, checkbox; `computeErrors`, `invalidFieldLabels`, `firstInvalidField` |
-| `components/ui/entityForm/EntityForm.test.jsx` y `EntityForm.helpers.test.js` | Foco en el primer campo inválido, payload con `coerce` y `omitIfEmpty`, `resetOnSuccess`, error del back en un toast; filas de campos |
+| `components/ui/entityForm/EntityForm.test.jsx` y `EntityForm.helpers.test.js` | Con `plain` no arma su propia `Card`; foco en el primer campo inválido, payload con `coerce` y `omitIfEmpty`, `resetOnSuccess`, error del back en un toast; filas de campos |
 | `components/ui/entityCard/EntityCard.test.jsx` | Editar, guardar, foco en el error, cancelar, y borrar y reactivar con `ConfirmModal`; si guardar o borrar falla, el error sale en un toast |
 | `components/ui/entityGrid/EntityGrid.test.jsx`, `loadingState/`, `errorState/` y `emptyState/` | La grilla pone cada item en una `Col` de un `Row` (1, 2 y 3 columnas según el ancho); carga con `role="status"` y `Spinner`; error en un `Alert` con "Reintentar" solo si hay `onRetry`; vacío con título y `children` ([[GEN-04]]) |
 | `components/ui/pageNotFound/PageNotFound.test.jsx` | Una ruta que no existe muestra el aviso de la cátedra, y el botón vuelve a la cartelera sin sesión o al panel del staff (renderiza `App` con el provider) |

@@ -23,6 +23,13 @@ const renderForm = (props = {}) => render(
 );
 
 describe("EntityForm", () => {
+    it("con plain no arma su propia Card, para usarlo dentro de otra", () => {
+        const { container } = renderForm({ plain: true });
+
+        expect(screen.getByRole("heading", { name: "Nueva sala" })).toBeInTheDocument();
+        expect(container.querySelector(".card")).toBeNull();
+    });
+
     it("muestra el título y los campos con su label", () => {
         renderForm();
 
