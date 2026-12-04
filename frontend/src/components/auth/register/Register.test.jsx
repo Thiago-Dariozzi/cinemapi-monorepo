@@ -55,6 +55,22 @@ describe("Register", () => {
         expect(screen.getByText("Las contraseñas no coinciden")).toBeInTheDocument();
     });
 
+    it("muestra la regla de la contraseña y no llama a la API si falta una mayúscula", async () => {
+        const user = userEvent.setup();
+        const fetchSpy = vi.spyOn(globalThis, "fetch");
+        renderRegister();
+
+        expect(screen.getByLabelText("Contraseña")).toHaveAccessibleDescription(
+            "Entre 8 y 100 caracteres, con al menos una mayúscula y una minúscula.",
+        );
+
+        await fillForm(user, { password: "clave-segura1" });
+
+        expect(fetchSpy).not.toHaveBeenCalled();
+        expect(screen.getByText("La contraseña debe tener al menos una mayúscula y una minúscula")).toBeInTheDocument();
+        expect(screen.getByLabelText("Contraseña")).toHaveFocus();
+    });
+
     it("crea la cuenta, inicia la sesión y lleva a la cartelera", async () => {
         const user = userEvent.setup();
         const token = fakeToken({ role: ROLES.client, name: "Beto Prueba" });

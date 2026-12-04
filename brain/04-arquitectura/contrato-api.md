@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Endpoints reales de la API con su política, parámetros y DTOs. Verificado contra backend/WebApi/Controllers y backend/Application/DTOs.
-actualizado: 2026-12-02
+actualizado: 2026-12-04
 ---
 
 # Contrato de la API
@@ -42,11 +42,13 @@ Columna **Acceso**:
 
 | Verbo y ruta | Acceso | Body → Respuesta |
 |---|---|---|
-| `POST /register` | Público | `{ name, email, password }` → `AuthResponse`. Crea siempre un `Client` |
+| `POST /register` | Público | `{ name, email, password }` → 201 `AuthResponse`. Crea siempre un `Client` |
 | `POST /login` | Público | `{ email, password }` → `AuthResponse` = `{ token, expiresAt, user: UserResponse }` |
 | `GET /me` | Auth | → `UserResponse` |
 | `PUT /me` | Auth | `{ name }` → 204 |
 | `PUT /password` | Auth | `{ currentPassword, newPassword }` → 204 |
+
+La contraseña de `register`, `PUT /password` y `POST /api/user` tiene entre 8 y 100 caracteres, con al menos una mayúscula y una minúscula; si no, 400 con el mensaje en `errors` ([[reglas-de-usuarios-y-roles]]).
 
 ### Películas — `/api/movie`
 

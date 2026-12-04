@@ -74,6 +74,19 @@ describe("FieldInput", () => {
         expect(screen.getByText("El título es obligatorio")).toBeInTheDocument();
     });
 
+    it("muestra el texto de ayuda y lo asocia al input", () => {
+        const passwordField = { key: "password", label: "Contraseña", type: "password", helpText: "Con mayúscula y minúscula." };
+        render(<ControlledField field={passwordField} initialValue="" onChange={vi.fn()} />);
+
+        expect(screen.getByLabelText("Contraseña")).toHaveAccessibleDescription("Con mayúscula y minúscula.");
+    });
+
+    it("sin texto de ayuda no agrega una descripción", () => {
+        render(<ControlledField field={titleField} initialValue="" onChange={vi.fn()} />);
+
+        expect(screen.getByLabelText("Título")).not.toHaveAttribute("aria-describedby");
+    });
+
     it("no muestra el error si el campo todavía no se tocó", () => {
         render(<FieldInput field={titleField} value="" error="El título es obligatorio" onChange={vi.fn()} onBlur={vi.fn()} />);
 

@@ -1,4 +1,4 @@
-import { validateEmail, validatePassword, validateRequired } from "../helpers/validations";
+import { PASSWORD_HELP_TEXT, validateEmail, validatePassword, validateRequired } from "../helpers/validations";
 
 const required = (message) => (value) => validateRequired(value, message);
 
@@ -19,7 +19,14 @@ export const loginFields = [
 export const registerFields = [
     nameField,
     { key: "email", label: "Email", type: "email", placeholder: "correo@ejemplo.com", autoComplete: "email", validate: validateEmail },
-    { key: "password", label: "Contraseña", type: "password", autoComplete: "new-password", validate: validatePassword },
+    {
+        key: "password",
+        label: "Contraseña",
+        type: "password",
+        autoComplete: "new-password",
+        helpText: PASSWORD_HELP_TEXT,
+        validate: validatePassword,
+    },
     {
         key: "confirmPassword",
         label: "Repetir contraseña",
@@ -39,7 +46,14 @@ export const changePasswordFields = [
         autoComplete: "current-password",
         validate: required("La contraseña actual es obligatoria"),
     },
-    { key: "newPassword", label: "Contraseña nueva", type: "password", autoComplete: "new-password", validate: validatePassword },
+    {
+        key: "newPassword",
+        label: "Contraseña nueva",
+        type: "password",
+        autoComplete: "new-password",
+        helpText: PASSWORD_HELP_TEXT,
+        validate: validatePassword,
+    },
     {
         key: "confirmPassword",
         label: "Repetir contraseña nueva",

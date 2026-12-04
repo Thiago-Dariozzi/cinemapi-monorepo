@@ -1,5 +1,5 @@
 import {
-    MIN_PASSWORD_LENGTH,
+    PASSWORD_HELP_TEXT,
     validateEmail,
     validateMaxLength,
     validatePassword,
@@ -34,8 +34,8 @@ const passwordField = {
     key: "password",
     label: "Contraseña inicial",
     type: "password",
-    placeholder: `Mínimo ${MIN_PASSWORD_LENGTH} caracteres`,
     autoComplete: "new-password",
+    helpText: PASSWORD_HELP_TEXT,
     validate: validatePassword,
 };
 

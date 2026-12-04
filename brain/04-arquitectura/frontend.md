@@ -75,7 +75,6 @@ src/
 | Inputs, botones y cards a mano + 1665 líneas de `index.css` | Componentes de react-bootstrap | GEN, ENT, PAG |
 | Carpetas PascalCase por entidad, varios componentes por archivo | Un componente por carpeta camelCase | ENT, PAG |
 | `MovieFunctionsPanel` (401 líneas, 3 pedidos por película) | Hook `useMovieShowtimes` + `ShowtimeList` + `ShowtimeForm` | [[ENT-06]] |
-| Contraseña: solo largo | [[0020-contrasena-segura-en-back-y-front]] | [[AUT-05]] |
 | Comillas simples y 2 espacios en varios archivos | 4 espacios, comillas dobles y `;` | En cada tarea (boy scout) |
 
 ## Variables de entorno
