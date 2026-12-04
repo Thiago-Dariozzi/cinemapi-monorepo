@@ -20,7 +20,7 @@ Este vault de Obsidian es la **fuente de verdad** del proyecto ([[0002-brain-com
 6. Según la tarea:
    - su nota en `08-backlog/tareas/`;
    - las reglas de la cátedra: [[catedra-frontend]] para front y mobile, y [[react-oficial]] para lo que la cátedra no cubre; [[catedra-backend]] y [[dotnet-oficial]] para el back;
-   - la nota de arquitectura que corresponda: [[backend]], [[frontend]], [[mobile]], [[contrato-api]], [[testing-backend]] o [[testing-frontend]].
+   - la nota de arquitectura que corresponda: [[backend]], [[frontend]], [[mobile]], [[contrato-api]], [[testing-backend]], [[testing-frontend]] o [[deploy]].
 
 ## Prioridad cuando dos fuentes chocan
 
@@ -38,7 +38,7 @@ Este vault de Obsidian es la **fuente de verdad** del proyecto ([[0002-brain-com
 | `01-producto/` | [[vision-y-alcance]], [[glosario]], [[actores-y-roles]], [[pantallas-por-rol]] |
 | `02-dominio/` | [[entidades-y-estados]], [[reglas-de-compra]], [[reglas-de-catalogo]], [[reglas-de-usuarios-y-roles]] |
 | `03-decisiones/` | ADR numerados + [[indice-decisiones]] |
-| `04-arquitectura/` | [[stack]], [[backend]], [[frontend]], [[mobile]], [[contrato-api]], [[testing-backend]], [[testing-frontend]], [[segundo-cerebro]] |
+| `04-arquitectura/` | [[stack]], [[backend]], [[frontend]], [[mobile]], [[contrato-api]], [[testing-backend]], [[testing-frontend]], [[deploy]], [[segundo-cerebro]] |
 | `05-catedra/` | [[catedra-frontend]] (literal), [[react-oficial]], [[catedra-backend]] (literal), [[dotnet-oficial]], [[consigna-entrega-final]], [[devolucion-profesores-2026-12-01]] |
 | `06-preguntas-abiertas/` | [[preguntas-abiertas]]: todo lo `[A DEFINIR]` |
 | `07-bitacora/` | Una nota por sesión con cambios relevantes |

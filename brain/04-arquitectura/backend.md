@@ -28,6 +28,7 @@ actualizado: 2026-12-03
 | Soft delete | Todas las entidades implementan `IEntity` y usan `IsActive`; borrar = `IsActive = false`, y un `HasQueryFilter(e => e.IsActive)` lo oculta de todas las lecturas. `Movie.IsShowing` ("en cartelera") es otra cosa |
 | API externa | TMDB con `IHttpClientFactory` (cliente con nombre `tmdb`) y Polly (reintentos con backoff exponencial y circuit breaker), en `Infrastructure/ExternalServices`. El token va en user-secrets (`Tmdb:Token`) y la configuración de resiliencia en la sección `Tmdb` de `appsettings.json` ([[0031-api-externa-tmdb-con-polly]]) |
 | Frontend que consume la API | `frontend/` de este monorepo (React + Vite), CORS para `http://localhost:5173` |
+| Deploy | Azure App Service + Azure SQL con `.github/workflows/deploy-backend.yml`, desde `main`. En Azure, cada valor de configuración sale de una variable de entorno (`ConnectionStrings__CinemaConnection`, `Jwt__Key`, `Cors__AllowedOrigins__0`…). Guía paso a paso en [[deploy]] |
 
 ## Decisiones tomadas (no cambiar sin pedido explícito)
 

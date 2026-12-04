@@ -27,5 +27,5 @@ Mientras una pregunta esté abierta, **no se inventa un valor**: se deja configu
 | ~~P-15~~ | ~~FluentAssertions, Moq y EF InMemory~~ **Resuelta el 2026-12-01**: se mantienen los fakes y LocalDB ([[0025-back-que-se-toma-de-la-catedra]]) | — | — |
 | ~~P-16~~ | ~~DTOs en `Application/Models`~~ **Resuelta el 2026-12-01**: se mantiene `Application/DTOs` ([[0025-back-que-se-toma-de-la-catedra]]) | — | — |
 | ~~P-17~~ | ~~API externa~~ **Resuelta el 2026-12-03**: TMDB, con `IHttpClientFactory` y `Microsoft.Extensions.Http.Polly` como la cátedra ([[0031-api-externa-tmdb-con-polly]], [[BCK-12]]) | — | — |
-| P-18 | ¿Con qué suscripción de Azure se publica (por ejemplo, Azure for Students) y quién la administra? | [[0028-deploy-en-azure]], [[BCK-13]], [[CIE-05]] | **2026-12-03:** Thiago ya tiene la cuenta, Azure for Students, y cree que la administra él solo. Se confirma al hacer [[BCK-13]] |
+| ~~P-18~~ | ~~Suscripción de Azure~~ **Resuelta el 2026-12-04**: Azure for Students de Thiago, que la administra solo él. Thiago crea los recursos y carga los secretos con la guía de [[deploy]] ([[BCK-13]], [[CIE-05]]) | — | — |
 | P-19 | ¿Qué día es el recuperatorio de Juan? | [[FND-05]] | La defensa de Thiago es el **2026-12-14** (dicho por Thiago el 2026-12-03, ver [[FIN]]) |

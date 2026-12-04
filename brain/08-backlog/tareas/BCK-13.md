@@ -3,11 +3,11 @@ id: BCK-13
 titulo: "Deploy en Azure con GitHub Actions"
 epica: BCK
 tipo: feature
-estado: bloqueada
+estado: en revision
 depende_de: [BCK-01]
 orden: 58
-archivos: [".github/workflows/", "backend/WebApi/appsettings.json"]
-actualizado: 2026-12-01
+archivos: [".github/workflows/deploy-backend.yml", "brain/04-arquitectura/deploy.md"]
+actualizado: 2026-12-04
 ---
 
 # BCK-13 — Deploy en Azure con GitHub Actions
@@ -21,15 +21,17 @@ La cátedra despliega el back en Azure App Service con Azure SQL, Key Vault y Ma
 ## Criterios de aceptación
 
 - [x] P-07 respondida: Azure, como la cátedra ([[0028-deploy-en-azure]]).
-- [ ] P-18 respondida: suscripción de Azure y quién la administra.
-- [ ] Workflow con job de build y job de deploy por `environment`, secretos de Azure en `secrets` y datos no sensibles en `vars` (§11).
-- [ ] La cadena de conexión se sobrescribe por variable de entorno (`ConnectionStrings__...`), y CORS queda restringido a la URL del front publicado.
-- [ ] DoD de `backend/` en verde (`dotnet build CinemAPI.slnx`, `dotnet test CinemAPI.slnx`, `dotnet format CinemAPI.slnx --verify-no-changes`) ([[como-trabajar]]).
+- [x] P-18 respondida: Azure for Students de Thiago, que la administra solo él (2026-12-04).
+- [x] Workflow con job de build y job de deploy por `environment`, secretos de Azure en `secrets` y datos no sensibles en `vars` (§11).
+- [x] La cadena de conexión se sobrescribe por variable de entorno (`ConnectionStrings__...`), y CORS queda restringido a la URL del front publicado (`Cors__AllowedOrigins__0` en el App Service; la URL sale de [[CIE-05]]).
+- [x] DoD de `backend/` en verde (`dotnet build CinemAPI.slnx`, `dotnet test CinemAPI.slnx`, `dotnet format CinemAPI.slnx --verify-no-changes`) ([[como-trabajar]]).
 
 ## Archivos
 
-- `.github/workflows/`
-- `backend/WebApi/appsettings.json`
+- `.github/workflows/deploy-backend.yml` (nuevo)
+- `brain/04-arquitectura/deploy.md` (nuevo: cómo funciona y guía paso a paso para el portal de Azure y GitHub)
+- `brain/06-preguntas-abiertas/preguntas-abiertas.md`, `brain/01-producto/vision-y-alcance.md`, `brain/04-arquitectura/backend.md`, `brain/README.md`, `brain/08-backlog/epicas/FIN.md`
+- `README.md`, `backend/README.md`
 
 ## Reglas
 
@@ -43,9 +45,54 @@ La cátedra despliega el back en Azure App Service con Azure SQL, Key Vault y Ma
 
 ## Cómo revisar
 
-(Se completa al abrir el PR: "Notas leídas", "Ya verificado" y "Revisión rápida", lo mismo que en el PR. Ver [[como-revisar]].)
+### Notas leídas
+
+- `brain/08-backlog/tareas/BCK-13.md` y `CIE-05.md`
+- `brain/01-producto/vision-y-alcance.md`
+- `brain/01-producto/glosario.md`
+- `brain/como-trabajar.md`
+- `brain/como-revisar.md`
+- `brain/03-decisiones/0028-deploy-en-azure.md`
+- `brain/03-decisiones/0004-ramas-main-y-dev.md`
+- `brain/05-catedra/catedra-backend.md` (§11 y §14)
+- `brain/05-catedra/dotnet-oficial.md`
+- `brain/04-arquitectura/backend.md`
+- `brain/04-arquitectura/testing-backend.md`
+- `brain/04-arquitectura/stack.md`
+- `brain/04-arquitectura/contrato-api.md`
+- `.github/workflows/backend.yml`, `backend/WebApi/Program.cs`, `backend/WebApi/appsettings.json`, `backend/Infrastructure/DependencyInjection.cs`
+- Cargadas por el hook SessionStart: `brain/README.md` (orden de lectura y prioridad), `indice-decisiones` y `preguntas-abiertas`.
+
+### Ya verificado
+
+- `dotnet build CinemAPI.slnx` sin errores y `dotnet format CinemAPI.slnx --verify-no-changes` limpio. El código del back no cambia; `dotnet test` lo corre el CI.
+- `dotnet publish WebApi/WebApi.csproj --configuration Release`, el mismo comando del job "build", genera la carpeta para publicar.
+- El YAML del workflow se validó con un parser.
+- La API publicada con `ASPNETCORE_ENVIRONMENT=Production` y **solo variables de entorno**, contra una base nueva en SQL Server:
+  - `dotnet ef database update --configuration Release --connection "..."`, el comando del job "deploy", crea la base sin ningún otro secreto;
+  - al arrancar crea el SuperAdmin, y el login responde 200;
+  - `/api/health` responde "Healthy";
+  - CORS acepta el origen configurado y rechaza `localhost:5173`;
+  - `/openapi/v1.json` da 404 (OpenAPI solo en Development).
+  La base de prueba se borró al terminar. Que no haya datos de prueba en producción sale del código: `Program.cs` corre el `DbSeeder` solo en Development.
+- **No verificado:** la corrida real en Azure. Hace falta que Thiago cree los recursos y cargue los secretos con la guía de [[deploy]], y que el workflow llegue a `main`.
+
+### Revisión rápida
+
+| Paso | Dónde | Qué hacer | Qué tendría que pasar |
+|---|---|---|---|
+| 1 | `brain/04-arquitectura/deploy.md` | Leer la guía y crear los recursos en el portal de Azure | Cada paso se puede seguir; los nombres que pide coinciden con los `secrets` y `vars` del workflow |
+| 2 | GitHub → *Settings* → *Environments* → `production` | Cargar los 4 secrets y las 3 variables | Quedan los nombres exactos de la tabla del paso 5 |
+| 3 | Después del release a `main`: *Actions* → *Deploy backend* | Correrlo | Los dos jobs en verde y `https://<webapp>/api/health` responde `Healthy` |
+
+Mirar en el código:
+
+- `.github/workflows/deploy-backend.yml`: el firewall que se abre y se cierra con `if: always()`, y los reintentos de las migraciones.
 
 ## Notas
 
-- Bloqueada por P-18 (suscripción de Azure). El front va en [[CIE-05]].
+- P-18 se resolvió el 2026-12-04: Thiago confirmó Azure for Students y que la administra él solo. Thiago crea los recursos; acá quedan el workflow y la guía.
+- Un solo environment, `production`, en lugar de `dev` / `prod` como el ejemplo de la cátedra: la suscripción de estudiante alcanza para un ambiente y el deploy sale solo de `main` ([[0004-ramas-main-y-dev]]).
+- El back no cambió: toda su configuración ya se podía sobrescribir por variable de entorno. Las migraciones no se aplican al arrancar: las aplica el workflow, como la cátedra.
+- Esta rama sale de la de [[CIE-04]] (#54) para no chocar en [[FIN]] y en `README.md`. El front va en [[CIE-05]].
 - PR:
