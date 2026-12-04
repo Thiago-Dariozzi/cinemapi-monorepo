@@ -97,5 +97,5 @@ Mirar en el código:
 - `MoviePoster` ya no necesita que quien lo usa le pase `key={imageUrl}`: guarda qué URL falló y, si cambia, vuelve a probar. El respaldo es el ícono `Film` en lugar del emoji 🎬 (pendiente desde [[ENT-05]]).
 - El aviso "Ver horarios" que aparecía al pasar el mouse pasó al pie de la card, así también se ve en el celular.
 - Siguen en `index.css` `.chip-row`, `.filter-chip*` y `.genre-tag` porque los usan la ficha ([[PAG-02]]) y Reportes ([[PAG-06]]).
-- Esta rama sale de la de [[ENT-06]] (#45, todavía en revisión), que sale de la de [[ENT-05]] (#44): tocan las mismas notas del vault.
+- Esta rama sale de la de [[ENT-06]] (#45, todavía en revisión); la de [[ENT-05]] (#44) ya se mergeó: tocan las mismas notas del vault.
 - PR:
