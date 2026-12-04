@@ -43,7 +43,7 @@ const ExternalMovieSearch = ({ onSelect }) => {
     const hasNoResults = results !== null && results.length === 0;
 
     return (
-        <Card className="entity-form mx-auto mb-4 shadow" data-bs-theme="dark">
+        <Card className="entity-form mx-auto mb-4 shadow">
             <Card.Body className="p-4">
                 <Card.Title as="h2" className="h5 text-warning mb-3">Buscar en TMDB para completar el formulario</Card.Title>
                 <Form onSubmit={handleSearch}>

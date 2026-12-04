@@ -14,7 +14,7 @@ const OccupancyDateForm = ({ date, onApply }) => {
     };
 
     return (
-        <Card className="mb-4 shadow" data-bs-theme="dark">
+        <Card className="mb-4 shadow">
             <Card.Body>
                 <Form onSubmit={handleSubmit}>
                     <Row className="g-3 align-items-end">

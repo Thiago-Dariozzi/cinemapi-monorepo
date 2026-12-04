@@ -55,11 +55,11 @@ const PurchaseView = ({ showtimeId }) => {
             <p className="text-secondary">{formatShowtime(map.startTime)} · {map.screenName}</p>
 
             {!map.isOnSale && (
-                <Alert variant="warning" data-bs-theme="dark">Esta función ya no está a la venta.</Alert>
+                <Alert variant="warning">Esta función ya no está a la venta.</Alert>
             )}
             {seatMap.error && <ErrorState message={seatMap.error} onRetry={seatMap.reload} />}
             {fee.error && (
-                <Alert variant="warning" className="small py-2" data-bs-theme="dark">
+                <Alert variant="warning" className="small py-2">
                     {fee.error} El total final se calcula al confirmar.
                 </Alert>
             )}

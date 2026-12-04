@@ -20,7 +20,7 @@ const BillboardFilters = ({ genres, dateKeys, today, genreId, date, onGenreChang
     ));
 
     return (
-        <Card className="my-4 shadow" data-bs-theme="dark">
+        <Card className="my-4 shadow">
             <Card.Body>
                 <Row className="g-3">
                     <Col md={6} role="group" aria-labelledby="billboard-filter-day">

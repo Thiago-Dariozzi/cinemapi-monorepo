@@ -76,7 +76,7 @@ components/catalog/
 - La vista de la card no usa clases propias (`entity-card__*`) sino `Card.Title` y `Card.Text` de react-bootstrap.
 - El estado inicial del alta arranca en `""` en todos los inputs, también los numéricos (§5); la validación del campo avisa si falta. Si un texto de la card necesita lógica (plurales, totales), va en `<Entidad>Card.helpers.js` con su test ([[ENT-02]]).
 - No se muestra un dato que la API no puede variar: `GET` de las entidades del catálogo devuelve solo las activas, así que la card no lleva un badge de "Activa". Un estado que sí cambia (por ejemplo, el cargo vigente) va en un `Badge` de react-bootstrap, y los avisos de la pantalla en un `Alert` ([[ENT-03]]).
-- Usuarios son la excepción a "solo activas": `GET /api/user` trae también los dados de baja, así que la card lleva un `Badge` "Activo" / "Dado de baja" y el botón "Reactivar". Una misma pantalla sirve para los dos roles: los textos y el ícono de cada uno salen de `UserDashboard.data.js`. El buscador es un `Form` de react-bootstrap con `role="search"`; fuera de una card lleva `data-bs-theme="dark"`, y si no hay resultados el `EmptyState` dice "Nadie coincide con …" ([[ENT-04]]).
+- Usuarios son la excepción a "solo activas": `GET /api/user` trae también los dados de baja, así que la card lleva un `Badge` "Activo" / "Dado de baja" y el botón "Reactivar". Una misma pantalla sirve para los dos roles: los textos y el ícono de cada uno salen de `UserDashboard.data.js`. El buscador es un `Form` de react-bootstrap con `role="search"`, y si no hay resultados el `EmptyState` dice "Nadie coincide con …" ([[ENT-04]]).
 - Si la card necesita un `select` con opciones del back (el género de una película), `EntityCard` recibe `optionsSources`, igual que `EntityForm`. Lo que va debajo de los botones en la vista (el panel de funciones) se pasa como `children`. Los datos que comparten todas las cards (géneros, salas) los carga el dashboard una vez y los baja por props ([[ENT-05]]).
 - Las funciones de cada película: `MovieShowtimes` (en la card) usa `useMovieShowtimes(movieId)` para cargar, crear y borrar, y arma `ShowtimeList` (con `ConfirmModal`) y `ShowtimeForm`. La ocupación de la sala para avisar superposiciones sale de `useScreenOccupancy(screenId, date)`, y el cálculo (duración + 15 min de limpieza) está en `ShowtimeForm.helpers.js`. Los pedidos con efecto usan `ignore` ([[react-oficial]]); lo que pasa por un evento (alta, baja, reintentar) va en el handler ([[ENT-06]]).
 
@@ -90,12 +90,12 @@ components/catalog/
 6. **Accesibilidad básica**: `Form.Group controlId` + `Form.Label` en cada input, botones con texto o `aria-label`, `alt` en imágenes.
 7. La URL del back **no** tiene valor por defecto en el código: sale de `.env.development` / `.env.local` (§3). Si falta, `httpClient.js` falla al cargar con "Falta VITE_API_URL…" ([[CIE-01]]). Las funciones `updateX` de `api/` no arman el ítem actualizado: `useEntityCrud` mezcla lo enviado con el ítem de la lista.
 8. **Estilo de código**: 4 espacios, comillas dobles y `;` (§4).
+9. **Tema oscuro una sola vez**: `data-bs-theme="dark"` va solo en `<html>` (`frontend/index.html`); ningún componente lo repite, y así también los `Modal` (que se abren fuera de la pantalla), los `Alert` y los `ProgressBar` salen oscuros ([[0027-front-tema-oscuro-fijo-con-bootstrap]], [[GEN-06]]).
 
 ## Hoy → Objetivo (qué está viejo)
 
 | Hoy | Objetivo | Tarea |
 |---|---|---|
-| `data-bs-theme="dark"` en cada componente | Una sola vez en `<html>` ([[0027-front-tema-oscuro-fijo-con-bootstrap]]) | [[GEN-06]] |
 | Inputs, botones y cards a mano + 1665 líneas de `index.css` | Componentes de react-bootstrap | GEN, ENT, PAG |
 | Carpetas PascalCase por entidad, varios componentes por archivo | Un componente por carpeta camelCase | ENT, PAG |
 | Comillas simples y 2 espacios en varios archivos | 4 espacios, comillas dobles y `;` | En cada tarea (boy scout) |

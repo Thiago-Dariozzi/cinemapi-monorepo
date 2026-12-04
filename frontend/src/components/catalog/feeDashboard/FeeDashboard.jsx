@@ -43,7 +43,7 @@ const FeeDashboard = () => {
         return (
             <>
                 {!hasCurrent && (
-                    <Alert variant="warning" className="mt-4" data-bs-theme="dark">
+                    <Alert variant="warning" className="mt-4">
                         <ExclamationTriangle className="me-2" aria-hidden="true" />
                         No hay ningún cargo vigente: las compras nuevas no suman cargo por servicio.
                     </Alert>
