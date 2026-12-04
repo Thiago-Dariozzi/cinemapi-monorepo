@@ -3,7 +3,7 @@ id: CIE-02
 titulo: "utils y helpers revisados"
 epica: CIE
 tipo: refactor
-estado: en revision
+estado: hecha
 depende_de: [PAG-06]
 orden: 37
 archivos: ["frontend/src/utils/dates.js", "frontend/src/utils/money.js", "frontend/src/components/catalog/showtimeForm/ShowtimeForm.helpers.js"]
