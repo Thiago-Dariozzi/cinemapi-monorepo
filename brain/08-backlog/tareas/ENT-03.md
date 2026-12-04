@@ -92,4 +92,4 @@ Mirar en el código:
 - El porcentaje se muestra con coma decimal ("12,5 %"); antes salía "12.5 %".
 - La card ya no convierte el porcentaje y el monto a texto (`String(...)`): `validateAmount` lo hace al validar.
 - Esta rama sale de la de [[ENT-02]] (#41, ya mergeado); en la misma rama, [[ENT-02]] pasa a `hecha`.
-- PR:
+- PR: [#42](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/42)
