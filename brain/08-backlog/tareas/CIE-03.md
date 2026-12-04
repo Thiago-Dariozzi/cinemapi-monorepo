@@ -3,7 +3,7 @@ id: CIE-03
 titulo: "index.css: borrar lo que ya no se usa"
 epica: CIE
 tipo: chore
-estado: en revision
+estado: hecha
 depende_de: [ENT-06, PAG-07]
 orden: 38
 archivos: ["frontend/src/index.css"]
