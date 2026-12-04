@@ -92,4 +92,4 @@ Mirar en el código:
 - `formatReleaseDate` y `formatShowtime` ya no devuelven `""` ante una fecha inválida: el back siempre manda `ReleaseDate` y `StartTime` ([[contrato-api]]), así que ese resguardo era código de más. Por lo mismo, la ficha muestra el estreno sin preguntar si hay fecha.
 - `helpers/validations.js` se revisó y no cambia: todo se usa y la contraseña sigue a [[0020-contrasena-segura-en-back-y-front]].
 - Esta rama salió de la de [[GEN-06]] (#51), encadenada con las de [[PAG-06]] (#50, la dependencia), [[PAG-05]], [[PAG-03]] y [[PAG-02]], porque tocan las mismas notas del vault y `SalesReport.helpers.js`. Se mergearon todas en `dev` antes de abrir este PR, y la rama trae `dev` actualizado.
-- PR:
+- PR: [#52](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/52)
