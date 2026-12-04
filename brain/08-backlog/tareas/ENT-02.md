@@ -91,5 +91,5 @@ Mirar en el código:
 - El alta arrancaba con 10 filas y 12 butacas; ahora arranca en `""`, como pide la cátedra (§5). `validateRange` rechaza el vacío (antes `Number("")` era 0 y el mensaje salía igual, pero por casualidad).
 - El mensaje de butacas decía "Las butacas por fila debe ser…"; ahora concuerda ("deben").
 - La capacidad se calcula en el front (`rows × seatsPerRow`) porque después de editar la lista mezcla lo enviado, que no trae `capacity`.
-- Esta rama sale de la de [[ENT-01]]: se mergea después de #40. En la misma rama, [[AUT-05]] pasa a `hecha` (#39 mergeado).
+- Esta rama sale de la de [[ENT-01]] (#40, ya mergeado). En la misma rama, [[AUT-05]] y [[ENT-01]] pasan a `hecha`.
 - PR:
