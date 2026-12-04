@@ -1,7 +1,7 @@
 ---
 tipo: producto
 descripcion: Rutas del front web, qué rol las ve, qué componente las resuelve hoy y qué tarea del backlog las corrige.
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # Pantallas por rol
@@ -18,7 +18,7 @@ Estado al 2026-11-30 (commit de la entrega + correcciones de noviembre). Los com
 | `/panel/mis-entradas` | Client | `pages/MyPurchases.jsx` | `PublicLayout` | [[PAG-04]] |
 | `/panel/perfil` | Client | `pages/Profile.jsx` | `PublicLayout` | [[AUT-04]] |
 | `/admin/peliculas` | Staff | `components/Movies/Dashboard.jsx` + `Showtimes/MovieFunctionsPanel.jsx` | `AppLayout` | [[ENT-05]], [[ENT-06]] |
-| `/admin/generos` | Staff | `components/Genres/GenreDashboard.jsx` | `AppLayout` | [[ENT-01]] |
+| `/admin/generos` | Staff | `components/catalog/genreDashboard/GenreDashboard.jsx` | `AppLayout` | [[ENT-01]] |
 | `/admin/salas` | Staff | `components/Screens/ScreenDashboard.jsx` | `AppLayout` | [[ENT-02]] |
 | `/admin/ventas` | Staff | `pages/SalesPage.jsx` | `AppLayout` | [[PAG-05]] |
 | `/admin/reportes` | Staff | `pages/ReportsPage.jsx` | `AppLayout` | [[PAG-06]] |

@@ -53,7 +53,22 @@ src/
 
 - **Cada componente va en su carpeta camelCase y el archivo en PascalCase**: `components/ui/confirmModal/ConfirmModal.jsx` ([[0017-front-un-componente-por-carpeta-camelcase]]).
 - Si un componente crece se divide, como pide §3: `X.jsx` (React), `X.helpers.js` (JS puro), `X.data.js` (datos auxiliares) y `X.css` (solo si hace falta). Las llamadas al servidor **no** van en `X.services.js`: van en `src/api/` ([[0010-front-capa-api-separada]]).
-- Las áreas exactas de `components/` (`catalog`, `billboard`…) se definen en cada tarea ENT/PAG. Si una tarea propone otra, se anota en la tarea.
+- Las áreas exactas de `components/` (`catalog`, `billboard`…) se definen en cada tarea ENT/PAG. Si una tarea propone otra, se anota en la tarea. `catalog/` quedó confirmada en [[ENT-01]] para las entidades del staff.
+
+### Patrón de un ABM (modelo: Géneros, [[ENT-01]])
+
+```
+components/catalog/
+├── genreFields.js                 campos y mensajes, sin JSX (los usan el alta y la card)
+├── genreDashboard/                GenreDashboard.jsx + .helpers.js (cálculos puros) + test
+├── genreContainer/                EntityGrid con un renderItem que arma la card
+├── genreCard/                     EntityCard + la vista de la card (Card.Title, Card.Text, íconos)
+└── newGenre/                      EntityForm + NewGenre.data.js (estado inicial del formulario)
+```
+
+- El dashboard usa `useEntityCrud` y decide qué mostrar en una función arriba del `return` (`renderGenres`): `LoadingState` mientras carga o reintenta, `ErrorState` con `onRetry={reload}`, `EmptyState` si la lista está vacía y, si no, el contenedor.
+- Título: `<h1 className="h2 text-warning mb-4">` con el mismo ícono de `react-bootstrap-icons` que el menú; sin emoji. La pantalla es un `<section>`, porque el `<main>` lo pone el layout.
+- La vista de la card no usa clases propias (`entity-card__*`) sino `Card.Title` y `Card.Text` de react-bootstrap.
 
 ## Reglas que suma el proyecto (además de la cátedra)
 

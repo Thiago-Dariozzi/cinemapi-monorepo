@@ -8,7 +8,7 @@ argument-hint: "<Entidad> [campos]  (ej. Promotion name percentage)"
 
 Pedido: `$ARGUMENTS`
 
-Reglas: skill `react-catedra`, `brain/05-catedra/catedra-frontend.md` y `brain/04-arquitectura/frontend.md`. La referencia es la entidad que se migró en [[ENT-01]] (Géneros). Si ENT-01 todavía no está hecha, **no copiar** `components/Genres/` tal como está: seguir la estructura objetivo de `brain/04-arquitectura/frontend.md`.
+Reglas: skill `react-catedra`, `brain/05-catedra/catedra-frontend.md` y `brain/04-arquitectura/frontend.md`. La referencia es Géneros (`components/catalog/genre*`, migrada en [[ENT-01]]), descrita en "Patrón de un ABM" de `brain/04-arquitectura/frontend.md`. Las carpetas PascalCase que quedan (`Movies/`, `Screens/`, `Fees/`, `Users/`) todavía no están migradas: **no se copian**.
 
 ## Antes de empezar
 
@@ -19,9 +19,9 @@ Reglas: skill `react-catedra`, `brain/05-catedra/catedra-frontend.md` y `brain/0
 ## Pasos
 
 1. **`src/api/<entidad>Api.js`**: `getAll<Plural>`, `add<Entidad>`, `update<Entidad>` y `delete<Entidad>` con `request()` de `httpClient.js`. Se mapean campos solo si el back difiere de la UI. En el body del POST nunca van `id` ni `isActive`.
-2. **Configuración de campos** (`<entidad>Fields.js`): `label` en español, `validate` (usando `helpers/validations.js` para lo general), `coerce` para números y `group` para filas. El texto de confirmación y la vista de la card también van acá (o en `.data.js`).
+2. **Configuración de campos** (`<area>/<entidad>Fields.js`, sin JSX): `label` en español, `validate` (usando `helpers/validations.js` para lo general), `coerce` para números, `group` para filas y `helpText` si el campo necesita una ayuda. El texto de confirmación también va acá; la vista de la card va en `<Entidad>Card.jsx`, con `Card.Title` y `Card.Text`.
 3. **Componentes**, cada uno en su carpeta camelCase dentro del área (ADR-0017):
-   - `new<Entidad>/New<Entidad>.jsx` con `EntityForm`;
+   - `new<Entidad>/New<Entidad>.jsx` con `EntityForm` y el estado inicial en `New<Entidad>.data.js`;
    - `<entidad>Card/<Entidad>Card.jsx` con `EntityCard`;
    - `<entidad>Container/<Entidad>Container.jsx` con `EntityGrid`;
    - `<entidad>Dashboard/<Entidad>Dashboard.jsx` con `useEntityCrud`, toasts de éxito y error (ADR-0015), `ConfirmModal` para la baja y estados de carga, vacío y error. Raíz `<section>`, no `<main>`.

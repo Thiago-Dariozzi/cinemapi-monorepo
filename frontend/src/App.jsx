@@ -9,7 +9,7 @@ import PublicLayout from "./components/Layout/PublicLayout";
 import { AuthContext } from "./components/services/auth/auth.context";
 import PageNotFound from "./components/ui/pageNotFound/PageNotFound";
 import Dashboard from "./components/Movies/Dashboard";
-import GenreDashboard from "./components/Genres/GenreDashboard";
+import GenreDashboard from "./components/catalog/genreDashboard/GenreDashboard";
 import ScreenDashboard from "./components/Screens/ScreenDashboard";
 import UserDashboard from "./components/Users/UserDashboard";
 import FeeDashboard from "./components/Fees/FeeDashboard";
