@@ -3,7 +3,7 @@ id: BCK-13
 titulo: "Deploy en Azure con GitHub Actions"
 epica: BCK
 tipo: feature
-estado: en revision
+estado: hecha
 depende_de: [BCK-01]
 orden: 58
 archivos: [".github/workflows/deploy-backend.yml", "brain/04-arquitectura/deploy.md"]
