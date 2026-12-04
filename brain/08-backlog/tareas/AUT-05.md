@@ -105,4 +105,4 @@ Mirar en el código:
 - El login no aplica la regla: solo pide que no esté vacía, para no dejar afuera contraseñas viejas.
 - El contrato decía `POST /register` → `AuthResponse`; responde 201 (`CreatedAtAction`). Se corrigió [[contrato-api]].
 - En la misma rama, [[AUT-02]] y [[AUT-03]] pasan a `hecha` (#37 y #38 mergeados).
-- PR:
+- PR: [#39](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/39)
