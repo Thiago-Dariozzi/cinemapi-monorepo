@@ -1,9 +1,9 @@
 import { useContext } from "react";
-import { Navigate, useLocation } from "react-router";
-import { AuthContext } from "../components/services/auth/auth.context";
-import { homePathFor } from "./roles";
+import { Navigate, Outlet, useLocation } from "react-router";
+import { homePathFor } from "../../../auth/roles";
+import { AuthContext } from "../../services/auth/auth.context";
 
-const ProtectedRoute = ({ children, roles }) => {
+const Protected = ({ roles }) => {
     const { user } = useContext(AuthContext);
     const location = useLocation();
 
@@ -15,7 +15,7 @@ const ProtectedRoute = ({ children, roles }) => {
         return <Navigate to={homePathFor(user.role)} replace />;
     }
 
-    return children;
+    return <Outlet />;
 };
 
-export default ProtectedRoute;
+export default Protected;

@@ -44,8 +44,8 @@ Revisión de cada archivo de `frontend/src/api, frontend/src/auth, frontend/src/
 - [ ] `frontend/src/api/userApi.js`
 - [ ] `frontend/src/auth/Login.jsx`
 - [ ] `frontend/src/auth/Login.test.jsx`
-- [ ] `frontend/src/auth/ProtectedRoute.jsx`
-- [ ] `frontend/src/auth/ProtectedRoute.test.jsx`
+- [ ] `frontend/src/components/auth/protected/Protected.jsx`
+- [ ] `frontend/src/components/auth/protected/Protected.test.jsx`
 - [ ] `frontend/src/auth/Register.jsx`
 - [ ] `frontend/src/auth/authFields.js`
 - [ ] `frontend/src/auth/roles.js`

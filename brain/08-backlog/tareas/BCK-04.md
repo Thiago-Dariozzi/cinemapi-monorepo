@@ -3,11 +3,11 @@ id: BCK-04
 titulo: "Tests categorizados con Trait y reporte de cobertura"
 epica: BCK
 tipo: chore
-estado: en revision
+estado: hecha
 depende_de: [BCK-01]
 orden: 49
 archivos: ["backend/CinemAPI.Tests/", "brain/04-arquitectura/testing-backend.md", ".claude/skills/testing-dotnet/SKILL.md"]
-actualizado: 2026-12-03
+actualizado: 2026-12-04
 ---
 
 # BCK-04 — Tests categorizados con Trait y reporte de cobertura
