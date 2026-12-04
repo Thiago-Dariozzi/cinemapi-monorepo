@@ -102,4 +102,4 @@ Mirar en el código:
 - El panel recibe la duración como número: después de editar, la lista guarda lo que vino del formulario (texto) y "120" + 15 daba "12015".
 - El afiche sin imagen sigue mostrando el emoji 🎬 porque `MoviePoster` es de la cartelera ([[PAG-01]]); el resto del panel de funciones (estilos propios, emoji, `window.confirm`) es [[ENT-06]].
 - Esta rama sale de la de [[ENT-04]] (#43, ya mergeado) porque tocan las mismas notas del vault; en la misma rama, [[ENT-04]] pasa a `hecha`.
-- PR:
+- PR: [#44](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/44)
