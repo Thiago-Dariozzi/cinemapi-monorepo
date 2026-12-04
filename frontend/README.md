@@ -43,9 +43,9 @@ flowchart TD
 ```
 src/
   api/          Única capa que habla con el backend (request() agrega el token y traduce ProblemDetails)
-  auth/         Login, Register, roles
+  auth/         roles y campos de los formularios de cuenta (authFields)
   components/
-    auth/       protected (rutas privadas con Outlet)
+    auth/       login, register, authContainer (Card que comparten) y protected (rutas privadas con Outlet)
     ui/         EntityForm, EntityCard, EntityGrid, FieldInput, ConfirmModal, PageNotFound, LoadingState, ErrorState, EmptyState, notifications
     Billboard/  Cartelera pública (afiches, filtros, horarios)
     Purchases/  Mapa de butacas, resumen, compras y filtros de ventas
@@ -79,7 +79,7 @@ Qué cubren los tests:
 
 | Archivo | Qué verifica |
 |---|---|
-| `src/auth/Login.test.jsx` | Login con credenciales incorrectas muestra el mensaje del backend y no guarda sesión; email inválido no llama a la API; servidor caído da un error claro |
+| `src/components/auth/login/Login.test.jsx` y `register/Register.test.jsx` | Credenciales incorrectas o email repetido muestran el mensaje del backend, no guardan sesión y conservan lo escrito; email inválido o contraseñas distintas no llaman a la API; servidor caído da un error claro; el registro inicia la sesión |
 | `src/components/auth/protected/Protected.test.jsx` | Sin sesión manda al login recordando la ruta; cada rol entra solo a lo suyo (cliente, Admin, SuperAdmin); una sesión vencida cuenta como sin sesión |
 | `src/components/Purchases/SeatMap.test.jsx` | Butacas ocupadas deshabilitadas, marcar y desmarcar, máximo 10 (bloquea el resto y deja desmarcar), una butaca que se vende mientras se elige deja de contar |
 | `src/components/Purchases/PurchaseSummary.test.jsx` | Cálculo de subtotal + cargo (porcentaje, monto fijo por compra, redondeo como el back, sin cargo) y lo que muestra el resumen |

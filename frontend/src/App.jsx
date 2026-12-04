@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { Routes, Route, Navigate } from "react-router";
-import Login from "./auth/Login";
-import Register from "./auth/Register";
+import Login from "./components/auth/login/Login";
+import Register from "./components/auth/register/Register";
 import { ROLES, STAFF_ROLES, homePathFor } from "./auth/roles";
 import Protected from "./components/auth/protected/Protected";
 import AppLayout from "./components/Layout/AppLayout";
