@@ -92,4 +92,4 @@ Mirar en el código:
 - Los avisos de sesión vencida y de `state.notice` pasan de `<p className="msg-...">` a `Alert` de react-bootstrap.
 - `authFields.js` y `roles.js` siguen en `src/auth/`: los usa también `Profile`.
 - Esta rama sale de la de [[AUT-02]] (las dos tocan `App.jsx`): se mergea después de #37.
-- PR:
+- PR: [#38](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/38)
