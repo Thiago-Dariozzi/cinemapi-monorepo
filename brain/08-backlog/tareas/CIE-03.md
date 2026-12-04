@@ -90,4 +90,4 @@ Mirar en el código:
 - El fondo de la página (`#121212`) es el único color propio que queda: con el fondo del tema oscuro de Bootstrap, las cards (que usan el mismo) no se distinguirían del fondo.
 - [[frontend]] suma la regla 10 (colores de Bootstrap en `index.css`).
 - Esta rama sale de la de [[CIE-02]] (#52, en revisión) porque toca las mismas notas del vault ([[FIN]]).
-- PR:
+- PR: [#53](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/53)
