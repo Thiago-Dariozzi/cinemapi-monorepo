@@ -69,8 +69,11 @@ jobs:
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-      - name: Restaurar dotnet-ef
-        run: dotnet tool restore
+      - name: Restaurar dotnet-ef y los paquetes
+        # dotnet ef necesita obj/project.assets.json, que en un checkout limpio no existe.
+        run: |
+          dotnet tool restore
+          dotnet restore
 
       - name: Abrir el firewall de Azure SQL para este runner
         id: firewall

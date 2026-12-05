@@ -95,4 +95,5 @@ Mirar en el código:
 - Un solo environment, `production`, en lugar de `dev` / `prod` como el ejemplo de la cátedra: la suscripción de estudiante alcanza para un ambiente y el deploy sale solo de `main` ([[0004-ramas-main-y-dev]]).
 - El back no cambió: toda su configuración ya se podía sobrescribir por variable de entorno. Las migraciones no se aplican al arrancar: las aplica el workflow, como la cátedra.
 - Esta rama salió de la de [[CIE-04]] (#54) para no chocar en [[FIN]] y en `README.md`; trae también los commits que pasan CIE-02, CIE-03 y CIE-04 a `hecha`. El front va en [[CIE-05]].
+- **2026-12-05, primer deploy (release #58):** el job falló en "Migraciones" con `NETSDK1004` (falta `obj/project.assets.json`). En local no se veía porque `obj/` ya existía. Se sumó `dotnet restore` después de `dotnet tool restore`, como en la cátedra (§11), y se probó en un checkout limpio contra SQL Server.
 - PR: [#55](https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/55)
