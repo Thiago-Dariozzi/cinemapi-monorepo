@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Cómo se publica CinemAPI en Azure (back en App Service + Azure SQL, front en Static Web App), qué recursos y secretos hay creados y cómo se rehacen.
-actualizado: 2026-12-04
+actualizado: 2026-12-05
 ---
 
 # Deploy en Azure
@@ -117,6 +117,32 @@ Para comprobar que quedó publicado:
 - `https://cinemapi-api-h2g0cdaxdnazb7dd.brazilsouth-01.azurewebsites.net/api/health` responde `Healthy`.
 - `https://agreeable-meadow-03653fb0f.3.azurestaticapps.net` muestra la cartelera (vacía hasta cargar películas y funciones).
 - El login con el SuperAdmin de producción anda, y recargar en `/admin/peliculas` no da 404.
+
+**Cómo salió el primero (2026-12-05):**
+- En el release #58, "Deploy frontend" terminó bien y "Deploy backend" falló en "Migraciones" con `NETSDK1004`, porque faltaba `dotnet restore`. Se arregló en #59.
+- En el release #60, "Deploy backend" aplicó todas las migraciones, publicó y respondió `Healthy`.
+- Thiago entró a la web publicada con el SuperAdmin y anduvo.
+
+## Costos y cómo apagarla
+
+Lo que usa crédito de Azure for Students es casi nada:
+
+| Recurso | Plan | ¿Gasta crédito? |
+|---|---|---|
+| `cinemapi-api` | Free F1 | No, esté prendida o apagada |
+| `cinemapi` (Azure SQL) | Oferta gratuita | No: se pausa sola sin uso. Si llega al límite gratis del mes, se pausa hasta el mes siguiente en lugar de cobrar |
+| `cinemapi-web` | Free | No |
+| `cinemapi-kv` | Standard | Centavos: unos USD 0,03 cada 10.000 lecturas (la API lee los secretos al arrancar) |
+| `cinemapi-github` | — | No |
+
+**El riesgo es el límite gratis de la base, no el crédito.** Si se agota en el mes, la base queda pausada hasta el mes siguiente. Cuánto queda se ve en `cinemapi` → *Overview*, y el crédito, en *Cost Management + Billing*.
+
+Para no usar la base entre pruebas, se puede apagar la API:
+
+- **Apagar:** `cinemapi-api` → *Stop*.
+- **Prender:** `cinemapi-api` → *Start*. Tarda uno o dos minutos, y la primera llamada es lenta porque la base se despierta.
+
+El front no se toca: mientras la API esté apagada, muestra errores al cargar datos. Antes de la defensa, prenderla con un día de margen y probar todo una vez.
 
 ## Cambiar un secreto
 

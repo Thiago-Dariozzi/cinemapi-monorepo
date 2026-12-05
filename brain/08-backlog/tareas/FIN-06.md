@@ -7,7 +7,7 @@ estado: pendiente
 depende_de: [FIN-02, FIN-03, FIN-04]
 orden: 68
 archivos: [".github/workflows/", "README.md"]
-actualizado: 2026-12-02
+actualizado: 2026-12-05
 ---
 
 # FIN-06 — release: entrega final (dev → main) y verificación del deploy
@@ -22,7 +22,7 @@ Cerrar la entrega: pasar `dev` a `main` con un PR `release: entrega final` ([[00
 
 - [ ] CI en verde en `dev`.
 - [ ] PR `release: entrega final` a `main`, anotado en la bitácora.
-- [ ] Front y back publicados en Azure desde `main` ([[BCK-13]], [[CIE-05]]); URLs en el `README.md`.
+- [x] Front y back publicados en Azure desde `main` ([[BCK-13]], [[CIE-05]]); URLs en el `README.md`. Publicados el 2026-12-05 con los releases #58 y #60; falta volver a publicar con el release final.
 - [ ] App mobile probada en Expo Go contra la API publicada.
 
 ## Archivos
