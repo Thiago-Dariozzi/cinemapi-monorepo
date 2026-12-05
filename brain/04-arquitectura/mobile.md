@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Estado y objetivo de mobile/ (Expo + React Native) según la unidad 5 de la cátedra.
-actualizado: 2026-12-03
+actualizado: 2026-12-05
 ---
 
 # Mobile
@@ -27,6 +27,7 @@ Todas las rutas de esta nota son relativas a `mobile/` (antes se llamaba `Cinema
 - Sale de `EXPO_PUBLIC_API_URL`, que Expo carga de `.env.<modo>.local`, `.env.local`, `.env.<modo>` y `.env`, en ese orden de prioridad, y solo se lee como `process.env.EXPO_PUBLIC_API_URL`, sin desestructurar. Se verificó en el código de `@expo/env` 2.4.3 y `babel-preset-expo` 57.0.13, porque docs.expo.dev no estaba accesible desde la sesión.
 - En el repo solo está `.env.example`. Cada uno crea `.env.local`, que no se versiona, con la IP de su computadora en la red local, porque en Expo Go `localhost` es el celular. Para el emulador de Android se usa `10.0.2.2`.
 - El back tiene que escuchar en la red y no solo en `localhost`: `dotnet run --project WebApi --urls http://0.0.0.0:5288`.
+- **Contra la API publicada** (más simple: no hace falta el back local ni la IP): `EXPO_PUBLIC_API_URL=https://cinemapi-api-h2g0cdaxdnazb7dd.brazilsouth-01.azurewebsites.net/api` en `.env.local`, y `npx expo start --clear` para que la lea. El celular solo necesita el mismo Wi-Fi que la compu para bajar la app (o `npx expo start --tunnel`). CORS no aplica a la app nativa. En producción no hay usuarios demo: el cliente se registra en la web ([[deploy]]).
 - Si falta la variable, `httpClient.js` falla al cargar con "Falta EXPO_PUBLIC_API_URL…", igual que la web con `VITE_API_URL` ([[CIE-01]]).
 
 ## Objetivo ([[catedra-frontend]] §10)
