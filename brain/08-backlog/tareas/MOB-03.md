@@ -3,7 +3,7 @@ id: MOB-03
 titulo: "Pasar la app a Expo SDK 58 para Expo Go en iPhone"
 epica: MOB
 tipo: chore
-estado: en revision
+estado: hecha
 depende_de: [MOB-02]
 orden: 43
 archivos: ["mobile/package.json", "mobile/package-lock.json", "mobile/app.json"]
@@ -31,7 +31,7 @@ No se agregan librerías: se actualizan las que ya estaban a las versiones del S
 - [x] El bundle de iOS compila (`npx expo export --platform ios`).
 - [x] Login, pestañas, cartelera, "Mis entradas" y cerrar sesión siguen funcionando.
 - [x] `EXPO_PUBLIC_API_URL` se sigue leyendo de `.env.local`.
-- [ ] Probado en Expo Go en el iPhone de Thiago. **Falta: lo prueba Thiago.**
+- [x] Probado en Expo Go en el iPhone de Thiago (2026-12-09), contra la API publicada. Expo Go del SDK 58 pide iniciar sesión con la misma cuenta de Expo en el celular y en la compu (`npx expo login`).
 
 ## Archivos
 

@@ -7,7 +7,7 @@ estado: hecha
 depende_de: [FND-03]
 orden: 41
 archivos: ["mobile/App.js", "mobile/index.js", "mobile/api/", "mobile/screens/", "mobile/.env.example", "mobile/AGENTS.md"]
-actualizado: 2026-12-03
+actualizado: 2026-12-09
 ---
 
 # MOB-01 — Login real en la app móvil
@@ -23,7 +23,7 @@ El login de hoy usa un endpoint que ya no existe (`/api/user/email/{email}`) y *
 - [x] `POST /api/auth/login` con email y contraseña; los errores de la API (`detail`) se muestran.
 - [x] URL por configuración (`EXPO_PUBLIC_API_URL` en `.env.local`). Verificado en el código de Expo SDK 57 y no en la documentación, porque docs.expo.dev no estaba accesible desde la sesión (ver Notas).
 - [x] Arrow functions; estilos con `StyleSheet.create`; sin comentarios en español.
-- [ ] Probado en Expo Go contra el back local. **Falta: lo prueba Thiago con su celular** (la sesión en la nube no tiene Expo Go; se probó como web con React Native Web, ver "Ya verificado").
+- [x] Probado en Expo Go. Thiago la probó el 2026-12-09 en su iPhone con Expo Go (SDK 58, [[MOB-03]]) contra la API publicada en Azure: login, pestañas, cartelera, "Mis entradas", perfil, cerrar sesión, el SuperAdmin sin "Mis entradas" y el error de contraseña.
 
 ## Archivos
 
