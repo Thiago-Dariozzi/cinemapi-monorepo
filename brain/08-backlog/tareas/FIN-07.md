@@ -92,4 +92,4 @@ Thiago probó en la web publicada (2026-12-09) cargar una película, una funció
 ## Notas
 
 - El toast de éxito ya existía. Lo que confundía era el aviso rojo que volvía a aparecer.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/63
