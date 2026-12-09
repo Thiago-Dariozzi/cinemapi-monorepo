@@ -3,11 +3,11 @@ id: FIN-06
 titulo: "release: entrega final (dev → main) y verificación del deploy"
 epica: FIN
 tipo: chore
-estado: pendiente
+estado: en curso
 depende_de: [FIN-02, FIN-03, FIN-04]
 orden: 68
 archivos: [".github/workflows/", "README.md"]
-actualizado: 2026-12-05
+actualizado: 2026-12-09
 ---
 
 # FIN-06 — release: entrega final (dev → main) y verificación del deploy
@@ -23,7 +23,7 @@ Cerrar la entrega: pasar `dev` a `main` con un PR `release: entrega final` ([[00
 - [ ] CI en verde en `dev`.
 - [ ] PR `release: entrega final` a `main`, anotado en la bitácora.
 - [x] Front y back publicados en Azure desde `main` ([[BCK-13]], [[CIE-05]]); URLs en el `README.md`. Publicados el 2026-12-05 con los releases #58 y #60; falta volver a publicar con el release final.
-- [ ] App mobile probada en Expo Go contra la API publicada.
+- [x] App mobile probada en Expo Go contra la API publicada: Thiago, 2026-12-09, en su iPhone ([[MOB-03]]).
 
 ## Archivos
 

@@ -24,10 +24,10 @@ Todas las rutas de archivo se verificaron en `dev` el 2026-12-09. Si el código 
    - un Admin y un Client.
 
    Después, una compra con el Client para que los reportes no salgan vacíos.
-3. **Verificar la hora del servidor.** Las reglas "la función ya empezó" y "cancelar hasta 2 h antes" comparan contra la hora local del servidor (`Application/Services/CinemaClock.cs`). Un App Service Linux corre en UTC si no se configura otra cosa, y desde la sesión de Claude no se puede ver la configuración de Azure. Probar comprar una entrada para una función que empiece en 1 hora:
+3. **Verificar la hora del servidor** (`TZ` ya está configurado desde el 2026-12-09; esto es para confirmarlo). Las reglas "la función ya empezó" y "cancelar hasta 2 h antes" comparan contra la hora local del servidor (`Application/Services/CinemaClock.cs`). Un App Service Linux corre en UTC si no se configura otra cosa, y desde la sesión de Claude no se puede ver la configuración de Azure. Probar comprar una entrada para una función que empiece en 1 hora:
    - si la API dice "La función ya empezó", falta el app setting `TZ=America/Argentina/Buenos_Aires` en `cinemapi-api` (Configuración → Variables de entorno, y reiniciar);
    - si la compra sale bien, no hay nada que hacer.
-4. **Mobile.** `mobile/.env.local` con `EXPO_PUBLIC_API_URL=<API>/api`, `npx expo start` y entrar con el Client en Expo Go ([[mobile]]). Llevar el celular cargado y probarlo en la misma red que se va a usar en la defensa.
+4. **Mobile.** `mobile/.env.local` con `EXPO_PUBLIC_API_URL=<API>/api`, `npx expo login` (la misma cuenta de Expo que en Expo Go), `npx expo start` y entrar con el Client en Expo Go ([[mobile]]). Probado el 2026-12-09. Llevar el celular cargado y probarlo en la misma red que se va a usar en la defensa.
 5. **Local, por si falla internet.** SQL Server local levantado, `dotnet run --project WebApi` (con datos de demo) y `npm run dev` en `frontend/`. Es el plan B.
 6. Tener abiertos en el editor los archivos de la sección "Preguntas" que más cuestan.
 
