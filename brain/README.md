@@ -35,7 +35,7 @@ Este vault de Obsidian es la **fuente de verdad** del proyecto ([[0002-brain-com
 | Carpeta | Qué hay |
 |---|---|
 | `00-inbox/` | Notas sin clasificar (Obsidian crea acá las nuevas) |
-| `01-producto/` | [[vision-y-alcance]], [[glosario]], [[actores-y-roles]], [[pantallas-por-rol]] |
+| `01-producto/` | [[vision-y-alcance]], [[glosario]], [[actores-y-roles]], [[pantallas-por-rol]], [[guia-de-defensa]] |
 | `02-dominio/` | [[entidades-y-estados]], [[reglas-de-compra]], [[reglas-de-catalogo]], [[reglas-de-usuarios-y-roles]] |
 | `03-decisiones/` | ADR numerados + [[indice-decisiones]] |
 | `04-arquitectura/` | [[stack]], [[backend]], [[frontend]], [[mobile]], [[contrato-api]], [[testing-backend]], [[testing-frontend]], [[deploy]], [[segundo-cerebro]] |
