@@ -33,7 +33,7 @@ Una auditoría del 2026-12-03 revisó cada tarea pendiente contra el código (bi
 |---|---|---|---|
 | 1 | Código de más que marcaron los profes | [[FIN-01]], [[FIN-02]], [[FIN-03]], [[FIN-04]] | Hecho |
 | 2 | Malas prácticas ya detectadas en el front | [[GEN-05]], [[AUT-01]], [[PAG-07]], [[BAS-05]], [[CIE-01]] | Hecho |
-| 3 | App nativa | [[MOB-01]], [[MOB-02]] | Hecho (falta probar en Expo Go) |
+| 3 | App nativa | [[MOB-01]], [[MOB-02]], [[MOB-03]] | Hecho (falta probar en Expo Go; [[MOB-03]] pasa la app al SDK 58 que pide Expo Go en iPhone) |
 | 4 | API de terceros (TMDB) | [[BCK-12]] | Hecho |
 | 5 | Mala práctica que queda: `window.confirm` al cancelar una compra | [[PAG-04]] | Hecho |
 | 6 | Back, tareas cortas | [[BCK-07]], [[BCK-14]], [[BCK-02]], [[BCK-03]], [[BCK-04]] | Hecho |

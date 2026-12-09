@@ -3,7 +3,7 @@ id: FIN-07
 titulo: "Mejoras de la prueba en producción: funciones en el pasado y aviso del formulario de películas"
 epica: FIN
 tipo: fix
-estado: en revision
+estado: hecha
 depende_de: []
 orden: 69
 archivos: ["backend/Application/Services/ShowtimeService.cs", "frontend/src/components/ui/entityForm/EntityForm.jsx"]

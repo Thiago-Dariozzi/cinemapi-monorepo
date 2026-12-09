@@ -11,7 +11,7 @@ Antes de tocar algo acá, leer:
 Reglas de Expo que siguen valiendo:
 
 - Instalar paquetes con `npx expo install <paquete>` (resuelve versiones compatibles con el SDK).
-- Expo cambia entre versiones: antes de usar una API, leer la documentación de la versión instalada (`expo` ~57 → https://docs.expo.dev/versions/v57.0.0/) en lugar de confiar en la memoria.
+- Expo cambia entre versiones: antes de usar una API, leer la documentación de la versión instalada (`expo` ~58 → https://docs.expo.dev/versions/v58.0.0/) en lugar de confiar en la memoria.
 - No crear ni editar `ios/` ni `android/` a mano.
 
 Probar con `npx expo start` y Expo Go en el celular:

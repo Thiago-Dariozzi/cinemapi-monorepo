@@ -2,7 +2,7 @@
 tipo: epica
 id: MOB
 descripcion: "Mobile"
-actualizado: 2026-11-30
+actualizado: 2026-12-09
 ---
 
 # MOB — Mobile
@@ -15,6 +15,7 @@ El estado de cada tarea vive en su propia nota (no se repite acá).
 |---|---|
 | [[MOB-01]] | Login real en la app móvil |
 | [[MOB-02]] | Pantallas y pestañas con React Navigation |
+| [[MOB-03]] | Pasar la app a Expo SDK 58 para Expo Go en iPhone |
 
 ```dataview
 TABLE titulo, estado, depende_de
