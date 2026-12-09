@@ -86,4 +86,4 @@ No se agregan librerías: se actualizan las que ya estaban a las versiones del S
 
 ## Notas
 
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/64
