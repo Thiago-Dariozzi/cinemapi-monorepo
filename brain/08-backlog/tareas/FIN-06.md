@@ -72,4 +72,4 @@ Cerrar la entrega: pasar `dev` a `main` con un PR `release: entrega final` ([[00
 ## Notas
 
 - PR de la release: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/66
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/67
