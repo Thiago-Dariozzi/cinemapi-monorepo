@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Cómo se publica CinemAPI en Azure (back en App Service + Azure SQL, front en Static Web App), qué recursos y secretos hay creados y cómo se rehacen.
-actualizado: 2026-12-05
+actualizado: 2026-12-09
 ---
 
 # Deploy en Azure
@@ -80,7 +80,12 @@ Por qué no está todo en una región:
 
 Cada valor en la Web App es una referencia, por ejemplo `@Microsoft.KeyVault(VaultName=cinemapi-kv;SecretName=JwtKey)`. La Web App los lee con su identidad, que tiene el rol *Key Vault Secrets User* sobre el Key Vault. Thiago tiene *Key Vault Secrets Officer* para cargarlos.
 
-Además, `Cors__AllowedOrigins__0` es un valor directo (la URL del front, sin `/` final), y `ASPNETCORE_ENVIRONMENT` no está, así que corre en `Production`.
+Además, hay dos valores directos:
+
+- `Cors__AllowedOrigins__0`: la URL del front, sin `/` final.
+- `TZ` = `America/Argentina/Buenos_Aires`, con mayúsculas y minúsculas exactas porque Linux distingue. Las reglas "la función ya empezó", "cancelar hasta 2 h antes" y "no crear funciones en el pasado" comparan contra la hora local del servidor (`CinemaClock`). Sin `TZ`, el App Service corre en UTC, 3 horas adelantado. Lo agregó Thiago el 2026-12-09.
+
+`ASPNETCORE_ENVIRONMENT` no está, así que corre en `Production`.
 
 Costos:
 
@@ -159,7 +164,7 @@ Si hay que crear todo de nuevo, se siguen las tablas de arriba en este orden:
 4. Identidad *System assigned* de la Web App.
 5. Key Vault con RBAC y sus roles, y los secretos.
 6. Static Web App con *Deployment source: Other*.
-7. Variables de entorno de la Web App.
+7. Variables de entorno de la Web App, incluida `TZ`.
 8. Identidad `cinemapi-github` con su credencial federada (*Entity: Environment*, `production`) y el rol *Contributor* sobre el grupo.
 9. Environment `production` en GitHub, con sus secrets y variables.
 
@@ -172,5 +177,6 @@ Si hay que crear todo de nuevo, se siguen las tablas de arriba en este orden:
 | Las migraciones fallan los 3 intentos | La cadena no tiene la contraseña o el usuario es otro; o la base sigue pausada (volvé a correr el workflow) |
 | `/api/health` no responde | Mirá *Log stream* de la Web App y que las referencias al Key Vault tengan el tilde verde: casi siempre falta `Jwt__Key`, la cadena de conexión o `SeedSuperAdmin__*` |
 | El front no puede llamar a la API | `Cors__AllowedOrigins__0` no es exactamente la URL del front (con `https://` y sin `/` final) |
+| No deja comprar ni crear funciones de las próximas 3 horas ("ya empezó" o "en el pasado") | Falta `TZ=America/Argentina/Buenos_Aires` en la Web App, o está mal escrita (mayúsculas incluidas) |
 | El front dice "Falta VITE_API_URL" | La variable `VITE_API_URL` no está en el environment `production` o está vacía |
 | Recargar una ruta da 404 | `staticwebapp.config.json` no llegó a la raíz de `dist/` (tiene que estar en `frontend/public/`) |
