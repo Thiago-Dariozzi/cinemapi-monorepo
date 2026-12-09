@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Estado y objetivo de mobile/ (Expo + React Native) según la unidad 5 de la cátedra.
-actualizado: 2026-12-05
+actualizado: 2026-12-09
 ---
 
 # Mobile
@@ -10,7 +10,7 @@ Todas las rutas de esta nota son relativas a `mobile/` (antes se llamaba `Cinema
 
 ## Hoy
 
-- Expo SDK 57, React Native 0.86 y React 19.2.
+- Expo SDK 58, React Native 0.88 y React 19.3. Se pasó del SDK 57 al 58 porque Expo Go de la App Store ya era para el SDK 58 y en iPhone no se puede instalar una versión vieja ([[MOB-03]]).
 - Login real desde [[MOB-01]]: `screens/LoginScreen.js` llama a `POST /api/auth/login` con `api/authApi.js`, y `App.js` guarda la respuesta (`{ token, expiresAt, user }`) en un estado. Si sale bien, muestra `screens/ProfileScreen.js` con el nombre, el rol y "Cerrar sesión".
 - `api/httpClient.js` es el único lugar con `fetch`, como en la web: pone la URL y el token, y lanza un `Error` con el `detail` (o los `errors`) del ProblemDetails.
 - La sesión vive solo en memoria: al cerrar la app hay que volver a ingresar (guardarla necesitaría una librería nueva).
@@ -24,7 +24,7 @@ Todas las rutas de esta nota son relativas a `mobile/` (antes se llamaba `Cinema
 
 ## URL de la API
 
-- Sale de `EXPO_PUBLIC_API_URL`, que Expo carga de `.env.<modo>.local`, `.env.local`, `.env.<modo>` y `.env`, en ese orden de prioridad, y solo se lee como `process.env.EXPO_PUBLIC_API_URL`, sin desestructurar. Se verificó en el código de `@expo/env` 2.4.3 y `babel-preset-expo` 57.0.13, porque docs.expo.dev no estaba accesible desde la sesión.
+- Sale de `EXPO_PUBLIC_API_URL`, que Expo carga de `.env.<modo>.local`, `.env.local`, `.env.<modo>` y `.env`, en ese orden de prioridad, y solo se lee como `process.env.EXPO_PUBLIC_API_URL`, sin desestructurar. Se verificó en el código de `@expo/env` 2.4.3 y `babel-preset-expo` 57.0.13, y se volvió a comprobar con el SDK 58 (`@expo/env` 2.6.0, `babel-preset-expo` 58.0.29) exportando el bundle con un `.env.local` de prueba, porque docs.expo.dev no estaba accesible desde la sesión.
 - En el repo solo está `.env.example`. Cada uno crea `.env.local`, que no se versiona, con la IP de su computadora en la red local, porque en Expo Go `localhost` es el celular. Para el emulador de Android se usa `10.0.2.2`.
 - El back tiene que escuchar en la red y no solo en `localhost`: `dotnet run --project WebApi --urls http://0.0.0.0:5288`.
 - **Contra la API publicada** (más simple: no hace falta el back local ni la IP): `EXPO_PUBLIC_API_URL=https://cinemapi-api-h2g0cdaxdnazb7dd.brazilsouth-01.azurewebsites.net/api` en `.env.local`, y `npx expo start --clear` para que la lea. El celular solo necesita el mismo Wi-Fi que la compu para bajar la app (o `npx expo start --tunnel`). CORS no aplica a la app nativa. En producción no hay usuarios demo: el cliente se registra en la web ([[deploy]]).
@@ -49,4 +49,4 @@ Todas las rutas de esta nota son relativas a `mobile/` (antes se llamaba `Cinema
 
 ## Al instalar dependencias
 
-Usar `npx expo install <paquete>` (resuelve versiones compatibles con el SDK). Sin acceso a api.expo.dev (por ejemplo, en la sesión en la nube), `EXPO_OFFLINE=1 npx expo install ...` usa la tabla de versiones que trae el SDK instalado. Expo cambia mucho entre versiones: antes de usar una API, revisar la documentación de la versión instalada (`https://docs.expo.dev/versions/v57.0.0/`) en lugar de confiar en la memoria.
+Usar `npx expo install <paquete>` (resuelve versiones compatibles con el SDK). Sin acceso a api.expo.dev (por ejemplo, en la sesión en la nube), `EXPO_OFFLINE=1 npx expo install ...` usa la tabla de versiones que trae el SDK instalado. Expo cambia mucho entre versiones: antes de usar una API, revisar la documentación de la versión instalada (`https://docs.expo.dev/versions/v58.0.0/`) en lugar de confiar en la memoria.
