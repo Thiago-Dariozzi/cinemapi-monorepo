@@ -7,7 +7,7 @@ estado: hecha
 depende_de: [MOB-01]
 orden: 42
 archivos: ["mobile/"]
-actualizado: 2026-12-03
+actualizado: 2026-12-09
 ---
 
 # MOB-02 — Pantallas y pestañas con React Navigation
@@ -23,7 +23,7 @@ Pasar a `screens/` + bottom tabs, como en la versión mobile de Book Champions (
 - [x] P-06 resuelta: **Cartelera, Mis entradas y Perfil**, en pestañas como el ejemplo de la cátedra.
 - [x] `@react-navigation/native` + `@react-navigation/bottom-tabs` con `npx expo install`; `createBottomTabNavigator` fuera del componente; íconos con Ionicons.
 - [x] Listas con `FlatList`; tarjetas con `react-native-paper`.
-- [ ] Probado en Expo Go. **Falta: lo prueba Thiago con su celular** (se probó como web con React Native Web, ver "Ya verificado").
+- [x] Probado en Expo Go. Thiago la probó el 2026-12-09 en su iPhone con Expo Go (SDK 58, [[MOB-03]]) contra la API publicada en Azure: login, pestañas, cartelera, "Mis entradas", perfil, cerrar sesión, el SuperAdmin sin "Mis entradas" y el error de contraseña.
 
 ## Archivos
 

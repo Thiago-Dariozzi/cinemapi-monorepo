@@ -11,6 +11,15 @@ Sistema de gestión para un complejo de cines: cartelera pública, compra de ent
 | [`mobile/`](mobile/) | App Expo / React Native | Copiar `.env.example` a `.env.local` con la IP de la computadora, levantar el back con `--urls http://0.0.0.0:5288`, y `npm install` y `npx expo start` (con Expo Go en el celular) |
 | [`brain/`](brain/) | Vault de Obsidian: producto, reglas, decisiones, cátedra y backlog | Abrir la carpeta `brain/` como vault en Obsidian (o leerla como Markdown) |
 
+## Publicado en Azure
+
+| Qué | URL |
+|---|---|
+| Web | https://agreeable-meadow-03653fb0f.3.azurestaticapps.net |
+| API | https://cinemapi-api-h2g0cdaxdnazb7dd.brazilsouth-01.azurewebsites.net/api (estado: [`/api/health`](https://cinemapi-api-h2g0cdaxdnazb7dd.brazilsouth-01.azurewebsites.net/api/health)) |
+
+En producción no hay datos de prueba: se entra con el SuperAdmin y se cargan películas, salas y funciones desde el panel. La app móvil puede usar esta API poniendo `EXPO_PUBLIC_API_URL=https://cinemapi-api-h2g0cdaxdnazb7dd.brazilsouth-01.azurewebsites.net/api` en `mobile/.env.local`. Expo Go pide iniciar sesión con una cuenta de Expo, la misma en el celular y en la compu (`npx expo login`). Cómo se publica y qué hay creado: [`brain/04-arquitectura/deploy.md`](brain/04-arquitectura/deploy.md).
+
 ## Cómo se trabaja
 
 - `main` es la versión estable y `dev` es la rama de trabajo diario. Cada tarea sale de `dev` y vuelve a `dev` por PR, y `dev` pasa a `main` cada tanto. Ver [`brain/como-trabajar.md`](brain/como-trabajar.md).

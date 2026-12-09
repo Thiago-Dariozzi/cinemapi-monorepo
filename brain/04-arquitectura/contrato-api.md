@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Endpoints reales de la API con su política, parámetros y DTOs. Verificado contra backend/WebApi/Controllers y backend/Application/DTOs.
-actualizado: 2026-12-04
+actualizado: 2026-12-09
 ---
 
 # Contrato de la API
@@ -87,8 +87,8 @@ La contraseña de `register`, `PUT /password` y `POST /api/user` tiene entre 8 y
 | `GET /movie/{movieId}` | Público | Funciones de una película |
 | `GET /screen/{screenId}?date=` | Público | Ocupación de la sala ese día (`date` obligatorio) |
 | `GET /{id}/seats` | Público | `SeatMapResponse` = `{ showtimeId, movieId, movieTitle, screenId, screenName, startTime, price, rows, seatsPerRow, isOnSale, takenSeats: [{ row, number }] }` |
-| `POST /` | Staff | `{ movieId, screenId, startTime, price }` → 201 (superposición → 409) |
-| `PUT /{id}` | Staff | El mismo body → 204 (con entradas vendidas no cambia hora, sala ni película) |
+| `POST /` | Staff | `{ movieId, screenId, startTime, price }` → 201 (horario que ya pasó → 400, superposición → 409) |
+| `PUT /{id}` | Staff | El mismo body → 204 (con entradas vendidas no cambia hora, sala ni película; un horario nuevo que ya pasó → 400) |
 | `DELETE /{id}` | Staff | → 204 (con entradas vendidas → 409) |
 
 ### Compras — `/api/purchase`

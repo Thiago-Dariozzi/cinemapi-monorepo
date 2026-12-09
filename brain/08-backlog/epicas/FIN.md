@@ -2,7 +2,7 @@
 tipo: epica
 id: FIN
 descripcion: "Entrega final"
-actualizado: 2026-12-04
+actualizado: 2026-12-09
 ---
 
 # FIN — Entrega final
@@ -19,6 +19,7 @@ El estado de cada tarea vive en su propia nota (no se repite acá).
 | [[FIN-04]] | Back: sacar el código muerto |
 | [[FIN-05]] | Guía de defensa y ensayo de la demo |
 | [[FIN-06]] | release: entrega final (dev → main) y verificación del deploy |
+| [[FIN-07]] | Mejoras de la prueba en producción: funciones en el pasado y aviso del formulario de películas |
 
 ## Plan de la entrega (en este orden)
 
@@ -32,13 +33,13 @@ Una auditoría del 2026-12-03 revisó cada tarea pendiente contra el código (bi
 |---|---|---|---|
 | 1 | Código de más que marcaron los profes | [[FIN-01]], [[FIN-02]], [[FIN-03]], [[FIN-04]] | Hecho |
 | 2 | Malas prácticas ya detectadas en el front | [[GEN-05]], [[AUT-01]], [[PAG-07]], [[BAS-05]], [[CIE-01]] | Hecho |
-| 3 | App nativa | [[MOB-01]], [[MOB-02]] | Hecho (falta probar en Expo Go) |
+| 3 | App nativa | [[MOB-01]], [[MOB-02]], [[MOB-03]] | Hecho: probada en Expo Go en el iPhone de Thiago contra la API publicada (2026-12-09) |
 | 4 | API de terceros (TMDB) | [[BCK-12]] | Hecho |
 | 5 | Mala práctica que queda: `window.confirm` al cancelar una compra | [[PAG-04]] | Hecho |
 | 6 | Back, tareas cortas | [[BCK-07]], [[BCK-14]], [[BCK-02]], [[BCK-03]], [[BCK-04]] | Hecho |
 | 7 | Front, en orden de dependencias | [[GEN-04]], [[AUT-02]], [[AUT-03]], [[AUT-05]], [[ENT-01]] a [[ENT-06]], [[PAG-01]] a [[PAG-06]], [[GEN-06]], [[CIE-02]], [[CIE-03]], [[CIE-04]] | Hecho |
-| 8 | Deploy | [[BCK-13]], [[CIE-05]] | P-18 resuelta (Azure for Students de Thiago). BCK-13 y CIE-05 hechas: workflows y [[deploy]]. Recursos de Azure y environment `production` de GitHub creados el 2026-12-04; falta el primer deploy (release a `main`) |
-| 9 | Release y defensa | [[FIN-06]], [[FIN-05]] | 2026-12-11 al 13 |
+| 8 | Deploy | [[BCK-13]], [[CIE-05]] | Hecho: back y front publicados en Azure el 2026-12-05 (releases #58 y #60, [[deploy]]). El mobile se probó contra la API publicada el 2026-12-09 |
+| 9 | Release y defensa | [[FIN-07]], [[FIN-06]], [[FIN-05]] | 2026-12-11 al 13. La guía está escrita ([[guia-de-defensa]]); faltan el ensayo y la release |
 
 Después de la entrega: revisión archivo por archivo ([[REV]]).
 

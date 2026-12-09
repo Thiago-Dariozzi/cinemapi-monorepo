@@ -1,7 +1,7 @@
 ---
 tipo: arquitectura
 descripcion: Tecnologías y versiones de backend, frontend y mobile, y qué no se agrega sin preguntar.
-actualizado: 2026-12-03
+actualizado: 2026-12-09
 ---
 
 # Stack
@@ -24,7 +24,7 @@ actualizado: 2026-12-03
 | | jwt-decode (expiración y datos del token) | 4.0 | [[AUT-01]] |
 | | react-bootstrap-icons | 1.11 | [[PAG-07]] |
 | | Vitest + Testing Library + jsdom | 5.0 | |
-| Mobile | Expo + React Native | SDK 57 / 0.86 | `mobile/package.json` |
+| Mobile | Expo + React Native | SDK 58 / 0.88 | `mobile/package.json` |
 | | `@react-navigation/native` + `@react-navigation/bottom-tabs` (con `react-native-screens` y `react-native-safe-area-context`), `react-native-paper` y `@expo/vector-icons` (Ionicons), instalados con `npx expo install` en [[MOB-02]] | 7.5 / 7.22, Paper 5.15 | `mobile/package.json` |
 
 ## Qué no se agrega sin preguntar
