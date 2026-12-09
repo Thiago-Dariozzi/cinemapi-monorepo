@@ -78,4 +78,4 @@ La defensa es grupal ("demo a cliente") e individual (preguntas sobre la soluci�
 ## Notas
 
 - La guía y las preguntas se escribieron antes de [[FIN-06]], como se acordó: no dependen de la release. La tarea queda `en curso` hasta el ensayo, que es el último criterio.
-- PR:
+- PR: https://github.com/Thiago-Dariozzi/cinemapi-monorepo/pull/62
