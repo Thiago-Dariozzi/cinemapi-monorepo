@@ -23,7 +23,7 @@ const EntityForm = ({
     const fieldRefs = useRef({});
 
     const errors = computeErrors(fields, form);
-    const missingLabels = invalidFieldLabels(fields, errors);
+    const missingLabels = invalidFieldLabels(fields.filter((field) => touched[field.key]), errors);
     const rows = groupFields(fields);
 
     const handleChange = (key, value) => {

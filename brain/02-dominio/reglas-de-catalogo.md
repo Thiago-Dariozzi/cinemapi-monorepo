@@ -1,7 +1,7 @@
 ---
 tipo: dominio
 descripcion: Reglas de películas, géneros, salas, funciones, cargos y reportes. Fuente, backend/Application/Services.
-actualizado: 2026-11-30
+actualizado: 2026-12-09
 ---
 
 # Reglas de catálogo
@@ -30,6 +30,7 @@ actualizado: 2026-11-30
 
 - Una función ocupa la sala durante `[StartTime, StartTime + duración + 15 min de limpieza]`.
 - Dos funciones en la misma sala no se pueden superponer. Tocarse justo en el borde no cuenta como choque. Si chocan: 409 "La sala ya tiene programada la función '<película>' … esta función se superpone con esa franja."
+- Una función no puede empezar en el pasado: crearla o moverla a un horario que ya pasó (o que empieza en este momento) da 400 "La función no puede empezar en el pasado: elegí una fecha y hora futuras." A una función que ya empezó se le puede seguir cambiando el precio, porque el horario no cambia ([[FIN-07]]).
 - La sala y la película tienen que existir. En una edición se validan solo las referencias que cambian: una función de una película dada de baja se puede seguir reprogramando.
 - El front muestra la ocupación del día con `GET /api/showtime/screen/{screenId}?date=` para avisar antes de guardar, pero quien valida es el back.
 - Las reglas de lo vendido están en [[reglas-de-compra]].

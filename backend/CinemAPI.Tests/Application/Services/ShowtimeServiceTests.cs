@@ -169,6 +169,37 @@ public sealed class ShowtimeServiceTests
         Assert.Contains("'Borrada'", error, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData(-1)]  // an hour ago
+    [InlineData(0)]  // right now: it would already be starting
+    public async Task Create_WhenStartIsNotInTheFuture_ReturnsBadRequestAndSavesNothing(int hoursFromNow)
+    {
+        var request = NewRequest(_clock.Now.AddHours(hoursFromNow));
+
+        ResultAssert.Fails(await _sut.CreateAsync(request, Ct), 400);
+        Assert.Equal(0, _unitOfWork.SaveCount);
+    }
+
+    [Fact]
+    public async Task Update_ToAPastStart_ReturnsBadRequestAndLeavesItUnchanged()
+    {
+        var originalStart = _existing.StartTime;
+        var request = new UpdateShowtimeRequest(_movie.Id, _screenId, _clock.Now.AddMinutes(-30), 10m);
+
+        ResultAssert.Fails(await _sut.UpdateAsync(_existing.Id, request, Ct), 400);
+        Assert.Equal(originalStart, _existing.StartTime);
+    }
+
+    [Fact]
+    public async Task Update_OfAShowtimeThatAlreadyStarted_CanStillChangeThePrice()
+    {
+        _clock.Now = _existing.StartTime.AddHours(1);
+        var request = new UpdateShowtimeRequest(_movie.Id, _screenId, _existing.StartTime, 15m);
+
+        ResultAssert.Succeeds(await _sut.UpdateAsync(_existing.Id, request, Ct));
+        Assert.Equal(15m, _existing.Price);
+    }
+
     [Fact]
     public async Task Update_WhenMovingOverItsOwnSlot_DoesNotConflictWithItself()
     {

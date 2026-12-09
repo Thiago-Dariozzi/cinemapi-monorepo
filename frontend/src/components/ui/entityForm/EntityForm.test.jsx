@@ -109,9 +109,41 @@ describe("EntityForm", () => {
         expect(screen.getByRole("button", { name: "Guardando..." })).toBeDisabled();
     });
 
-    it("con showMissingFields lista los campos que faltan", () => {
+    it("con showMissingFields no avisa nada antes de que el usuario toque el formulario", () => {
         renderForm({ showMissingFields: true });
 
+        expect(screen.queryByText(/Para guardar falta/)).not.toBeInTheDocument();
+    });
+
+    it("con showMissingFields nombra el campo que el usuario dejó vacío al salir", async () => {
+        const user = userEvent.setup();
+        renderForm({ showMissingFields: true });
+
+        await user.click(screen.getByLabelText("Nombre"));
+        await user.tab();
+
+        expect(screen.getByText("Para guardar falta completar o corregir: Nombre")).toBeInTheDocument();
+    });
+
+    it("con showMissingFields lista todos los campos que faltan al intentar guardar", async () => {
+        const user = userEvent.setup();
+        renderForm({ showMissingFields: true });
+
+        await user.click(screen.getByRole("button", { name: "Guardar sala" }));
+
         expect(screen.getByText("Para guardar falta completar o corregir: Nombre, Filas, Butacas por fila")).toBeInTheDocument();
+    });
+
+    it("con showMissingFields no vuelve a avisar después de guardar bien y limpiar el formulario", async () => {
+        const user = userEvent.setup();
+        renderForm({ showMissingFields: true, onSubmit: vi.fn().mockResolvedValue(undefined) });
+
+        await user.type(screen.getByLabelText("Nombre"), "Sala 1");
+        await user.type(screen.getByLabelText("Filas"), "10");
+        await user.type(screen.getByLabelText("Butacas por fila"), "12");
+        await user.click(screen.getByRole("button", { name: "Guardar sala" }));
+
+        expect(screen.getByLabelText("Nombre")).toHaveValue("");
+        expect(screen.queryByText(/Para guardar falta/)).not.toBeInTheDocument();
     });
 });
