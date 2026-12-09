@@ -38,8 +38,8 @@ Una auditoría del 2026-12-03 revisó cada tarea pendiente contra el código (bi
 | 5 | Mala práctica que queda: `window.confirm` al cancelar una compra | [[PAG-04]] | Hecho |
 | 6 | Back, tareas cortas | [[BCK-07]], [[BCK-14]], [[BCK-02]], [[BCK-03]], [[BCK-04]] | Hecho |
 | 7 | Front, en orden de dependencias | [[GEN-04]], [[AUT-02]], [[AUT-03]], [[AUT-05]], [[ENT-01]] a [[ENT-06]], [[PAG-01]] a [[PAG-06]], [[GEN-06]], [[CIE-02]], [[CIE-03]], [[CIE-04]] | Hecho |
-| 8 | Deploy | [[BCK-13]], [[CIE-05]] | Hecho: back y front publicados en Azure el 2026-12-05 (releases #58 y #60, [[deploy]]). El mobile se probó contra la API publicada el 2026-12-09 |
-| 9 | Release y defensa | [[FIN-07]], [[FIN-06]], [[FIN-05]] | 2026-12-11 al 13. La guía está escrita ([[guia-de-defensa]]); faltan el ensayo y la release |
+| 8 | Deploy | [[BCK-13]], [[CIE-05]] | Hecho: back y front publicados en Azure el 2026-12-05 (releases #58 y #60, [[deploy]]), y de nuevo con la release final #66 el 2026-12-09. El mobile se probó contra la API publicada el 2026-12-09 |
+| 9 | Release y defensa | [[FIN-07]], [[FIN-06]], [[FIN-05]] | Release final publicada el 2026-12-09 (#66). La guía está escrita ([[guia-de-defensa]]); falta el ensayo ([[FIN-05]]) |
 
 Después de la entrega: revisión archivo por archivo ([[REV]]).
 

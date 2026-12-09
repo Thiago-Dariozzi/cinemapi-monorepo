@@ -19,7 +19,11 @@ actualizado: 2026-12-09
   - Expo Go del SDK 58 pide iniciar sesión con una cuenta de Expo, la misma en el celular y en la compu (`npx expo login`). Quedó anotado en [[mobile]], en el `README.md` y en [[guia-de-defensa]].
 - Se tildó "Probado en Expo Go" en [[MOB-01]], [[MOB-02]] y [[MOB-03]] (que pasa a `hecha`), y el criterio del mobile en [[FIN-06]].
 - Thiago agregó el app setting `TZ=America/Argentina/Buenos_Aires` en `cinemapi-api`, anotado en [[deploy]]. Con [[FIN-07]], la API usa la hora del servidor también para rechazar funciones en el pasado.
-- Se prepara la release final de `dev` a `main` ([[FIN-06]]), que publica en Azure [[FIN-07]] y la guía de defensa.
+- Release final `dev` → `main` (#66, [[FIN-06]]):
+  - CI del back y del front en verde;
+  - **Deploy backend** (migraciones, publicación y health check) y **Deploy frontend** en verde;
+  - quedaron publicados [[FIN-07]] y la guía de defensa.
+- [[FIN-06]] pasa a `hecha`.
 
 ## Decisiones
 
@@ -31,5 +35,5 @@ actualizado: 2026-12-09
 
 ## Pendientes
 
-- Después de la release: verificar los deploys y cerrar [[FIN-06]].
+- Thiago prueba en la web publicada lo de [[FIN-07]] (la revisión rápida de [[FIN-06]]).
 - El ensayo cronometrado ([[FIN-05]]).
