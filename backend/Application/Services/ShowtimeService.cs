@@ -18,6 +18,7 @@ public sealed class ShowtimeService : IShowtimeService
     private readonly IUnitOfWork _unitOfWork;
 
     private const string EntityName = "la función";
+    private const string PastStartMessage = "La función no puede empezar en el pasado: elegí una fecha y hora futuras.";
 
     public ShowtimeService(
         IShowtimeRepository showtimeRepository,
@@ -129,6 +130,11 @@ public sealed class ShowtimeService : IShowtimeService
     public async Task<ServiceResult<ShowtimeResponse>> CreateAsync(CreateShowtimeRequest request, CancellationToken ct)
     {
         var showtime = request.ToEntity();
+        if (StartsInThePast(showtime))
+        {
+            return ServiceResult.BadRequest(PastStartMessage);
+        }
+
         showtime.Id = Guid.NewGuid();
         showtime.IsActive = true;
         if (await ValidateNoOverlapAsync(showtime, previous: null, ct) is { IsSuccess: false } overlap)
@@ -151,6 +157,12 @@ public sealed class ShowtimeService : IShowtimeService
         }
 
         var updated = request.ToEntity(id);
+        // An already past showtime can still get a new price; only a new time has to be in the future.
+        if (updated.StartTime != existing.StartTime && StartsInThePast(updated))
+        {
+            return ServiceResult.BadRequest(PastStartMessage);
+        }
+
         // With sold tickets the time, screen and movie can't change: the tickets would no longer match what
         // was bought. The price can, because each ticket keeps the price paid.
         var changesWhatWasSold = updated.ScreenId != existing.ScreenId
@@ -192,6 +204,8 @@ public sealed class ShowtimeService : IShowtimeService
         await _unitOfWork.SaveChangesAsync(ct);
         return ServiceResult.Ok();
     }
+
+    private bool StartsInThePast(Showtime showtime) => showtime.StartTime <= _timeProvider.Now();
 
     private static List<ShowtimeResponse> ToResponses(IEnumerable<Showtime> showtimes) =>
         showtimes.Select(s => s.ToResponse()).ToList();
